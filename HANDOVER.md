@@ -32,7 +32,7 @@ Open the permanent **Logos S10 — Diskusi** conversation and send exactly:
 @Thinking Diskusi!
 ```
 
-The owner now proposes a 13 V main bus, 9 V for two pumps via MP2315 #1, 5 V RGB via MP2315 #2, and 5 V ESP32/display via MP2315 #3; D4184 boards are proposed for pump, TEC and fan ON/OFF/PWM. Treat this as OWNER-PROPOSED / NOT APPROVED. The recommended design basis remains 12 V nominal for the stated 12 V TEC/fans until exact datasheets explicitly permit 13 V. The 13 V proposal is 8.3% over the stated nominal voltage and leaves a tight total power budget. Obtain exact Peltier marking/datasheet, fan model/pin count/datasheet, both pump models and running/startup current, MP2315 module variant, and hydraulic arrangement (series/parallel/separate loops). Verify the main charger/decoy/EPR cable/buck identities as before. Do not dispatch a Code WP or energize hardware.
+The owner clarifies both pumps are nominal 12 V units but run too fast; 9 V from MP2315 #1 is a proposed reduced-voltage operating point, not their rated voltage. The owner defines the two pumps as hydraulically parallel. Verify the exact pump models, minimum start/operate voltage, running/startup current, flow/head curves, internal driver and any dedicated speed-control input. Assess a non-return valve on each discharge branch and include its pressure drop in the small-loop flow budget. Check total combined pump current against the derated MP2315 module, not just the 3 A IC headline. The 13 V main bus remains NOT APPROVED for nominal 12 V TEC/fans; use 12 V nominal until exact datasheets justify higher operation. Also obtain exact Peltier/fan, charger/decoy/EPR cable/main-buck, MP2315 and D4184 identities. Do not dispatch a Code WP or energize hardware.
 
 ## Workflow alignment completion
 
@@ -79,6 +79,7 @@ The owner supplied a planned list of physical components and quantities; procure
 |---|---:|---|
 | Peltier 12708 [12 V / 8 A] | 1 | Exact physical marking and matching manufacturer datasheet |
 | 12 V fan | 2 | Exact model, running/startup current and airflow/static-pressure curve |
+| 12 V nominal pump; 9 V proposed reduced supply | 2 | Exact model, rated voltage, current/startup current, brushless/brushed type, flow/head curve, minimum start voltage; owner says hydraulic parallel; verify manifold and branch check valves |
 | MP2315 step-down module | 3 | Exact board variant, output assignments and thermal capability; input must never be 28 V EPR |
 | ACS712 20 A current-sensor module | 1 | Exact IC/module variant, calibration and analog conditioning before ESP32-S3 ADC |
 | D4184 MOSFET switch module | 3 | Exact fitted MOSFET/board, trigger compatibility, board current and thermal rating |
@@ -92,6 +93,6 @@ The owner supplied a planned list of physical components and quantities; procure
 - ACS712 20 A is a bidirectional ±20 A sensor with 100 mV/A nominal sensitivity at 5 V. Its output is not directly approved for ESP32-S3 ADC connection; condition and calibrate the signal first.
 - The D4184 marking does not establish module-level “50 A” capacity or 3.3 V trigger compatibility.
 - Two fan currents, two pump currents/startup surge, display/backlight/SD/touch currents and RGB LED current are still unknown. They must be included in the total 13 V main-bus power budget, including Peltier input and MP2315 conversion losses.
-- Two 9 V pumps are now owner-proposed, but exact pump models, current, flow/head curves and hydraulic arrangement remain unverified. Cold plate/water block, reservoir, radiator/heat exchanger, tubing, coolant, temperature sensors, flow proof, fuses, wiring and independent protection remain unresolved.
+- Two pumps are owner-reported as 12 V nominal; 9 V is proposed to reduce speed and their hydraulic arrangement is owner-defined as parallel. Exact models, minimum start/operate voltage, current/startup surge, flow/head curves and pump control interface remain unverified. Assess per-branch non-return valves and pressure-loss impact. Cold plate/water block, reservoir, radiator/heat exchanger, tubing, coolant, temperature sensors, flow proof, fuses, wiring and independent protection remain unresolved.
 
 The exact phone model may remain deferred for the source-power discussion, but handset-specific thermal/contact design remains blocked until it is provided.
