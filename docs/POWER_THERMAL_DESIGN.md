@@ -214,3 +214,15 @@ Sources: [Grundfos Pump Handbook — pumps in series and parallel](https://f.hub
 - Record current and flow for both pumps operating simultaneously at 9 V under the final loop restriction. Confirm reliable restart after power cycling and priming.
 - The D4184 board remains a proposed switch, not a verified speed controller, soft starter, current regulator, or flow controller. Do not add arbitrary supply PWM until the pump's internal driver and allowed control method are known.
 - Retain independent proof of coolant flow and automatic Peltier shutdown on loss of flow.
+
+## LOGOS S10 ULTRA UI control boundary — 2026-11-30
+
+Owner requests a fixed approved Peltier supply rail with a 0–100% UI output command in 10-point increments and a master ON/OFF control. The percentage is a Peltier power-stage command, not motor speed or a guaranteed linear heat-pumping percentage. The actual driver must implement safe current/thermal behavior; generic D4184 MOSFET switch boards are not approved as TEC current regulators. Keep 13 V NOT APPROVED for the nominal 12 V TEC/fans.
+
+Owner also requests 10-point pump and fan speed commands with mandatory ON state and no individual OFF command whenever Peltier is active. The physical control method depends on the exact pump/fan electronics and is not determined by the UI. Minimum safe flow and airflow, output floor, interlock implementation, and post-run cooldown sequence remain OPEN.
+
+Adaptive mode's target is intended to represent battery temperature. Do not treat sample target values as permissible battery temperatures. The sensor source/position, accuracy, handset and cell limits, approved setpoint envelope, control law, hysteresis, ramp rate, dew-point guard and invalid/stale sensor behavior must be defined before enabling closed-loop operation. Condensation protection and independent thermal/flow shutdown remain higher priority than the user's setpoint.
+
+The 1.8-inch display is owner-defined as read-only telemetry for watts, Peltier output, pump speed, fan speed and RGB state. The watt value must come from a specified, calibrated voltage/current sensing path and must not be inferred from a UI percentage or sample formula.
+
+These are interface requirements, not component approvals, GPIO assignments, PWM frequency, current limit, thermal setpoint or implementation authorization.
