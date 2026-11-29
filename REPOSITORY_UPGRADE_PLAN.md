@@ -118,6 +118,7 @@ Apply the anti-slop quality standard in MASTER_PROMPT.md to source, documentatio
 | [.github/workflows/documentation-validation.yml](.github/workflows/documentation-validation.yml) | Read-only documentation and inventory CI | TRACKED |
 | [.gitignore](.gitignore) | Local secrets, generated output and build-file ignore policy | TRACKED |
 | [00_WORK_STATUS.md](00_WORK_STATUS.md) | Shared current interaction status | TRACKED |
+| [BRAIN_MEMORY.md](BRAIN_MEMORY.md) | Pinned global Shared Brain, bug/tool registries and cross-project rules | NEW / INTEGRATED |
 | [AGENTS.md](AGENTS.md) | Agent startup and workspace entrypoint | TRACKED |
 | [APP_BUILD_REPORT.md](APP_BUILD_REPORT.md) | Append-only application build evidence ledger | TRACKED |
 | [BUILD_NOTES.md](BUILD_NOTES.md) | Conditional companion-app build procedure | TRACKED |
@@ -188,3 +189,11 @@ Apply the anti-slop quality standard in MASTER_PROMPT.md to source, documentatio
 | Physical validation | NOT STARTED | Owner-approved safe test procedures and actual measurements recorded |
 
 No future roadmap row is standing authorization. Every implementation and build still requires a task selected in the active checkpoint.
+
+
+## Shared Brain adoption
+
+- `BRAIN_MEMORY.md` pins the global Brain revision and links global standards, bug and tool/plugin registries.
+- `CHAT_TRANSFER_PROMPTS.md` now contains one starter for one continuing conversation using Diskusi!/Eksekusi!.
+- The previous separate Code and Build App dispatch slots are replaced by one unified `EXECUTION_TASK` slot in the active checkpoint.
+- LOGOS-specific engineering skills and safety contracts remain local. JE generic workflow patterns are mapped in `SKILLS_INDEX.md`.

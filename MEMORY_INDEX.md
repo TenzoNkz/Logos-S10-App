@@ -4,10 +4,11 @@ This is the ownership map for durable project information. Update it whenever a 
 
 | File | Authority / role |
 |---|---|
+| [BRAIN_MEMORY.md](BRAIN_MEMORY.md) | Pinned global Shared Brain revision, bug/tool registries and cross-project rules |
 | [MASTER_PROMPT.md](MASTER_PROMPT.md) | Sole workspace, permission, safety and status authority |
 | [00_WORK_STATUS.md](00_WORK_STATUS.md) | Shared current interaction/workspace snapshot |
-| [CHAT_TRANSFER.md](CHAT_TRANSFER.md) | One bounded checkpoint with separate Code WP and Build App task slots |
-| [CHAT_TRANSFER_PROMPTS.md](CHAT_TRANSFER_PROMPTS.md) | Three complete copy-ready starters |
+| [CHAT_TRANSFER.md](CHAT_TRANSFER.md) | One bounded checkpoint with a single unified EXECUTION_TASK slot |
+| [CHAT_TRANSFER_PROMPTS.md](CHAT_TRANSFER_PROMPTS.md) | One copy-ready starter for a single conversation with Diskusi!/Eksekusi! |
 | [CHAT_RULES.md](CHAT_RULES.md) | Compatibility pointer to the master policy |
 | [AGENTS.md](AGENTS.md) | Lightweight repository/agent startup entrypoint |
 | [REPOSITORY_GUIDE.md](REPOSITORY_GUIDE.md) | Navigation, task flow, copy instructions and maintenance rules |
@@ -56,8 +57,8 @@ Canonical skill files live under .agents/skills/; byte-identical GitHub compatib
 ## Workspace and task-dispatch ownership
 
 - `MASTER_PROMPT.md` is the sole permission, lifecycle, safety and stop-condition authority.
-- `CHAT_TRANSFER_PROMPTS.md` contains the three permanent copy-ready starters. Each starter must remain aligned with the Master Prompt; it cannot override it.
-- `CHAT_TRANSFER.md` holds one bounded active checkpoint and two independent dispatch slots: one Code WP and one Build App task. Only one complete task per slot may be READY at a time.
+- `CHAT_TRANSFER_PROMPTS.md` contains the one single-chat copy-ready starter. Each starter must remain aligned with the Master Prompt; it cannot override it.
+- `CHAT_TRANSFER.md` holds one bounded active checkpoint and one unified EXECUTION_TASK slot for exactly one App, Firmware, build, documentation or tooling work package. Only one complete task per slot may be READY at a time.
 - `00_WORK_STATUS.md` tracks each new interaction separately from the current work item and external CI/build operation.
 - `CHAT_RULES.md` and `AGENTS.md` are lightweight compatibility/startup pointers, not alternate permission sources.
 - `PROJECT_STATE.md` owns current verified facts and unresolved questions; `HANDOVER.md` owns the exact next owner action; `CHANGELOG.md` owns dated notable history.

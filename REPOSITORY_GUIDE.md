@@ -1,6 +1,6 @@
 # Logos S10 — Repository Guide
 
-This guide explains where project information belongs, how the three workspaces share memory, how to reuse templates and how the JE X FYZ reference is applied. MASTER_PROMPT.md remains the sole operating and permission authority.
+This guide explains where project information belongs and how LOGOS consumes the Tenzo Shared Brain. BRAIN_MEMORY.md pins the global Brain; MASTER_PROMPT.md remains the local permission and safety authority.
 
 ## 1. Quick navigation
 
@@ -23,32 +23,31 @@ This guide explains where project information belongs, how the three workspaces 
 | GPIO/peripheral decisions | hardware/PINOUT_REGISTER.md |
 | Firmware source and manual flash handoff | firmware/ |
 
-## 2. Three-workspace operating sequence
+## 2. Two-mode operating sequence — one conversation
 
-| Step | Workspace / owner | Responsibility |
+| Step | Mode / owner | Responsibility |
 |---|---|---|
-| 1 | Diskusi | Define the problem, research alternatives, review architecture, hardware and safety, and record owner decisions |
-| 2 | Diskusi | Publish exactly one complete Code WP or Build App task in the active checkpoint when ready |
-| 3 | Owner | Open the matching permanent conversation and paste its complete starter payload as the initial message; after it is loaded, send the exact matching dispatch command separately |
-| 4 | Eksekusi Code | Implement only the one approved application/firmware source package and its included tests/configuration |
-| 5 | Build App | Build, QC, package and release only the explicitly authorized companion application |
-| 6 | Execution workspace | Record exact evidence, close only its own task and stop |
+| 1 | Diskusi! | Research, requirements, architecture, hardware/safety review, bug/tool evaluation and owner decisions. |
+| 2 | Diskusi! | Maintain all files outside App source and Firmware source; prepare one complete bounded execution task. |
+| 3 | Owner | Send `Eksekusi!` in this same conversation only after the active checkpoint contains one unique `READY_FOR_EXECUTION` task. |
+| 4 | Eksekusi! | Implement exactly the authorized task, including source, build, QC or tooling only when the allowlist includes it. |
+| 5 | Eksekusi! | Record exact evidence, update local/global memory, close the task and stop. |
 
-The three conversations do not share private transcripts. They share the canonical GitHub repository. Always reload live main; copied prompts, previous answers and memory summaries may be stale.
+There is one continuing conversation with two modes. Private transcripts are not shared; Brain-Memory and the local LOGOS repository are the durable memory. Always reload live main and the pinned Brain revision. A prompt or prior answer never overrides the current checkpoint or project safety authority.
 
 ## 3. Copy-ready documents
 
 | Template | Use |
 |---|---|
 | [Code Work Package](docs/templates/CODE_WORK_PACKAGE_TEMPLATE.md) | Bound one source implementation task |
-| [Build App Task](docs/templates/BUILD_APP_TASK_TEMPLATE.md) | Bound one companion-app build/QC/release task |
+| [build/QC/release tasks Task](docs/templates/BUILD_APP_TASK_TEMPLATE.md) | Bound one companion-app build/QC/release task |
 | [Architecture Decision Record](docs/templates/ADR_TEMPLATE.md) | Preserve an approved technical decision and its rationale |
 | [Hardware Component Record](docs/templates/HARDWARE_COMPONENT_TEMPLATE.md) | Record exact part identity, ratings and datasheet evidence |
 | [Requirement](docs/templates/REQUIREMENT_TEMPLATE.md) | Define a testable requirement |
 | [Research Note](docs/templates/RESEARCH_NOTE_TEMPLATE.md) | Record source-backed technical research |
 | [Test Record](docs/templates/TEST_RECORD_TEMPLATE.md) | Record reproducible static, electrical or thermal validation |
 
-Copy the full template and replace every placeholder. A template never grants authorization. Copy exactly one complete fenced payload from CHAT_TRANSFER_PROMPTS.md into each new dedicated conversation. Starter blocks contain no dispatch-command prefixes. After the starter is loaded, send the exact matching dispatch command as a separate message; the corresponding Code/Build task must still pass the live one-task READY gate.
+Copy the full template and replace every placeholder. A template never grants authorization. Use the single starter in CHAT_TRANSFER_PROMPTS.md to initialize the continuing LOGOS conversation. Switch modes later with Diskusi! or Eksekusi!; Eksekusi consumes only one READY_FOR_EXECUTION task.
 
 ## 4. Document ownership and source of truth
 

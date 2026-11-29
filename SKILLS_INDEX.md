@@ -1,6 +1,6 @@
 # Logos S10 — Engineering Skills Index
 
-Last reconciled: 2026-11-29 (Asia/Jakarta). MASTER_PROMPT.md remains the only permission and operating authority.
+Last reconciled: 2026-11-30 (Asia/Jakarta). BRAIN_MEMORY.md pins the global reusable standards; MASTER_PROMPT.md remains the local permission and safety authority.
 
 ## Canonical skill locations
 - Canonical definitions: .agents/skills/<skill-name>/SKILL.md
@@ -32,3 +32,29 @@ Last reconciled: 2026-11-29 (Asia/Jakarta). MASTER_PROMPT.md remains the only pe
 
 ## Maintenance
 Add a skill only for a distinct, repeatable engineering workflow. Keep project requirements and safety invariants in subject documents, not duplicated across every skill. Update both copies and verify blob SHA parity.
+
+
+## Shared JE X FYZ capabilities adopted through Brain-Memory
+
+The following common capabilities are aligned with mature JE X FYZ references. LOGOS keeps its specialized implementations and adds the cross-project rules; local skill files remain authoritative for LOGOS procedures.
+
+| Shared capability | JE X FYZ reference | LOGOS local equivalent | Adoption |
+|---|---|---|---|
+| Repository forensics | `repository-forensics` | `repository-forensics` | Shared method; verify live HEAD/tree, exact file SHA and full read-back. |
+| Code review | `code-review` | `code-review-and-verification` | Shared review discipline; preserve LOGOS hardware and firmware invariants. |
+| Documentation/memory governance | `documentation-memory-governance` | `documentation-memory-governance` | Shared canonical ownership, checkpoint, inventory and retention. |
+| GitHub Actions triage | `github-actions-triage` | `github-actions-triage` | Shared run/job/log/security and exact-SHA evidence. |
+| Technical research | `technical-research-and-second-opinion` | `technical-research-and-datasheet-review` | Shared primary-source and version/suffix verification. |
+| Visual anti-slop / design QA | `product-design-and-visual-quality`, `flutter-design-polish` | Apply generic principles to native Kotlin/Compose only | Do not import Flutter-specific scripts, dependencies or UI code. |
+
+## Global tool/plugin registry
+
+Consult [Brain-Memory TOOL_PLUGIN_REGISTRY](https://github.com/TenzoNkz/Brain-Memory/blob/a4a96884bec9964010686cbc16d87afaac218c7e/TOOLS/TOOL_PLUGIN_REGISTRY.md) before adopting a new tool.
+
+- Ponytail 5.3.3: RECOMMENDED to evaluate in a compatible Codex CLI environment; installation remains NOT VERIFIED.
+- Elephant-Goldfish Model 0.1.1: OPTIONAL; requires an available local executor; not installed or runtime-verified.
+- Dart/Flutter Agent Plugin 1.0.8: NOT_APPLICABLE to the current native Kotlin/Compose + ESP32-S3 stack.
+- Patrol and Alchemist: Flutter-specific and NOT_APPLICABLE to the current LOGOS app architecture.
+- Generic audit-first and anti-slop design principles may be reused without importing Flutter implementation.
+
+A registry entry does not establish installation, account connection, security approval or successful runtime operation.
