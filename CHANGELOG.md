@@ -1,3 +1,11 @@
+## 2026-11-30 — Removed dispatch prefixes from transfer starter payloads
+
+- Removed all `@Thinking` command tokens from `CHAT_TRANSFER_PROMPTS.md` copy-ready starter content. Each block again begins with its own `MASTER PROMPT LOAD + CONTINUE` heading.
+- Restored the intended two-step setup: paste the complete starter as the initial message in its permanent chat, then send the exact workspace dispatch command separately.
+- Aligned `MASTER_PROMPT.md` and `REPOSITORY_GUIDE.md` with the separate setup/dispatch sequence. The Code and Build App one-task READY gates remain unchanged.
+- The active checkpoint still lists `LOGOS-APP-001` as the sole Code WP READY and `BUILD_APP_TASK` as NONE. This documentation change did not dispatch or execute either task.
+- Documentation Validation for this exact change is NOT RUN; no CI pass is claimed. No app/firmware source, build, APK, release or hardware operation was performed.
+
 ## 2026-11-30 — Restored missing workspace prefixes in transfer starters
 
 - Restored `@Thinking Diskusi!`, `@Thinking Eksekusi Code!` and `@Thinking Build App!` as the first line of their respective copy-ready blocks in `CHAT_TRANSFER_PROMPTS.md`.
