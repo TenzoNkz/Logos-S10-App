@@ -116,3 +116,63 @@ The supplied photo shows a blue board with two devices marked “D4184” and a 
 Two 12 V fans are in the planned BOM, but their running and startup currents, airflow and static-pressure curves are unknown. The 2.8-inch TFT photo shows 240 × 320 marking, microSD socket and T_* touch signal labels; its ST7789 controller is owner-reported and the touch-controller IC is not verified. The 1.8-inch display photo shows 128 × 160 marking; ST7735 is owner-reported. Logic voltage, backlight current and exact header pinout remain unverified for both modules. RGB LED count, type, forward current and driver are still unspecified.
 
 The total 12 V load must include the Peltier, both fans, all MP2315 input power, display/backlight/SD, RGB LEDs and any pump or other loads. If the Peltier draws 8 A at 12 V, its 96 W conditional load would leave only about 2.0–3.1 A of the previous calculated 10.0–11.1 A bus-current estimate for all remaining loads before margin. This is not a closed or approved budget.
+
+## Owner-proposed 13 V / 9 V / 5 V power and PWM allocation — 2026-11-30
+
+The owner has now proposed changing the main CC/CV buck from the previous 12 V setpoint to 13 V, then using three MP2315 modules:
+
+1. Main buck 13 V → MP2315 #1 at 9 V → one D4184 MOSFET module → two 9 V pumps.
+2. Main buck 13 V → MP2315 #2 at 5 V → RGB LED lighting.
+3. Main buck 13 V → MP2315 #3 at 5 V → ESP32-S3 and two TFT modules.
+4. Main buck 13 V → one D4184 MOSFET module → Peltier 12708.
+5. Main buck 13 V → one D4184 MOSFET module → two nominal 12 V fans.
+
+Evidence class: OWNER-PROPOSED allocation only. Exact part identities, wiring, pump topology, MOSFET board current/gate ratings, current setpoints and safety protections remain unverified. This is not an approved schematic or energizing instruction.
+
+### Recalculated main-rail power budget
+
+The stated source is 28 V × 5 A = 140 W. Using the earlier illustrative 86–95% main-buck efficiency assumptions gives 120.4–133 W output. At 13 V, the theoretical total rail-current range becomes approximately 9.26–10.23 A for the Peltier, fans, all three auxiliary MP2315 input loads, pumps, displays and RGB combined. This estimate is not bench-verified and the exact main buck is unidentified.
+
+A purely resistive illustration based on the owner's “12 V / 8 A” Peltier label gives R ≈ 1.5 Ω; at 13 V that simple model would yield approximately 8.67 A and 112.7 W. It would leave only 7.7–20.3 W for every remaining load and conversion loss. A TEC is not a fixed resistor across all operating conditions: its electrical impedance and cooling performance vary with module temperature and thermal load. This simple model is only a warning about the tight budget, not a predicted current or valid design point.
+
+### 13 V is not automatically safe
+
+The proposed 13 V rail is 8.3% above the owner's stated 12 V nominal value for both the Peltier and the fans. The fact that the difference is “only 1 V” does not establish that either device is rated for it. Do not apply 13 V to TEC-001 or FAN-001 until the exact manufacturer datasheet explicitly permits the intended operating point and continuous thermal conditions.
+
+For a TEC, higher applied voltage/current does not guarantee greater useful cooling. Joule heating increases hot-side heat rejection and the optimum current depends on the module's thermal operating point. Texas Instruments' TEC study notes that module impedance varies with temperature and compares constant-current drive with PWM-current drive; a generic MOSFET switch board is not equivalent to a designed current-regulated TEC stage. Prefer a properly current-controlled design with measured current and controlled ripple. Any PWM method must define peak current, switching frequency, ripple, thermal feedback and protection from the exact TEC/controller data.
+
+### Fan speed control
+
+The two fans are described only as 12 V DC; connector type and exact models remain unknown.
+
+- A typical 4-wire PWM fan keeps its rated supply voltage and accepts a separate PWM control signal. Noctua's microcontroller guide, for example, specifies a 25 kHz target (21–28 kHz supported) and explicitly warns against PWM on the supply line for its fans. This is a model-family example, not a universal pin/frequency specification for the owner's fans.
+- A 3-wire fan generally exposes supply, ground and tachometer; speed control is typically by supply-voltage regulation if the model permits it.
+- A 2-wire fan may support supply-line PWM only when its manufacturer specifies it.
+
+Therefore, do not treat the D4184 board's PWM label as proof that either 12 V fan can be driven by chopping its supply. Confirm pin count, manufacturer control method, voltage tolerance, startup current and tachometer interface first.
+
+### Pump rail and MP2315 capacity
+
+The owner now proposes two 9 V pumps on a single MP2315 module set to 9 V. The MP2315 IC is rated for up to 3 A continuous output, with 4.5–24 V input. The proposed 13 V input is within the IC input range, but the two pumps' combined running current and startup surge must fit both the IC and the actual small module's thermal/inductor/PCB limits. The module board may be derated below 3 A.
+
+The exact pump technology is unknown. A brushless pump may contain internal commutation electronics; supply-line PWM cannot be presumed compatible. Use the pump's designated speed-control input if provided, otherwise keep its specified rated supply and use simple ON/OFF control where permitted. Switching inductive/motor loads also requires appropriate transient-current paths and protection based on the actual pump and driver topology.
+
+The pumps' hydraulic arrangement remains undefined: series, parallel, or separate loops. Their flow/head curves, combined flow at system pressure drop, priming, dry-run limits and independent flow-fault response are required before either pump can be assigned a safety role.
+
+### 5 V logic, display and RGB rails
+
+The owner proposes one MP2315 module for 5 V RGB and one for the ESP32-S3 plus both TFT modules. Confirm that each specific board has a documented 5 V power-input pin. A 5 V module power input does not imply that SPI, touch, SD or other signal pins tolerate 5 V; the controller and display signal domains must be treated as 3.3 V unless exact level-shifting documentation proves otherwise. Sum ESP32, display backlight, touch, SD-card and startup currents against the real MP2315 module's derated output rating. Identify RGB technology before selecting a driver: addressable RGB, common-anode and common-cathode LEDs have different supply/data/current requirements.
+
+### MOSFET control semantics
+
+A MOSFET used as a low-side or high-side switch can enable/disable a load, and a suitable switching stage can implement PWM when the load permits it. PWM duty cycle changes average applied power; it does not inherently regulate current. A desired current setting requires current sensing and a closed-loop current-control stage (or a suitable dedicated driver), not merely a potentiometer or PWM label on a switch module.
+
+The three pictured D4184 modules have no verified schematic, continuous current, thermal/terminal rating, gate-driver design or guaranteed 3.3 V trigger/PWM compatibility. Proposed use—one for the pump pair, one for the TEC and one for the two fans—remains unapproved. Do not assign a MOSFET to a TEC as its current regulator or to fans/pumps for supply PWM until the exact load and board documentation are available.
+
+### Design disposition
+
+- Recommended nominal main rail remains 12 V, matching the stated nominal TEC/fan values, until exact datasheets justify any higher voltage.
+- Keep 9 V and 5 V auxiliary rails as owner-proposed requirements only; verify MP2315 board capability and every downstream load.
+- Do not use 13 V as a blanket “overclock” rail for the TEC and 12 V fans.
+- Do not claim adjustable current from a generic MOSFET PWM module.
+- The 12 V load budget and 13 V proposal remain OPEN / NOT APPROVED. No branch fuse, wire gauge, connector, current limit, PWM frequency, GPIO, hydraulic topology, or safe operating threshold is selected.
