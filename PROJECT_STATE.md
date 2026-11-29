@@ -172,3 +172,13 @@ Official ESP32-S3-DevKitC-1 family references identify GPIO0, GPIO3, GPIO45 and 
 A provisional pool of about 19 GPIO candidates exists if the above pins and pad-JTAG are reserved. This suggests two displays are feasible but leaves a tight budget for independent MOSFET controls, current/temperature/flow sensing, fan tach/PWM, RGB and buttons. An I2C GPIO expander can add low-speed digital I/O if needed; do not use it for timing-critical PWM/tach without validating the interface.
 
 No GPIO is allocated or approved. The selected N16R8 board's exact module marking, N16R8/N16R8V suffix, vendor and PCB revision remain to be physically confirmed; the initial/v1.1 LED pin difference makes this mandatory. See hardware/PINOUT_REGISTER.md for the complete pin exclusions and preliminary SPI topology.
+
+## Owner clarification — 1.8-inch TFT header, no SD and independent SPI option — 2026-11-30
+
+Owner confirms microSD will not be used on either display. Owner-supplied photos of the actual 1.8-inch SPI TFT show an eight-pin main header labelled LED, SCK, SDA, A0, RESET, CS, GND and VCC. There are six signal/control pins and two power pins. The separate SD_CS/SD_MOSI/SD_MISO/SD_SCK pads are unused. On this SPI-marked module, SDA is serial data/MOSI, A0 is D/C (not analog input), and LED is the backlight signal. The photo does not verify exact ST7735 IC variant, module VCC range, logic tolerance or backlight current.
+
+The owner asks about assigning fully separate GPIO/SPI pins to each display. Both architectures remain valid:
+- Shared bus: common SCLK/MOSI and MISO for the 2.8-inch touch controller if required; separate CS for each TFT and touch. D/C/RESET may be shared if supported; backlights can remain separate. Revised screen+touch budget with SD unused is approximately 10–13 GPIO.
+- Independent buses: ESP32-S3 has user GP-SPI hosts SPI2 and SPI3 with independent signals. The 1.8-inch display uses up to six GPIOs (LED, SCK, SDA/MOSI, A0/D-C, RESET, CS); 2.8-inch display and touch use the second bus. Total preliminary estimate is approximately 14–15 GPIO and depends on the not-yet-arrived 2.8-inch board.
+
+The owner has not yet selected a final bus topology. No GPIO numbers are assigned. Recommended default is the shared bus for lower GPIO consumption unless the physical modules or later software integration justify separate buses. See hardware/PINOUT_REGISTER.md for the inspected header and detailed pin budget.
