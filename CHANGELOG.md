@@ -2,7 +2,7 @@
 
 ## 2026-11-29 — Owner-selected DIY hardware recorded
 - Recorded the ESP32-S3 DevKitC-1 N16R8 as the owner-selected controller and Peltier 12708 [12 V / 8 A] as the owner-selected thermoelectric module.
-- Updated the canonical hardware component register, hardware baseline, power/thermal design status, project state, handover and active cross-chat checkpoint.
+- Updated the project charter, canonical hardware component register, hardware baseline, power/thermal design status, project state, handover and active cross-chat checkpoint.
 - Kept the controller module suffix/PCB revision and the Peltier manufacturer, full marking/variant and matching datasheet explicitly unverified.
 - Added manufacturer datasheet comparison references to show that generic TEC1-12708 labels do not establish one universal set of electrical/thermal ratings.
 - No PSU, Peltier driver, fuse, conductor, connector, pump, heat exchanger, sensor, GPIO map or power topology was selected or approved. No hardware, firmware or software operation was performed.
