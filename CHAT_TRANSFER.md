@@ -77,8 +77,8 @@ No new tracked paths are authorized. Keep the tracked-file inventory unchanged.
 
 - All application source and assets under `app/**`.
 - All firmware source, board configuration, build scripts and firmware artifacts under `firmware/**`.
-- All hardware/component/electrical/power/thermal/pinout records under `hardware/**) and `docs/**`.
-- All tests, scripts and executable configuration under `tests/**`, `scripts/**), package manifests, dependency/lock files and root executable configuration.
+- All hardware/component/electrical/power/thermal/pinout records under `hardware/**` and `docs/**`.
+- All tests, scripts and executable configuration under `tests/**`, `scripts/**`, package manifests, dependency/lock files and root executable configuration.
 - All GitHub workflow files under `.github/workflows/**`.
 - All canonical and mirrored skills under `.agents/skills/**` and `.github/skills/**`.
 - `REPOSITORY_UPGRADE_PLAN.md`, build/release notes, APP_BUILD_REPORT, archived snapshots and every path not in the allowlist.
