@@ -4,7 +4,7 @@ Last reconciled: 2026-11-29 (Asia/Jakarta) — 2026-11-29T14:11:00+07:00
 
 ## Current phase
 
-**REPOSITORY QUALITY + JE REFERENCE ALIGNMENT COMPLETE / REQUIREMENTS DISCOVERY**
+**REPOSITORY QUALITY + JE REFERENCE ALIGNMENT COMPLETE / DIY HARDWARE IDENTIFICATION + REQUIREMENTS DISCOVERY**
 
 The repository governance and documentation baseline is established and now follows reusable quality patterns inspected from the live JE X FYZ repository. Product requirements, electrical/thermal design, firmware architecture and physical test procedures remain open.
 
