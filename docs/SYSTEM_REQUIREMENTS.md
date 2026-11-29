@@ -30,3 +30,27 @@ Before numerical requirements are approved, record the exact phone brand/model a
 
 ## Change control
 Do not silently change an approved requirement. Record the owner decision and rationale, update the traceability matrix, and preserve previous evidence. A proposed requirement is not an owner-approved product commitment.
+
+## Owner UI feature requirements — LOGOS S10 ULTRA — 2026-11-30
+
+These requirements define the intended embedded two-display interface. They do not establish a separate mobile companion application or authorize firmware/source implementation.
+
+| ID | Requirement | Initial status | Acceptance evidence / unresolved design |
+|---|---|---|---|
+| SYS-012 | The 2.8-inch touchscreen shall be the primary interactive control surface for the cooling system, operating mode, temperature target, pump/fan controls and RGB controls. | OWNER-DEFINED — UI intent | Delivered module pinout, touch controller/driver identification, screen navigation and hardware-in-loop touch/control test |
+| SYS-013 | The Peltier shall have a master ON/OFF control and an adjustable output command in 10-percentage-point increments from 0–100%, while its supply rail remains at a fixed approved voltage. | OWNER-DEFINED — requested behavior; power-stage implementation OPEN | Define exact TEC power-stage topology, current/thermal limits, zero-output behavior, PWM/current regulation method and fault response; verify command-to-electrical-output behavior. The UI term shall be “Peltier Output”, not motor “speed”. |
+| SYS-014 | Pump and fan commands shall be adjustable in 10-percentage-point increments. They shall be automatically enabled and shall not expose an individual OFF command while the Peltier is active. | OWNER-DEFINED — requested behavior; control interface OPEN | Verify each actual pump/fan control method and minimum safe command; prove forced-on interlock, flow/airflow adequacy, fault shutdown and post-run cooldown behavior. |
+| SYS-015 | The 1.8-inch display shall be a read-only telemetry panel showing total power in watts, Peltier output, pump speed, fan speed and RGB state. | OWNER-DEFINED | Verify watt measurement source, calibration/measurement location, refresh behavior and agreement with the primary control state; confirm display readability and update rate |
+| SYS-016 | Adaptive mode shall allow the owner to set a target battery temperature and shall automatically regulate cooling output toward that target. | OWNER-DEFINED — feature intent; control specification OPEN | Identify battery-temperature sensor/source and placement, exact handset and manufacturer limits, allowed setpoint envelope, control law, hysteresis/rate limits, sensor-fault behavior, condensation limit and safety overrides |
+| SYS-017 | The primary touchscreen shall expose RGB LED control. | OWNER-DEFINED — control feature requested; detailed behavior OPEN | Confirm LED type, channel topology, driver, supported colors/effects/brightness and power budget; prototype color presets/brightness are design suggestions, not approved hardware behavior |
+| SYS-018 | The embedded UI shall use English-first wording, white liquid-glass styling, fluid animation, and the header “LOGOS S10 ULTRA” with “DEVELOPED BY HORIZON” beneath it. | OWNER-DEFINED — visual direction | Review final layout on the actual 2.8-inch and 1.8-inch panel resolutions; check contrast, touch-target size, animation frame rate and reduced-motion/low-power behavior |
+
+### UI semantics and safety constraints
+
+- A Peltier has no motor speed. Its percentage is a requested power/output level, not RPM and not a promise of linear cooling capacity. The user-visible label is **Peltier Output**.
+- “Fixed voltage” means the selected supply voltage is not a user-adjustable UI control. The percentage command still requires a verified TEC power stage. A generic MOSFET switch module must not be assumed to provide safe closed-loop current regulation.
+- Pump and fan controls must be interlocked so they cannot be independently switched OFF while the Peltier is active. The actual minimum safe pump flow/fan airflow and the post-run cooling state are not yet defined.
+- Adaptive mode's battery target is a user setpoint request only. Its permitted range cannot be approved until exact handset/battery limits, sensor source/placement, thermal interface and dew-point conditions are known. Loss, stale data or implausible battery-temperature readings must inhibit or safely override cooling.
+- The prototype uses sample values and a demonstration response only. It is not a controller algorithm, operating-temperature recommendation, sensor calibration, telemetry source or hardware validation.
+- The 1.8-inch watt figure must ultimately be derived from a defined and calibrated voltage/current measurement path. Do not present a calculated placeholder as measured watts.
+- The visual prototype is an embedded-display UI concept. app/README.md continues to describe the separate companion application, which remains undecided and has no framework/source/build task.
