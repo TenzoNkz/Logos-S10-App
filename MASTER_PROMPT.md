@@ -103,7 +103,7 @@ Canonical memory ownership:
 - Subject documents own their detailed requirements, decisions, architecture, hardware, firmware, safety and validation facts.
 
 Mandatory lifecycle for every project interaction:
-1. Read `00_WORK_STATUS.md) first. Record the new request as `SESSION STATUS = IN_PROGRESS` before extended research, repository analysis, Actions inspection that may lead to side effects, or implementation.
+1. Read `00_WORK_STATUS.md` first. Record the new request as `SESSION STATUS = IN_PROGRESS` before extended research, repository analysis, Actions inspection that may lead to side effects, or implementation.
 2. Identify exact workspace (`DISKUSI`, `CODE_FULL` or `BUILD_APP`), exact owner request, current phase, latest verified checkpoint, next action and any actual external operation. Use Asia/Jakarta timestamps.
 3. Read `MASTER_PROMPT.md` completely, then only the bounded active section between `ACTIVE_CHECKPOINT_START` and `ACTIVE_CHECKPOINT_END` in `CHAT_TRANSFER.md`. Load `MEMORY_INDEX.md`, `PROJECT_STATE.md`, `HANDOVER.md` and task-relevant subject docs/skills as required.
 4. Verify live main ref/HEAD and recursive tree. Do not rely on copied prompt text, historical SHA, private transcript, model memory or a prior answer as current repository truth.
@@ -144,12 +144,12 @@ Use explicit labels where relevant:
 - `OWNER-REPORTED` / `OWNER-SELECTED`
 - `DATASHEET-VERIFIED`
 - `SOURCE-INSPECTED`
-- `STATIC-CHECKED)
+- `STATIC-CHECKED`
 - `BUILD-VERIFIED`
 - `CI-VERIFIED`
-- `BENCH-VERIFIED)
+- `BENCH-VERIFIED`
 - `HYPOTHESIS)
-- `NOT-VERIFIED) / `NOT-RUN)
+- `NOT-VERIFIED` / `NOT-RUN`
 - `BLOCKED)
 
 Evidence boundaries:
