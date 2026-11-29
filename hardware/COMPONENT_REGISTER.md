@@ -19,7 +19,7 @@ This register distinguishes owner-selected DIY build intent from verified identi
 | LED-001 | RGB status/indicator lighting | TBD | RGB LEDs; owner proposes 5 V rail, but package/controller/type/topology and count not selected | LED count, common-anode/cathode or addressable type, per-channel current, voltage and resistor/driver needs TBD | TBD | TBD | OWNER-DEFINED CATEGORY / 5 V RAIL PROPOSED, LED TYPE NOT SELECTED |
 
 | DRV-001 | Peltier driver stage | TBD | TBD | TBD | TBD | TBD | NOT SELECTED |
-| PMP-001 | Coolant circulation pumps | TBD | Two 9 V DC pumps proposed by owner for the water loop; exact models and whether both share one branch not verified | Each pump's running/startup current, combined load, brushless/brushed topology, PWM/speed-control support, flow/head curve and dry-run limits TBD | Exact pump datasheets TBD | 2 | OWNER-SELECTED INTENT / IDENTITY AND HYDRAULIC ARRANGEMENT NOT VERIFIED |
+| PMP-001 | Coolant circulation pumps | TBD | Two DC water pumps; owner clarifies original nominal rating is 12 V each; proposes reducing supply to 9 V because 12 V operation is too fast; owner states hydraulic connection is parallel | Exact models, allowable voltage range, start voltage, running/startup current, brushless/brushed topology, built-in driver, PWM input, flow/head curves and dry-run limits TBD. 9 V is NOT a verified operating voltage. | Exact pump datasheets TBD | 2 | OWNER-SELECTED INTENT / 12 V RATING OWNER-REPORTED; 9 V UNDERVOLTAGE AND PARALLEL HYDRAULICS NOT VERIFIED |
 | HX-001 | Hot-side heat exchanger | TBD | TBD | TBD | TBD | TBD | NOT SELECTED |
 | FAN-001 | Cooling fan(s) | TBD | Two 12 V DC fans; owner proposes powering from 13 V main bus through a MOSFET module; exact size/model/connector unknown | 13 V would be 8.3% above the stated 12 V nominal value; not approved without fan datasheet. Running/startup current, airflow, static pressure, tach/PWM and thermal derating unknown | Exact fan datasheets TBD | 2 | OWNER-SELECTED INTENT / 13 V OVERVOLTAGE PROPOSAL NOT APPROVED |
 | SNS-001 | Temperature sensor(s) | TBD | TBD | TBD | TBD | TBD | NOT SELECTED |
@@ -84,7 +84,7 @@ This is the owner's planned material list and quantity record. It does not estab
 |---|---:|---|---|
 | Peltier | 1 | 12708 [12 V / 8 A] | Exact manufacturer/part marking, datasheet and operating point |
 | 12 V fan | 2 | 12 V DC | Model, dimensions, running/startup current, airflow and pressure curve |
-| MP2315 step-down module | 3 | MP2315-based module; output-select markings visible | Exact board variant, inductor/thermal limits, output assignment and per-module continuous current |
+| MP2315 step-down module | 3 | MP2315-based module; owner proposes #1 at 9 V for two 12 V nominal pumps (undervoltage proposal), #2 at 5 V for RGB, #3 at 5 V for ESP32/display | Exact board variant, inductor/thermal limits, combined pump current/startup and per-module continuous current |
 | ACS712 current sensor | 1 | 20 A module | Exact IC suffix, board revision, terminal rating, calibration and safe analog interface |
 | MOSFET switch module | 3 | D4184 dual-device board shown | Exact MOSFET suffix, schematic, voltage/current/thermal rating and 3.3 V trigger compatibility |
 | TFT SPI 2.8-inch touchscreen | 1 | 240 × 320 board; owner reports ST7789 | Exact driver IC, touch IC, supply/logic level, backlight current and pin map |
@@ -124,3 +124,17 @@ The owner proposes raising the main CC/CV buck from the prior 12 V idea to 13 V,
 | Fan switch/control | 13 V main rail → one D4184 module | Two 12 V fans | NOT APPROVED. 13 V supply overvoltage is unresolved; PWM method depends on fan pin count/model. |
 
 This records the owner's latest allocation only. It is not an electrical schematic or an approval to energize. The two pump hydraulic arrangement (series, parallel or separate loops), individual flow roles, and whether one or both pumps must operate together remain unresolved.
+
+## Pump clarification — 2026-11-30
+
+Owner clarified that both pumps are originally rated 12 V, but at their nominal operating point they run too fast for the intended loop. The owner proposes operating them at 9 V using MP2315 module #1 and connecting the two pumps hydraulically in parallel.
+
+Evidence class:
+- 12 V original rating: OWNER-REPORTED; exact pump model/datasheet not supplied.
+- Hydraulic parallel connection: OWNER-DEFINED.
+- 9 V reduced supply: OWNER-PROPOSED UNDERVOLTAGE CONTROL; not yet supported by the pump's minimum operating/start voltage or manufacturer speed-control specification.
+
+Do not relabel the pumps as 9 V-rated. A 9 V supply is 75% of the stated 12 V nominal value. This does not guarantee 75% speed or predictable flow. Brushless pumps with internal electronics may stop, fail to start, pulse, draw abnormal current or provide inadequate flow below their specified operating range. Obtain exact model and manufacturer operating-voltage range, start voltage, current, pump curve and any dedicated PWM/analog control input before accepting 9 V.
+
+For two pumps in hydraulic parallel, each pump branch operates against the same manifold head and the combined pump curve is built by adding each branch flow at the same head. Actual total flow is set by the intersection of the combined pump curve and the system curve; it is not automatically double the single-pump flow. Manufacturer/engineering references recommend a non-return/check valve on each discharge branch to prevent backflow through a stopped pump; actual valve pressure drop and compatibility must be checked for these small pumps and tubing.
+
