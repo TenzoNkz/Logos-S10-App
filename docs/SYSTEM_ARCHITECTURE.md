@@ -18,6 +18,16 @@ Input power is divided into protected load branches and a regulated logic domain
 
 This is a functional decomposition, not an electrical wiring diagram.
 
+## Owner-proposed input power path — provisional, not approved
+
+The owner proposes:
+
+`USB-C charger (140 W; target 28 V / 5 A) → EPR-capable USB-C cable → PD EPR decoy/sink → 28 V DC output → CC/CV buck converter (300 W / 20 A class) → 12 V bus`.
+
+Evidence class: OWNER-PROPOSED. This is a candidate source/conversion chain, not an approved electrical design or wiring diagram. Exact charger, decoy/PD controller, cable and buck identities remain unknown. USB PD 28 V / 5 A requires EPR-mode support and negotiation by the source and sink, plus an EPR-capable cable. The proposed 140 W input limits calculated 12 V output to roughly 10.0–11.1 A for illustrative 86–95% conversion-efficiency assumptions; actual output current, thermal derating and transient behavior are NOT VERIFIED.
+
+The buck is expected to be treated as non-isolated until the exact board is verified. Protection, input/output branch fusing, reverse-polarity strategy, cable/connector ratings, return path, and load allocation remain undefined. The 12 V rail must not be treated as an approved supply for the Peltier, pump or fan yet.
+
 ## Handset WTC concept — provisional heat path
 
 The owner has defined the target object as a handphone and the cooling method as WTC (Water Cooling). A candidate external heat path for evaluation is:
