@@ -83,7 +83,7 @@ The owner-selected board identity is still OWNER-REPORTED. The module shield mar
 | GPIO46 | Boot-mode strapping pin; default pull-down participates in boot selection with GPIO0. | Keep unused by project peripherals. |
 | GPIO45 | VDD_SPI voltage strapping pin. An external pull/load can select the wrong memory supply voltage. | Keep unused by project peripherals. |
 | GPIO3 | Strapping pin used for JTAG signal-source selection. It is not the main GPIO0 boot selector, but an external level at reset can change the JTAG source configuration. | Keep unused by project peripherals. |
-| GPIO35, GPIO36, GPIO37 | Used for internal Octal SPI flash/PSRAM communication on applicable Octal-memory WROOM configurations. | Treat as unavailable; do not connect external devices. |
+| GPIO33, GPIO34, GPIO35, GPIO36, GPIO37 | General ESP32-S3 guidance states GPIO33–GPIO37 are occupied for Octal flash/PSRAM configurations; the DevKitC-1 v1.1 header guide explicitly marks GPIO35–37 as internal memory signals. | Treat as unavailable; do not connect external devices. |
 
 These four strapping pins are captured at startup/reset; after reset they can function as normal GPIO, but this project should leave them unallocated to avoid boot/debug/memory configuration sensitivity. Do not attach a TFT CS, touch IRQ, MOSFET enable, fan PWM or external pull-up/down to them.
 
