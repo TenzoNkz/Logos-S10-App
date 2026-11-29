@@ -11,14 +11,15 @@ Shared cross-conversation memory, not a transcript. All three permanent workspac
 | Current workspace | DISKUSI — owner requirement recorded; requirements discovery remains open |
 | Project phase | SYSTEM REQUIREMENTS — handset cooling target and WTC concept are OWNER-DEFINED; thermal design basis remains incomplete |
 | Owner input | Handphone as the WTC cooling target; now also proposes 140 W USB-C charger (28 V / 5 A) → Type-C PD decoy → 300 W / 20 A CC/CV buck → 12 V bus |
-| Evidence class | OWNER-DEFINED — target category and cooling concept only; no handset model, temperature limit, heat load, surface/interface design or performance is verified |
+| Evidence class | Handset target/method: OWNER-DEFINED. Power chain: OWNER-PROPOSED / NOT APPROVED. No handset model, temperature limit, heat load, exact power component identity or performance is verified |
 | Candidate external heat path | Phone exterior/case interface → external cold plate or water block → sealed circulating coolant → Peltier cold-side heat exchanger → hot-side heat-rejection assembly. HYPOTHESIS ONLY; not an approved topology. |
 | Relevant requirement | `SYS-011` added as OWNER-DEFINED — external WTC cooling for a handphone; design and verification remain open |
 | Component record | `IFC-001` added as a category placeholder for a handset-to-coolant thermal interface; NOT SELECTED |
 | Safety impact | Handset damage from leakage/condensation added as `RISK-011` OPEN. Coolant must remain in a sealed isolated loop and must not touch the phone. |
 | Remaining owner inputs | Exact charger model and 28 V / 5 A EPR PDO; exact PD decoy/controller and EPR capability; EPR cable identity; exact buck board model/markings and datasheet; exact Peltier marking and datasheet. Phone model is DEFERRED for this power-path discussion and remains required later for handset thermal design. |
 | Other unresolved evidence | Exact charger/decoy/cable/buck variants; Peltier physical marking and matching datasheet; exact ESP32 module marking/PCB revision; pump, heat exchanger, fan, coolant, sensor, protection, wiring and interface identities |
-| Power-path estimate | 28 V × 5 A = 140 W maximum source power. At 86–95% assumed buck efficiency, calculated 12 V output is 120.4–133 W / 10.0–11.1 A. Not measured or guaranteed; 15 A / 20 A buck label cannot override the 140 W input ceiling. |\n| Execution state | No Code WP READY; `BUILD_APP_TASK: NONE`; no source, test, executable config, workflow, build, release, flashing or physical operation authorized |
+| Power-path estimate | 28 V × 5 A = 140 W maximum source power. At 86–95% assumed buck efficiency, calculated 12 V output is 120.4–133 W / 10.0–11.1 A. Not measured or guaranteed; 15 A / 20 A buck label cannot override the 140 W input ceiling. |
+| Execution state | No Code WP READY; `BUILD_APP_TASK: NONE`; no source, test, executable config, workflow, build, release, flashing or physical operation authorized |
 | Power-path documentation commits | `d0de3661` POWER_TREE; `7666b431` component register; `5ef8e7a3` power/thermal budget; `fd58238d` architecture; `93096c81` safety risks; later summary updates: `1eaab716` project state and `150015ea` handover. All records keep the chain OWNER-PROPOSED / NOT APPROVED. |
 | Documentation Validation | SUCCESS — run `46283725827`, job `141411482348`, exact SHA `93096c81158bcca6b24025515a71d426e42adf10`; 12/12 checker unit tests, 69 Markdown files and 75 tracked inventory rows passed. This exact CI head includes POWER_TREE, COMPONENT_REGISTER, POWER_THERMAL_DESIGN, SYSTEM_ARCHITECTURE and SAFETY_AND_RISK_REGISTER. Later PROJECT_STATE/HANDOVER/checkpoint/status edits are excluded by workflow path filters and are not claimed as part of that CI SHA. |
 | External operation | COMPLETED — Documentation Validation terminal SUCCESS; no build/release/device operation was started |
@@ -44,7 +45,7 @@ Shared cross-conversation memory, not a transcript. All three permanent workspac
 
 ### Next exact owner action
 
-Provide the exact handphone brand and model (preferably the model code printed in Settings/About phone or on the device label). Do not provide IMEI, serial number or other device-unique identifiers. The model is needed to check applicable thermal/usage documentation and contact geometry before proposing a cold plate or temperature target.
+Provide the exact product identities or links/photos for the proposed 140 W charger, Type-C PD decoy, USB-C EPR cable and 300 W / 20 A buck board (front/back markings). These identify the source PDO, EPR compatibility and converter ratings. The phone model is deferred until handset-specific WTC interface and thermal design resumes. Do not provide IMEI, serial number or other device-unique identifiers.
 <!-- ACTIVE_CHECKPOINT_END -->
 
 ## Historical checkpoint — LOGOS-FLOW-002 — COMPLETED
