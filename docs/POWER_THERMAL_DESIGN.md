@@ -45,6 +45,37 @@ For each branch:
 
 Check ripple, switching losses, transient response, thermal dissipation, wiring drop and fault current. Do not choose PWM frequency or switching topology before the load and driver constraints are known.
 
+## Owner-proposed USB-C EPR input and 12 V bus — NOT APPROVED
+
+The owner proposes this input path:
+
+`140 W USB-C charger (target 28 V / 5 A) → EPR-capable Type-C cable → PD EPR decoy/sink → 28 V DC → 300 W / 20 A CC/CV buck → 12 V bus`.
+
+This is OWNER-PROPOSED only. Exact charger model, decoy/trigger SKU and EPR controller, cable identity, and buck board model are not yet known. The label “140 W” alone does not establish the 28 V / 5 A profile. USB PD 28 V / 5 A belongs to EPR and requires the correct EPR source/sink negotiation and EPR-capable cable.
+
+### Source-limited current estimate
+
+Using the owner's stated maximum input point:
+
+- (P_{in}=28\,V\times5\,A=140\,W).
+- At 86% efficiency, (P_{out}=120.4\,W), so (I_{out}=120.4\,W/12\,V=10.03\,A).
+- At 95% efficiency, (P_{out}=133\,W), so (I_{out}=133\,W/12\,V=11.08\,A).
+
+The 86% value is nominal efficiency in a reference sheet for a similar converter family; the 95% value is a seller's “up to” claim for the pictured module class. Exact-module efficiency and thermal behavior are NOT VERIFIED. A prudent preliminary budget is therefore about 10 A at 12 V, with 11.1 A only as an optimistic calculated ceiling under the stated assumptions. This is not a bench-verified continuous rating.
+
+The converter class may be advertised as 15 A recommended / 20 A maximum / 300 W. That does not mean the proposed supply can provide those values: 15 A at 12 V is 180 W and 20 A at 12 V is 240 W, both above the 140 W source before conversion losses.
+
+### Electrical and interface limits
+
+- CV controls the 12 V voltage target; CC sets an output-current limit. It does not force an 8 A or 10 A load to draw that current.
+- Similar module-family documentation describes the converter as non-isolated and states that a 3 V minimum input/output differential is needed. The proposed 28 V to 12 V conversion provides 16 V difference, but exact-board specifications remain pending. Treat the output return as potentially common with the input return.
+- A similar reference sheet states that reverse-polarity protection is absent. Do not assume the owner's board has reverse-polarity, over-voltage or safe continuous short-circuit protection until verified.
+- Cable, decoy contacts, screw terminals, PCB copper, input/output conductors and fuses must be sized from exact continuous and temperature-derated ratings.
+- Total 12 V load current must include the Peltier, pump, fans and any other rail loads. Do not allocate the full calculated 10 A to the Peltier alone.
+- The Peltier's owner-reported 12 V / 8 A label is not yet confirmed against the exact module datasheet. If it did draw 8 A at 12 V, that would consume 96 W and leave only about 24–37 W of calculated converter output for all other loads before further margin; this scenario is not a verified operating point.
+
+References: [TI USB Type-C / USB PD EPR guide](https://www.ti.com/lit/eb/slyy228/slyy228.pdf); [pictured module class listing](https://store.easyware.id/produk/modul-step-down-dc-dc-300w-20a-buck-converter/); [similar converter reference sheet](https://www.mpja.com/download/36625ps.pdf).
+
 ## Thermal and fluid constraints
 - Size hot-side heat rejection for the combined heat load, not just the cooled object.
 - Validate flow rate, pressure drop, pump capability and heat-exchanger performance from actual curves.
