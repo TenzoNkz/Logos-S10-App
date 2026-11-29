@@ -5,7 +5,7 @@ Shared cross-conversation memory, not a transcript. All three workspaces load th
 <!-- ACTIVE_CHECKPOINT_START -->
 ## Active checkpoint
 - CHECKPOINT ID: LOGOS-WORKSPACES-001
-- LAST UPDATED: 2026-11-29T13:45:00+07:00 (Asia/Jakarta)
+- LAST UPDATED: 2026-11-29T13:50:00+07:00 (Asia/Jakarta)
 - PROJECT: Logos S10 — Peltier Watercooling System
 - CANONICAL REPOSITORY: TenzoNkz/Logos-S10-App
 - CANONICAL BRANCH: main
@@ -20,17 +20,19 @@ Shared cross-conversation memory, not a transcript. All three workspaces load th
 - Firmware flashing: owner performs manually using ArduinoDroid.
 - ChatGPT workspaces never flash, upload firmware or operate hardware.
 
-### Repository state
-- Repository bootstrap and engineering documentation are committed to main.
-- Six canonical engineering skills and six byte-identical compatibility mirrors are present.
-- Documentation Validation run 46233418321 passed on commit c48a126a77d02840e826e70d5255bc9ce694d7e4.
-- No companion app framework/architecture has been selected or implemented.
-- No firmware source, GPIO map, power-stage design or physical test result has been approved.
+### Verified three-workspace setup
+- Diskusi: requirements, technical discussion, research, architecture, safety, decisions and documentation/memory updates; no source implementation or builds.
+- Eksekusi Code: all application and firmware source changes, tests and code-related configuration within exactly one approved Code Work Package.
+- Build App: application build, QC, packaging and explicitly authorized app release only. It does not author source, compile/flash firmware or operate hardware.
+- Three complete copy-ready prompts are stored in CHAT_TRANSFER_PROMPTS.md.
+- MASTER_PROMPT.md is the sole authority for all workspace permissions.
+- All three chats share this repository memory; private transcripts are not shared.
 
-### Workspace contracts
-1. DISKUSI — requirements, research, architecture, hardware/safety analysis, owner decisions and documentation/memory updates. No source implementation or builds.
-2. CODE_FULL — all application and firmware source changes, tests and code-related configuration within exactly one approved Code Work Package.
-3. BUILD_APP — application build, QC, packaging and explicitly authorized app release only. No source authoring, firmware build/flash or hardware operation.
+### Verified repository and CI
+- Policy commit: f44048d34a17d84200ac65cca35348480ab3fd51.
+- Documentation Validation run 46234085327: SUCCESS on the exact policy commit.
+- Documentation validation checks Markdown links/fragments and link-checker tests only.
+- No app framework, companion-app architecture, firmware framework, GPIO map or physical design has been approved.
 
 ### CODE_WORK_PACKAGE
 - STATUS: NONE
@@ -60,7 +62,7 @@ Shared cross-conversation memory, not a transcript. All three workspaces load th
 5. Do not allocate GPIO or select firmware framework until board identity and interface needs are reviewed.
 
 ### Cross-chat dispatch
-Diskusi defines one bounded Code Work Package or Build App task and marks only that task READY. The owner opens its dedicated chat and sends the matching short command. The execution chat stops if its matching task is absent, ambiguous or incomplete.
+Diskusi defines one bounded Code Work Package or Build App task and marks only that task READY. The owner opens the matching dedicated chat and sends its short command. An execution chat stops if its matching task is absent, ambiguous or incomplete.
 <!-- ACTIVE_CHECKPOINT_END -->
 
 ## History policy
