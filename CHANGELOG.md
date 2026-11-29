@@ -1,3 +1,11 @@
+## 2026-11-30 — GPIO exclusion detail cross-checked against ESP32-S3 octal memory guidance
+
+- Cross-checked the conservative Octal flash/PSRAM exclusion against both the ESP32-S3 hardware design guidelines and the ESP32-S3-DevKitC-1 v1.1 header reference.
+- Updated the project rule to hold GPIO33–GPIO37 unavailable on Octal memory configurations; the DevKitC-1 header guide explicitly identifies GPIO35–GPIO37 as internal memory signals.
+- Updated PINOUT_REGISTER, HARDWARE_BASELINE, PROJECT_STATE, HANDOVER, SAFETY_AND_RISK_REGISTER and the active checkpoint. No GPIO was allocated.
+- The exact N16R8/N16R8V module suffix and actual third-party board schematic/PCB revision remain unverified; use the more conservative exclusion until the physical board is identified.
+- Documentation Validation for the current core review SHA 8f9242c7aa76c9e285d1837fb28c91e539860575 is still pending at run 46297233801 at the time this entry is prepared. No CI success is claimed for the dual-TFT/GPIO review.
+
 ## 2026-11-30 — Dual TFT shared SPI and ESP32-S3 pin exclusions reviewed
 
 - Reviewed the owner's plan to connect the 2.8-inch owner-reported ST7789 touch TFT and 1.8-inch owner-reported ST7735 TFT directly to one ESP32-S3 DevKitC-1.
