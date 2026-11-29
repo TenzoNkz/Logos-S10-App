@@ -32,11 +32,11 @@ Open the permanent **Logos S10 — Diskusi** conversation and send exactly:
 @Thinking Diskusi!
 ```
 
-The owner has now proposed the source chain: 140 W USB-C charger (target 28 V / 5 A) → EPR-capable Type-C decoy via EPR cable → 300 W / 20 A CC/CV buck set to 12 V. Treat it as OWNER-PROPOSED, not an approved design. The immediate next evidence is the exact charger model/output PDO table, decoy model/controller, cable identity/EPR rating, and buck board model/markings. The exact phone model is deferred for this power-path discussion and remains needed later for handset-specific thermal design. The Peltier marking/datasheet remains pending. Do not dispatch a Code WP or energize hardware from this proposal.
+The owner has supplied a planned hardware list. The immediate safety clarification is whether all three MP2315 modules are intended to take input from the 12 V bus of the main buck, never from the 28 V EPR decoy (the MP2315 IC input maximum is 24 V). Then obtain exact charger PDO, PD decoy/controller, EPR cable, main buck, fan current/model, MP2315 board variants, ACS712/D4184 markings and display controller/touch identities. Peltier physical marking and matching datasheet remain required for final load sizing. Phone model is deferred until handset-specific thermal design. Do not dispatch a Code WP or energize hardware.
 
 ## Workflow alignment completion
 
-LOGOS-FLOW-002 adapted JE X FYZ process patterns for progressive loading, file-by-file review dispositions, evidence-bound closeout and minimal-correct anti-slop quality. Exact dispatch/recovery commands remain centralized in MASTER_PROMPT.md; starter payloads contain only workspace role and instructions. No JE App/Firmware source, Flutter/Android skills, plugins, dependencies, product assumptions or release workflows were imported. The next engineering input remains the cooling target, required range, heat load and operating environment, plus the exact Peltier marking and matching manufacturer datasheet.
+LOGOS-FLOW-002 adapted JE X FYZ process patterns for progressive loading, file-by-file review dispositions, evidence-bound closeout and minimal-correct anti-slop quality. Exact dispatch/recovery commands remain centralized in MASTER_PROMPT.md; starter payloads contain only workspace role and instructions. No JE App/Firmware source, Flutter/Android skills, plugins, dependencies, product assumptions or release workflows were imported. The next immediate engineering input is the MP2315 input-source confirmation and exact component/module identities from the owner's latest BOM; handset thermal requirements and Peltier datasheet remain open for the later WTC-design phase.
 
 ## Owner-selected DIY hardware baseline
 
