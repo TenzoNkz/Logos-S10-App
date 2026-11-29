@@ -58,7 +58,7 @@ Canonical skill files live under .agents/skills/; byte-identical GitHub compatib
 
 - `MASTER_PROMPT.md` is the sole permission, lifecycle, safety and stop-condition authority.
 - `CHAT_TRANSFER_PROMPTS.md` contains the one single-chat copy-ready starter. Each starter must remain aligned with the Master Prompt; it cannot override it.
-- `CHAT_TRANSFER.md` holds one bounded active checkpoint and one unified EXECUTION_TASK slot for exactly one App, Firmware, build, documentation or tooling work package. Only one complete task per slot may be READY at a time.
+- `CHAT_TRANSFER.md` holds one bounded active checkpoint and one unified EXECUTION_TASK slot for exactly one App, Firmware, build, documentation or tooling work package. At most one task may be marked READY_FOR_EXECUTION in the unified slot.
 - `00_WORK_STATUS.md` tracks each new interaction separately from the current work item and external CI/build operation.
 - `CHAT_RULES.md` and `AGENTS.md` are lightweight compatibility/startup pointers, not alternate permission sources.
 - `PROJECT_STATE.md` owns current verified facts and unresolved questions; `HANDOVER.md` owns the exact next owner action; `CHANGELOG.md` owns dated notable history.

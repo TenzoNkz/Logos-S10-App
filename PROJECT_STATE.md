@@ -228,3 +228,15 @@ The owner requests a buildable app for UI trials before hardware-command integra
 The local three-workspace model has been retired for current operations. LOGOS now uses one conversation with Diskusi! and Eksekusi!, one unified execution task slot, and a pinned global Brain at `a4a96884bec9964010686cbc16d87afaac218c7e`. See `BRAIN_MEMORY.md`, `SKILLS_INDEX.md` and `CHAT_TRANSFER.md` for adoption and task status.
 
 The global Brain owns reusable bugs, tools/plugins and common engineering rules. LOGOS remains the authority for all LOGOS-specific requirements and hardware/safety evidence. The prior separate Code/Build task records remain historical; they do not create separate active authorization slots.
+
+
+## Tenzo Shared Brain adoption — verified 2026-11-30
+
+- Global Brain: `TenzoNkz/Brain-Memory`.
+- Pinned global policy revision: `a4a96884bec9964010686cbc16d87afaac218c7e` via `BRAIN_MEMORY.md`.
+- LOGOS main migration HEAD: `bfcf343e2e163ae8dda759fafac9201d2e161951`.
+- Documentation Validation: SUCCESS — run `46310099608`, job `141494318513`, exact migration HEAD. The run passed 12/12 checker tests, 70 Markdown files and 76 tracked-file inventory rows.
+- LOGOS adopts the common repository-forensics, code-review, documentation/memory-governance, technical-research, Actions-triage, evidence, anti-slop and checkpoint discipline from JE X FYZ while retaining its nine LOGOS-specific skills and local hardware/safety constraints.
+- Shared bug/tool duties are linked to the global registries. Flutter-specific plugins remain NOT_APPLICABLE to the current Kotlin/Jetpack Compose + ESP32-S3 architecture; no plugin installation is claimed.
+- Active execution checkpoint: `EXECUTION_TASK: NONE`. `LOGOS-APP-001` is a DRAFT pending App Template discussion.
+- No App/Firmware source, App Template, build, firmware compilation, flashing or physical operation was performed by this migration.
