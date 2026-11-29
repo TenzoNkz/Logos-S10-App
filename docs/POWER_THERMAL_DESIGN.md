@@ -103,7 +103,7 @@ The owner lists one Peltier 12708 [12 V / 8 A], two 12 V fans (current unknown),
 
 - The ACS712 20 A IC variant is a bidirectional ±20 A Hall sensor; the nominal sensitivity is 100 mV/A with a 5 V supply.
 - The output is an analog signal around half the sensor supply at zero current. Under the nominal 5 V / 100 mV/A assumption, positive current can push the output above 3.3 V; near the +20 A end, the idealized output approaches 4.5 V.
-- Espressif lists 3.6 V as the ESP32-S3 input absolute maximum. That is a damage boundary, not the ADC's guaranteed linear measuring range. Do not connect a 5 V ACS712 module output directly to an ESP32-S3 GPIO/ADC.
+- Espressif specifies digital input HIGH up to VDD + 0.3 V; at a nominal 3.3 V GPIO supply this is 3.6 V. This is not the ADC's full-scale measurement range. Do not connect a 5 V-powered ACS712 output directly to the MCU; design and validate signal conditioning for the full current range. [ESP32-S3 datasheet](https://documentation.espressif.com/esp32_s3_datasheet_en.pdf).
 - An appropriately designed signal-conditioning stage (attenuation/level shift or buffer as the final measured range requires), common-reference review, offset calibration and polarity/direction validation are required before a sensor interface or GPIO is approved.
 - A 20 A sensor range does not establish the screw terminal or PCB current rating of the generic sensor module. Verify the exact module, copper path, terminals and conductor before assigning it to a power branch.
 
