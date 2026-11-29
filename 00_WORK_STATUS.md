@@ -1,4 +1,4 @@
-| Last updated | 2026-11-30T01:30:37+07:00 (Asia/Jakarta) |
+| Last updated | 2026-11-30T01:34:42+07:00 (Asia/Jakarta) |
 
 > Event-driven project marker. It is not a live heartbeat or a GitHub lock.
 
@@ -6,20 +6,20 @@
 
 | Field | Value |
 |---|---|
-| **STATUS** | **IN_PROGRESS** |
-| SESSION STATUS | IN_PROGRESS — Recording the owner's additional operating observation that both nominal 12 V pumps remain running and are still described as fast even at a 5 V supply. Evidence is owner-reported; test conditions, current, flow and duration are not supplied. |
-| WORK STATUS | WAITING_OWNER — 9 V is an owner-proposed reduced operating voltage, not the pumps' rated voltage; exact pump model/minimum start voltage/current/curves still unknown. Parallel plumbing is owner-defined; branch check-valves/manifold losses require design. 13 V main rail remains not approved for nominal 12 V TEC/fans. No Code WP READY; BUILD_APP_TASK NONE. |
+| **STATUS** | **COMPLETED** |
+| SESSION STATUS | COMPLETED — Reconciled the owner's report that both nominal 12 V pumps remain running and still feel fast at 5 V; recorded 9 V as the preferred reduced-supply candidate and the owner-defined parallel hydraulic layout. Updated component register, power tree, thermal analysis, architecture, RISK-021, project state, handover, checkpoint and changelog. Verified exact-SHA documentation CI. |
+| WORK STATUS | WAITING_OWNER — 9 V is the preferred owner operating candidate, supported by the qualitative report of continued operation at 5 V; test conditions/current/flow/head/duration were not supplied. Need both pumps' current and flow under the complete parallel loop, plus restart confirmation. 13 V main rail remains NOT APPROVED for nominal 12 V TEC/fans. No Code WP READY; BUILD_APP_TASK NONE. |
 | WORKSPACE | DISKUSI |
 | Mode | Diskusi-only hardware research and documentation. No source, tests, executable configuration/workflow, build, release, flashing, GPIO, energizing or physical operation. |
-| Request | 2026-11-30 — Owner clarifies that the two nominal 12 V pumps are safe/operational even at 5 V and remain fast; retains 9 V proposed operating rail. |
-| Started / completed | 2026-11-30T01:22:00+07:00 / 2026-11-30T01:28:44+07:00 (Asia/Jakarta) |
-| Completed phase | Read current status, full MASTER_PROMPT and active checkpoint; checked official pump/parallel-pump references; revised PMP-001, MP2315 pump allocation, pump power-tree and thermal/architecture records; added RISK-021/022; updated project state, handover, checkpoint and changelog; verified read-backs and exact-SHA CI logs. |
-| Last verified checkpoint | CHAT_TRANSFER.md — LOGOS-REQ-003 active; two nominal 12 V pumps, proposed 9 V reduced supply, hydraulic parallel arrangement recorded; pump model/start voltage/flow curves unresolved; 13 V main rail not approved; no Code WP READY; BUILD_APP_TASK NONE. |
-| Last verified content commit / tree | Core pump-clarification documentation CI SHA b970a91c838e673f34a255120ed28385452d4f69; pre-status closeout main HEAD 94348e542e3a7efcaf67f3da7453e52e80fa2afd; recursive tree 109 entries / 75 blobs / 34 tree nodes, truncated=false. |
-| Recursive tree | 109 entries / 75 blobs / 34 tree nodes; verified at main HEAD 94348e542e3a7efcaf67f3da7453e52e80fa2afd immediately before this status-only closeout update; truncated=false. |
-| External operation | COMPLETED — Documentation Validation run 46295139001, job 141447288598, SUCCESS on exact SHA b970a91c838e673f34a255120ed28385452d4f69; logs confirm 12/12 unit tests, 69 Markdown files and 75 tracked inventory rows. No app/firmware build or physical operation. |
-| Next action | Owner provides exact pump brand/model or photo/label and manufacturer datasheet: minimum start/operate voltage, running/startup current, flow/head curve and dedicated speed-control interface. Then confirm pump manifold/check-valve arrangement and combined MP2315 module current/thermal margin. |
-| Scope boundary | 9 V pump operation is not approved until exact pump limits are verified. No pump PWM frequency, current limit, check valve/fitting size, flow threshold, branch wiring/fuse, GPIO, TEC/fan 13 V operation, TEC driver, or temperature setpoint is approved. Do not energize any module or physically operate the system. |
+| Request | 2026-11-30 — Owner clarifies both nominal 12 V pumps remain running and feel fast even at 5 V; prefers 9 V and confirms hydraulic parallel arrangement. |
+| Started / completed | 2026-11-30T01:30:37+07:00 / 2026-11-30T01:34:42+07:00 (Asia/Jakarta) |
+| Completed phase | Read live status, MASTER_PROMPT and active checkpoint; recorded 5 V pump operation as qualitative owner observation; revised PMP-001, POWER_TREE, POWER_THERMAL_DESIGN, SYSTEM_ARCHITECTURE, RISK-021, PROJECT_STATE, HANDOVER, CHAT_TRANSFER and CHANGELOG; inspected exact-SHA CI job logs and final main tree. |
+| Last verified checkpoint | CHAT_TRANSFER.md — LOGOS-REQ-003 active; two nominal 12 V pumps, owner-reported continued/fast operation at 5 V, 9 V preferred candidate, hydraulic parallel arrangement recorded; final-loop flow/current/restart data pending; 13 V main rail not approved; no Code WP READY; BUILD_APP_TASK NONE. |
+| Last verified content commit / tree | Core pump-observation documentation CI SHA 81171b60652adf56dd8beb028b37fc0b1b63589c; final main HEAD before this status-only closeout update 81906d01a4124a8bee276fcc2fb45acf81933744; tree 109 entries / 75 blobs / 34 tree nodes, truncated=false. |
+| Recursive tree | 109 entries / 75 blobs / 34 tree nodes; verified at main HEAD 81906d01a4124a8bee276fcc2fb45acf81933744 immediately before this status-only closeout update; truncated=false. |
+| External operation | COMPLETED — Documentation Validation run 46295795007, job 141449372424, SUCCESS on exact SHA 81171b60652adf56dd8beb028b37fc0b1b63589c; logs confirm checkout of that SHA, 12/12 unit tests, 69 Markdown files and 75 tracked inventory rows. Later state/handover/checkpoint/changelog/status-only commits are excluded by path filters. No app/firmware build or physical operation. |
+| Next action | Before treating 9 V as the final circulation design point, record both pumps running simultaneously in the actual parallel loop: combined current, total/branch flow where practical, and restart after power interruption. Obtain exact pump model/curves if available; evaluate per-branch non-return valve pressure loss and MP2315 thermal/current margin. |
+| Scope boundary | The 5 V pump operation statement is OWNER-REPORTED qualitative observation, not a measured flow/pressure result. No current limit, PWM frequency, check-valve/fitting size, flow threshold, branch wiring/fuse, GPIO, TEC/fan 13 V operation, TEC driver or temperature setpoint is approved. No physical test or energizing was performed in this workspace. |
 
 ## Status vocabulary
 SESSION / WORK STATUS: IN_PROGRESS | COMPLETED | BLOCKED | WAITING_OWNER | FAILED | CANCELLED
