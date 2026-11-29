@@ -24,7 +24,7 @@ This register is a design control, not a certification or a claim that the proto
 | RISK-007 | MCU reset or firmware hang | Actuator left unsafe | Hardware default-off, watchdog and fail-safe driver | OPEN |
 | RISK-008 | Coolant leak near powered electronics | Short, corrosion or other electrical fault | Physical separation, leak path and protected enclosure | OPEN |
 | RISK-009 | Incorrect board/module pin assumption | Boot failure, memory conflict or unintended output | Physical identification and pin/strap/memory audit | OPEN |
-| RISK-010 | Connector/wire undersized | Excessive voltage drop and local heating | Datasheet-based current and temperature derating | OPEN |
+| RISK-010 | Connector/wire undersized | Excessive voltage drop and local heating | Datasheet-based current and temperature derating | OPEN |\n| RISK-011 | Coolant leakage or condensation at the handset interface | Phone damage, corrosion or electrical fault near ports/seams/accessories | Keep coolant in a sealed isolated loop; assess dew point; provide physical separation, leak containment/detection and a defined abort response; validate the assembled interface before attaching it to the phone | OPEN |
 
 ## Safe-state questions to resolve
 - Which loads turn off immediately after a fault?

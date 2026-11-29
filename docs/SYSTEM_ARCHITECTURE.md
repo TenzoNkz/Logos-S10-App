@@ -1,7 +1,7 @@
 # System Architecture — Initial Decomposition
 
 ## Current status
-Conceptual only. No electrical schematic, GPIO map, fluid-loop topology, firmware task model or enclosure layout is approved.
+Conceptual only. No electrical schematic, GPIO map, fluid-loop topology, handset-contact interface, firmware task model or enclosure layout is approved. Owner-defined cooling target: a handphone, using a WTC (Water Cooling) concept; exact phone and operating profile are not yet known.
 
 ## Logical subsystems
 1. **Input power and protection** — source interface, fuse/current protection, reverse-polarity and transient strategy, branch distribution.
@@ -17,6 +17,15 @@ Conceptual only. No electrical schematic, GPIO map, fluid-loop topology, firmwar
 Input power is divided into protected load branches and a regulated logic domain. The controller observes sensors and interlock inputs, then commands external driver stages. The fluid loop transports heat to the selected heat exchanger. The Peltier module couples the cooled load to a hot-side heat-rejection assembly.
 
 This is a functional decomposition, not an electrical wiring diagram.
+
+## Handset WTC concept — provisional heat path
+
+The owner has defined the target object as a handphone and the cooling method as WTC (Water Cooling). A candidate external heat path for evaluation is:
+
+`phone exterior / case interface → external cold plate or water block → circulating coolant → cold-side heat exchanger coupled to the Peltier stage → hot-side heat-rejection assembly`.
+
+This is a conceptual hypothesis, not an approved topology or a claim about internal phone temperatures. The exact phone model, case/accessory state, contact area, clamping method, thermal interface material, liquid-loop arrangement, reservoir/pump, coolant, cold-side operating point and heat exchanger remain TBD. Coolant must remain contained in an engineered sealed circuit and must not contact the phone. No surface-temperature target is set; condensation, leakage, enclosure ingress and phone-manufacturer thermal limits must be assessed before design approval.
+
 
 ## Interface contracts to define
 - Supply voltage/current range and branch protection.

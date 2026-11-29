@@ -1,7 +1,13 @@
 # Power and Thermal Design — Engineering Constraints
 
 ## Status
-The owner has selected CTRL-001 (ESP32-S3 DevKitC-1 N16R8) and TEC-001 (Peltier 12708 [12 V / 8 A]) for the intended DIY build. Their exact physical identities are not fully verified. No PSU, Peltier driver/switch, fuse, wiring, connector, pump, heat exchanger, sensor, power topology, approved operating limit or thermal target has been selected. The Peltier's stated 12 V / 8 A remains OWNER-REPORTED and must not be used for electrical sizing until its exact variant and manufacturer datasheet are matched.
+The owner has selected CTRL-001 (ESP32-S3 DevKitC-1 N16R8) and TEC-001 (Peltier 12708 [12 V / 8 A]) for the intended DIY build. Their exact physical identities are not fully verified. The intended cooling target is now an owner-defined handphone using a WTC concept. No exact phone model, thermal workload, handset-contact plate/water block, coolant loop, PSU, Peltier driver/switch, fuse, wiring, connector, pump, heat exchanger, sensor, power topology, approved operating limit or numerical temperature target has been selected. The Peltier's stated 12 V / 8 A remains OWNER-REPORTED and must not be used for electrical sizing until its exact variant and manufacturer datasheet are matched.
+
+## Handset cooling load and external interface
+
+The owner-defined cooled object is a handphone. Its actual heat load and thermal limits depend on the exact phone model and operating workload; they are not inferred from the WTC label. Before sizing, establish the device model, case/accessory state, workload duration, ambient temperature/humidity, contact area, thermal interface and a safe measurable phone-temperature acceptance method.
+
+The WTC concept is external cooling. A phone-contact cold plate/water block and sealed coolant loop are candidates for investigation only. Contact resistance, clamping pressure, surface flatness, case material and sensor placement can dominate the measured result. Coolant must not be allowed to contact the phone. Any cold surface below ambient dew point creates a condensation hazard; the operating envelope and mitigation must be established before choosing a setpoint.
 
 ## Peltier heat balance
 The hot side must reject the heat pumped from the cold side plus the electrical input power dissipated by the module and associated losses.

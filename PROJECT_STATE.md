@@ -4,7 +4,7 @@ Last reconciled: 2026-11-29 (Asia/Jakarta) — LOGOS-FLOW-002 workflow alignment
 
 ## Current phase
 
-**GOVERNANCE/PROMPT SYSTEM ALIGNMENT — LOGOS-GOV-001 COMPLETED; REQUIREMENTS DISCOVERY**
+**REQUIREMENTS DISCOVERY — HANDSET WTC TARGET OWNER-DEFINED; THERMAL/PERFORMANCE REQUIREMENTS OPEN**
 
 The repository governance and documentation baseline is established and now follows reusable quality patterns inspected from the live JE X FYZ repository. Product requirements, electrical/thermal design, firmware architecture and physical test procedures remain open.
 
@@ -16,6 +16,7 @@ The repository governance and documentation baseline is established and now foll
 | Selected controller | ESP32-S3 DevKitC-1 N16R8 | OWNER-REPORTED from supplied product image/title and explicit confirmation |
 | Selected Peltier | 12708 [12 V / 8 A] | OWNER-REPORTED selection; exact manufacturer, full marking/variant and matching datasheet not verified |
 | Firmware flashing | Owner manually uses ArduinoDroid | OWNER-REPORTED; all flashing remains owner-operated |
+| Cooling target and method | Handphone using a WTC (Water Cooling) concept | OWNER-DEFINED — exact phone/model, operating profile, interface and performance targets are not yet defined |
 
 The controller and Peltier selections establish the intended DIY BOM, not complete physical identification or design approval. The controller's exact module shield suffix, manufacturer SKU and PCB revision remain uninspected. The Peltier's '12708 [12 V / 8 A]' designation is owner-reported; manufacturer/supplier, complete model/ordering suffix and matching datasheet remain unverified. The rating must not be used for electrical or thermal sizing until the physical part is matched to its manufacturer document.
 
@@ -58,10 +59,10 @@ The historical documentation CI result records 12/12 unit tests, 69 Markdown fil
 | Domain | Unknown / unverified facts |
 |---|---|
 | Controller | Exact physical module suffix, manufacturer SKU and PCB revision |
-| Cooling requirement | Target object, temperature range, heat load, ambient envelope and operating duty |
+| Cooling requirement | Exact handphone make/model, case/accessory state, required temperature outcome, heat load, ambient envelope and operating duty |
 | Thermoelectric stage | Owner-selected 12708 [12 V / 8 A]; exact manufacturer/variant, matching datasheet, drive conditions and thermal interface |
 | Power | Supply, current capacity, driver, wiring, fuse and protection |
-| Watercooling | Pump, radiator/heat exchanger, fans, coolant, flow sensing and plumbing |
+| Watercooling | External handset contact interface/cold plate, pump, reservoir, radiator/heat exchanger, fans, coolant, flow sensing and plumbing |
 | Instrumentation | Sensor models, placement, calibration and independent cut-outs |
 | Control/software | GPIO map, firmware framework, control algorithm and companion-app scope/framework |
 | Validation | Physical thermal performance, electrical safety, condensation performance and any certification |
@@ -78,6 +79,10 @@ Define the cooling target, required temperature range, expected heat load and op
 - Documentation Validation is `CI-VERIFIED` on exact final Code validation commit `fe33ed21a50f42ffa091e9062abaeb5904f8b013`: run `46275543302`, job `141385857277`, SUCCESS; 12/12 checker unit tests passed, 69 Markdown files passed link/fragment validation, and all 75 tracked files matched the inventory.
 - Local validator execution was `NOT RUN` because the execution container could not resolve `github.com`; the hosted workflow executed the required commands against the exact Code commit.
 - The companion-app framework remains unselected and `BUILD_APP_TASK: NONE`. The next Code candidate is `DRAFT — DISKUSI DECISION REQUIRED`.
+
+## Owner-defined cooling target — handset WTC
+
+The owner has defined the cooled object as a handphone and the intended cooling method as WTC (Water Cooling). Evidence class: OWNER-DEFINED. This fixes the target category and cooling concept only. Exact handset model, operating workload, case/accessory state, surface/cold-plate interface, temperature target, heat load, ambient envelope, coolant loop and all component selections remain open. Coolant is not to contact the phone; condensation and leakage protections must be designed against the actual operating conditions.
 
 ## Workflow quality alignment — LOGOS-FLOW-002 COMPLETED
 

@@ -3,6 +3,50 @@
 Shared cross-conversation memory, not a transcript. All three permanent workspaces use this checkpoint. Only the section between the active markers authorizes current work.
 
 <!-- ACTIVE_CHECKPOINT_START -->
+## Active checkpoint — LOGOS-REQ-003 — HANDSET WTC TARGET IDENTIFIED — REQUIREMENTS OPEN
+
+| Field | Current value |
+|---|---|
+| Checkpoint ID | LOGOS-REQ-003 |
+| Current workspace | DISKUSI — owner requirement recorded; requirements discovery remains open |
+| Project phase | SYSTEM REQUIREMENTS — handset cooling target and WTC concept are OWNER-DEFINED; thermal design basis remains incomplete |
+| Owner input | "Ke Handphone sebagai Cooler WTC (Water Cooling)" — the intended cooled object is a handphone and the intended method is WTC (Water Cooling) |
+| Evidence class | OWNER-DEFINED — target category and cooling concept only; no handset model, temperature limit, heat load, surface/interface design or performance is verified |
+| Candidate external heat path | Phone exterior/case interface → external cold plate or water block → sealed circulating coolant → Peltier cold-side heat exchanger → hot-side heat-rejection assembly. HYPOTHESIS ONLY; not an approved topology. |
+| Relevant requirement | `SYS-011` added as OWNER-DEFINED — external WTC cooling for a handphone; design and verification remain open |
+| Component record | `IFC-001` added as a category placeholder for a handset-to-coolant thermal interface; NOT SELECTED |
+| Safety impact | Handset damage from leakage/condensation added as `RISK-011` OPEN. Coolant must remain in a sealed isolated loop and must not touch the phone. |
+| Remaining owner inputs | Exact phone brand/model/model code; case/accessory state; intended workload and duration; required thermal outcome; ambient temperature/humidity |
+| Other unresolved evidence | Exact Peltier physical marking and matching datasheet; exact ESP32 module marking/PCB revision; all power, pump, heat exchanger, fan, coolant, sensor, protection and interface component identities |
+| Execution state | No Code WP READY; `BUILD_APP_TASK: NONE`; no source, test, executable config, workflow, build, release, flashing or physical operation authorized |
+| External operation | NONE — no workflow/build/device operation started by this requirements interaction |
+
+### Canonical updates for LOGOS-REQ-003
+
+- `docs/SYSTEM_REQUIREMENTS.md`: added `SYS-011` for handphone WTC target; numerical/performance requirements remain TBD.
+- `docs/REQUIREMENTS_TRACEABILITY.md`: mapped SYS-011 to architecture, thermal design, safety and future handset thermal/condensation/leak validation.
+- `docs/SYSTEM_ARCHITECTURE.md`: recorded the owner-defined target and labelled candidate external heat path as a hypothesis, not approved design.
+- `docs/POWER_THERMAL_DESIGN.md`: added handset load/interface requirements and dew-point constraints without selecting a component or temperature setpoint.
+- `docs/SAFETY_AND_RISK_REGISTER.md`: added RISK-011 for leakage/condensation at the handset interface.
+- `hardware/COMPONENT_REGISTER.md`: added IFC-001 as an unselected interface category only.
+- `PROJECT_STATE.md` and `HANDOVER.md`: updated the current owner input and immediate next action.
+
+### Dispatch slots
+
+| Slot | State |
+|---|---|
+| CODE_WORK_PACKAGE | NONE READY — next candidate DRAFT / DISKUSI DECISION REQUIRED |
+| BUILD_APP_TASK | NONE |
+| READY_FOR_EXECUTION_COMMAND count | 0 |
+| READY_FOR_BUILD_COMMAND count | 0 |
+
+### Next exact owner action
+
+Provide the exact handphone brand and model (preferably the model code printed in Settings/About phone or on the device label). Do not provide IMEI, serial number or other device-unique identifiers. The model is needed to check applicable thermal/usage documentation and contact geometry before proposing a cold plate or temperature target.
+<!-- ACTIVE_CHECKPOINT_END -->
+
+## Historical checkpoint — LOGOS-FLOW-002 — COMPLETED
+
 ## Active checkpoint — LOGOS-FLOW-002 — COMPLETED — 2026-11-29
 
 | Field | Current value |
@@ -49,7 +93,8 @@ Shared cross-conversation memory, not a transcript. All three permanent workspac
 ### Next owner action
 
 Resume LOGOS requirements discovery: identify the object to be cooled, target range, expected heat load and ambient/operating envelope; in parallel provide the exact Peltier physical marking or supplier listing so its matching manufacturer datasheet can be verified. Do not select power hardware or allocate GPIO until the required evidence is available.
-<!-- ACTIVE_CHECKPOINT_END -->
+
+
 
 ## Historical checkpoint — LOGOS-GOVERNANCE-PROMPT-001 — COMPLETED
 

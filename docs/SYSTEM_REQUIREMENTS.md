@@ -1,6 +1,6 @@
 # System Requirements — Initial Register
 
-Numerical performance targets remain TBD until the cooling target, thermal load, Peltier module and power source are identified.
+The cooling target and method are now owner-defined as a handphone cooled using a WTC (Water Cooling) concept. Numerical performance targets remain TBD until the exact phone, operating load, thermal envelope, Peltier identity and power source are identified.
 
 ## Requirement status
 - OWNER-DEFINED — directly stated by the owner.
@@ -22,10 +22,10 @@ Numerical performance targets remain TBD until the cooling target, thermal load,
 | SYS-007 | Cold surfaces and nearby electronics shall have a condensation-control strategy. | PROPOSED | Dew-point analysis and physical inspection |
 | SYS-008 | Controller and high-current load power domains shall have a documented distribution and return scheme. | PROPOSED | Schematic review |
 | SYS-009 | Firmware shall expose diagnostic state for faults and interlock inhibition. | PROPOSED | Interface contract and tests |
-| SYS-010 | Thermal performance claims shall be tied to repeatable test configuration and measurement records. | PROPOSED | Completed validation report |
+| SYS-010 | Thermal performance claims shall be tied to repeatable test configuration and measurement records. | PROPOSED | Completed validation report |\n| SYS-011 | The intended cooled object shall be a handphone, using an external WTC (Water Cooling) concept. | OWNER-DEFINED — target and method only | Exact phone identity, external thermal interface, operating/load envelope, and repeatable thermal/condensation/leakage validation |
 
 ## Requirements still needed
-Before numerical requirements are approved, record cooling target and heat load; desired coolant/cold-side ranges; ambient temperature and humidity range; maximum hot-side temperature; maximum input voltage/current/power; noise, size, serviceability and cost; operating duration and duty cycle.
+Before numerical requirements are approved, record the exact phone brand/model and case/accessory state; intended workload (for example, gaming, video capture or charging); expected phone surface-temperature behavior and thermal limits from applicable manufacturer evidence; target cooling outcome; heat load; coolant/cold-side ranges; ambient temperature and humidity; maximum hot-side temperature; input power limits; noise, size, serviceability, leakage and condensation constraints; operating duration and duty cycle. The WTC loop and handset contact interface remain unselected.
 
 ## Change control
 Do not silently change an approved requirement. Record the owner decision and rationale, update the traceability matrix, and preserve previous evidence. A proposed requirement is not an owner-approved product commitment.

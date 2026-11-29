@@ -1,3 +1,10 @@
+## 2026-11-29 — Handphone WTC cooling target recorded — LOGOS-REQ-003
+- Recorded the owner's input that the cooled object is a handphone and the intended method is WTC (Water Cooling). Evidence class is OWNER-DEFINED for the target category and concept only.
+- Added requirement SYS-011 and its traceability entry. Updated the system architecture and power/thermal design with a clearly labelled candidate external heat path; it is not an approved topology or a selected setpoint.
+- Added IFC-001 as an unselected handset-to-coolant interface category and RISK-011 for handset exposure to coolant leakage/condensation.
+- Exact phone model, case/accessory state, workload, temperature outcome, heat load and ambient envelope remain unknown. Exact Peltier identity/datasheet and all power/fluid-loop component selections remain unresolved.
+- No source, test, executable configuration, workflow, build, release, GPIO, component selection, device operation or physical test was performed.
+
 ## 2026-11-29 — LOGOS-FLOW-002 workflow alignment and anti-slop controls completed
 - Compared live LOGOS S10 and JE X FYZ main metadata and complete recursive trees: LOGOS comparison baseline 109 entries / 75 blobs / 34 tree nodes; JE 207 entries / 152 blobs / 55 tree nodes; both untruncated.
 - Adapted reusable process patterns only: progressive context loading, explicit per-file dispositions and closure evidence, minimal-correct / YAGNI review, anti-fabrication and substantiated-findings standards, and one-source-of-truth documentation governance.

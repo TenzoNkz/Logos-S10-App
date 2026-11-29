@@ -7,7 +7,7 @@
 | Repository quality | BASELINE COMPLETE | Existing LOGOS repository/inventory/Documentation Validation structure remains the quality baseline |
 | Governance and prompt alignment | COMPLETED — LOGOS-GOV-001 | Documentation-only Code WP completed; exact-SHA Documentation Validation passed |
 | Workflow quality and anti-slop alignment | COMPLETED — LOGOS-FLOW-002 | Per-file disposition model, minimal-correct quality gate and clean transfer starters; no App/Firmware implementation |
-| Diskusi | NEXT WORKSPACE | Resume requirements discovery and obtain cooling-system owner inputs |
+| Diskusi | ACTIVE REQUIREMENTS WORKSPACE | Handphone selected as the cooling target; WTC (Water Cooling) selected as the concept; exact device and operating profile still required |
 | Eksekusi Code | IDLE — NO READY WP | Next Code candidate is DRAFT — DISKUSI DECISION REQUIRED |
 | Build App | IDLE — TASK NONE | Companion-app framework and implementation are not selected |
 | Firmware flashing | OWNER-OPERATED | Owner manually uses ArduinoDroid; ChatGPT never flashes or operates devices |
@@ -32,7 +32,7 @@ Open the permanent **Logos S10 — Diskusi** conversation and send exactly:
 @Thinking Diskusi!
 ```
 
-The next engineering decision is the cooling target, required temperature range, expected heat load and ambient/operating envelope. Obtain the exact physical marking or supplier listing and matching datasheet for the selected Peltier before electrical/thermal sizing. Do not dispatch a new Code WP until Diskusi defines one complete bounded package.
+The owner has now defined the cooled object as a handphone and the method as WTC (Water Cooling). The single next owner input is the exact phone brand and model (including model code if available). Then establish the workload/case state, safe temperature outcome, heat load and ambient envelope. In parallel, obtain the Peltier's exact physical marking or supplier listing and matching manufacturer datasheet. The external handset interface, liquid loop, setpoint, PSU/driver and GPIO remain unselected. Do not dispatch a Code WP until requirements and safety dependencies are complete.
 
 ## Workflow alignment completion
 
@@ -51,10 +51,10 @@ Owner selection is not equivalent to datasheet verification or design approval. 
 
 | Priority | Required input | Why it is needed |
 |---|---|---|
-| 1 | Cooling target, temperature range, heat load and operating environment | Establishes the system duty and thermal design basis |
-| 2 | Exact Peltier physical marking/supplier listing and matching manufacturer datasheet | Required before driver, PSU, wiring, fuse or heat-rejection sizing |
-| 3 | Exact controller module shield marking and DevKitC-1 PCB revision | Confirms module suffix and board revision before GPIO/interface planning |
-| 4 | Candidate supply, pump, heat exchanger, fan, coolant and sensor identities | Enables evidence-based electrical, thermal and interface review |
-| 5 | Condensation strategy and independent electrical/thermal protections | Required for safe system architecture |
+| 1 | Exact phone brand/model and intended workload/case state | Establishes the device's applicable thermal limits, contact geometry and realistic test condition |\n| 2 | Required temperature outcome, heat load and ambient temperature/humidity envelope | Establishes the system duty, condensation risk and thermal design basis |
+| 3 | Exact Peltier physical marking/supplier listing and matching manufacturer datasheet | Required before driver, PSU, wiring, fuse or heat-rejection sizing |
+| 4 | Exact controller module shield marking and DevKitC-1 PCB revision | Confirms module suffix and board revision before GPIO/interface planning |
+| 5 | Candidate supply, pump, heat exchanger, fan, coolant and sensor identities | Enables evidence-based electrical, thermal and interface review |
+| 6 | Condensation strategy and independent electrical/thermal protections | Required for safe system architecture |
 
 Do not request or propose a GPIO map yet. It depends on exact module identity, PCB revision, peripheral interfaces and the approved architecture. Build App remains idle until a companion application exists and Diskusi selects a separate bounded build task.

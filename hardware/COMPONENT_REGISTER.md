@@ -6,6 +6,7 @@ This register distinguishes owner-selected DIY build intent from verified identi
 |---|---|---|---|---|---|---:|---|
 | CTRL-001 | MCU development board | Espressif / board vendor TBD | ESP32-S3 DevKitC-1 N16R8 — owner-selected; exact module suffix and PCB revision pending | Board identity and applicable memory/pin restrictions pending physical confirmation | [Hardware baseline](../docs/HARDWARE_BASELINE.md) | 1 | OWNER-SELECTED / IDENTITY PROVISIONAL |
 | TEC-001 | Thermoelectric Peltier module | TBD — manufacturer/supplier not identified | 12708 [12 V / 8 A] — owner-reported designation; likely TEC1-12708 family, exact variant not verified | 12 V / 8 A owner-reported only; no rating is datasheet-verified for the physical unit | Comparison only: [Thermonamic TEC1-12708 datasheet](https://www.thermonamic.com.cn/TEC1-12708-English%2020220521.pdf); [HB TEC1-12708 datasheet](https://www.hebeiltd.com.cn/peltier.datasheet/TEC1-12708.pdf) | TBD | OWNER-SELECTED / IDENTITY AND DATASHEET MATCH PENDING |
+| IFC-001 | Handset-to-coolant thermal interface | TBD | External phone-contact cold plate / water block — concept only; exact design and part not selected | Contact area, thermal resistance, clamping pressure and material TBD | TBD | 1 | OWNER-DEFINED CONCEPT / NOT SELECTED |
 | PSU-001 | Main power source | TBD | TBD | TBD | TBD | TBD | NOT SELECTED |
 | DRV-001 | Peltier driver stage | TBD | TBD | TBD | TBD | TBD | NOT SELECTED |
 | PMP-001 | Coolant pump | TBD | TBD | TBD | TBD | TBD | NOT SELECTED |
@@ -40,6 +41,13 @@ This register distinguishes owner-selected DIY build intent from verified identi
 - The stated 12 V / 8 A is not yet a verified continuous rating, maximum limit or confirmed operating point for the physical module.
 - Comparison references show why the generic model label is insufficient: Thermonamic's own TEC1-12708 sheet reports Imax 8.2 A and Umax 16.2 V at Th=27 °C, with Qcmax 81.7 W at ΔT=0 °C and ±10% tolerance; an HB TEC1-12708 sheet reports a different set of values (including Imax 8.5 A and Vmax 15.4 V at Th=25 °C). These figures describe those suppliers' variants and test conditions, not the owner's unit.
 - Reference documents: [Thermonamic TEC1-12708 datasheet](https://www.thermonamic.com.cn/TEC1-12708-English%2020220521.pdf) and [HB TEC1-12708 datasheet](https://www.hebeiltd.com.cn/peltier.datasheet/TEC1-12708.pdf). Neither is designated applicable to the owner's part until identity is matched.
+
+## Owner-defined cooling target — handset WTC
+
+- The cooled object is a handphone; the owner specified a WTC (Water Cooling) concept.
+- IFC-001 is a placeholder identity for the external handset-to-coolant thermal interface category, not a selected part or approved design.
+- Exact handset model, case/accessory state, contact surface, cold plate/water block, coolant loop and thermal-interface details remain TBD.
+- Keep coolant contained in a sealed, isolated circuit; do not allow coolant to touch the phone. Condensation and leakage must be assessed against the actual operating envelope.
 
 ## DIY BOM approval rule
 
