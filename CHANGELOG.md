@@ -1,3 +1,14 @@
+## 2026-11-30 — 13 V main bus, dual 9 V pumps and PWM proposal reviewed
+
+- Recorded the owner's latest proposal: main CC/CV buck at 13 V; MP2315 #1 at 9 V for two pumps; MP2315 #2 at 5 V for RGB; MP2315 #3 at 5 V for ESP32-S3 and two TFTs; one D4184 module proposed each for the pump pair, Peltier and two fans.
+- Updated COMPONENT_REGISTER, POWER_TREE, POWER_THERMAL_DESIGN, SYSTEM_ARCHITECTURE, SAFETY_AND_RISK_REGISTER, PROJECT_STATE, HANDOVER and the active LOGOS-REQ-003 checkpoint.
+- Calculated the 13 V bus ceiling from 140 W input and illustrative 86–95% main-buck efficiency as 120.4–133 W / 9.26–10.23 A total for all branches combined. A simple fixed-resistance illustration for a 12 V / 8 A label gives 13 V / 8.67 A / 112.7 W for the TEC, leaving only 7.7–20.3 W for everything else; this is not a valid TEC operating-point prediction.
+- Did not approve 13 V direct operation of the stated 12 V Peltier or fans. Recommended design basis remains a 12 V nominal main rail unless exact manufacturer datasheets justify 13 V continuous operation. TEC current and cooling depend on thermal operating point; higher current raises hot-side heat-rejection demand.
+- Recorded the MP2315 chip limit (4.5–24 V input, up to 3 A continuous output) and the requirement to verify combined startup/running current for both 9 V pumps against the exact module board's thermal derating. 13 V input is within the IC input range; 28 V EPR is not.
+- Clarified that a MOSFET switch/PWM module does not inherently regulate current. TEC current control needs a proper current-controlled stage; fan speed control depends on 2/3/4-wire fan interface, and pump power-line PWM cannot be presumed compatible.
+- Added RISK-018 (13 V overvoltage on nominal 12 V TEC/fans), RISK-019 (generic MOSFET PWM/current-control assumptions) and RISK-020 (dual pumps on one MP2315 and loss-of-flow risk).
+- No GPIO, PWM frequency, pin assignment, fuse, wire, connector, current limit, hydraulic layout, thermal setpoint or firmware was approved. No physical operation or energizing occurred.
+
 ## 2026-11-30 — Owner-supplied DIY component list recorded
 
 - Recorded the planned owner BOM and quantities: one Peltier 12708 [12 V / 8 A], two 12 V fans, three MP2315 modules, one ACS712 20 A current-sensor module, three D4184 MOSFET switch modules, one 2.8-inch SPI touchscreen (owner-reported ST7789), one 1.8-inch SPI TFT (owner-reported ST7735), and RGB LEDs with quantity/type TBD. Purchase status was not stated.
