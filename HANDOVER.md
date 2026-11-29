@@ -5,29 +5,33 @@
 | Workstream | State | Boundary |
 |---|---|---|
 | Repository quality | BASELINE COMPLETE | Existing LOGOS repository/inventory/Documentation Validation structure remains the quality baseline |
-| Governance and prompt upgrade | READY — LOGOS-GOV-001 | One documentation-only Code WP is recorded in the active checkpoint; owner dispatches it in the permanent Eksekusi Code chat |
-| Diskusi | HANDOFF PREPARED | Policy, starter prompts, task scope, acceptance and risks reconciled into canonical memory |
-| Eksekusi Code | READY FOR ONE WP | Executes only LOGOS-GOV-001, only its exact allowed documentation paths, then stops |
+| Governance and prompt alignment | COMPLETED — LOGOS-GOV-001 | Documentation-only Code WP completed; exact-SHA Documentation Validation passed |
+| Diskusi | NEXT WORKSPACE | Resume requirements discovery and obtain cooling-system owner inputs |
+| Eksekusi Code | IDLE — NO READY WP | Next Code candidate is DRAFT — DISKUSI DECISION REQUIRED |
 | Build App | IDLE — TASK NONE | Companion-app framework and implementation are not selected |
 | Firmware flashing | OWNER-OPERATED | Owner manually uses ArduinoDroid; ChatGPT never flashes or operates devices |
 
+## Completed Code WP evidence
+
+| Item | Result |
+|---|---|
+| WP | LOGOS-GOV-001 — Governance & Prompt System Alignment |
+| Code validation commit | [dcde089d40240418ffbc9304091b3863d58cbd51](https://github.com/TenzoNkz/Logos-S10-App/commit/dcde089d40240418ffbc9304091b3863d58cbd51) |
+| Documentation Validation | SUCCESS — [run 46275208025](https://github.com/TenzoNkz/Logos-S10-App/actions/runs/46275208025), job 141384789932 |
+| Evidence | 12/12 unit tests; 69 Markdown files; 75 tracked-file inventory rows |
+| Changed implementation path | README.md; session/checkpoint closeout remains confined to the WP allowlist |
+| Local validator environment | NOT RUN locally because the execution container could not resolve github.com; required commands ran successfully in hosted Actions on the exact commit |
+| App/Firmware builds and hardware operations | NOT RUN / NOT AUTHORIZED by this WP |
+
 ## Exact next owner action
 
-Open the permanent **Logos S10 — Eksekusi Code** conversation and send exactly:
+Open the permanent **Logos S10 — Diskusi** conversation and send exactly:
 
 ```text
-@Thinking Eksekusi Code!
+@Thinking Diskusi!
 ```
 
-The active checkpoint in `CHAT_TRANSFER.md` contains the one ready package: `LOGOS-GOV-001 — Governance & Prompt System Alignment`. Do not add another WP ID or explanatory task prompt. The command authorizes only that one bounded documentation/governance task.
-
-After it completes, Code must record exact commit/CI evidence, close its own WP, leave the next candidate as DRAFT/NONE and stop. Return to Diskusi before any new task is selected.
-
-## What LOGOS-GOV-001 is allowed to change
-
-The WP updates the master operating policy, the three copy-ready workspace prompts, lightweight agent/chat entrypoints, repository navigation, current project state, handover, changelog, memory index, work status and active checkpoint. The exact path allowlist, exclusions and acceptance matrix are in the active checkpoint and are authoritative.
-
-No application or firmware source, tests, dependencies, executable configuration, workflow, skills, hardware/electrical design, pin assignment, firmware artifact, build/release, flashing, serial/device or physical operation is included.
+The next engineering decision is the cooling target, required temperature range, expected heat load and ambient/operating envelope. Obtain the exact physical marking or supplier listing and matching datasheet for the selected Peltier before electrical/thermal sizing. Do not dispatch a new Code WP until Diskusi defines one complete bounded package.
 
 ## Owner-selected DIY hardware baseline
 
@@ -38,8 +42,14 @@ No application or firmware source, tests, dependencies, executable configuration
 
 Owner selection is not equivalent to datasheet verification or design approval. No PSU, TEC driver, wiring, fuse, conductor, connector, pump, radiator/heat exchanger, fan, coolant, sensor topology, power topology, GPIO map, thermal threshold or complete electrical/thermal design is approved.
 
-## Engineering input after governance task
+## Engineering inputs required in Diskusi
 
-The next engineering discussion remains the cooling target, temperature range, heat load and ambient/operating envelope, plus exact physical marking or supplier listing for the selected Peltier. These inputs do not block the documentation-only LOGOS-GOV-001 task, but they do block dependent electrical/thermal sizing and actuator design.
+| Priority | Required input | Why it is needed |
+|---|---|---|
+| 1 | Cooling target, temperature range, heat load and operating environment | Establishes the system duty and thermal design basis |
+| 2 | Exact Peltier physical marking/supplier listing and matching manufacturer datasheet | Required before driver, PSU, wiring, fuse or heat-rejection sizing |
+| 3 | Exact controller module shield marking and DevKitC-1 PCB revision | Confirms module suffix and board revision before GPIO/interface planning |
+| 4 | Candidate supply, pump, heat exchanger, fan, coolant and sensor identities | Enables evidence-based electrical, thermal and interface review |
+| 5 | Condensation strategy and independent electrical/thermal protections | Required for safe system architecture |
 
-Do not propose a GPIO map yet. It depends on exact module identity, PCB revision, memory configuration, peripheral needs and approved system architecture.
+Do not request or propose a GPIO map yet. It depends on exact module identity, PCB revision, peripheral interfaces and the approved architecture. Build App remains idle until a companion application exists and Diskusi selects a separate bounded build task.
