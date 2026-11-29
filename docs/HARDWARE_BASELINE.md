@@ -56,3 +56,20 @@ Before pin allocation, add clear top/bottom photographs; full module shield text
 - [ESP32-S3-DevKitC-1 v1.1 — ESP-IDF Hardware Reference](https://docs.espressif.com/projects/esp-idf/en/v5.3/esp32s3/hw-reference/esp32s3/user-guide-devkitc-1.html)
 - [ESP32-S3-WROOM-1 / WROOM-1U Datasheet](https://www.espressif.com/sites/default/files/documentation/esp32-s3-wroom-1_wroom-1u_datasheet_en.pdf)
 - [ESP32-S3-DevKitC-1 board guide](https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32s3/esp32-s3-devkitc-1/user_guide.html)
+
+## Dual TFT and ESP32-S3 GPIO research — 2026-11-30
+
+The owner wants both SPI TFTs connected directly to the same ESP32-S3 DevKitC-1: 2.8-inch TFT (owner-reported ST7789, touch T_* signals and microSD socket) plus 1.8-inch TFT (owner-reported ST7735 and microSD socket). Exact module header order and touch-controller IC remain NOT VERIFIED.
+
+Two different LCD controller drivers do not require two electrical SPI buses. ESP-IDF supports multiple SPI devices on one host sharing SCLK/MOSI/MISO, with an individual CS line for every active device. A preliminary pin budget with both displays, the 2.8-inch touch peripheral and both SD sockets enabled is approximately 13–15 GPIOs. It can be reduced by sharing TFT D/C and reset, sharing backlight control where suitable, or not using one/both SD sockets.
+
+For the owner-reported N16R8 / Octal-PSRAM configuration, treat GPIO35/36/37 as unavailable for external I/O. Do not allocate GPIO0/3/45/46 because they are ESP32-S3 strapping pins. Reserve GPIO19/20 for native USB OTG, GPIO43/44 for UART0 / USB-to-UART programming and logs, and both GPIO38/48 until the physical board revision identifies which drives the onboard RGB LED. Reserve GPIO39–42 if pad-JTAG debugging is required.
+
+A conservative preliminary pool, with strap/memory/USB/UART/LED pins excluded and JTAG still available, is about 19 candidate GPIOs. This count suggests two displays are feasible, but the remaining controls/sensors may need an I2C GPIO expander or a reduced set of enabled SD/touch/backlight functions. No project GPIO has been assigned.
+
+The owner-supplied board identity and exact PCB revision remain unverified. Official DevKitC-1 v1.0 and v1.1 revisions differ in onboard RGB LED pin (GPIO48 versus GPIO38). Inspect the actual PCB revision before relying on either pin.
+
+References:
+- [ESP-IDF SPI Master — multiple devices share bus lines with individual CS](https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-reference/peripherals/spi_master.html)
+- [ESP32-S3-DevKitC-1 v1.1 hardware reference](https://docs.espressif.com/projects/esp-idf/en/v5.3/esp32s3/hw-reference/esp32s3/user-guide-devkitc-1.html)
+- [ESP32-S3 hardware design guidelines — strapping pins](https://documentation.espressif.com/esp-hardware-design-guidelines/en/latest/esp32s3/esp-hardware-design-guidelines-en-master-esp32s3.pdf)
