@@ -29,7 +29,7 @@ This guide explains where project information belongs, how the three workspaces 
 |---|---|---|
 | 1 | Diskusi | Define the problem, research alternatives, review architecture, hardware and safety, and record owner decisions |
 | 2 | Diskusi | Publish exactly one complete Code WP or Build App task in the active checkpoint when ready |
-| 3 | Owner | Open the matching permanent conversation and send its short command |
+| 3 | Owner | Open the matching permanent conversation and send the matching copy-ready starter with its exact `@Thinking ...!` prefix as the first line; Code/Build prefixes dispatch only through the matching READY gate |
 | 4 | Eksekusi Code | Implement only the one approved application/firmware source package and its included tests/configuration |
 | 5 | Build App | Build, QC, package and release only the explicitly authorized companion application |
 | 6 | Execution workspace | Record exact evidence, close only its own task and stop |
@@ -48,7 +48,7 @@ The three conversations do not share private transcripts. They share the canonic
 | [Research Note](docs/templates/RESEARCH_NOTE_TEMPLATE.md) | Record source-backed technical research |
 | [Test Record](docs/templates/TEST_RECORD_TEMPLATE.md) | Record reproducible static, electrical or thermal validation |
 
-Copy the full template and replace every placeholder. A template never grants authorization. Copy exactly one complete fenced payload from CHAT_TRANSFER_PROMPTS.md into each new dedicated conversation; do not add a role prefix that is not part of the payload.
+Copy the full template and replace every placeholder. A template never grants authorization. Copy exactly one complete fenced payload from CHAT_TRANSFER_PROMPTS.md into each new dedicated conversation, preserving the role-specific `@Thinking ...!` prefix already present as its first line. For Prompt 2 and Prompt 3, that first line is the exact dispatch command; the corresponding task must still pass the live one-task READY gate.
 
 ## 4. Document ownership and source of truth
 
