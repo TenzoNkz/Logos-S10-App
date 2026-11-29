@@ -14,7 +14,7 @@ The owner creates and names these conversations manually. A prompt cannot create
 
 - Every new project interaction reloads live project memory. A prior response, copied prompt, checkpoint snapshot or model memory is not a replacement for live main.
 - Read `00_WORK_STATUS.md` first, then `MASTER_PROMPT.md` completely, then only the bounded active checkpoint in `CHAT_TRANSFER.md`. Load the relevant memory index, project state, handover, subject docs and the smallest applicable skills.
-- Each starter is a role-specific context payload only and contains no dispatch-command prefix. Paste the complete starter as the initial message in its permanent conversation. After the starter has been loaded, send the matching owner dispatch command as a separate message; Code and Build App dispatch remain fail-closed behind their respective one-task READY gates.
+- Each starter begins with its exact role-specific `@Thinking ...!` token as the first line inside the copy-ready block. Paste the entire block as the initial message in its matching permanent conversation. Prompt 1 selects Diskusi; Prompt 2 dispatches the one ready Code WP; Prompt 3 dispatches only if a complete Build App task is READY. The one-task READY gates remain mandatory.
 - The command authorizes only the one matching task already marked READY in the active checkpoint. No task, multiple ready tasks or an incomplete task means STOP.
 - The recovery command defined in MASTER_PROMPT.md may recover only an already-authorized operation in the same permanent chat. It cannot revive a completed task or grant new scope.
 - MASTER_PROMPT.md is authoritative if any starter text is stale or inconsistent.
@@ -26,6 +26,7 @@ The owner creates and names these conversations manually. A prompt cannot create
 Copy the complete block below into the permanent Diskusi conversation.
 
 ~~~text
+@Thinking Diskusi!
 MASTER PROMPT LOAD + CONTINUE — LOGOS S10 / DISKUSI WORKSPACE
 
 PROJECT: LOGOS S10 — PELTIER WATERCOOLING SYSTEM
@@ -101,6 +102,7 @@ Resume from live main and the active checkpoint. State verified facts, owner inp
 Copy the complete block below into the permanent Eksekusi Code conversation.
 
 ~~~text
+@Thinking Eksekusi Code!
 MASTER PROMPT LOAD + CONTINUE — LOGOS S10 / CODE IMPLEMENTATION WORKSPACE
 
 PROJECT: LOGOS S10 — PELTIER WATERCOOLING SYSTEM
@@ -126,7 +128,7 @@ MANDATORY STARTUP — IN THIS ORDER
 7. Read the smallest set of source, caller, interface, test and subject-document evidence needed for this one WP.
 
 COMMAND-ONLY DISPATCH — ONE WP
-After this Prompt 2 starter has been loaded, the owner sends the exact Code dispatch command defined in MASTER_PROMPT.md as a separate message. Do not ask the owner to repeat a WP name or task details already present in the active checkpoint.
+The first line `@Thinking Eksekusi Code!` is the exact Code dispatch token. Paste this complete Prompt 2 block as the initial message in the permanent Eksekusi Code conversation; treat it as one dispatch event. Do not ask the owner to repeat a WP name or task details already present in the active checkpoint.
 
 Proceed only when CHAT_TRANSFER.md contains exactly one complete CODE_WORK_PACKAGE marked READY_FOR_EXECUTION_COMMAND. It must include:
 - Unique WP ID, owner decision, objective and expected observable outcome.
@@ -191,6 +193,7 @@ COMPLETION AND STOP
 Copy the complete block below into the permanent Build App conversation.
 
 ~~~text
+@Thinking Build App!
 MASTER PROMPT LOAD + CONTINUE — LOGOS S10 / APPLICATION BUILD WORKSPACE
 
 PROJECT: LOGOS S10 — PELTIER WATERCOOLING SYSTEM
@@ -215,7 +218,7 @@ MANDATORY STARTUP — IN THIS ORDER
 6. Verify live main HEAD, exact app source SHA, actual workflow definition/path filters, current Actions runs/jobs and artifact state.
 
 COMMAND-ONLY DISPATCH — ONE BUILD TASK
-After this Prompt 3 starter has been loaded, the owner sends the exact Build App dispatch command defined in MASTER_PROMPT.md as a separate message. Do not ask the owner to repeat task details already present in the active checkpoint.
+The first line `@Thinking Build App!` is the exact Build App dispatch token. Paste this complete Prompt 3 block as the initial message in the permanent Build App conversation; treat it as one dispatch event. Do not ask the owner to repeat task details already present in the active checkpoint.
 
 Proceed only when CHAT_TRANSFER.md contains exactly one complete BUILD_APP_TASK marked READY_FOR_BUILD_COMMAND. It must define:
 - Exact source commit SHA or deterministic source-selection rule.
@@ -261,6 +264,6 @@ COMPLETION AND STOP
 
 Use these only inside the matching permanent chat:
 
-These starter blocks are context payloads, not dispatch commands. Paste one complete block into the matching permanent conversation as its initial message. After it is loaded, send the matching dispatch command separately as defined in MASTER_PROMPT.md. Code and Build App execution still require exactly one complete matching READY task in the live checkpoint; otherwise the workspace must STOP. Recovery commands remain separate.
+Each starter block begins with its required `@Thinking ...!` prefix. Paste one complete block into the matching permanent conversation as its initial message. Prompt 2 and Prompt 3 act as dispatch events for their respective workspace, but execution still requires exactly one complete matching READY task in the live checkpoint; otherwise the workspace must STOP. Recovery commands remain separate.
 
 The live MASTER_PROMPT.md and bounded active checkpoint always take precedence over the text copied here.
