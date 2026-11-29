@@ -89,6 +89,10 @@ No companion-app framework or implementation is approved at present. Do not assu
 
 Repository governance, documentation and inventory validation are established. The active task, current engineering decisions, evidence and next owner action are always defined by the live checkpoint and current-state documents. Application framework, firmware framework, physical component identification, electrical design, GPIO assignment and bench validation remain open as detailed in [PROJECT_STATE.md](PROJECT_STATE.md) and [HANDOVER.md](HANDOVER.md).
 
+## Documentation validation and evidence
+
+The GitHub Actions **Documentation Validation** workflow checks repository checker unit tests, local Markdown links/heading fragments and tracked-file inventory. It runs only when its configured path filters match. The current workflow intentionally excludes status/checkpoint-only updates to `00_WORK_STATUS.md`, `CHAT_TRANSFER.md`, `PROJECT_STATE.md`, `HANDOVER.md` and `CHANGELOG.md`; a skipped or absent run is **NOT RUN**, not PASS. For any required validation, verify the terminal run and job results against the exact commit SHA. This workflow does not build the companion application or firmware and does not validate physical hardware.
+
 ## Primary repository/process reference
 
 TenzoNkz/JEXFYZ-App is the primary reusable reference for repository governance, status lifecycle, document presentation, shared-memory ownership, bounded work-package dispatch, recovery, risk-adaptive review, validation and inventory discipline. Reuse existing LOGOS structures and adapt them to this project.
