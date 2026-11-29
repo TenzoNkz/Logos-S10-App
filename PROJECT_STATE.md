@@ -111,3 +111,27 @@ A power calculation gives (28\,V\times5\,A=140\,W) maximum input. Using 86% nomi
 A 28 V / 5 A USB-C point requires USB PD EPR negotiation and an EPR-capable cable. The exact charger PDO table, decoy model/controller and cable identity remain pending. The pictured buck's exact manufacturer/model, non-isolated behavior and protection details also need verification. No protection devices, wiring, connector, branch allocation or 12 V load budget is approved.
 
 The phone's exact model is deliberately deferred for this source-power-path discussion; it remains required later for handset thermal-interface and condensation design.
+
+## Owner-supplied DIY hardware list — 2026-11-30
+
+The owner has provided a planned component list and quantities. Evidence class: OWNER-REPORTED / OWNER-SELECTED INTENT; procurement status was not stated and exact board variants are not all verified.
+
+| Component | Qty | Current record | Open verification |
+|---|---:|---|---|
+| Peltier 12708 [12 V / 8 A] | 1 | Previously owner-selected | Exact manufacturer/physical variant and matching datasheet |
+| 12 V DC fan | 2 | Owner-selected intent | Fan model, current/startup current, airflow/static-pressure curves |
+| MP2315 buck modules | 3 | Photo shows small adjustable modules | Exact module PCB variant and output rails; MP2315 IC input limit is 24 V, so never feed directly from 28 V EPR |
+| ACS712 20 A current sensor module | 1 | Photo shows terminal block and VCC/OUT/GND | Exact IC suffix, module variant, terminal rating, calibration and safe ESP32-S3 analog conditioning |
+| D4184 MOSFET switch module | 3 | Photo shows two devices marked D4184 and GND/TRIG/PWM area | Exact fitted MOSFET suffix, board schematic, trigger compatibility, current/voltage and thermal ratings |
+| TFT SPI 2.8-inch touchscreen | 1 | Photo marking 240 × 320, microSD socket, T_* signal labels; owner reports ST7789 | Exact controller IC, touch IC, logic/supply voltage, backlight current and pinout |
+| TFT SPI 1.8-inch | 1 | Photo marking 128 × 160; owner reports ST7735 | Exact controller variant, voltage, pinout and SD behavior |
+| RGB LED | TBD | Category only | LED type, quantity, current, driver and topology |
+
+MPS specifies the MP2315 IC for 4.5–24 V input and up to 3 A continuous output, with the module board's thermal limit still dependent on its physical implementation. The proposed 12 V main bus is inside the IC input range; the 28 V EPR bus is not. The MP2315 product page is currently marked not recommended for new designs, although production continues for existing customers.
+
+Allegro specifies the ACS712 20 A IC variant as a ±20 A bidirectional sensor with 100 mV/A nominal sensitivity and 5 V supply. Its analog output can exceed the ESP32-S3's 3.6 V absolute input maximum near the positive full-scale current. No direct connection to an ESP32-S3 ADC is approved; signal conditioning and calibration remain required.
+
+The D4184 MOSFET modules, touch/display controllers and module-level current ratings remain SOURCE-INSPECTED only at visual/family level. Device datasheets do not approve a complete module board. No GPIO, driver/load assignment, power branch, fuse or thermal setpoint is approved.
+
+The current 12 V load budget remains open: two fans, three MP2315 input loads, display/backlight/SD/touch, RGB LEDs and the yet-unselected pump are not quantified. If the Peltier actually draws 8 A at 12 V, its conditional 96 W load leaves only about 2.0–3.1 A from the prior calculated 10.0–11.1 A source-limited bus estimate before all remaining loads and design margin.
+
