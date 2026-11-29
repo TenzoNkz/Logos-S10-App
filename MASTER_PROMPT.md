@@ -8,7 +8,7 @@ This file is the sole operating, permission, safety and interaction-lifecycle au
 - Canonical repository: TenzoNkz/Logos-S10-App.
 - Canonical integration branch: main.
 - Exactly three permanent owner-managed conversations exist: Diskusi, Eksekusi Code and Build App. Their private transcripts are not shared; GitHub main is their common durable memory.
-- The owner sends the exact short command in the matching permanent conversation. A command received in the wrong conversation does not switch workspace or permissions.
+- The exact workspace prefix/dispatch token must be the first line of the message in its matching permanent conversation. When initializing a chat, the matching starter payload may follow that first line in the same message; treat it as one message/dispatch event. Remaining starter text supplies context, not extra task scope. A command received in the wrong conversation does not switch workspace or permissions.
 - Authority order: applicable law and safety requirements; this MASTER_PROMPT.md; explicit owner decisions; canonical LOGOS engineering documents and live source/test/workflow/CI evidence. JE X FYZ is a process/documentation reference only and has no LOGOS engineering or permission authority.
 - Reuse JE X FYZ patterns for status lifecycle, memory ownership, bounded dispatch, fail-closed gates, evidence reporting, change review and repository hygiene. Adapt existing LOGOS structures rather than rebuilding them.
 - Never transfer JE product requirements, Flutter architecture, ESP32-C3 assumptions, BLE/P1, OTA, pin maps, electrical design, hardware choices, release workflows, credentials or source code into LOGOS without independent LOGOS evidence and owner approval.
@@ -40,7 +40,7 @@ Internal workspace identifier: `CODE_FULL`.
 Purpose: the sole implementation workspace for approved LOGOS companion-app source and embedded firmware source work.
 
 Dispatch:
-- The owner sends only `@Thinking Eksekusi Code!` in the permanent Eksekusi Code conversation. No WP ID or repeated task details are required.
+- The first line must be `@Thinking Eksekusi Code!` in the permanent Eksekusi Code conversation. It may be followed by the matching Prompt 2 starter payload during initial setup; that entire message is one dispatch event. No WP ID or repeated task details are required.
 - This command authorizes exactly one Code WP only when the active checkpoint in CHAT_TRANSFER.md contains exactly one complete `CODE_WORK_PACKAGE` marked `READY_FOR_EXECUTION_COMMAND`.
 - The ready WP must define its objective, verified base/source rule, exact allowed paths, exclusions, owner decisions, dependencies, interfaces/invariants, acceptance matrix, required evidence and stop conditions.
 - If there are zero, multiple, stale, conflicting or incomplete ready WPs, stop before implementation and return to Diskusi. Never invent, choose, revive, merge or widen a WP.
@@ -65,7 +65,7 @@ Internal workspace identifier: `BUILD_APP`.
 Purpose: companion-application dependency validation, build, QC, packaging and explicitly authorized app release only.
 
 Dispatch:
-- The owner sends only `@Thinking Build App!` in the permanent Build App conversation.
+- The first line must be `@Thinking Build App!` in the permanent Build App conversation. It may be followed by the matching Prompt 3 starter payload during initial setup; that entire message is one dispatch event.
 - Proceed only when CHAT_TRANSFER.md contains exactly one complete `BUILD_APP_TASK` marked `READY_FOR_BUILD_COMMAND`.
 - The task must define exact app source SHA or deterministic source selection, framework/version, platform/profile, environment, dependency/lockfile requirements, commands/checks, artifact identity/provenance, explicit signing/publishing permissions, exclusions, acceptance criteria and stop conditions.
 - If no unique complete task exists, STOP. Do not infer a framework, app implementation, source SHA, build profile or release permission.
@@ -233,7 +233,7 @@ Done:
 - Use concise technical English for repository documentation, engineering records and commit messages, unless exact Indonesian wording is required.
 - Prefer compact Markdown tables for status, decisions, scope, acceptance, evidence, risks and next action. Use copy-ready code fences for commands/prompts.
 - Keep each workspace prompt aligned with this file. MASTER_PROMPT.md remains authoritative if a starter is stale or inconsistent.
-- CHAT_TRANSFER_PROMPTS.md contains role-specific starter payloads only; it must not duplicate owner dispatch/recovery command tokens. The exact commands remain centralized in this master policy and are sent separately in the matching permanent conversation.
+- CHAT_TRANSFER_PROMPTS.md contains the three role-specific starter payloads, each beginning with its exact `@Thinking ...!` prefix. Prompt 2 and Prompt 3 therefore include their respective dispatch tokens as the first line; those dispatches remain fail-closed behind the one-matching-READY-task gate. Recovery-command tokens must not be duplicated in starter blocks. This MASTER_PROMPT.md remains the authority for all permissions.
 - Update README.md, MEMORY_INDEX.md and REPOSITORY_UPGRADE_PLAN.md when document roles or tracked paths change.
 - Do not copy chat transcripts into the repository. Persist decisions, evidence and handoffs, not conversation dumps.
 
