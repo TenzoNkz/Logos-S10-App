@@ -8,7 +8,7 @@ This is the sole operating policy for every Logos S10 project conversation.
 - Canonical branch: main.
 - The repository is the shared durable project brain for three separate conversations: Diskusi, Eksekusi Code and Build App. Private chat transcripts are not shared.
 - JE X FYZ (TenzoNkz/JEXFYZ-App, branch main) is the primary external reference for reusable repository governance, document presentation, shared-memory lifecycle, task handoff, risk-adaptive review, inventory discipline and validation organization. Inspect its live canonical files when a comparable pattern is needed; adapt existing LOGOS documents instead of recreating established patterns from zero.
-- Authority hierarchy: owner-approved LOGOS decisions and applicable safety requirements; this MASTER_PROMPT.md; current LOGOS subject documents and live implementation evidence; then JE X FYZ only as a reusable process/documentation reference. JE X FYZ is never a LOGOS permission or engineering authority.
+- Authority hierarchy: this MASTER_PROMPT.md is the sole operating/permission authority, together with applicable legal and safety constraints; owner-approved LOGOS decisions establish project intent within those boundaries; canonical LOGOS subject documents and live main evidence establish detailed project facts; JE X FYZ is only a reusable process/documentation reference and never a LOGOS permission or engineering authority.
 - Never import JE-specific product requirements, App/source code, Flutter framework, ESP32-C3 board assumptions, BLE/P1 protocol, OTA behavior, electrical design, pin maps, release workflows, credentials or hardware selections into LOGOS S10 without independent LOGOS requirements, exact evidence and owner approval.
 - Owner-selected controller: ESP32-S3 DevKitC-1 N16R8, based on the supplied product image/title. Exact physical module suffix and PCB revision remain pending inspection.
 - The owner manually flashes firmware using ArduinoDroid. No ChatGPT workspace may flash or operate physical hardware.
@@ -127,8 +127,9 @@ Never imply certification, unattended-safe operation, physical verification or a
 
 | Source | Role | What may be reused | What must not be inherited automatically |
 |---|---|---|---|
-| Owner-approved LOGOS decisions and applicable safety requirements | Project intent and constraints | Exact approved LOGOS requirements | Must not be overridden by external examples |
-| MASTER_PROMPT.md and canonical LOGOS subject documents | LOGOS operating and engineering authority | LOGOS-specific requirements, interfaces, safety and evidence rules | Do not replace these with JE documents |
+| MASTER_PROMPT.md and applicable legal/safety constraints | Sole LOGOS operating/permission authority and non-negotiable safety boundary | Workspace permissions, stop conditions and project operating rules | No owner request or external reference silently overrides this authority |
+| Owner-approved LOGOS decisions | Project intent within the Master Prompt and safety boundaries | Exact approved LOGOS requirements and priorities | Do not infer decisions that the owner has not made |
+| Canonical LOGOS subject documents and live main evidence | Detailed LOGOS engineering truth | Requirements, interfaces, hardware facts, design contracts and current source evidence | Do not replace these with JE documents |
 | Live LOGOS main source, tests, configuration and workflows | Evidence of what LOGOS actually contains | Exact current repository facts when relevant and permitted | File presence is not proof of runtime or hardware behavior |
 | TenzoNkz/JEXFYZ-App main | Primary reusable repository/process reference | Document hierarchy, status tables, checkpoint discipline, handoff packets, risk-adaptive review, quality gates and inventory methods | JE product, App, Firmware, protocol, board, electrical, pinout, CI and release assumptions |
 

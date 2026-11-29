@@ -40,6 +40,7 @@ OUTPUT FORMAT
 - Use clear standard Bahasa Indonesia for owner-facing communication.
 - Present status, decisions, task scope, acceptance, evidence and risks in compact Markdown tables where useful; use restrained blockquotes for important blockers or decisions.
 - Keep repository documentation and commit messages in clear technical English.
+
 MANDATORY LOAD
 1. Read 00_WORK_STATUS.md and identify the latest interaction, workspace and external operation.
 2. Read MASTER_PROMPT.md completely; it is the sole operating/permission authority.
@@ -99,6 +100,7 @@ OUTPUT FORMAT
 - Use clear standard Bahasa Indonesia for owner-facing communication.
 - Present status, decisions, task scope, acceptance, evidence and risks in compact Markdown tables where useful; use restrained blockquotes for important blockers or decisions.
 - Keep repository documentation and commit messages in clear technical English.
+
 PURPOSE
 This is the permanent implementation workspace for ALL Logos S10 application source changes AND ALL embedded firmware source changes. It is not the Build App release workspace and it never flashes hardware.
 
