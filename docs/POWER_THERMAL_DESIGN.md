@@ -1,7 +1,7 @@
 # Power and Thermal Design — Engineering Constraints
 
 ## Status
-No power topology, component, rating, operating limit or thermal target has been selected.
+The owner has selected CTRL-001 (ESP32-S3 DevKitC-1 N16R8) and TEC-001 (Peltier 12708 [12 V / 8 A]) for the intended DIY build. Their exact physical identities are not fully verified. No PSU, Peltier driver/switch, fuse, wiring, connector, pump, heat exchanger, sensor, power topology, approved operating limit or thermal target has been selected. The Peltier's stated 12 V / 8 A remains OWNER-REPORTED and must not be used for electrical sizing until its exact variant and manufacturer datasheet are matched.
 
 ## Peltier heat balance
 The hot side must reject the heat pumped from the cold side plus the electrical input power dissipated by the module and associated losses.
