@@ -1,4 +1,4 @@
-| Last updated | 2026-11-30T01:54:21+07:00 (Asia/Jakarta) |
+| Last updated | 2026-11-30T02:00:00+07:00 (Asia/Jakarta) |
 
 > Event-driven project marker. It is not a live heartbeat or a GitHub lock.
 
@@ -6,12 +6,12 @@
 
 | Field | Value |
 |---|---|
-| **STATUS** | **COMPLETED** |
-| SESSION STATUS | COMPLETED — Reviewed and documented the two TFT shared-SPI design, 13–15 GPIO preliminary budget, ESP32-S3 strap/memory/USB/UART/JTAG/onboard-LED exclusions, and RISK-023. Updated PINOUT_REGISTER, HARDWARE_BASELINE, SYSTEM_ARCHITECTURE, SAFETY_AND_RISK_REGISTER, PROJECT_STATE, HANDOVER, active checkpoint and CHANGELOG. Confirmed exact-SHA documentation validation on the core technical revision. |
+| **STATUS** | **IN_PROGRESS** |
+| SESSION STATUS | IN_PROGRESS — Reviewing owner photos and updated preference to omit microSD, mapping the 1.8-inch TFT header and comparing shared SPI against separate per-display SPI buses. |
 | WORK STATUS | WAITING_OWNER — Both displays can likely share one GP-SPI host, but exact TFT headers/touch/SD signals and board suffix/PCB revision must be photographed before pin allocation. Preliminary screen budget is 13–15 GPIO; total project GPIO remains tight with drivers/sensors/fans. 13 V main rail remains NOT APPROVED for nominal 12 V TEC/fans. No Code WP READY; BUILD_APP_TASK NONE. |
 | WORKSPACE | DISKUSI |
 | Mode | Diskusi-only hardware research and documentation. No source, tests, executable configuration/workflow, build, release, flashing, GPIO, energizing or physical operation. |
-| Request | 2026-11-30 — Owner requests both different-driver SPI TFTs on one ESP32-S3 and asks about GPIO sufficiency and pins to avoid for safe boot/programming. |
+| Request | 2026-11-30 — Owner will not use microSD; asks whether each TFT can have fully dedicated ESP32 pins. 1.8-inch board photos supplied with labeled header. 2.8-inch display remains in transit. |
 | Started / completed | 2026-11-30T01:36:00+07:00 / 2026-11-30T01:54:21+07:00 (Asia/Jakarta) |
 | Completed phase | Read live status, full MASTER_PROMPT, active checkpoint, memory/state/handover and hardware records; researched Espressif SPI sharing, strapping and DevKitC-1 revision constraints; updated PINOUT_REGISTER, HARDWARE_BASELINE, SYSTEM_ARCHITECTURE, RISK-023, PROJECT_STATE, HANDOVER, checkpoint and CHANGELOG; verified exact CI job and final tree. |
 | Last verified checkpoint | CHAT_TRANSFER.md — LOGOS-REQ-003 active; two TFTs share-bus concept and 13–15 GPIO budget recorded; no GPIO map approved; GPIO33–37, 0/3/45/46, USB/UART and revision-specific LED pins reserved as documented; photos of ESP board and TFT header rows requested; no Code WP READY; BUILD_APP_TASK NONE. |
