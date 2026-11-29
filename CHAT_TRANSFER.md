@@ -132,9 +132,9 @@ Stop and return to Diskusi if:
 
 | Item | Result |
 |---|---|
-| Code implementation/documentation commit | [dcde089d40240418ffbc9304091b3863d58cbd51](https://github.com/TenzoNkz/Logos-S10-App/commit/dcde089d40240418ffbc9304091b3863d58cbd51) — `docs: clarify documentation validation evidence` |
-| Changed path in implementation commit | `README.md` only; all changes from this Code interaction are within the 12-file allowlist |
-| Documentation Validation | SUCCESS — run [46275208025](https://github.com/TenzoNkz/Logos-S10-App/actions/runs/46275208025), job `141384789932`, exact head SHA `dcde089d40240418ffbc9304091b3863d58cbd51` |
+| Final Code validation commit | [fe33ed21a50f42ffa091e9062abaeb5904f8b013](https://github.com/TenzoNkz/Logos-S10-App/commit/fe33ed21a50f42ffa091e9062abaeb5904f8b013) — `docs: clarify exact Code validation commit record` |
+| Changed path in final validation commit | `README.md` only; cumulative Code-interaction changes are limited to six existing paths within the 12-file allowlist |
+| Documentation Validation | SUCCESS — run [46275543302](https://github.com/TenzoNkz/Logos-S10-App/actions/runs/46275543302), job `141385857277`, exact head SHA `fe33ed21a50f42ffa091e9062abaeb5904f8b013` |
 | Unit tests | 12/12 PASS |
 | Markdown validation | PASS — 69 Markdown files; no broken local links/fragments |
 | Tracked-file inventory | PASS — 75 tracked files matched the inventory |
