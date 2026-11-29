@@ -40,6 +40,25 @@ The project now uses one continuing conversation with exactly two modes: `Diskus
 9. [Engineering Skills](SKILLS_INDEX.md) — repeatable LOGOS workflows.
 10. [Project State](PROJECT_STATE.md) — current facts, unknowns and engineering maturity.
 
+## Copy-ready commands
+
+Use these commands in the same continuing LOGOS S10 conversation.
+
+| Command | Purpose |
+|---|---|
+| Diskusi! | Research, requirements, safety review and non-App/non-Firmware repository maintenance |
+| Eksekusi! | Execute exactly one complete task marked READY_FOR_EXECUTION in the active checkpoint |
+
+~~~text
+Diskusi!
+~~~
+
+~~~text
+Eksekusi!
+~~~
+
+An Eksekusi! command cannot revive a DRAFT task or authorize flashing, serial/device access, energizing loads, production, signing or publishing without separate explicit approval.
+
 ## Two-mode operation — one continuing conversation
 
 The project uses one continuing ChatGPT conversation with exactly two modes:
