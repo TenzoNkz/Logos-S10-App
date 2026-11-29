@@ -7,8 +7,9 @@ Develop a controlled Peltier-based watercooling system with measurable thermal b
 - Project name: Logos S10.
 - Core concept: watercooling using a thermoelectric Peltier element.
 - Owner-selected controller: ESP32-S3 DevKitC-1 N16R8, based on the supplied product image/title and explicit owner confirmation.
+- Owner-selected thermoelectric module: Peltier 12708 [12 V / 8 A]; the exact manufacturer, complete physical marking/ordering variant and matching datasheet remain unverified.
 - Firmware flashing: manually performed by the owner using ArduinoDroid.
-- Physical module marking, exact SKU and PCB revision remain to be inspected.
+- Controller physical module marking, exact module SKU and PCB revision remain to be inspected.
 
 ## Scope
 Expected engineering scope:
