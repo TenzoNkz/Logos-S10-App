@@ -120,7 +120,7 @@ The owner has provided a planned component list and quantities. Evidence class: 
 |---|---:|---|---|
 | Peltier 12708 [12 V / 8 A] | 1 | Previously owner-selected | Exact manufacturer/physical variant and matching datasheet |
 | 12 V DC fan | 2 | Owner-selected intent; owner now proposes a 13 V main-bus feed, not approved | Fan model, current/startup current, airflow/static-pressure curves and explicit permission for 13 V if retained |
-| Coolant pump | 2 | Owner proposes 9 V DC pumps from MP2315 #1, switched by one D4184 module | Exact model, current/startup current, brushless/brushed topology, flow/head curves, PWM support and hydraulic arrangement |
+| Coolant pump | 2 | Owner clarifies both are nominal 12 V pumps; proposes MP2315 #1 at 9 V to slow them because 12 V is too fast; owner defines hydraulic parallel connection | Exact model, minimum start/operate voltage, current/startup current, brushless/brushed topology, flow/head curves, PWM support and parallel-branch check-valve requirements |
 | MP2315 buck modules | 3 | Owner proposes 9 V for two pumps, 5 V for RGB and 5 V for ESP32/display from the latest 13 V main bus | Exact module PCB variant and thermal derating; 13 V is inside MP2315 IC input range (4.5–24 V), but never feed directly from 28 V EPR |
 | ACS712 20 A current sensor module | 1 | Photo shows terminal block and VCC/OUT/GND | Exact IC suffix, module variant, terminal rating, calibration and safe ESP32-S3 analog conditioning |
 | D4184 MOSFET switch module | 3 | Photo shows two devices marked D4184 and GND/TRIG/PWM area | Exact fitted MOSFET suffix, board schematic, trigger compatibility, current/voltage and thermal ratings |
@@ -142,7 +142,7 @@ The earlier 12 V load estimate is superseded by the latest 13 V proposal. At 13 
 The owner has superseded the earlier 12 V main-buck setpoint proposal with a new 13 V proposal, with this downstream allocation:
 
 - Main buck output: 13 V (OWNER-PROPOSED / NOT APPROVED).
-- MP2315 #1: 9 V for two pumps, switched by one D4184 module.
+- MP2315 #1: proposed 9 V reduced supply for two pumps originally rated 12 V, because the owner says they run too fast at 12 V; owner states the pump branches are hydraulically parallel. The 9 V minimum operating/start voltage remains unverified.
 - MP2315 #2: 5 V for RGB lighting.
 - MP2315 #3: 5 V for the ESP32-S3 and both TFT displays.
 - One D4184 module proposed for the Peltier; one for the two 12 V fans.
@@ -151,8 +151,8 @@ This is an owner-proposed topology only. The 13 V rail is 8.3% above the stated 
 
 Using the previously documented illustrative main-buck efficiency assumptions (86–95%), 140 W input gives 120.4–133 W output. At 13 V this is 9.26–10.23 A for all downstream branches combined, not for the Peltier alone. A simple fixed-resistance illustration from 12 V / 8 A gives about 8.67 A / 112.7 W at 13 V and only 7.7–20.3 W remaining for all other loads and conversion losses; this is not a valid TEC current prediction and must not be used as a design rating.
 
-The two pumps are now owner-proposed as 9 V DC units. Their models, running/startup current, brushless/brushed topology, pump PWM support, flow/head curves and hydraulic arrangement (series, parallel or separate loops) are unknown. One MP2315 module is proposed for both pumps. MP2315 IC input range is 4.5–24 V and its chip-level continuous output rating is 3 A; the exact module board may be thermally derated below that value. Combined pump current must fit the exact module's derated capacity.
+The owner clarifies that both pumps are nominal 12 V units, but run too fast at that voltage; 9 V is proposed as a reduced operating supply, not their rated voltage. Their exact models, minimum start/operate voltage, current/startup current, brushless/brushed topology, internal driver and flow/head curves remain unknown. The owner states they are hydraulically parallel. One MP2315 module is proposed for both pumps. MP2315 IC input range is 4.5–24 V and its chip-level continuous output rating is 3 A; the exact module board may be thermally derated below that value. Combined pump current must fit the exact module's derated capacity. Parallel operation requires a combined pump/system curve assessment and a non-return strategy on each discharge branch to prevent backflow through a stopped pump; valve pressure loss must be included.
 
 The MOSFET function is owner-proposed for ON/OFF and PWM. This does not establish current regulation: PWM duty changes average power only when the load and driver support it. A generic D4184 board is not verified as a Peltier current regulator. Fan control also depends on whether the fan is 2-, 3- or 4-wire; many 4-wire fans use a dedicated PWM signal while keeping their rated supply voltage constant. Do not PWM a fan or pump power line without its own datasheet/control specification.
 
-Three new open safety items are recorded: RISK-018 (13 V overvoltage on nominal 12 V TEC/fans), RISK-019 (MOSFET PWM/current-control assumptions), and RISK-020 (two-pump load on one MP2315 and loss-of-flow risk). No GPIO, current limit, fuse, wire, connector, branch protection, PWM frequency, pump hydraulic topology, TEC driver, temperature setpoint or physical operation is approved.
+Five new open safety items are recorded: RISK-018 (13 V overvoltage on nominal 12 V TEC/fans), RISK-019 (MOSFET PWM/current-control assumptions), RISK-020 (two nominal 12 V pumps proposed at 9 V on one MP2315 and loss-of-flow risk), RISK-021 (pump fails to start or operate at 9 V), and RISK-022 (parallel-branch backflow/flow imbalance). No GPIO, current limit, fuse, wire, connector, branch protection, PWM frequency, pump hydraulic topology, TEC driver, temperature setpoint or physical operation is approved.
