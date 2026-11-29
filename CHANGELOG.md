@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-11-29 — LOGOS-GOV-001 governance and prompt alignment prepared
+- Expanded MASTER_PROMPT.md with command-only one-task dispatch, independent session/work/external-operation lifecycle, same-workspace Chat Stuck recovery, direct-main change discipline, exact-SHA CI evidence, fail-closed gates and LOGOS-specific risk tiers.
+- Replaced the three copy-ready workspace starters with complete Diskusi, Eksekusi Code and Build App prompts using exact owner commands and permanent-chat boundaries.
+- Aligned AGENTS.md, CHAT_RULES.md, README.md, REPOSITORY_GUIDE.md, MEMORY_INDEX.md, PROJECT_STATE.md and HANDOVER.md with the master policy and one-WP handoff.
+- Published LOGOS-GOV-001 as the sole ready Code WP in the active checkpoint. Its scope is limited to documentation/governance prompt implementation and read-back; no App/Firmware source, tests, dependencies, executable configuration, workflow, hardware design or physical operations.
+- This entry records Diskusi preparation only. Code implementation and exact-SHA Documentation Validation are pending; no CI/build/hardware pass is claimed.
+
 ## 2026-11-29 — Owner-selected DIY hardware recorded
 - Recorded the ESP32-S3 DevKitC-1 N16R8 as the owner-selected controller and Peltier 12708 [12 V / 8 A] as the owner-selected thermoelectric module.
 - Updated the project charter, canonical hardware component register, hardware baseline, power/thermal design status, project state, handover and active cross-chat checkpoint.
