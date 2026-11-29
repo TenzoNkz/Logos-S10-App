@@ -26,6 +26,8 @@ This register is a design control, not a certification or a claim that the proto
 | RISK-009 | Incorrect board/module pin assumption | Boot failure, memory conflict or unintended output | Physical identification and pin/strap/memory audit | OPEN |
 | RISK-010 | Connector/wire undersized | Excessive voltage drop and local heating | Datasheet-based current and temperature derating | OPEN |
 | RISK-011 | Coolant leakage or condensation at the handset interface | Phone damage, corrosion or electrical fault near ports/seams/accessories | Keep coolant in a sealed isolated loop; assess dew point; provide physical separation, leak containment/detection and a defined abort response; validate the assembled interface before attaching it to the phone | OPEN |
+| RISK-012 | USB-C EPR source, cable or decoy does not support or correctly negotiate 28 V / 5 A | No power contract, unexpected fallback/derating, connector/cable overstress or incorrect DC input assumptions | Match exact charger output PDOs, EPR-capable sink/decoy and EPR-rated cable; verify negotiated voltage/current and connector temperature under controlled conditions before connecting the buck | OPEN |
+| RISK-013 | Buck converter is overloaded, overheated, misadjusted or connected with incorrect polarity; isolation/protection is assumed but absent | Output collapse, component damage, wiring/connector heating or hazardous fault current | Verify exact board identity and protections; design input/branch fuses, reverse-polarity and output protection, thermal monitoring and de-energized polarity checks; validate with a suitable controlled load before real loads | OPEN |
 
 ## Safe-state questions to resolve
 - Which loads turn off immediately after a fault?
