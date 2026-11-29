@@ -21,6 +21,12 @@ Canonical engineering repository for the Logos S10 Peltier-based watercooling pr
 
 An owner-selected part is not yet a physically verified identity, datasheet rating or approved circuit design. See [Hardware Baseline](docs/HARDWARE_BASELINE.md), [Component Register](hardware/COMPONENT_REGISTER.md) and [Power/Thermal Design](docs/POWER_THERMAL_DESIGN.md).
 
+## Tenzo Shared Brain
+
+This repository is integrated with [Tenzo Brain-Memory](BRAIN_MEMORY.md), the global source for reusable engineering standards, bug intelligence, tools/plugins and cross-project lessons. LOGOS remains authoritative for its own hardware, power, thermal, safety, App and Firmware truth.
+
+The project now uses one continuing conversation with exactly two modes: `Diskusi!` and `Eksekusi!`. See [CHAT_TRANSFER_PROMPTS.md](CHAT_TRANSFER_PROMPTS.md) for the single starter.
+
 ## Start here
 
 1. [Repository Guide](REPOSITORY_GUIDE.md) — navigation, shared-memory rules and task flow.

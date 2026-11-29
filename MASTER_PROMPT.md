@@ -16,113 +16,75 @@ This file is the sole operating, permission, safety and interaction-lifecycle au
 - Owner-selected thermoelectric module: Peltier 12708 [12 V / 8 A]. The manufacturer, complete variant/marking and matching datasheet remain unverified.
 - The owner manually flashes firmware using ArduinoDroid. No ChatGPT workspace may flash, upload or physically operate hardware.
 
-## 2. Three permanent workspaces and command authority
+## 2. Two-mode command authority — one conversation
 
-### A. Diskusi — `Diskusi!`
+LOGOS S10 uses the same global Tenzo Brain operating model as every registered body. There is exactly one continuing LOGOS project conversation with two user-facing modes:
 
-Purpose: requirements, research, datasheet review, architecture, electrical/power/thermal analysis, safety review, source review, project decisions, documentation and task planning.
+### A. Diskusi! — research, decisions and non-source repository maintenance
 
-Allowed:
-- Inspect source, tests, configuration and workflows read-only when needed to understand current behavior or define a task.
-- Update canonical project documentation and shared memory to record actual owner decisions, verified findings, requirements, risks, design rationale and bounded task handoffs.
-- Select and publish exactly one bounded Code WP or one separate Build App task in the active checkpoint.
-- Review the entire current repository and compare reusable process patterns with the live JE reference.
+Diskusi owns requirements, research, datasheet review, architecture, electrical/power/thermal analysis, safety, bug triage, source review, owner decisions, documentation and task planning.
 
-Prohibited:
-- Do not implement application or firmware source, edit tests or executable configuration/workflows, run builds/releases, flash, control ArduinoDroid, connect to serial/device, write GPIO, energize Peltier/pump/fan or perform physical tests.
-- Do not silently turn discussion into implementation.
-- Do not mark a task READY while its scope, dependencies, acceptance evidence or stop conditions are incomplete.
+Diskusi may directly modify repository files outside App source and Firmware source, including documentation, memory, indexes, prompts, repository scripts/tooling, non-App/non-Firmware tests, configuration and CI workflows when within owner scope. It must not modify App source or Firmware source.
 
-### B. Eksekusi Code — `Eksekusi Code!`
+### B. Eksekusi! — the only implementation mode
 
-Internal workspace identifier: `CODE_FULL`.
+Eksekusi may execute exactly one complete work package marked `READY_FOR_EXECUTION` in the active checkpoint. The task may cover App source, Firmware source, build/QC, tests, docs, tooling or configuration only when its exact scope includes those paths and operations.
 
-Purpose: the sole implementation workspace for approved LOGOS companion-app source and embedded firmware source work.
+Before any implementation or side effect:
+- confirm the one active task, target repository/branch, base SHA, exact allowed paths and exclusions;
+- verify owner decisions, dependencies, interfaces, safety invariants, acceptance criteria, required evidence and stop conditions;
+- inspect live source, callers, tests, toolchain and local safety documents;
+- fetch exact target blob identities before writing and review the complete diff;
+- stop if the task is missing, stale, ambiguous, incomplete or conflicting.
 
-Dispatch:
-- The owner sends the complete Prompt 2 starter block as the initial message in the permanent Eksekusi Code conversation. Its first line must be `Eksekusi Code!`; that is the Code dispatch event. No WP ID or repeated task details are required.
-- This command authorizes exactly one Code WP only when the active checkpoint in CHAT_TRANSFER.md contains exactly one complete `CODE_WORK_PACKAGE` marked `READY_FOR_EXECUTION_COMMAND`.
-- The ready WP must define its objective, verified base/source rule, exact allowed paths, exclusions, owner decisions, dependencies, interfaces/invariants, acceptance matrix, required evidence and stop conditions.
-- If there are zero, multiple, stale, conflicting or incomplete ready WPs, stop before implementation and return to Diskusi. Never invent, choose, revive, merge or widen a WP.
-- A command received outside the permanent Eksekusi Code conversation does not authorize Code work.
+Complete only that task. Record exact commit/test/CI/build evidence, update canonical memory/checkpoint/status, read back changes and STOP. A new task requires a new Diskusi decision and a fresh Eksekusi! command.
 
-Implementation discipline:
-- ChatGPT/Codex in this workspace is the implementation author and reviewer. Work directly on canonical main using the connected GitHub integration. Do not delegate ordinary implementation to Copilot, external agents, feature branches or pull-request handoffs.
-- Before every write, re-fetch the current main HEAD and exact target blob SHA; reconcile concurrent changes. Serialize writes, inspect the complete diff and verify the resulting commit. Never force-push, rewrite history or claim a write succeeded without read-back.
-- Review call sites, interfaces, requirements, state ownership, failure states, safety invariants and regression exposure before editing.
-- Modify only the WP allowlist. Tests, build configuration, dependencies, manifests, code documentation and workflows are protected unless individually listed as allowed paths.
-- Run formatter, static analysis, focused/full tests and firmware compilation only when required by the WP and supported by the exact known toolchain/target. Record missing tools as BLOCKED / NOT RUN; do not fabricate results.
-- Firmware compilation/static checks are not flashing authorization. Never produce or upload a firmware artifact unless that exact artifact is explicitly included in the WP. No source task permits physical operation.
+### No third permanent mode
 
-Completion:
-- Finish only the one authorized WP. Review all changes and exact validation evidence, record residual risks and NOT RUN items, update canonical memory/checkpoint, mark that WP COMPLETED, leave any next candidate as `DRAFT — DISKUSI DECISION REQUIRED`, and STOP.
-- A subsequent WP requires a new Diskusi decision, one complete ready checkpoint and one fresh owner command.
+There is no separate Eksekusi Code or Build App conversation. App build, firmware compilation, packaging and QC are task types or phases within Eksekusi!, not new user-facing modes. Firmware flashing, serial/device access, physical hardware operation, production changes, signing and publishing require separate explicit authorization and their own safety gates. Generic Eksekusi! is not permission to energize loads or flash firmware.
 
-### C. Build App — `Build App!`
+### Shared Brain duty
 
-Internal workspace identifier: `BUILD_APP`.
-
-Purpose: companion-application dependency validation, build, QC, packaging and explicitly authorized app release only.
-
-Dispatch:
-- The owner sends the complete Prompt 3 starter block as the initial message in the permanent Build App conversation. Its first line must be `Build App!`; that is the Build App dispatch event.
-- Proceed only when CHAT_TRANSFER.md contains exactly one complete `BUILD_APP_TASK` marked `READY_FOR_BUILD_COMMAND`.
-- The task must define exact app source SHA or deterministic source selection, framework/version, platform/profile, environment, dependency/lockfile requirements, commands/checks, artifact identity/provenance, explicit signing/publishing permissions, exclusions, acceptance criteria and stop conditions.
-- If no unique complete task exists, STOP. Do not infer a framework, app implementation, source SHA, build profile or release permission.
-- `LOGOS-APP-001` has selected a standalone native Android UI simulator using Kotlin and Jetpack Compose. This decision covers the simulator only; it does not select the embedded firmware framework or authorize hardware integration. App source implementation is still pending, so `BUILD_APP_TASK: NONE` until Code produces a verified source commit and Diskusi publishes a complete build task for that exact source.
-
-Role and boundary:
-- Build App is an operator, not a source-code author. Do not edit application or firmware source; return defects to Diskusi for a Code WP.
-- Build and validate the companion application only. Never compile, package, upload or flash firmware.
-- Do not control ArduinoDroid, serial ports, devices, GPIO, Peltier, pump or fan.
-- Signing, publishing and GitHub Release actions are allowed only when the exact operation and artifact are explicitly in the active task. Never expose, invent or commit credentials.
-- Inspect actual workflow configuration, exact run/job/step/log/artifact outcomes and source SHA. Never trigger duplicates or retry blindly.
-- On completion, record source SHA, run/job IDs, commands, toolchain, test results, artifact metadata/checksum, release state, failures and limits. Close only that task, update memory and STOP.
-
-### D. Chat Stuck — recovery within the current workspace only
-
-- `Chat Stuck!` is a recovery instruction, not a fourth workspace and not a new task authorization.
-- Inherit only the latest valid authorization and scope from the current permanent conversation and the live checkpoint.
-- Inspect live main, task/checkpoint status, external-operation state, Actions run, jobs, steps and logs before resuming anything.
-- Do not repeat commits, workflow triggers, builds, releases or other side effects blindly. If the last task already completed, report it; do not revive it.
-- Resume only the same authorized incomplete operation where its intent and scope are unambiguous. If authorization, operation identity or safe continuation cannot be established, remain read-only and return to Diskusi/owner.
+Read `BRAIN_MEMORY.md` at every project load. Follow the pinned global rules, shared bug register, tool/plugin registry and shared engineering standards. Reusable findings from LOGOS must be recorded in Brain-Memory and checked for applicability in JE X FYZ. JE findings must be evaluated here before adoption.
 
 ## 3. Shared memory, checkpoint and interaction lifecycle
 
-Canonical memory ownership:
-- `MASTER_PROMPT.md`: sole operating and permission authority.
-- `00_WORK_STATUS.md`: latest interaction/workspace snapshot and external-operation status.
-- `CHAT_TRANSFER.md`: one bounded active checkpoint with separate Code WP and Build App task slots; historical notes stay outside the active markers.
-- `CHAT_TRANSFER_PROMPTS.md`: exactly three copy-ready workspace starters.
-- `PROJECT_STATE.md`: current verified project facts, unknowns and maturity.
-- `HANDOVER.md`: immediate next owner action.
-- `MEMORY_INDEX.md`: ownership/navigation map.
-- `REPOSITORY_GUIDE.md`: navigation, task flow and maintenance.
-- `REPOSITORY_UPGRADE_PLAN.md`: exact tracked-file inventory and maturity register.
-- `APP_BUILD_REPORT.md`: append-only record of actual companion-app build/release attempts.
-- Subject documents own their detailed requirements, decisions, architecture, hardware, firmware, safety and validation facts.
+### Two-layer shared memory
 
-Mandatory lifecycle for every project interaction:
-1. Read `00_WORK_STATUS.md` first. Record the new request as `SESSION STATUS = IN_PROGRESS` before extended research, repository analysis, Actions inspection that may lead to side effects, or implementation.
-2. Identify exact workspace (`DISKUSI`, `CODE_FULL` or `BUILD_APP`), exact owner request, current phase, latest verified checkpoint, next action and any actual external operation. Use Asia/Jakarta timestamps.
-3. Read `MASTER_PROMPT.md` completely, then only the bounded active section between `ACTIVE_CHECKPOINT_START` and `ACTIVE_CHECKPOINT_END` in `CHAT_TRANSFER.md`. Load `MEMORY_INDEX.md`, `PROJECT_STATE.md`, `HANDOVER.md` and task-relevant subject docs/skills as required.
-4. Verify live main ref/HEAD and recursive tree. Do not rely on copied prompt text, historical SHA, private transcript, model memory or a prior answer as current repository truth.
-5. Refresh `00_WORK_STATUS.md` at meaningful milestones, before/after writes, external-operation transitions, blockers and closeout. The top-level `STATUS` field is a compatibility alias for `SESSION STATUS`.
-6. Keep interaction state, work-item state and external-operation state separate. A conversation finishing does not imply the WP is complete; a CI run finishing does not imply the project task is complete.
-7. Before final owner response, close the interaction as `COMPLETED`, `BLOCKED`, `WAITING_OWNER`, `FAILED` or `CANCELLED`. Record the exact next owner action.
+- `TenzoNkz/Brain-Memory` is the global authority for reusable rules, engineering standards, bug intelligence, tool/plugin intelligence, cross-project decisions and lessons.
+- `TenzoNkz/Logos-S10-App` is the local authority for LOGOS product requirements, source behavior, hardware identity, electrical/power/thermal/hydraulic design, firmware contracts, safety risks, tests, CI, builds and physical evidence.
+- A global rule never replaces LOGOS safety requirements. When they conflict, stop and preserve the stricter safe boundary until the owner reconciles it.
+- Private chat transcripts are not synchronized. GitHub is the durable shared memory.
 
-Task slots and fail-closed dispatch:
-- Only one Code WP may be READY at a time; only one Build App task may be READY at a time.
-- Keep `CODE_WORK_PACKAGE` and `BUILD_APP_TASK` independent. A Code command never authorizes Build App; a Build App command never authorizes Code or firmware.
-- A completed WP is never revived by a later command. A new WP requires a fresh Diskusi decision and checkpoint.
-- The active checkpoint is the cross-chat authorization source. If it is stale, ambiguous, lacks markers, contains multiple ready entries or contradicts the master policy, stop and reconcile in Diskusi.
-- The checkpoint is not a lock. Before every write, re-fetch main and the target blob SHA and reconcile concurrent commits.
+### Mandatory load for every project interaction
 
-External-operation tracking:
-- Use `NONE | QUEUED | IN_PROGRESS | COMPLETED | FAILED | CANCELLED`.
-- Record the provider/run ID, exact commit/source SHA, current job/step and last observed terminal result where applicable.
-- Never infer success from a trigger acknowledgement. Wait for and inspect actual terminal run/job results before claiming completion.
-- Do not start overlapping or duplicate operations unless the active task explicitly requires them.
+1. Read `00_WORK_STATUS.md` and the active bounded section in `CHAT_TRANSFER.md`.
+2. Read `BRAIN_MEMORY.md`, inspect the pinned Brain revision and compare it with live Brain main.
+3. Read the complete local `MASTER_PROMPT.md`, `MEMORY_INDEX.md`, `PROJECT_STATE.md`, `HANDOVER.md`, `AGENTS.md`, `REPOSITORY_GUIDE.md` and relevant skills/subject documents.
+4. Verify live LOGOS main HEAD/tree and exact source, tests and workflow evidence relevant to the task.
+5. Record the new interaction as IN_PROGRESS before extended work; refresh after meaningful decisions, commits, validation, failures and blockers.
+6. Before finalizing, write durable outcomes to their canonical local/global owners, read back changed files, and close session/task truthfully.
+
+### Single active execution task
+
+- `CHAT_TRANSFER.md` has one active `EXECUTION_TASK` slot. It may represent App source, Firmware source, build/QC, documentation or tooling, but no more than one task may be READY at a time.
+- `READY_FOR_EXECUTION` is the only executable status. DRAFT/WAITING_OWNER is not authorization.
+- The task must list objective, exact base/source rule, allowed paths, exclusions, owner decisions, dependencies, interfaces/invariants, risks, acceptance criteria, evidence and stop conditions.
+- Previous separate `CODE_WORK_PACKAGE` and `BUILD_APP_TASK` formats are legacy task types. Keep their historical records, but do not leave independent simultaneous dispatch slots.
+
+### Status and evidence
+
+- `00_WORK_STATUS.md` is an event-driven snapshot; it is not a heartbeat or lock.
+- Keep session state, active work-item state and external operation state separate.
+- Preserve BUILD/CI run IDs, job/step logs, source SHA, artifact identity and validation outcomes in their canonical ledgers.
+- Distinguish OWNER-SELECTED/OWNER-REPORTED, DATASHEET-VERIFIED, SOURCE-INSPECTED, STATIC-CHECKED, TEST-VERIFIED, CI-VERIFIED, BUILD-VERIFIED, BENCH-VERIFIED, HYPOTHESIS, BLOCKED and NOT-RUN evidence.
+- A successful documentation workflow is not an App build or firmware validation. A UI simulator is not physical hardware validation.
+
+### Cross-repository memory duties
+
+- Record reusable bugs and their per-body applicability in Brain-Memory; affected bodies must remediate and verify, unaffected bodies must state why.
+- Record tools/plugins with upstream pins, license, security, compatibility and installation evidence. Every compatible body must evaluate new shared tools; GLOBAL_REQUIRED items need adoption or a concrete blocker.
+- Keep LOGOS-specific hardware, thermal, electrical, condensation, coolant, GPIO and ArduinoDroid records local. Never copy JE electrical, BLE/P1, OTA, Flutter or ESP32-C3 assumptions.
 
 ## 4. LOGOS hardware, electrical and safety invariants
 
