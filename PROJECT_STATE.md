@@ -1,10 +1,10 @@
 # Logos S10 — Project State
 
-Last reconciled: 2026-11-29 (Asia/Jakarta) — 2026-11-29T14:11:00+07:00
+Last reconciled: 2026-11-29 (Asia/Jakarta) — governance/prompt handoff preparation
 
 ## Current phase
 
-**REPOSITORY QUALITY + JE REFERENCE ALIGNMENT COMPLETE / DIY HARDWARE IDENTIFICATION + REQUIREMENTS DISCOVERY**
+**GOVERNANCE/PROMPT SYSTEM ALIGNMENT — ONE DOCUMENTATION-ONLY CODE WP READY FOR OWNER DISPATCH**
 
 The repository governance and documentation baseline is established and now follows reusable quality patterns inspected from the live JE X FYZ repository. Product requirements, electrical/thermal design, firmware architecture and physical test procedures remain open.
 
@@ -69,3 +69,20 @@ The historical documentation CI result records 12/12 unit tests, 69 Markdown fil
 ## Next decision
 
 Define the cooling target, required temperature range, expected heat load and operating environment. In parallel, obtain the selected Peltier's full physical marking or supplier listing and the matching manufacturer datasheet. Only then can electrical/thermal sizing begin. Do not allocate GPIO or select the power stage from generic product titles.
+
+## Governance and workspace prompt alignment — LOGOS-GOV-001
+
+- The operating policy remains `MASTER_PROMPT.md` as the sole authority. The updated policy and the three complete copy-ready workspace starters are being aligned to JE X FYZ's reusable governance patterns: per-interaction status lifecycle, independent work-item/external-operation tracking, one-task command-only dispatch, live-main reconciliation, direct-main write discipline, exact-SHA validation, same-workspace Chat Stuck recovery, risk-adaptive gates and durable closeout.
+- LOGOS engineering and owner decisions remain authoritative. No JE application framework, ESP32-C3 assumptions, BLE/P1 protocol, OTA behavior, electrical design, GPIO map, hardware choice or release process is imported.
+- One Code WP, `LOGOS-GOV-001 — Governance & Prompt System Alignment`, is recorded in the active checkpoint for owner dispatch. Its scope is limited to operating policy, three workspace prompts, repository entry/navigation, current-state/handover and shared checkpoint documentation. No app or firmware source, tests, dependencies, executable configuration, workflows, hardware design or physical operation is included.
+- Documentation Validation for the exact final WP commit is required. Until its terminal result is inspected, the governance implementation must not be labelled CI-verified.
+- The companion-app framework remains unselected and `BUILD_APP_TASK: NONE`.
+
+## Current owner-selected hardware — evidence unchanged
+
+| ID | Selection | Evidence / outstanding verification |
+|---|---|---|
+| CTRL-001 | ESP32-S3 DevKitC-1 N16R8 | OWNER-SELECTED; exact physical module suffix and board revision pending |
+| TEC-001 | Peltier 12708 [12 V / 8 A] | OWNER-SELECTED; manufacturer, complete variant and matching datasheet pending |
+
+Neither selection authorizes electrical sizing, GPIO allocation, Peltier energization or physical testing. Owner manual flashing via ArduinoDroid remains the only flashing path; ChatGPT never flashes or operates hardware.
