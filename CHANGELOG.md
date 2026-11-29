@@ -8,6 +8,8 @@
 - Clarified that a MOSFET switch/PWM module does not inherently regulate current. TEC current control needs a proper current-controlled stage; fan speed control depends on 2/3/4-wire fan interface, and pump power-line PWM cannot be presumed compatible.
 - Added RISK-018 (13 V overvoltage on nominal 12 V TEC/fans), RISK-019 (generic MOSFET PWM/current-control assumptions) and RISK-020 (dual pumps on one MP2315 and loss-of-flow risk).
 - No GPIO, PWM frequency, pin assignment, fuse, wire, connector, current limit, hydraulic layout, thermal setpoint or firmware was approved. No physical operation or energizing occurred.
+- Documentation Validation run 46294562664 / job 141445488080 completed SUCCESS on exact core documentation SHA 3ad4995bf44e8537bf98f062ae74e3285162ae5b. Logs confirm checkout of that SHA, 12/12 checker unit tests, Markdown validation for 69 files and inventory validation for 75 tracked files. Later PROJECT_STATE/HANDOVER/checkpoint/CHANGELOG/status-only commits are excluded by path filters and are not represented as tested by this run.
+
 
 ## 2026-11-30 — Owner-supplied DIY component list recorded
 
