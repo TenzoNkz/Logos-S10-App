@@ -93,8 +93,8 @@ Reuse JE patterns for status tables, shared-memory ownership, start/milestone/cl
 | Priority | Required input / decision | Current state |
 |---|---|---|
 | 1 | Cooling target, required temperature range, heat load and operating environment | OWNER INPUT REQUIRED |
-| 3 | Exact controller module shield marking and DevKitC-1 PCB revision | Pending physical inspection |
 | 2 | Full marking/photo or exact supplier listing for the owner-selected Peltier 12708 [12 V / 8 A], plus matching manufacturer datasheet | OWNER INPUT REQUIRED — selection recorded; exact variant and datasheet match pending |
+| 3 | Exact controller module shield marking and DevKitC-1 PCB revision | Pending physical inspection |
 | 4 | Supply, pump, heat exchanger, fans, coolant and sensors | Not selected / not verified |
 | 5 | Condensation strategy and independent electrical/thermal protections | Design work not started |
 
