@@ -1,81 +1,131 @@
 # Logos S10 — Active Chat Transfer Checkpoint
 
-Shared cross-conversation memory, not a transcript. All three workspaces load this same bounded checkpoint.
+Shared cross-conversation memory, not a transcript. All three permanent workspaces use this checkpoint. Only the section between the active markers authorizes current work.
 
 <!-- ACTIVE_CHECKPOINT_START -->
-## Active checkpoint
+## Active checkpoint — LOGOS-GOVERNANCE-PROMPT-001 — ONE CODE WP READY
 
 | Field | Current value |
 |---|---|
-| Checkpoint ID | LOGOS-REPOSITORY-QUALITY-001 |
-| Last updated | 2026-11-29T14:11:00+07:00 (Asia/Jakarta) |
+| Checkpoint ID | LOGOS-GOVERNANCE-PROMPT-001 |
+| Last updated | 2026-11-29T21:32:00+07:00 (Asia/Jakarta) |
 | Project | Logos S10 — Peltier Watercooling System |
 | Canonical repository / branch | TenzoNkz/Logos-S10-App / main |
 | Current workspace | DISKUSI |
-| Project phase | REPOSITORY QUALITY COMPLETE / DIY HARDWARE IDENTIFICATION + REQUIREMENTS DISCOVERY |
-| Checkpoint status | WAITING_OWNER |
+| Project phase | GOVERNANCE/PROMPT ALIGNMENT — ONE DOCUMENTATION-ONLY CODE WP READY |
+| Checkpoint status | READY_FOR_EXECUTION_COMMAND |
+| Owner request / authorization | Owner requested that the JE X FYZ-aligned full prompt/governance pack be applied directly to the Logos S10 Code task so it can be dispatched immediately. This checkpoint publishes exactly one bounded Code WP for that purpose. |
 
-### Owner-confirmed inputs
+### Owner-approved project inputs and evidence
 
 | Area | Current record | Evidence / qualification |
 |---|---|---|
 | Project concept | Peltier-based watercooling | OWNER-REPORTED |
-| Controller selection | ESP32-S3 DevKitC-1 N16R8 | OWNER-REPORTED from supplied product image/title and explicit confirmation; physical module not yet inspected |
-| Peltier selection | Peltier 12708 [12 V / 8 A] | OWNER-REPORTED as the intended DIY module; exact manufacturer, complete marking/variant and matching datasheet not yet verified |
-| Physical controller identity | Exact module suffix, manufacturer SKU and PCB revision | NOT YET PHYSICALLY INSPECTED |
-| Firmware flashing | Owner performs manual flashing using ArduinoDroid | OWNER-REPORTED / owner-operated boundary |
+| Controller selection | ESP32-S3 DevKitC-1 N16R8 | OWNER-SELECTED; exact module suffix, ordering code and physical PCB revision not yet inspected |
+| Peltier selection | 12708 [12 V / 8 A] | OWNER-SELECTED; exact manufacturer, full variant/marking and matching datasheet not yet verified |
+| Firmware flashing | Owner manually flashes with ArduinoDroid | OWNER-REPORTED; owner-operated boundary |
 | ChatGPT physical operation | No workspace may flash, upload firmware or operate hardware | MASTER_PROMPT invariant |
+| Companion App | No framework/implementation approved | BUILD_APP_TASK remains NONE |
+| Other components | PSU, TEC driver, wiring, fuse, pump, heat exchanger, fans, coolant, sensors, protection topology and GPIO map | NOT SELECTED / NOT VERIFIED |
 
-### Primary repository reference and adaptation boundary
+Owner-selected names are not datasheet verification or engineering approval. No GPIO map, electrical sizing, control threshold or actuator authorization is implied.
 
-| Repository | Verified snapshot | Reference role |
-|---|---|---|
-| LOGOS S10 — TenzoNkz/Logos-S10-App | main baseline before this refinement: 3e1521a1cd9762dc922e46d6df88f376f91ca7bc; 109 recursive entries / 75 blobs / 34 trees; truncated=false | Canonical project memory and LOGOS engineering authority |
-| JE X FYZ — TenzoNkz/JEXFYZ-App | main HEAD 406a824bc4f0f394a85d14b4b1f7135126994070; tree 1b624139a8aa716ae44e3dc8cbdb89167280861c; 189 entries / 142 blobs / 47 trees; truncated=false | Primary reusable repository/process and documentation reference |
+### Repository base and preparation history
 
-Reuse JE patterns for status tables, shared-memory ownership, start/milestone/close lifecycle, bounded handoffs, fail-closed gates, risk-adaptive review, inventory and copy-ready prompts. Do not import JE product requirements, Flutter/App source, ESP32-C3 design, BLE/P1, OTA, electrical assumptions, pin maps, hardware selections or release workflows.
+- Diskusi preparation began from verified `main` HEAD `ab481508cc3544cb7f5829308357c898cecd16a6`, recursive tree 109 entries / 69 Markdown files, `truncated=false`.
+- Interaction marker commit: `1d8333b0fc83725f5e5c5221378c742f4cfde122`.
+- Governance/prompt documentation has been staged through the following direct-main commits: Master Prompt `617b8e2`, Markdown corrections `2bb8867` and `f737558`; agent entrypoint `fb516f8`; Chat Rules pointer `771b8ba`; three prompts `7747fda`; README `70ec5dd`; Repository Guide `b8a829b`; Project State `ec6f49d`; Handover `1833cdd`; Memory Index `d646b51`; Changelog `3fd334d`.
+- The active checkpoint commit itself will establish the final Diskusi handoff head. Eksekusi Code must re-fetch live `main` and use the current exact SHA as its working baseline; do not hardcode an earlier preparation SHA.
+- These are Diskusi documentation-preparation commits, not Code implementation acceptance or final CI evidence.
 
-### Verified LOGOS repository-quality baseline
+### Reusable JE X FYZ alignment — transfer boundary
 
-| Area | Verified state |
-|---|---|
-| Repository navigation and memory | README, Repository Guide, Memory Index, Work Status, Handover and compatibility pointers present |
-| Workspace transfer | Three copy-ready prompts; all are fenced independently and no longer include the @Thinking prefix |
-| Templates | Code WP, Build App task, ADR, requirement, component, research and test templates present |
-| Hardware / firmware records | Component, power, pinout, technical reference and owner ArduinoDroid handoff documents present; no unverified ratings or GPIO assignments invented |
-| Skills | Nine canonical skills and nine byte-identical compatibility mirrors |
-| Inventory / automation | REPOSITORY_UPGRADE_PLAN tracks all 75 files; documentation workflow checks links, inventory and checker tests |
+Adopt process patterns only: per-interaction status lifecycle; separation of session/work/external-operation state; canonical memory ownership; bounded one-WP dispatch; exact main/blob-SHA write discipline; full diff/read-back; workflow/path-filter and exact-SHA CI evidence; same-workspace Chat Stuck recovery; fail-closed G0–G8 gates; risk-adaptive review and durable closeout.
 
-### Historical validation evidence
+Do not transfer JE product requirements, source code, Flutter, ESP32-C3, BLE/P1, OTA, electrical/power design, board/pin assumptions, hardware choices, credentials, Build App workflows or release assumptions. LOGOS MASTER_PROMPT and LOGOS subject docs remain authoritative.
 
-| Check | Result | Evidence boundary |
-|---|---|---|
-| Documentation Validation | SUCCESS — run 46234937950 on implementation commit dd08354d2e2c1b0f808bd8586041c60a8d5e1077 | Documentation-only workflow; not an App/Firmware build or hardware validation |
-| Checker unit tests | 12/12 PASS | Markdown link and inventory checker tests |
-| Markdown references | 69 Markdown files scanned; zero broken local paths or heading fragments | Exact historical CI result above |
-| Inventory | 75 tracked files matched 75 inventory rows | Exact historical CI result above |
-| Skill mirrors | Nine canonical/mirror pairs identical |
-| JE reference-alignment Documentation Validation | SUCCESS — run 46236128446 / job 141262446647 on exact commit 8324fc05ee2e49a4e17d375b0a1d2585d6b2311e | Repository checker unit tests, Markdown links and inventory steps succeeded; documentation-only workflow | Exact historical CI result above |
-
-### Workspace contracts
-
-| Workspace | Owns | Must not do |
-|---|---|---|
-| DISKUSI | Requirements, research, architecture, hardware/power/thermal analysis, safety, decisions and documentation | Implement source, edit tests/config/workflows, build, flash or operate hardware |
-| CODE_FULL | All approved application and firmware source changes, tests and code configuration within one ready Code WP | Build App release, flash, serial/device operation or work outside the package |
-| BUILD_APP | Companion-application build, QC, packaging and explicitly authorized app release | Author source, compile/flash firmware or operate hardware |
-| OWNER | Manual firmware flashing with ArduinoDroid and all physical operations | No operation is delegated implicitly to ChatGPT |
-
-### CODE_WORK_PACKAGE
+### CODE_WORK_PACKAGE — LOGOS-GOV-001 — Governance & Prompt System Alignment
 
 | Field | Value |
 |---|---|
-| Status | NONE |
-| READY_FOR_EXECUTION_COMMAND count | 0 |
-| Objective / allowed paths | NONE |
-| Exclusions | All source changes until one WP is explicitly approved |
-| Invariants / acceptance criteria | Follow MASTER_PROMPT.md, owner-approved requirements and safety contracts; no acceptance criteria currently authorized |
-| Next candidate | DRAFT — DISKUSI DECISION REQUIRED |
+| Status | READY_FOR_EXECUTION_COMMAND |
+| Target workspace | CODE_FULL |
+| Owner command | `@Thinking Eksekusi Code!` |
+| Objective | Finalize and independently verify the LOGOS governance/prompt upgrade staged by Diskusi. Ensure the master policy and all three permanent workspace prompts are internally consistent, apply any necessary in-scope corrections, synchronize canonical entry/navigation/state/handover records and prove repository documentation validation on the exact final Code commit. |
+| Base selection | Current live `main` HEAD at Code startup. Re-fetch and record exact SHA/tree before any write; the Code task must not assume the pre-dispatch preparation SHA remains current. |
+| Implementation class | Tier 3 — repository policy, documentation and prompt governance only. No application/firmware code or Tier 1/2 engineering behavior. |
+
+#### Exact allowed paths
+
+Only these existing files may be changed:
+1. `MASTER_PROMPT.md`
+2. `CHAT_TRANSFER_PROMPTS.md`
+3. `AGENTS.md`
+4. `CHAT_RULES.md`
+5. `README.md`
+6. `REPOSITORY_GUIDE.md`
+7. `PROJECT_STATE.md`
+8. `HANDOVER.md`
+9. `MEMORY_INDEX.md`
+10. `CHANGELOG.md`
+11. `00_WORK_STATUS.md`
+12. `CHAT_TRANSFER.md`
+
+No new tracked paths are authorized. Keep the tracked-file inventory unchanged.
+
+#### Explicit exclusions
+
+- All application source and assets under `app/**`.
+- All firmware source, board configuration, build scripts and firmware artifacts under `firmware/**`.
+- All hardware/component/electrical/power/thermal/pinout records under `hardware/**) and `docs/**`.
+- All tests, scripts and executable configuration under `tests/**`, `scripts/**), package manifests, dependency/lock files and root executable configuration.
+- All GitHub workflow files under `.github/workflows/**`.
+- All canonical and mirrored skills under `.agents/skills/**` and `.github/skills/**`.
+- `REPOSITORY_UPGRADE_PLAN.md`, build/release notes, APP_BUILD_REPORT, archived snapshots and every path not in the allowlist.
+- Any framework adoption, plugin/tool installation, firmware compile/artifact, app build, signing, publication, release, Firebase/service setup, flashing, ArduinoDroid, serial/device/GPIO, Peltier/pump/fan actuation or physical test.
+- No new Code WP or Build App task may be created by this execution.
+
+#### Required implementation/review steps
+
+1. Read the live master policy fully, current active checkpoint, workspace starters and only the relevant repository/project records; verify main/tree and all target blob SHAs.
+2. Review the Diskusi-staged changes as implementation candidates, not as self-validating truth. Fix inconsistencies and stale wording within the allowlist only.
+3. Ensure MASTER_PROMPT is the sole authority and covers: three permanent workspaces; command-only exact-one-task dispatch; session/work/external-operation separation; start/milestone/close lifecycle; direct-main SHA/blob discipline; exact-SHA CI validation; same-workspace Chat Stuck recovery; no task revival; evidence classes; G0–G8 fail-closed gates; Tier 1/2/3 review depth; done/ready criteria.
+4. Ensure the three prompts in CHAT_TRANSFER_PROMPTS contain complete, matching starters for Diskusi, Eksekusi Code and Build App, use the exact commands `@Thinking Diskusi!`, `@Thinking Eksekusi Code!`, `@Thinking Build App!`, and cannot override MASTER_PROMPT.
+5. Keep LOGOS facts unchanged: controller and TEC remain OWNER-SELECTED with exact identity/datasheet pending; manual ArduinoDroid flashing is owner-operated; no GPIO map, PSU, TEC driver, pump/radiator/fan/coolant/sensors or thermal limits are invented; no app framework is assumed; BUILD_APP_TASK stays NONE.
+6. Align AGENTS, CHAT_RULES, README, REPOSITORY_GUIDE, PROJECT_STATE, HANDOVER, MEMORY_INDEX, CHANGELOG, 00_WORK_STATUS and the active checkpoint with the final policy and task state.
+7. Execute the existing repository validators where available: `python3 -m unittest discover -s scripts -p 'test_*.py' -v`; `python3 scripts/check_markdown_links.py`; `python3 scripts/check_repository_inventory.py`. Do not modify validator source or tests.
+8. Inspect `.github/workflows/documentation-validation.yml`, including path filters, and verify the actual Documentation Validation run/job/steps/logs on the exact final Code commit. If it does not trigger, or if environment/tool availability blocks a required check, record BLOCKED / NOT RUN; do not substitute another workflow or claim PASS.
+9. Review full diff and prove every changed path is in the 12-file allowlist. Read back every changed file/blob SHA and verify final main HEAD plus recursive tree (`truncated=false`).
+
+#### Acceptance criteria
+
+- Master policy and all three starter prompts are internally consistent, complete, copy-ready and use the exact permanent workspace command strings.
+- One-task dispatch is fail-closed: exactly one ready Code WP or Build App task per matching slot; zero/multiple/incomplete/stale tasks stop. Completed tasks cannot be revived by command.
+- Interaction status, work-item status and external-operation status are distinct and persisted per the lifecycle.
+- Chat Stuck recovery stays within the same permanent chat, checks live operation state and never repeats side effects blindly.
+- Main/blob SHA write discipline, full diff review, path allowlist, exact-SHA CI inspection, evidence classes, G0–G8 and risk tiers are unambiguous.
+- All LOGOS hardware/firmware/physical-operation safety constraints and the two OWNER-SELECTED facts remain intact with their current verification limits.
+- Build App remains separate and `BUILD_APP_TASK: NONE`; no Flutter/Android or other app stack is invented.
+- Unit tests, Markdown-link/heading audit and tracked-file inventory checks pass; Documentation Validation is terminal SUCCESS for the exact final Code SHA, or explicitly recorded as BLOCKED / NOT RUN with the exact cause.
+- Only allowlisted files changed; recursive tree is complete/untruncated; all file writes are read back; residual risks and unrun evidence are recorded.
+- Code marks only LOGOS-GOV-001 complete, sets next Code WP to NONE / DRAFT — DISKUSI DECISION REQUIRED, leaves Build App NONE and stops.
+
+#### Dependencies and owner decisions
+
+- No additional technical/hardware decision is required for this documentation-only WP.
+- The existing owner-selected controller and Peltier records must retain their evidence class and unresolved verification gates.
+- JE X FYZ remains a process/documentation reference only.
+- No plugin/tool installation or other external dependency is required.
+
+#### Stop conditions
+
+Stop and return to Diskusi if:
+- Live main/tree cannot be verified or a concurrent update invalidates the reviewed baseline.
+- A required fix needs a path outside the allowlist.
+- The master policy conflicts with a LOGOS safety/owner decision and cannot be reconciled within scope.
+- Documentation validation fails for a substantive reason; diagnose and correct only in-scope, without weakening tests/checkers.
+- An external operation, source modification, tool install, build, release or physical operation would be required.
+- Multiple ready tasks are discovered or checkpoint integrity is ambiguous.
 
 ### BUILD_APP_TASK
 
@@ -83,27 +133,27 @@ Reuse JE patterns for status tables, shared-memory ownership, start/milestone/cl
 |---|---|
 | Status | NONE |
 | READY_FOR_BUILD_COMMAND count | 0 |
-| App source SHA / target / profile | NONE |
-| Build and QC steps / release scope | NONE |
-| Acceptance criteria | NONE |
-| Note | Keep NONE until a companion application exists and Diskusi explicitly selects a bounded app build task |
+| Source SHA / framework / target / profile | NONE |
+| Build/QC/release scope | NONE |
+| Reason | No companion-app framework or implementation has been approved. |
 
-### Immediate owner decision
+### Hardware and product disposition
 
-| Priority | Required input / decision | Current state |
+The repository-quality and documentation baseline remains complete. Hardware-dependent engineering and physical validation remain open. No change to the previous hardware gate is authorized by LOGOS-GOV-001.
+
+| Priority | Required owner input / evidence | Current state |
 |---|---|---|
 | 1 | Cooling target, required temperature range, heat load and operating environment | OWNER INPUT REQUIRED |
-| 2 | Full marking/photo or exact supplier listing for the owner-selected Peltier 12708 [12 V / 8 A], plus matching manufacturer datasheet | OWNER INPUT REQUIRED — selection recorded; exact variant and datasheet match pending |
-| 3 | Exact controller module shield marking and DevKitC-1 PCB revision | Pending physical inspection |
-| 4 | Supply, pump, heat exchanger, fans, coolant and sensors | Not selected / not verified |
-| 5 | Condensation strategy and independent electrical/thermal protections | Design work not started |
+| 2 | Exact physical marking/photo or supplier listing for Peltier 12708 and matching datasheet | OWNER INPUT REQUIRED |
+| 3 | Exact ESP32-S3 module shield suffix and DevKitC-1 PCB revision | Pending physical inspection |
+| 4 | Supply, TEC driver, wiring, fuse, conductors, protection, pump, heat exchanger, fan, coolant and sensors | NOT SELECTED |
+| 5 | Condensation plan and independent electrical/thermal protections | Design not approved |
 
-Do not allocate GPIO or select a firmware framework until exact board identity and interface needs are reviewed. Do not size the Peltier power stage from product titles or unverified ratings.
+### Cross-chat dispatch and stop rule
 
-### Cross-chat dispatch
-
-Diskusi defines one complete Code Work Package or Build App task and marks only that task READY. The owner opens the matching dedicated conversation and sends its short command. If the matching task is absent, incomplete or ambiguous, the execution workspace stops and returns to Diskusi.
+Exactly one Code WP is READY. The owner now opens the permanent **Logos S10 — Eksekusi Code** conversation and sends only `@Thinking Eksekusi Code!`. Do not append a WP ID or extra scope. After LOGOS-GOV-001 completes, return to Diskusi. No second WP is authorized and Build App remains NONE.
 <!-- ACTIVE_CHECKPOINT_END -->
 
 ## History policy
-This file is a bounded checkpoint, not a transcript. Preserve useful superseded history separately and replace only the active section.
+
+This file is a bounded checkpoint, not a transcript. Preserve useful superseded history outside the active markers; the active section alone controls present task authorization.
