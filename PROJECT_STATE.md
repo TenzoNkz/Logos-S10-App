@@ -42,8 +42,8 @@ JE-specific product, application, Flutter, ESP32-C3, BLE/P1, OTA, electrical, GP
 | Physical operations | Firmware flashing and hardware operation remain owner-operated |
 | Skills | Nine canonical engineering skills and nine byte-identical compatibility mirrors |
 | Reusable templates | Unified execution task, legacy Code/Build templates for reference, ADR, requirement, component, research and test templates |
-| Inventory | 75 tracked files matched 75 inventory rows at the verified baseline |
-| Documentation CI | Baseline run 46234937950 passed on dd08354d2e2c1b0f808bd8586041c60a8d5e1077; JE reference-alignment run 46236128446 passed on exact policy/prompt commit 8324fc05ee2e49a4e17d375b0a1d2585d6b2311e |
+| Inventory | 76 tracked files matched the inventory in the latest verified adoption validation |
+| Documentation CI | Latest governance/content validation: run 46310288786, job 141494908126, exact commit a6067125a9495eef0bf5e426d8bb19146bfecd5a; 12/12 checker tests, 70 Markdown files and 76 tracked-file inventory entries passed |
 
 The historical documentation CI result records 12/12 unit tests, 69 Markdown files scanned, 75/75 inventory entries and nine identical skill mirror pairs. It does not compile App/Firmware or validate physical hardware.
 
@@ -67,18 +67,30 @@ The historical documentation CI result records 12/12 unit tests, 69 Markdown fil
 | Control/software | GPIO map, embedded firmware framework, hardware control algorithm and sensor/actuator interfaces; standalone Android UI simulator selected under LOGOS-APP-001, source/build pending |
 | Validation | Physical thermal performance, electrical safety, condensation performance and any certification |
 
-## Next decision
+## Next requirements inputs
 
-Define the cooling target, required temperature range, expected heat load and operating environment. In parallel, obtain the selected Peltier's full physical marking or supplier listing and the matching manufacturer datasheet. Only then can electrical/thermal sizing begin. Do not allocate GPIO or select the power stage from generic product titles.
+The owner has defined a handphone as the cooled object and WTC as the intended cooling concept. The exact thermal/performance design basis remains open.
+
+| Input | Required evidence / action | Current state |
+|---|---|---|
+| Phone operating envelope | Phone model, case/accessory state, ambient range, workload and duty cycle | Phone model intentionally deferred until the thermal interface/design basis is ready |
+| Cooling target | Required temperature outcome, heat load and acceptable operating conditions | OWNER-DEFINED target category; numeric requirements OPEN |
+| 2.8-inch TFT/touch | Full board photos, header map, touch controller and electrical/logic levels | Awaiting delivery and inspection |
+| 1.8-inch TFT | Verify module VCC, backlight current and logic levels from its exact documentation | Main header SOURCE-INSPECTED from owner photos; electrical limits NOT VERIFIED |
+| ESP32-S3 | Exact module shield marking/suffix and DevKitC-1 PCB revision | Physical verification pending |
+| Peltier 12708 | Full marking or exact supplier listing plus matching manufacturer datasheet | OWNER-SELECTED; identity/datasheet NOT VERIFIED |
+| Pumps, fans, converters | Exact model/board identities, current/start behavior, flow and control interfaces | OWNER-REPORTED / OWNER-PROPOSED; verification incomplete |
+
+The active checkpoint also records the owner decision that microSD is not used and keeps shared-SPI versus separate-SPI display wiring as an unresolved design choice. Do not allocate GPIO, select power hardware, assign fuses/wires or energize loads until the required identities, electrical limits and safety design are verified.
 
 ## Governance and workspace prompt alignment — LOGOS-GOV-001 COMPLETED
 
-- `MASTER_PROMPT.md` remains the sole operating, permission, safety and lifecycle authority. All three complete copy-ready starters were reviewed for exact permanent commands, startup order, role separation, one-task dispatch and hardware/App boundaries.
+- `MASTER_PROMPT.md` remains the sole operating, permission, safety and lifecycle authority. The repository maintains one copy-ready starter for one continuing conversation with Diskusi! and Eksekusi! modes.
 - LOGOS engineering and owner decisions remain authoritative. No JE application framework, ESP32-C3 assumptions, BLE/P1 protocol, OTA behavior, electrical design, GPIO map, hardware choice or release process was imported.
-- `LOGOS-GOV-001 — Governance & Prompt System Alignment` completed as a Tier 3 documentation/governance task. Only allowlisted documentation paths were changed; no App/Firmware source, tests, dependencies, executable configuration, workflows, skills, hardware design or physical operation was changed.
-- Documentation Validation is `CI-VERIFIED` on exact final Code validation commit `fe33ed21a50f42ffa091e9062abaeb5904f8b013`: run `46275543302`, job `141385857277`, SUCCESS; 12/12 checker unit tests passed, 69 Markdown files passed link/fragment validation, and all 75 tracked files matched the inventory.
-- Local validator execution was `NOT RUN` because the execution container could not resolve `github.com`; the hosted workflow executed the required commands against the exact Code commit.
-- The companion-app framework remains unselected and `BUILD_APP_TASK: NONE`. The next Code candidate is `DRAFT — DISKUSI DECISION REQUIRED`.
+- `LOGOS-GOV-001 — Governance & Prompt System Alignment` completed as a Tier 3 documentation/governance task. Its scope was documentation/governance; App/Firmware source, physical hardware and release operations were excluded.
+- The later shared-Brain adoption validation supersedes the earlier governance-only baseline: run `46310288786`, job `141494908126`, exact validated content commit `a6067125a9495eef0bf5e426d8bb19146bfecd5a`; 12/12 checker tests, 70 Markdown files and 76 tracked-file inventory entries passed.
+- Hosted Documentation Validation is the recorded execution evidence. Do not treat it as App/Firmware compilation or physical validation.
+- The App direction is a standalone native Android simulator using Kotlin and Jetpack Compose. `LOGOS-APP-001` remains DRAFT / WAITING FOR APP TEMPLATE DISCUSSION; the unified `EXECUTION_TASK` slot is NONE.
 
 ## Owner-defined cooling target — handset WTC
 
@@ -208,7 +220,7 @@ The owner requests a buildable app for UI trials before hardware-command integra
 - Toolchain baseline: Android Gradle Plugin 9.5.0; Gradle 9.6.0; JDK 17; Kotlin Compose Compiler plugin 2.4.21 with AGP built-in Kotlin support; Compose BOM 2026.09.00; compileSdk 37 / targetSdk 36 / minSdk 26. Use no `org.jetbrains.kotlin.android` plugin with AGP 9.x built-in Kotlin.
 - Simulation only: battery temperature, Peltier/Pump/Fan values, output response, RGB state and watts are generated demo values; label watts `SIM W`. No network, BLE, Wi-Fi, serial, sensor, GPIO, firmware protocol, or physical output permission is part of the app.
 - Safety boundary: adaptive behavior must not be treated as real battery control. RISK-024 remains OPEN; handset sensor location/accuracy, cell/phone limits, dew-point guard and fault handling are unresolved.
-- Dispatch: the active checkpoint contains one ready Code WP. No application source or APK exists yet. `BUILD_APP_TASK` remains `NONE` until the exact source SHA exists and a separate build task is published.
+- Dispatch: `LOGOS-APP-001` is DRAFT / WAITING FOR APP TEMPLATE DISCUSSION. The active checkpoint has `EXECUTION_TASK: NONE`; no App/Firmware source task is READY. No application source or APK exists. A new complete execution task may be prepared only after the owner completes the App Template discussion.
 
 
 ## Global Shared Brain integration — 2026-11-30
@@ -232,11 +244,16 @@ The global Brain owns reusable bugs, tools/plugins and common engineering rules.
 
 ## Tenzo Shared Brain adoption — verified 2026-11-30
 
-- Global Brain: `TenzoNkz/Brain-Memory`.
-- Pinned global policy revision: `a4a96884bec9964010686cbc16d87afaac218c7e` via `BRAIN_MEMORY.md`.
-- LOGOS main migration HEAD: `bfcf343e2e163ae8dda759fafac9201d2e161951`.
-- Documentation Validation: SUCCESS — run `46310099608`, job `141494318513`, exact migration HEAD. The run passed 12/12 checker tests, 70 Markdown files and 76 tracked-file inventory rows.
-- LOGOS adopts the common repository-forensics, code-review, documentation/memory-governance, technical-research, Actions-triage, evidence, anti-slop and checkpoint discipline from JE X FYZ while retaining its nine LOGOS-specific skills and local hardware/safety constraints.
-- Shared bug/tool duties are linked to the global registries. Flutter-specific plugins remain NOT_APPLICABLE to the current Kotlin/Jetpack Compose + ESP32-S3 architecture; no plugin installation is claimed.
-- Active execution checkpoint: `EXECUTION_TASK: NONE`. `LOGOS-APP-001` is a DRAFT pending App Template discussion.
-- No App/Firmware source, App Template, build, firmware compilation, flashing or physical operation was performed by this migration.
+| Field | Current record |
+|---|---|
+| Global Brain | `TenzoNkz/Brain-Memory` |
+| Pinned global policy revision | `a4a96884bec9964010686cbc16d87afaac218c7e` via `BRAIN_MEMORY.md` |
+| Validated governance/content commit | `a6067125a9495eef0bf5e426d8bb19146bfecd5a` |
+| Documentation Validation | SUCCESS — run `46310288786`, job `141494908126`; 12/12 checker tests, 70 Markdown files and 76 tracked-file inventory entries passed |
+| Operating model | One continuing conversation with Diskusi! and Eksekusi! only |
+| Active execution checkpoint | `EXECUTION_TASK: NONE`; `LOGOS-APP-001` remains DRAFT / WAITING FOR APP TEMPLATE DISCUSSION |
+| Physical / production operations | NONE — no App/Firmware source, build, firmware compilation, flashing or physical operation was performed by the migration |
+
+LOGOS adopts common repository-forensics, code-review, documentation/memory-governance, technical-research, Actions-triage, evidence, anti-slop and checkpoint discipline from JE X FYZ while retaining its nine LOGOS-specific skills and local hardware/safety constraints. Flutter-specific plugins remain NOT_APPLICABLE to the current Kotlin/Jetpack Compose + ESP32-S3 architecture; no plugin installation is claimed.
+
+Fetch live `main` before every new task. The validated content commit above is validation provenance, not a permanent write target.
