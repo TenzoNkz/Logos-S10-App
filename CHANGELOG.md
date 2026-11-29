@@ -1,3 +1,13 @@
+## 2026-11-30 — Owner reports pump operation remains fast at 5 V
+
+- Owner reiterates that both pumps are nominal 12 V units and reports they remain running and still feel fast even at a 5 V supply. Owner considers 9 V a safe and suitable reduced-voltage operating point; 9 V is recorded as the preferred candidate rail, not a new pump rating.
+- Evidence class is OWNER-REPORTED qualitative operating observation. The supplied statement did not include actual pump-terminal voltage under load, current, measured flow/head, priming, duration, whether both pumps were tested together, or restart conditions.
+- Updated PMP-001 in COMPONENT_REGISTER, the pump branch and hydraulic note in POWER_TREE, the pump electrical/thermal analysis in POWER_THERMAL_DESIGN, SYSTEM_ARCHITECTURE, RISK-021, PROJECT_STATE, HANDOVER and the active LOGOS-REQ-003 checkpoint.
+- Refined RISK-021: the concern is no longer a presumed inability to turn at 9 V. It is inadequate combined/branch flow, flow loss under final loop head, or unreliable restart despite the qualitative low-voltage observation. RISK-022 remains open for parallel branch backflow/flow imbalance.
+- The two pumps remain owner-defined as hydraulically parallel. Their combined curve/system curve, manifold losses and per-discharge non-return valve pressure drop still require assessment.
+- The next useful system evidence is both pumps operating simultaneously at the preferred 9 V in the complete loop, with combined current, total/branch flow and restart behavior recorded. A 5 V rotation/subjective-speed observation alone is not a flow measurement.
+- No exact pump model, current, flow threshold, valve/fitting, PWM frequency, GPIO, wiring, fuse, pump driver or physical test was selected or performed. No firmware/build or physical operation was performed by ChatGPT.
+
 ## 2026-11-30 — Pump voltage clarified and hydraulic parallel connection defined
 
 - Owner clarifies that both pumps are originally nominal 12 V units, not 9 V-rated pumps. Because they run too fast at 12 V, the owner proposes reducing supply to 9 V through MP2315 #1.
