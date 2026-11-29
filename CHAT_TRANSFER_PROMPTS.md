@@ -26,7 +26,6 @@ The owner creates and names these conversations manually. A prompt cannot create
 Copy the complete block below into the permanent Diskusi conversation.
 
 ~~~text
-
 MASTER PROMPT LOAD + CONTINUE — LOGOS S10 / DISKUSI WORKSPACE
 
 PROJECT: LOGOS S10 — PELTIER WATERCOOLING SYSTEM
@@ -102,7 +101,6 @@ Resume from live main and the active checkpoint. State verified facts, owner inp
 Copy the complete block below into the permanent Eksekusi Code conversation.
 
 ~~~text
-
 MASTER PROMPT LOAD + CONTINUE — LOGOS S10 / CODE IMPLEMENTATION WORKSPACE
 
 PROJECT: LOGOS S10 — PELTIER WATERCOOLING SYSTEM
@@ -193,7 +191,6 @@ COMPLETION AND STOP
 Copy the complete block below into the permanent Build App conversation.
 
 ~~~text
-
 MASTER PROMPT LOAD + CONTINUE — LOGOS S10 / APPLICATION BUILD WORKSPACE
 
 PROJECT: LOGOS S10 — PELTIER WATERCOOLING SYSTEM
