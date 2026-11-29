@@ -1,3 +1,13 @@
+## 2026-11-30 — Owner-supplied DIY component list recorded
+
+- Recorded the planned owner BOM and quantities: one Peltier 12708 [12 V / 8 A], two 12 V fans, three MP2315 modules, one ACS712 20 A current-sensor module, three D4184 MOSFET switch modules, one 2.8-inch SPI touchscreen (owner-reported ST7789), one 1.8-inch SPI TFT (owner-reported ST7735), and RGB LEDs with quantity/type TBD. Purchase status was not stated.
+- Added component records REG-002, SNS-002, SW-001, DISP-001, DISP-002 and LED-001; updated TEC-001 quantity to one and FAN-001 quantity to two. Component identities, exact board revisions, operating ratings and function assignments remain partly unverified.
+- Recorded the datasheet-backed MP2315 limit: 4.5–24 V input and up to 3 A continuous at the IC level. It must not be connected directly to the proposed 28 V USB-C EPR rail. A 12 V input is within the IC input range but does not certify the module board's thermal capability. MPS marks MP2315 not recommended for new designs while continuing production for existing customers.
+- Recorded the ACS712 20 A variant as a nominal ±20 A, 100 mV/A, 5 V Hall sensor. Its analog output can exceed ESP32-S3 input limits; no direct ADC connection is approved without signal conditioning and calibration.
+- Visually recorded the two MOSFET devices marked D4184, the 2.8-inch TFT's 240 × 320 marking/T_* pins/microSD socket, and the 1.8-inch TFT's 128 × 160 marking. AOD4184A, XPT2046 and other module variants are not assumed to be exact matches.
+- Added RISK-014 through RISK-017 for MP2315 overvoltage, ACS712/ESP32-S3 analog-level mismatch, D4184 board/trigger assumptions and unquantified downstream loads. Updated POWER_TREE, POWER_THERMAL_DESIGN, PROJECT_STATE, HANDOVER and the active cross-chat checkpoint.
+- No GPIO, rail allocation, MOSFET-to-load mapping, fuse, wiring, current threshold, pump/radiator/cold-plate selection, thermal setpoint, firmware or source implementation was approved. No physical operation was performed.
+
 ## 2026-11-29 — Owner-proposed USB-C EPR to 12 V power path recorded
 
 - Recorded the owner's proposed supply chain: 140 W USB-C charger (target 28 V / 5 A) → Type-C PD EPR decoy/sink via an EPR-capable cable → 28 V DC → 300 W / 20 A CC/CV buck → 12 V bus.
