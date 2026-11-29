@@ -7,7 +7,7 @@
 - Updated PINOUT_REGISTER, COMPONENT_REGISTER, HARDWARE_BASELINE, SYSTEM_ARCHITECTURE, PROJECT_STATE, HANDOVER and the active checkpoint. The owner has asked about fully separate pins but has not made a final bus-topology decision. No GPIO number is assigned.
 - The 2.8-inch ST7789 touchscreen remains in transit; exact header, touch-controller interface, power input, signal voltage and backlight current are still unverified. The ESP32 board suffix and PCB revision are also still unknown.
 - Documentation Validation run 46298845086 / job 141458878932 passed on exact core documentation SHA 10cedc80db8152e47f312522cf8ea9962dae4c1b. Logs confirm Python 3.12.3, 12/12 unit tests, 69 Markdown files and 75 tracked inventory rows.
-- A follow-up wording correction marks all SD sockets unused in SYSTEM_ARCHITECTURE and supersedes the SD-enabled 13–15 GPIO estimate in HARDWARE_BASELINE. Exact-SHA validation is pending for `df47bee812c74a533c759af129ba7b353542d161` at run `46299045863` (job `141459496335` queued when recorded).
+- A follow-up wording correction marks all SD sockets unused in SYSTEM_ARCHITECTURE and supersedes the SD-enabled 13–15 GPIO estimate in HARDWARE_BASELINE. Final exact-SHA validation passed on `df47bee812c74a533c759af129ba7b353542d161`: run `46299045863` / job `141459496335`, Python 3.12.3, 12/12 unit tests, 69 Markdown files and 75 inventory rows.
 - No firmware, display-driver source, final GPIO map, electrical wiring or physical test was created/performed.
 
 References:
