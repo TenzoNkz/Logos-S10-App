@@ -4,8 +4,9 @@ Append-only evidence ledger for companion-application build, QC, packaging and r
 
 ## Current baseline
 
-- Companion application framework: NOT SELECTED.
-- Application target/platform: NOT SELECTED.
+- Companion application framework: SELECTED — native Android / Kotlin / Jetpack Compose UI simulator.
+- Application target/platform: Android UI simulator; application ID `com.horizon.logoss10ultra`.
+- Source implementation: NOT STARTED.
 - Build workflow: NOT CONFIGURED.
 - Application build attempts recorded in this repository: NONE.
 - Application releases recorded in this repository: NONE.

@@ -121,6 +121,17 @@ References:
 
 # Changelog
 
+## 2026-11-30 — Transfer starters aligned with LOGOS-APP-001
+
+- Corrected the Diskusi starter to record the selected standalone Android/Kotlin/Jetpack Compose UI simulator and keep it separate from ESP32-S3 embedded firmware.
+- Corrected the Code starter to use the active LOGOS-APP-001 stack and WP allowlist, and to keep APK packaging/build outside the source task.
+- Corrected the Build App starter and build documents: framework selected, source implementation pending, no exact source SHA, and `BUILD_APP_TASK: NONE` until Diskusi publishes a separate task.
+- Updated MASTER_PROMPT.md to remove the stale statement that the companion-app framework is unselected. The master policy and active checkpoint remain the sole authorities for permission and current task state.
+- Preserved the rule that starter prompts contain no owner dispatch/recovery command strings and confer no execution authority by themselves.
+- No application/firmware source, build, APK, release, device connection or physical operation was created or performed.
+
+
+
 ## 2026-11-30 — LOGOS-APP-001 Android UI simulator task prepared
 
 - Selected a standalone native Android/Kotlin/Jetpack Compose UI simulator so the owner can review the LOGOS S10 ULTRA interaction model before hardware-command integration.

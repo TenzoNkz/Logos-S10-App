@@ -2,7 +2,7 @@
 
 ## Current status
 
-No companion application framework, target platform, package identifier, signing setup or build profile has been selected. No application build or release is currently authorized.
+The LOGOS S10 ULTRA UI simulator target is selected as standalone native Android using Kotlin and Jetpack Compose, with application ID `com.horizon.logoss10ultra`. Source implementation is still pending; no application build or release is currently authorized. Build profile, dependency lockfile and exact toolchain must follow the active Build App task.
 
 This file defines the future Build App operating procedure. It does not authorize a build.
 
@@ -40,7 +40,7 @@ Every task must be recorded in the BUILD_APP_TASK section of CHAT_TRANSFER.md wi
 7. Record the exact source SHA, run/job IDs, commands, artifact and terminal outcome in APP_BUILD_REPORT.md.
 8. Update CHAT_TRANSFER.md and stop after the one authorized task.
 
-Do not assume Flutter, Android, Gradle or any other framework from the repository name.
+The current simulator framework decision is Android/Kotlin/Jetpack Compose. Do not infer a source SHA, build profile, signing setup or release permission from that decision; use only the complete active `BUILD_APP_TASK`. Embedded firmware remains a separate target.
 
 ## Credential boundary
 
@@ -48,4 +48,4 @@ Never put signing keys, passwords, tokens, keystore files or private credentials
 
 ## Current task state
 
-BUILD_APP_TASK is NONE. Wait for Diskusi to define an application target and publish one complete task as READY_FOR_BUILD_COMMAND.
+`BUILD_APP_TASK` is `NONE`. The UI-simulator framework is selected, but app source is not yet implemented and no exact source SHA exists. Wait for Code to complete its authorized source WP, then for Diskusi to publish one complete task as `READY_FOR_BUILD_COMMAND`.

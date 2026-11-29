@@ -69,7 +69,7 @@ Dispatch:
 - Proceed only when CHAT_TRANSFER.md contains exactly one complete `BUILD_APP_TASK` marked `READY_FOR_BUILD_COMMAND`.
 - The task must define exact app source SHA or deterministic source selection, framework/version, platform/profile, environment, dependency/lockfile requirements, commands/checks, artifact identity/provenance, explicit signing/publishing permissions, exclusions, acceptance criteria and stop conditions.
 - If no unique complete task exists, STOP. Do not infer a framework, app implementation, source SHA, build profile or release permission.
-- The repository currently has no approved companion-app framework or completed app implementation. Until Diskusi changes this with evidence and owner approval, `BUILD_APP_TASK: NONE`.
+- `LOGOS-APP-001` has selected a standalone native Android UI simulator using Kotlin and Jetpack Compose. This decision covers the simulator only; it does not select the embedded firmware framework or authorize hardware integration. App source implementation is still pending, so `BUILD_APP_TASK: NONE` until Code produces a verified source commit and Diskusi publishes a complete build task for that exact source.
 
 Role and boundary:
 - Build App is an operator, not a source-code author. Do not edit application or firmware source; return defects to Diskusi for a Code WP.

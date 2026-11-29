@@ -76,7 +76,8 @@ PROJECT FACTS — DO NOT UPGRADE EVIDENCE CLASS
 - Owner-selected Peltier: 12708 [12 V / 8 A]. Manufacturer, exact complete variant/marking and matching datasheet remain unverified.
 - Owner operates ArduinoDroid and performs any manual firmware flashing.
 - Firmware framework and target build setup remain subject to project decisions and evidence.
-- Companion application framework and implementation are not approved; BUILD_APP_TASK remains NONE unless Diskusi explicitly changes it.
+- The LOGOS S10 ULTRA UI-trial application is selected as a standalone native Android simulator using Kotlin + Jetpack Compose. It previews the embedded 2.8-inch control role and 1.8-inch read-only status role; it is not ESP32 firmware and has no hardware/network connection.
+- App source is not implemented yet. `BUILD_APP_TASK` remains `NONE` until Code completes an authorized source WP, its exact source SHA is recorded, and Diskusi publishes a separate build task.
 - PSU, TEC driver, wiring, fuse, pump, heat exchanger/radiator, fan, coolant, sensors, GPIO map, thermal limits and full system design must not be invented.
 
 TASK DISPATCH
@@ -166,7 +167,9 @@ LOGOS-SPECIFIC FIRMWARE AND HARDWARE BOUNDARY
 APP/FIRMWARE SCOPE
 - Code may implement app and firmware source only as the WP specifies.
 - Build App remains a separate workspace and owns application build/QC/package/release tasks. Do not perform a release because Code changed source.
-- Do not assume Flutter, Android or any app framework until LOGOS decisions and repository evidence establish it.
+- For `LOGOS-APP-001`, the selected target is a standalone native Android simulator using Kotlin + Jetpack Compose. It previews the 2.8-inch control UI and 1.8-inch read-only status UI; it is not embedded firmware.
+- Use the exact source paths, pinned toolchain and acceptance criteria in the active WP. Do not substitute Flutter or import JE X FYZ application code, assets, dependencies or product behavior.
+- The Code WP creates source/tests/configuration only as allowlisted. It does not authorize debug APK packaging, signing, publishing or release; those require a separate exact-source `BUILD_APP_TASK`.
 - Do not compile firmware by default; it must be specified in the active WP with a known target/toolchain.
 
 CHAT STUCK
@@ -226,7 +229,7 @@ Proceed only when CHAT_TRANSFER.md contains exactly one complete BUILD_APP_TASK 
 - Explicit signing, publishing and release permission (or explicitly NOT AUTHORIZED).
 - Protected constraints, acceptance criteria and stop conditions.
 
-If no unique complete task exists, STOP and return to Diskusi. Do not infer an app, framework, target, profile or build from repository naming. At present no companion-app framework/implementation has been approved, so BUILD_APP_TASK must remain NONE until Diskusi publishes a properly evidenced task.
+If no unique complete task exists, STOP and return to Diskusi. Do not infer an app, framework, target, profile or build from repository naming. The current app target is a standalone native Android/Kotlin/Jetpack Compose UI simulator. Its source implementation is still pending, and `BUILD_APP_TASK` is currently `NONE`. A ready Code WP is not a Build App authorization. Wait until Code records the exact completed source SHA and Diskusi publishes one complete `BUILD_APP_TASK` marked `READY_FOR_BUILD_COMMAND`.
 
 ROLE
 - Build and validate the companion application only from the exact authorized source.
