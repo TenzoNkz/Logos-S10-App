@@ -141,10 +141,10 @@ The active section in `CHAT_TRANSFER.md` is the sole cross-chat dispatch record.
 
 | Command | Required state |
 |---|---|
-| `@Thinking Diskusi!` | Planning/research/documentation in the permanent Diskusi chat |
-| `@Thinking Eksekusi Code!` | Exactly one complete `CODE_WORK_PACKAGE` marked `READY_FOR_EXECUTION_COMMAND` |
-| `@Thinking Build App!` | Exactly one complete `BUILD_APP_TASK` marked `READY_FOR_BUILD_COMMAND` |
-| `@Thinking Chat Stuck!` | Recover only the latest valid in-progress operation in the same permanent chat |
+| `Diskusi!` | Planning/research/documentation in the permanent Diskusi chat |
+| `Eksekusi Code!` | Exactly one complete `CODE_WORK_PACKAGE` marked `READY_FOR_EXECUTION_COMMAND` |
+| `Build App!` | Exactly one complete `BUILD_APP_TASK` marked `READY_FOR_BUILD_COMMAND` |
+| `Chat Stuck!` | Recover only the latest valid in-progress operation in the same permanent chat |
 
 Zero, multiple, stale, conflicting or incomplete ready tasks mean STOP before side effects. A completed task is not revived by a subsequent command. The owner must use the matching permanent conversation; a command does not change a chat's permanent role.
 
@@ -154,6 +154,6 @@ For every repository write, re-fetch current `main` HEAD and the exact target bl
 
 Before relying on CI, inspect its workflow triggers/path filters and steps. Verify the terminal run/job result against the exact resulting commit SHA. Record missing triggers, unavailable tools or unrun checks as `NOT RUN` / `BLOCKED`, never as PASS. Documentation CI does not establish app/firmware build or physical safety.
 
-`@Thinking Chat Stuck!` is a same-workspace recovery command, not a fourth workspace or new authorization. Inspect existing run/build/job/log state first and never repeat commits or other side effects blindly. If the last task is already complete or authorization cannot be recovered, stop safely.
+`Chat Stuck!` is a same-workspace recovery command, not a fourth workspace or new authorization. Inspect existing run/build/job/log state first and never repeat commits or other side effects blindly. If the last task is already complete or authorization cannot be recovered, stop safely.
 
 The owner performs firmware flashing manually using ArduinoDroid. No workspace flashes, controls a device, writes GPIO, energizes Peltier/pump/fan or performs physical testing.
