@@ -194,7 +194,7 @@ Done:
 - Use concise technical English for repository documentation, engineering records and commit messages, unless exact Indonesian wording is required.
 - Prefer compact Markdown tables for status, decisions, scope, acceptance, evidence, risks and next action. Use copy-ready code fences for commands/prompts.
 - Keep each workspace prompt aligned with this file. MASTER_PROMPT.md remains authoritative if a starter is stale or inconsistent.
-- CHAT_TRANSFER_PROMPTS.md contains the three role-specific starter payloads, each beginning with its exact workspace command token as the first line. Prompt 2 and Prompt 3 therefore dispatch their respective workspace when pasted as the initial message; the one-matching-READY-task gate remains mandatory. Recovery-command tokens must not be included in starter blocks.
+- CHAT_TRANSFER_PROMPTS.md contains one copy-ready starter for the single continuing LOGOS conversation. The starter begins with Diskusi!; later messages switch the same conversation to Eksekusi!. Do not create separate Code or Build starters or permanent chats. Eksekusi! still requires exactly one complete READY_FOR_EXECUTION task in the active checkpoint. Recovery instructions remain inside the selected mode and do not create authorization.
 - Update README.md, MEMORY_INDEX.md and REPOSITORY_UPGRADE_PLAN.md when document roles or tracked paths change.
 - Do not copy chat transcripts into the repository. Persist decisions, evidence and handoffs, not conversation dumps.
 
