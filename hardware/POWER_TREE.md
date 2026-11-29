@@ -2,7 +2,7 @@
 
 ## Status
 
-OWNER-PROPOSED POWER PATH — NOT APPROVED. The owner has proposed a 140 W USB-C charger, 28 V / 5 A output through a Type-C PD decoy, then a 300 W / 20 A CC/CV buck converter set to 12 V. Exact charger, decoy, cable and converter identities are not verified. No fuse, wiring, connector, branch distribution or protection design is selected.
+OWNER-PROPOSED POWER PATH — NOT APPROVED. The latest owner proposal changes the main CC/CV buck setpoint from 12 V to 13 V, then uses three MP2315 modules for a 9 V pump branch and two 5 V branches. Exact charger, decoy, cable, main buck and auxiliary module identities remain unverified. The earlier 12 V setpoint is superseded as the latest proposal but remains the recommended nominal rail until datasheets justify overvolting the 12 V TEC/fans. No fuse, wiring, connector, branch distribution or protection design is selected.
 
 ## Owner-proposed path
 
@@ -11,7 +11,7 @@ OWNER-PROPOSED POWER PATH — NOT APPROVED. The owner has proposed a 140 W USB-C
 → `USB-C PD EPR sink / decoy requesting 28 V / 5 A`
 → `28 V DC decoy output`
 → `CC/CV buck converter (photo/listing class: 300 W / 20 A)`
-→ `12 V regulated bus (owner-proposed CV setpoint)`
+→ `13 V main bus (latest owner-proposed CV setpoint; NOT APPROVED)`
 → `future protected load branches (not yet allocated)`
 
 This is a proposal record, not a wiring instruction or an approval to energize. A 28 V / 5 A USB-C contract is a USB PD 3.1 Extended Power Range (EPR) operating point. The source, sink/decoy and cable must support EPR and complete the required negotiation. An ordinary USB-C cable or a generic trigger board must not be assumed compatible.
@@ -21,15 +21,21 @@ This is a proposal record, not a wiring instruction or an approval to energize. 
 Input ceiling, based only on the owner's stated charger output:
 
 - (P_{in}=28\,V\times5\,A=140\,W).
-- At an illustrative 86% conversion efficiency: (P_{out}=120.4\,W), (I_{12V}=10.03\,A).
-- At the seller's “up to 95%” efficiency claim: (P_{out}=133\,W), (I_{12V}=11.08\,A).
-- Thus the calculated output range is approximately **10.0–11.1 A at 12 V**, before real cable/connector losses, charger derating, converter temperature derating and measurement uncertainty.
+- At an illustrative 86% conversion efficiency: (P_{out}=120.4\,W).
+- At the seller's “up to 95%” efficiency claim: (P_{out}=133\,W).
+- At the latest proposed 13 V output, the corresponding total output-current estimate is **9.26–10.23 A** for all downstream branches combined.
 
-The 86% figure is a nominal efficiency stated in a reference datasheet for a similar 300 W buck module family; the 95% figure is the marketplace/product-page maximum claim for the pictured class. Neither is verified for the exact physical board. This range is a calculation, not a guaranteed continuous rating or a measured result. Do not design around 11.1 A without bench evidence.
+The 86% figure is a nominal efficiency stated in a reference datasheet for a similar 300 W buck module family; the 95% figure is the marketplace/product-page maximum claim for the pictured class. Neither is verified for the exact physical board. The range is a calculation, not a guaranteed continuous rating or a measured result. Real cable/connector losses, charger derating, converter temperature derating and measurement uncertainty reduce the usable budget.
 
-A 15 A output at 12 V is 180 W, and 20 A is 240 W. Both exceed the proposed 140 W input even before conversion loss. The buck's “15 A normal / 20 A maximum / 300 W” labels therefore do not define the output capability of this complete supply chain.
+A 15 A output at 13 V is 195 W, and 20 A at 13 V is 260 W. Both exceed the proposed 140 W input even before conversion loss. The buck's “15 A normal / 20 A maximum / 300 W” labels therefore do not define the output capability of this complete supply chain.
 
-A matching reference document for this buck family states a minimum 3 V input/output differential. The proposed 28 V to 12 V conversion has 16 V difference and is within that stated condition, but the exact board's own datasheet must be obtained before approval.
+A similar module-family reference document states a minimum 3 V input/output differential. The proposed 28 V to 13 V conversion has a 15 V difference, but the exact board's own datasheet must be obtained before approval.
+
+### Conditional 13 V TEC estimate — not a design rating
+
+If the owner-reported “12 V / 8 A” were represented by a fixed 1.5 Ω resistance, a purely arithmetic estimate at 13 V would be about 8.67 A and 112.7 W. Against 120.4–133 W output, that leaves only about 7.7–20.3 W for both fans, both pumps through their buck, RGB, ESP32/displays and every conversion loss. This is not a valid TEC operating-point model: TEC impedance and cooling performance vary with module temperature and thermal conditions, and the exact TEC variant remains unidentified. Do not use 8.67 A as a predicted current or a protective setting.
+
+The earlier 12 V output estimate of 10.0–11.1 A belongs only to the previous 12 V setpoint proposal; it is not the current estimate for a 13 V bus.
 
 ## Provisional node table
 
@@ -37,13 +43,14 @@ A matching reference document for this buck family states a minimum 3 V input/ou
 |---|---|---|---|---|---|
 | PWR-IN | USB-C charger | 28 V / 5 A EPR; 140 W claim | Up to 140 W only if the charger advertises and accepts this EPR contract | EPR source and correctly rated cable required | OWNER-PROPOSED; exact charger and cable NOT VERIFIED |
 | PWR-DEC | USB-C PD decoy output | 28 V DC target | Must not exceed the negotiated source contract | EPR-capable sink/decoy must request and maintain the EPR contract | OWNER-PROPOSED; exact decoy NOT VERIFIED |
-| PWR-BUCK | Decoy DC output | 28 V input → 12 V output | Calculated 10.0–11.1 A at 12 V for 86–95% assumed efficiency; not measured | CC/CV buck; exact current/thermal derating and protection unknown | OWNER-PROPOSED; exact board identity NOT VERIFIED |
-| PWR-12V | Buck output | 12 V CV target | Source-limited; total load current must fit measured converter capability | Branch fuses, distribution and return wiring TBD | OWNER-PROPOSED; NOT APPROVED |
-| PWR-TEC | PWR-12V / TBD | Intended Peltier branch | Peltier 12708 [12 V / 8 A] is owner-selected by label only; exact operating current is unverified | Independent switch/driver and protection TBD | NOT DESIGNED |
-| PWR-PUMP | PWR-12V / TBD | TBD | TBD | TBD | NOT DESIGNED |
-| PWR-FAN | PWR-12V / TBD | TBD | TBD | TBD | NOT DESIGNED |
-| PWR-LOGIC | TBD | TBD | TBD | Regulated logic supply and branch protection TBD | NOT DESIGNED |
-| PWR-SENSORS | PWR-LOGIC / TBD | TBD | TBD | TBD | NOT DESIGNED |
+| PWR-BUCK | Decoy DC output | 28 V input → 13 V output (latest proposal) | Calculated 9.26–10.23 A at 13 V for 86–95% assumed efficiency; not measured | CC/CV buck; exact current/thermal derating and protection unknown | OWNER-PROPOSED; exact board identity NOT VERIFIED |
+| PWR-13V | Main buck output | 13 V CV target | 9.26–10.23 A total theoretical estimate shared by all downstream branches | Branch fuses, distribution and return wiring TBD | OWNER-PROPOSED / 13 V NOT APPROVED for nominal 12 V TEC/fans |
+| PWR-TEC | PWR-13V / TBD | Owner proposes direct 13 V via one D4184 module | TEC current at 13 V is unknown; 12 V / 8 A label does not establish a 13 V operating limit | Dedicated current-controlled TEC stage and independent protection TBD; generic MOSFET board not confirmed as a current regulator | OWNER-PROPOSED / NOT APPROVED |
+| PWR-FAN | PWR-13V / TBD | Owner proposes 13 V to two nominal 12 V fans via one D4184 module | Running/startup current unknown; 13 V is 8.3% above stated 12 V nominal | Fan-specific PWM/control interface and branch protection TBD | OWNER-PROPOSED / 13 V NOT APPROVED |
+| PWR-9V | MP2315 module #1 from PWR-13V | 9 V output for two pumps | Combined pump current and startup surge must fit exact module board's derated capability; MP2315 chip limit is 3 A continuous | One proposed MOSFET board for pump pair; pump supply-PWM compatibility unknown | OWNER-PROPOSED / NOT VERIFIED |
+| PWR-5V-LED | MP2315 module #2 from PWR-13V | 5 V for RGB LEDs | LED count/type/current unknown | Current limiting/driver depends on RGB technology | OWNER-PROPOSED / NOT VERIFIED |
+| PWR-5V-LOGIC | MP2315 module #3 from PWR-13V | 5 V for ESP32-S3 and both TFT modules | Combined logic/display/touch/SD/backlight startup load unknown | Confirm board 5 V input points and 3.3 V signal levels; branch protection TBD | OWNER-PROPOSED / NOT VERIFIED |
+| PWR-SENSORS | PWR-5V-LOGIC / further regulation TBD | TBD | TBD | ACS712 analog conditioning and sensor power domain TBD | NOT DESIGNED |
 
 ## Material design caveats
 
@@ -81,27 +88,41 @@ A matching reference document for this buck family states a minimum 3 V input/ou
 
 No current or voltage value may be promoted from this provisional estimate to an approved rating without exact component identity and measured evidence.
 
-## Owner-supplied downstream modules and 12 V load envelope — 2026-11-30
+## Owner-supplied downstream modules and latest rail allocation — 2026-11-30
 
-The owner has listed one Peltier, two 12 V fans, three MP2315 buck modules, one ACS712 20 A module, three D4184 MOSFET switch modules, two TFT displays and RGB LEDs (count/type TBD). These are owner-reported planned quantities, not a verified load schedule.
+The owner has listed one Peltier 12708 [12 V / 8 A], two 12 V fans, three MP2315 buck modules, one ACS712 20 A module, three D4184 MOSFET switch modules, two TFT displays and RGB LEDs (count/type TBD), and has now added two 9 V pumps. These are owner-reported planned quantities, not a verified load schedule.
 
-| Planned item | Qty | Candidate supply domain / role | Current or power budget | Evidence / constraint |
+| Planned item | Qty | Latest owner-proposed supply / role | Current or power budget | Evidence / constraint |
 |---|---:|---|---|---|
-| TEC-001 Peltier 12708 | 1 | Proposed 12 V branch via a separately protected switch/driver | Conditional arithmetic only: 12 V × 8 A = 96 W if the owner-reported operating point is confirmed | Exact Peltier variant/current remains unverified; no driver or branch protection selected |
-| FAN-001 12 V fan | 2 | Proposed 12 V fan branch | Unknown; obtain each fan's running and startup current | No exact fan model/datasheet |
-| REG-002 MP2315 module | 3 | Candidate downstream conversion from the 12 V bus to lower-voltage rails | MP2315 IC supports up to 3 A continuous output per chip, but input current depends on each rail's output power/efficiency; module-board thermal rating unknown | IC input limit 24 V maximum; 28 V EPR is prohibited at its input |
-| SNS-002 ACS712 “20A” | 1 | Measurement signal only; its current path placement is not assigned | Does not define or limit load current | Sensor is not a power switch or branch protection; safe analog interface to MCU remains TBD |
-| SW-001 D4184 MOSFET module | 3 | Candidate DC load switching modules; no load allocation approved | Board-level current and thermal limits unknown | Verify exact device, gate drive, heat dissipation, screw terminals and trigger logic |
-| DISP-001 2.8-inch TFT | 1 | Logic/display supply domain TBD | Display/backlight/touch current unknown | Board voltage and touch controller unverified |
-| DISP-002 1.8-inch TFT | 1 | Logic/display supply domain TBD | Display/backlight/SD current unknown | Board voltage and exact driver variant unverified |
-| LED-001 RGB LED | TBD | Logic/indicator branch TBD | Count, type and current unknown | No LED part or driver selected |
+| TEC-001 Peltier 12708 | 1 | 13 V main bus via one D4184 board | Current at 13 V unknown; 12 V × 8 A = 96 W is only owner-label arithmetic | 13 V is 8.3% above the stated 12 V value; not safe by assumption; no exact datasheet or approved current-control driver |
+| FAN-001 12 V fan | 2 | 13 V main bus via one D4184 board | Running/startup current unknown | 13 V is 8.3% above nominal 12 V; no fan datasheet; PWM method depends on 2/3/4-wire fan type |
+| PMP-001 9 V pumps | 2 | MP2315 #1 set to 9 V, via one D4184 board | Combined running/startup current unknown; MP2315 chip ceiling 3 A continuous before module derating | Pump model, internal driver, flow/head curve and PWM compatibility unknown |
+| REG-002 MP2315 modules | 3 | #1: 9 V pumps; #2: 5 V RGB; #3: 5 V ESP32-S3 + displays | Total 13 V input power is the sum of all converted rail output powers divided by each module efficiency; each MP2315 IC is rated up to 3 A continuous at its output | 13 V input is within 4.5–24 V IC input range; exact module-board thermal capability unknown |
+| SNS-002 ACS712 “20A” | 1 | Measurement only; branch location unassigned | Does not define or limit load current | Sensor is not a power switch or branch protection; safe analog interface/calibration remains TBD |
+| SW-001 D4184 MOSFET module | 3 | One proposed for pump pair, one TEC, one two-fan branch | Board-level current and thermal limits unknown | Verify exact device, gate drive, heat dissipation, screw terminals and trigger logic |
+| DISP-001 2.8-inch TFT | 1 | MP2315 #3 5 V rail proposed | Display/backlight/touch current unknown | Board voltage and touch controller unverified; 5 V module input does not imply 5 V logic |
+| DISP-002 1.8-inch TFT | 1 | MP2315 #3 5 V rail proposed | Display/backlight/SD current unknown | Board voltage and exact driver variant unverified |
+| LED-001 RGB LED | TBD | MP2315 #2 5 V rail proposed | Count, type and current unknown | No LED part or driver selected |
 
-If the Peltier actually draws 8 A at 12 V, it would consume 96 W of the 120.4–133 W calculated converter-output scenario, leaving only 24.4–37 W (about 2.0–3.1 A at 12 V) before fan loads, MP2315 conversion losses, display/LED loads, wiring losses, transients and design margin. This is not an available guaranteed reserve; the Peltier operating point itself is not datasheet-verified.
+### 13 V main-bus budget (conditional calculation only)
 
-### MP2315 placement rule
+The input source remains 28 V × 5 A = 140 W. Using the previously stated illustrative 86–95% main-buck efficiency range gives 120.4–133 W at the output. At 13 V this corresponds to approximately **9.26–10.23 A total** for every load and every auxiliary converter input. This is not a guaranteed continuous rating.
 
-MP2315 is a 4.5–24 V input buck IC. Do not connect REG-002 modules to the proposed 28 V EPR decoy output. If retained, their input must come from a separately verified rail within the module's own input range (the proposed 12 V bus is inside the IC range), and the module output current must be thermally derated from the actual board. Three modules must not be paralleled or treated as one 9 A supply without a designed current-sharing topology.
+A simple fixed-resistance illustration from the owner label (12 V / 8 A → 1.5 Ω) would predict 13 V / 8.67 A / 112.7 W. It would leave only about 7.7–20.3 W for both fans, two pumps through MP2315, RGB, ESP32/display and all conversion losses. This is arithmetic only, not a valid TEC operating-point prediction: TEC current and cooling performance depend on module temperature and thermal conditions, and the exact unit has no matched datasheet.
+
+The 13 V proposal therefore cannot be accepted as “safe because it is only +1 V”. It is an 8.3% overvoltage relative to the stated 12 V nominal value for both TEC-001 and FAN-001, while leaving a very narrow and unknown system power margin. Recommended design basis remains a **12 V nominal main rail** until exact component datasheets justify another operating point. If a higher voltage is required for a particular TEC variant, treat it as a separate, datasheet-backed current-controlled design, not as a blanket 13 V rail for the fans.
+
+### MP2315 and branch-control rules
+
+- The proposed 13 V main rail is inside the MP2315 IC's 4.5–24 V input range; the original 28 V EPR rail is not.
+- The 9 V pump pair must fit the actual module's continuous and startup-current capacity. The 3 A IC rating does not prove that a small module board can deliver 3 A continuously at its chosen temperature.
+- The three MP2315 modules must not be paralleled or summed as a single 9 A output without a designed current-sharing topology.
+- Five-volt supply to ESP32/display modules is not proof that their signal pins tolerate 5 V. Verify board 5 V input points and 3.3 V logic requirements.
+- A MOSFET module used as a switch does not regulate current. PWM duty changes average delivered power only when the load and driver are designed for that control method.
+- A 4-wire PWM fan normally keeps its rated supply voltage and receives a separate PWM control signal; a 2/3-wire fan may require voltage control or another model-specific method. Do not PWM the supply line of a fan that expects its dedicated PWM input.
+- Do not use the generic D4184 board as a TEC current controller without a complete, verified current-control design. For a TEC, use a proper current-controlled/power stage and controlled ripple. A simple slow ON/OFF pulse or an unverified PWM gate board is not an approved TEC driver.
+- Motor/pump supply PWM and flyback/transient handling depend on pump topology and manufacturer instructions. Do not assume two brushless pumps can have their supply chopped at an arbitrary PWM frequency.
 
 ### Power-budget closure still blocked
 
-No branch current, fuse, wire gauge, connector, output setpoint, MOSFET assignment, sensor location, power return, or total system load is approved by the parts list. Close the 12 V load budget only after exact Peltier, fan, pump, display, LED and regulator module data are known.
+No branch current, fuse, wire gauge, connector, current limit, MOSFET assignment, sensor location, pump topology, return path, output setpoint or total system load is approved. The two pumps' hydraulic arrangement (series, parallel or separate loops), required simultaneous operation, flow proof, radiator and waterblock plumbing remain undefined. Do not energize or connect the cooling loop until these are designed and independently protected.
