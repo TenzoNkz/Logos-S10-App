@@ -90,3 +90,17 @@ Evidence: OWNER-REPORTED nominal voltage 12 V; OWNER-REPORTED qualitative low-vo
 Hydraulic parallel means two pump branches share suction and discharge manifolds. Their flows add at a common head according to the combined pump curve and system curve; total flow is not automatically twice one pump's flow. Evaluate a non-return valve in each discharge branch to prevent backflow through a stopped pump, including valve cracking pressure and pressure loss. Verify both pumps start and operate simultaneously at 9 V under the actual loop restriction, and measure current and total/branch flow before relying on them for Peltier circulation. A 5 V observation without loop-head/flow measurement does not establish adequate cooling flow.
 
 This remains a concept note, not a plumbing diagram. Branch balancing, fittings, check valves, service isolation, reservoir inlet/outlet, radiator/waterblock order, tubing diameter, air bleed and flow-sensor location remain TBD. Keep independent flow proof and automatic Peltier shutdown on loss of coolant flow.
+
+## Owner request — both TFT displays on one ESP32-S3 — preliminary interface plan
+
+The owner wants both screens wired directly to the same ESP32-S3 DevKitC-1 N16R8. DISP-001 is a 2.8-inch SPI TFT (owner-reported ST7789) with visible T_* touch signals and an SD socket. DISP-002 is a 1.8-inch SPI TFT (owner-reported ST7735) with SD markings. Exact breakout headers, touch IC and physical board revision are still unverified.
+
+The two display controllers can share one GP-SPI bus: SCLK/MOSI/MISO are shared, and each TFT/touch/SD peripheral has its own CS. Use each screen's own driver initialization and per-device SPI settings. D/C can potentially be shared if only one TFT CS is active; reset can be shared if both reset inputs are compatible. Backlights may be shared only if identical brightness behavior is acceptable and the module circuitry permits it. Both SD sockets can share SPI data/clock lines but need separate CS if both are used. The touchscreen uses its own touch CS and optional IRQ input, while its SPI data/clock can share the bus.
+
+The provisional GPIO requirement is about 13–15 pins if both SD sockets and touch are used, separate brightness control is desired, and the two displays keep separate D/C signals. It may be lower if some functions are shared or SD slots are omitted. The ESP32-S3 family has enough potential GPIO for this, but the total project budget must also include MOSFET enables/PWM, ACS712 ADC after safe signal conditioning, temperature/flow sensors, fan tach/PWM, RGB and buttons. A final count and allocation remain OPEN.
+
+A conservative pool of approximately 19 GPIO candidates exists if strapping, Octal-memory, native USB, UART0, onboard RGB and JTAG pins are all reserved on the currently assumed board family. The physical revision and exact module suffix must be inspected before a final pin map. See [PINOUT_REGISTER](../hardware/PINOUT_REGISTER.md) for the detailed exclusion list and shared-bus estimate.
+
+The shared SPI bus must be serialized through one owner/driver or a bus mutex when used by multiple tasks. If a module has CS tied permanently active, lacks a separate CS, has incompatible logic levels or drives MISO while deselected, it cannot safely share this bus without changing module topology.
+
+No GPIO mapping or firmware display-driver implementation is approved by this discussion record.
