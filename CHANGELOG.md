@@ -1,3 +1,11 @@
+## 2026-11-30 — Restored missing workspace prefixes in transfer starters
+
+- Restored `@Thinking Diskusi!`, `@Thinking Eksekusi Code!` and `@Thinking Build App!` as the first line of their respective copy-ready blocks in `CHAT_TRANSFER_PROMPTS.md`.
+- Aligned `MASTER_PROMPT.md` and `REPOSITORY_GUIDE.md` with the first-line prefix model: the Code and Build App prefixes are their exact dispatch tokens, and a full starter message is one dispatch event subject to the corresponding single-task READY gate.
+- Verified by reading the three starter blocks back: each block begins with its matching prefix. The active checkpoint still has `LOGOS-APP-001` as the sole Code WP marked `READY_FOR_EXECUTION_COMMAND`; `BUILD_APP_TASK` remains `NONE`.
+- This repair changed documentation/policy text only. It did not execute the Code WP, create an app build task, modify application/firmware source, run an Android build, create an APK, or perform a hardware operation.
+- Documentation Validation for this exact change is not evidenced here; no CI pass is claimed.
+
 ## 2026-11-30 — 1.8-inch TFT header inspected; microSD removed; bus options updated
 
 - Inspected owner-supplied front/back photographs of the actual 1.8-inch SPI TFT. Its main 8-pin header is labelled LED, SCK, SDA, A0, RESET, CS, GND and VCC: six signal/control pins plus two power pins. No MISO signal is visible on that main header.
