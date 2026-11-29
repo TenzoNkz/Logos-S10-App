@@ -19,7 +19,7 @@ This register distinguishes owner-selected DIY build intent from verified identi
 | LED-001 | RGB status/indicator lighting | TBD | RGB LEDs; owner proposes 5 V rail, but package/controller/type/topology and count not selected | LED count, common-anode/cathode or addressable type, per-channel current, voltage and resistor/driver needs TBD | TBD | TBD | OWNER-DEFINED CATEGORY / 5 V RAIL PROPOSED, LED TYPE NOT SELECTED |
 
 | DRV-001 | Peltier driver stage | TBD | TBD | TBD | TBD | TBD | NOT SELECTED |
-| PMP-001 | Coolant circulation pumps | TBD | Two DC water pumps; owner clarifies original nominal rating is 12 V each; proposes reducing supply to 9 V because 12 V operation is too fast; owner states hydraulic connection is parallel | Exact models, allowable voltage range, start voltage, running/startup current, brushless/brushed topology, built-in driver, PWM input, flow/head curves and dry-run limits TBD. 9 V is NOT a verified operating voltage. | Exact pump datasheets TBD | 2 | OWNER-SELECTED INTENT / 12 V RATING OWNER-REPORTED; 9 V UNDERVOLTAGE AND PARALLEL HYDRAULICS NOT VERIFIED |
+| PMP-001 | Coolant circulation pumps | TBD | Two DC water pumps; owner-reports nominal rating 12 V each; owner reports both remain running and still feel fast even at 5 V; proposed 9 V operating rail via MP2315 #1; hydraulic connection defined as parallel | Qualitative low-voltage operation is OWNER-REPORTED observation, not datasheet/bench evidence; test conditions, separate/both pump status, current, flow, head, duration and restart behavior not recorded. Exact model, startup/running current, brushless/brushed topology, internal driver and flow/head curves TBD. | Exact pump datasheets TBD | 2 | OWNER-SELECTED INTENT / 5 V OPERATION OWNER-OBSERVED-REPORTED; 9 V CANDIDATE NOT QUANTITATIVELY VERIFIED; PARALLEL OWNER-DEFINED |
 | HX-001 | Hot-side heat exchanger | TBD | TBD | TBD | TBD | TBD | NOT SELECTED |
 | FAN-001 | Cooling fan(s) | TBD | Two 12 V DC fans; owner proposes powering from 13 V main bus through a MOSFET module; exact size/model/connector unknown | 13 V would be 8.3% above the stated 12 V nominal value; not approved without fan datasheet. Running/startup current, airflow, static pressure, tach/PWM and thermal derating unknown | Exact fan datasheets TBD | 2 | OWNER-SELECTED INTENT / 13 V OVERVOLTAGE PROPOSAL NOT APPROVED |
 | SNS-001 | Temperature sensor(s) | TBD | TBD | TBD | TBD | TBD | NOT SELECTED |
@@ -137,4 +137,16 @@ Evidence class:
 Do not relabel the pumps as 9 V-rated. A 9 V supply is 75% of the stated 12 V nominal value. This does not guarantee 75% speed or predictable flow. Brushless pumps with internal electronics may stop, fail to start, pulse, draw abnormal current or provide inadequate flow below their specified operating range. Obtain exact model and manufacturer operating-voltage range, start voltage, current, pump curve and any dedicated PWM/analog control input before accepting 9 V.
 
 For two pumps in hydraulic parallel, each pump branch operates against the same manifold head and the combined pump curve is built by adding each branch flow at the same head. Actual total flow is set by the intersection of the combined pump curve and the system curve; it is not automatically double the single-pump flow. Manufacturer/engineering references recommend a non-return/check valve on each discharge branch to prevent backflow through a stopped pump; actual valve pressure drop and compatibility must be checked for these small pumps and tubing.
+
+
+### Additional owner-reported pump operating observation — 2026-11-30
+
+Owner reports the two 12 V nominal pumps can still run and remain fast even when supplied at 5 V. This is recorded as OWNER-REPORTED qualitative operating observation. The owner regards 9 V operation as safe and suitable for reducing speed. The observation changes the engineering hypothesis: 9 V is now a plausible candidate operating point for the owner's pumps rather than being presumed below their start threshold.
+
+No test record was supplied for whether the observation applies to each pump individually or both simultaneously, the power supply/current limit, pump priming, hydraulic head, tubing/waterblock/radiator restrictions, current draw, measured flow, duration, or restart from a stopped/cold condition. Therefore:
+- Do not label the pumps 5 V or 9 V rated; their owner-reported nominal rating remains 12 V.
+- Retain 9 V as the owner's preferred candidate rail, not a manufacturer-verified rating.
+- The 5 V observation does not quantify flow or pressure under the final parallel loop.
+- Before relying on the pumps as the TEC circulation safety path, verify both pumps start and run together at 9 V under the actual loop head, and record branch/total flow and current.
+- Preserve independent loss-of-flow protection for the Peltier.
 
