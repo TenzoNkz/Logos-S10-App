@@ -86,3 +86,33 @@ References: [TI USB Type-C / USB PD EPR guide](https://www.ti.com/lit/eb/slyy228
 
 ## Design approval gate
 No actuator driver or supply selection is approved until exact load part numbers, operating points, worst-case thermal conditions and independent protection are documented.
+
+## Owner-supplied component list — electrical and instrumentation constraints
+
+The owner lists one Peltier 12708 [12 V / 8 A], two 12 V fans (current unknown), three MP2315 buck modules, one ACS712 “20A” current sensor, three D4184 dual-MOSFET switch modules, one 2.8-inch SPI touchscreen (owner-reported ST7789), one 1.8-inch SPI TFT (owner-reported ST7735), and RGB LEDs with quantity/type TBD. This is a planned BOM record; purchase state and exact board SKUs were not stated.
+
+### MP2315 auxiliary buck modules
+
+- The MP2315 IC datasheet specifies 4.5–24 V input, 0.8–22.8 V adjustable output and up to 3 A continuous chip output. It includes overcurrent and thermal-shutdown protections.
+- The proposed USB-C EPR decoy output is 28 V. Do not feed 28 V into any MP2315 module: it is above the IC's 24 V maximum input.
+- A 12 V input from the proposed main buck is inside the MP2315 IC input range. This does not certify the module board's thermal capability or continuous 3 A performance; PCB copper, inductor, capacitors, layout and airflow determine module derating.
+- Do not parallel the three modules or sum their chip headline current ratings as a single 9 A rail without an intentionally designed current-sharing scheme.
+- MPS currently marks MP2315 “not recommended for new designs” while saying production continues for existing customers. Confirm authenticity, availability and exact IC marking before procurement.
+
+### ACS712 20 A sensor and ESP32-S3 interface
+
+- The ACS712 20 A IC variant is a bidirectional ±20 A Hall sensor; the nominal sensitivity is 100 mV/A with a 5 V supply.
+- The output is an analog signal around half the sensor supply at zero current. Under the nominal 5 V / 100 mV/A assumption, positive current can push the output above 3.3 V; near the +20 A end, the idealized output approaches 4.5 V.
+- Espressif lists 3.6 V as the ESP32-S3 input absolute maximum. That is a damage boundary, not the ADC's guaranteed linear measuring range. Do not connect a 5 V ACS712 module output directly to an ESP32-S3 GPIO/ADC.
+- An appropriately designed signal-conditioning stage (attenuation/level shift or buffer as the final measured range requires), common-reference review, offset calibration and polarity/direction validation are required before a sensor interface or GPIO is approved.
+- A 20 A sensor range does not establish the screw terminal or PCB current rating of the generic sensor module. Verify the exact module, copper path, terminals and conductor before assigning it to a power branch.
+
+### D4184 MOSFET modules
+
+The supplied photo shows a blue board with two devices marked “D4184” and a GND/TRIG/PWM label area. This supports a visual family-level identification only. AOD4184A is a possible device family reference, not a verified match to the fitted parts. A MOSFET datasheet current figure is conditional on gate voltage, case temperature, PCB/copper, heatsinking and safe operating area; it is not the complete module rating. Verify the exact device suffix, board schematic, trigger threshold at 3.3 V, maximum gate input, continuous current, PWM constraints and thermal behavior before assigning these three modules to any load.
+
+### Fan and display load unknowns
+
+Two 12 V fans are in the planned BOM, but their running and startup currents, airflow and static-pressure curves are unknown. The 2.8-inch TFT photo shows 240 × 320 marking, microSD socket and T_* touch signal labels; its ST7789 controller is owner-reported and the touch-controller IC is not verified. The 1.8-inch display photo shows 128 × 160 marking; ST7735 is owner-reported. Logic voltage, backlight current and exact header pinout remain unverified for both modules. RGB LED count, type, forward current and driver are still unspecified.
+
+The total 12 V load must include the Peltier, both fans, all MP2315 input power, display/backlight/SD, RGB LEDs and any pump or other loads. If the Peltier draws 8 A at 12 V, its 96 W conditional load would leave only about 2.0–3.1 A of the previous calculated 10.0–11.1 A bus-current estimate for all remaining loads before margin. This is not a closed or approved budget.
