@@ -31,7 +31,10 @@ Shared cross-conversation memory, not a transcript. All three permanent workspac
 - `docs/SYSTEM_ARCHITECTURE.md`: recorded the owner-defined target and labelled candidate external heat path as a hypothesis, not approved design.
 - `docs/POWER_THERMAL_DESIGN.md`: added handset load/interface requirements and dew-point constraints without selecting a component or temperature setpoint.
 - `docs/SAFETY_AND_RISK_REGISTER.md`: added RISK-011 for leakage/condensation at the handset interface.
-- `hardware/COMPONENT_REGISTER.md`: added IFC-001 as an unselected interface category; recorded PSU-001, PD-001, CBL-001 and REG-001 as OWNER-PROPOSED / NOT VERIFIED.\n- `hardware/POWER_TREE.md`: recorded the proposed USB-C EPR → 28 V DC → 12 V CC/CV path and an explicit 10.0–11.1 A calculated estimate.\n- `docs/POWER_THERMAL_DESIGN.md` and `docs/SYSTEM_ARCHITECTURE.md`: recorded power-budget assumptions, EPR requirements, non-isolated-buck caveats and unresolved protection.\n- `docs/SAFETY_AND_RISK_REGISTER.md`: added RISK-012 for EPR source/cable/decoy mismatch and RISK-013 for converter overload/polarity/protection assumptions.
+- `hardware/COMPONENT_REGISTER.md`: added IFC-001 as an unselected interface category; recorded PSU-001, PD-001, CBL-001 and REG-001 as OWNER-PROPOSED / NOT VERIFIED.
+- `hardware/POWER_TREE.md`: recorded the proposed USB-C EPR → 28 V DC → 12 V CC/CV path and an explicit 10.0–11.1 A calculated estimate.
+- `docs/POWER_THERMAL_DESIGN.md` and `docs/SYSTEM_ARCHITECTURE.md`: recorded power-budget assumptions, EPR requirements, non-isolated-buck caveats and unresolved protection.
+- `docs/SAFETY_AND_RISK_REGISTER.md`: added RISK-012 for EPR source/cable/decoy mismatch and RISK-013 for converter overload/polarity/protection assumptions.
 - `PROJECT_STATE.md` and `HANDOVER.md`: updated the current owner input and immediate next action.
 
 ### Dispatch slots
