@@ -68,7 +68,7 @@ Diskusi publishes a task only after objective, verified base/source rule, exact 
 
 ## Companion App and Build App boundary
 
-No companion-app framework or implementation is approved at present. Do not assume Flutter, Android or another stack. `BUILD_APP_TASK` remains `NONE` until Diskusi records a separate complete and ready app task. Build App never edits source or builds/flashes firmware.
+`LOGOS-APP-001` selects a standalone native Android UI simulator using Kotlin and Jetpack Compose. It is a local-only preview of the embedded 2.8-inch control surface and 1.8-inch read-only status display; it is not firmware and does not connect to the ESP32-S3 or physical loads. The first phase has no Bluetooth, Wi-Fi, serial, GPIO, sensor, or hardware-command integration. The fixed-layout contract and exact source scope are in the active checkpoint. `BUILD_APP_TASK` remains `NONE` until the source implementation has a verified commit SHA and Diskusi publishes a separate complete build task. Build App never edits source or builds/flashes firmware.
 
 ## Repository map
 
@@ -77,7 +77,7 @@ No companion-app framework or implementation is approved at present. Do not assu
 | docs/ | Requirements, architecture, decisions, risks, templates, research and validation |
 | hardware/ | Component register, power tree, pinout register and hardware evidence |
 | firmware/ | Firmware contracts, source and owner-flash handoff |
-| app/ | Reserved companion-application workspace; framework not selected |
+| app/ | Native Android UI simulator; hardware bridge explicitly deferred |
 | tests/ | Host-side and automated test strategy |
 | scripts/ | Repository validators and their unit tests |
 | .agents/skills/ | Canonical LOGOS engineering skills |
@@ -87,7 +87,7 @@ No companion-app framework or implementation is approved at present. Do not assu
 
 ## Current maturity
 
-Repository governance, documentation and inventory validation are established. The workflow now distinguishes path-complete inventory from per-file content-review dispositions, uses evidence-backed minimal-correct / anti-slop checks, and loads context progressively without skipping risk-driven validation. The active task, current engineering decisions, evidence and next owner action are always defined by the live checkpoint and current-state documents. Application framework, firmware framework, physical component identification, electrical design, GPIO assignment and bench validation remain open as detailed in [PROJECT_STATE.md](PROJECT_STATE.md) and [HANDOVER.md](HANDOVER.md).
+Repository governance, documentation and inventory validation are established. The workflow now distinguishes path-complete inventory from per-file content-review dispositions, uses evidence-backed minimal-correct / anti-slop checks, and loads context progressively without skipping risk-driven validation. The active task, current engineering decisions, evidence and next owner action are always defined by the live checkpoint and current-state documents. Embedded firmware framework, physical component identification, electrical design, GPIO assignment and bench validation remain open. The Android UI simulator stack is selected, but source and build evidence are still pending as detailed in [PROJECT_STATE.md](PROJECT_STATE.md) and [HANDOVER.md](HANDOVER.md).
 
 ## Documentation validation and evidence
 

@@ -121,6 +121,17 @@ References:
 
 # Changelog
 
+## 2026-11-30 — LOGOS-APP-001 Android UI simulator task prepared
+
+- Selected a standalone native Android/Kotlin/Jetpack Compose UI simulator so the owner can review the LOGOS S10 ULTRA interaction model before hardware-command integration.
+- Adopted the JE X FYZ 360-dp master-canvas principle and single width-derived uniform scale in a native Compose implementation; no Flutter source or dependency is transferred.
+- Defined a local-only simulation boundary, Peltier/pump/fan interlock, Adaptive demo, RGB controls, and a read-only 1.8-inch status preview with simulated watts explicitly labelled `SIM W`.
+- Pinned the proposed build baseline to AGP 9.5.0 / Gradle 9.6.0 / JDK 17 / Kotlin Compose Compiler 2.4.21 / Compose BOM 2026.09.00 / compileSdk 37.
+- Published `LOGOS-APP-001` as the only ready Code WP in the active checkpoint. Companion source, tests, Android build and APK are not yet created or verified; `BUILD_APP_TASK` remains `NONE`.
+- No firmware, hardware interface, permissions, device connection, build/release, GPIO or physical operation was performed.
+
+
+
 ## 2026-11-29 — LOGOS-GOV-001 governance and prompt alignment completed
 - Executed the single authorized documentation-only Code WP, `LOGOS-GOV-001`, from the live active checkpoint.
 - Reviewed MASTER_PROMPT.md, all three complete permanent-chat starters and the repository entry/navigation/state/handover records. MASTER_PROMPT remains the sole authority; the three starters retain exact permanent owner commands and distinct workspace boundaries.

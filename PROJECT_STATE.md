@@ -64,7 +64,7 @@ The historical documentation CI result records 12/12 unit tests, 69 Markdown fil
 | Power | Supply, current capacity, driver, wiring, fuse and protection |
 | Watercooling | External handset contact interface/cold plate, pump, reservoir, radiator/heat exchanger, fans, coolant, flow sensing and plumbing |
 | Instrumentation | Sensor models, placement, calibration and independent cut-outs |
-| Control/software | GPIO map, firmware framework, control algorithm and companion-app scope/framework |
+| Control/software | GPIO map, embedded firmware framework, hardware control algorithm and sensor/actuator interfaces; standalone Android UI simulator selected under LOGOS-APP-001, source/build pending |
 | Validation | Physical thermal performance, electrical safety, condensation performance and any certification |
 
 ## Next decision
@@ -196,3 +196,16 @@ UI semantic constraints: label the Peltier percentage “Output”, not “Speed
 Adaptive mode is a feature intent only. Battery sensor source/position/accuracy, handset/cell limits, approved target range, control law, dew-point guard and fault override remain unresolved. Fan/pump minimum safe output, interlock details and post-run cooldown sequence remain unresolved. The 1.8-inch watts display requires a defined calibrated measurement path.
 
 An interactive white liquid-glass UI simulation was presented in chat. Its temperature, watts, power outputs and adaptive response are demo data; no app/firmware source or hardware connection was created. Requirements SYS-012–SYS-018 were added; RISK-024 covers unvalidated adaptive battery-temperature measurement/limits. No Code WP or Build App task is READY.
+
+
+## Standalone Android UI simulator — LOGOS-APP-001 — 2026-11-30
+
+The owner requests a buildable app for UI trials before hardware-command integration and delegates implementation choices to Diskusi. Diskusi selects a **standalone native Android simulator** using Kotlin and Jetpack Compose. This app is separate from the embedded ESP32-S3 / dual-TFT firmware.
+
+- Purpose: exercise the LOGOS S10 ULTRA control and status-display interaction model locally while hardware is in transit.
+- UI: English; white liquid-glass; “LOGOS S10 ULTRA” / “DEVELOPED BY HORIZON”; Peltier Output in 10-point increments; fixed-voltage indicator; pump/fan 10-point controls with forced-ON lockout while the Peltier master is ON; Adaptive target demo; RGB; read-only 1.8-inch status preview.
+- Layout: 360 dp master canvas, one width-derived uniform scale transform, no breakpoint reflow, fixed text scaling, safe-area compensation, and regression checks across 350/420 dp widths and multiple density factors. This reuses the fixed-canvas design principle inspected in JE X FYZ at commit `c50cf772b2a1d3ad077c849f07bda8dde0e858fc`; no Flutter source or dependency is transferred.
+- Toolchain baseline: Android Gradle Plugin 9.5.0; Gradle 9.6.0; JDK 17; Kotlin Compose Compiler plugin 2.4.21 with AGP built-in Kotlin support; Compose BOM 2026.09.00; compileSdk 37 / targetSdk 36 / minSdk 26. Use no `org.jetbrains.kotlin.android` plugin with AGP 9.x built-in Kotlin.
+- Simulation only: battery temperature, Peltier/Pump/Fan values, output response, RGB state and watts are generated demo values; label watts `SIM W`. No network, BLE, Wi-Fi, serial, sensor, GPIO, firmware protocol, or physical output permission is part of the app.
+- Safety boundary: adaptive behavior must not be treated as real battery control. RISK-024 remains OPEN; handset sensor location/accuracy, cell/phone limits, dew-point guard and fault handling are unresolved.
+- Dispatch: the active checkpoint contains one ready Code WP. No application source or APK exists yet. `BUILD_APP_TASK` remains `NONE` until the exact source SHA exists and a separate build task is published.

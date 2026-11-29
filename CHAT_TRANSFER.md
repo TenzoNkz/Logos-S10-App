@@ -20,7 +20,7 @@ Shared cross-conversation memory, not a transcript. All three permanent workspac
 | Other unresolved evidence | 2.8-inch TFT/touch header map and logic/power levels; final decision shared SPI versus independent SPI2/SPI3 buses; ESP32 module suffix/PCB revision; boot strap, Octal-memory, USB/UART/JTAG and onboard LED reservations; complete GPIO count for MOSFET, ADC, temperature/flow sensing, fan tach/PWM and RGB; remaining power/fluid-loop and protection identities. microSD is not used. |
 | Power-path estimate | 28 V × 5 A = 140 W maximum input. At 86–95% assumed main-buck efficiency, calculated output is 120.4–133 W; at 13 V this is 9.26–10.23 A TOTAL shared by all branches. A fixed-resistance illustration from 12 V / 8 A would estimate 13 V / 8.67 A / 112.7 W for the TEC, leaving only 7.7–20.3 W for all other loads and losses; this is NOT a TEC operating-point prediction. 13 V is 8.3% above nominal 12 V for TEC/fans and is NOT APPROVED. Recommended design basis remains 12 V until exact datasheets justify otherwise. |
 | Component-level constraints | 1.8-inch 8-pin header has 6 signals (LED/SCK/SDA-MOSI/A0-D-C/RESET/CS) plus VCC/GND; no MISO on visible header. Its SD pads are unused. Shared bus plus touch/no SD: estimate 10–13 GPIO; separate SPI2/SPI3 per display: estimate 14–15 GPIO after 2.8-inch touch header arrives. ESP32-S3 has independent GP-SPI hosts SPI2 and SPI3; SPI0/1 are internal flash. Keep GPIO0/3/45/46 (straps), 33–37 (Octal memory), 19/20 USB, 43/44 UART0, onboard LED pin (GPIO48 initial / GPIO38 v1.1) reserved; 39–42 for JTAG as required. No GPIO map approved. |
-| Execution state | No Code WP READY; `BUILD_APP_TASK: NONE`; no source, test, executable config, workflow, build, release, flashing or physical operation authorized |
+| Execution state | `LOGOS-APP-001` is the sole `CODE_WORK_PACKAGE` READY; `BUILD_APP_TASK: NONE`. No app source, APK, firmware, hardware connection, build/release, flashing or physical operation exists or is authorized by this Diskusi task |
 | Power-path / BOM documentation commits | Earlier power path: `d0de3661` POWER_TREE; `7666b431` COMPONENT_REGISTER; `5ef8e7a3` POWER_THERMAL_DESIGN; `fd58238d` architecture; `93096c81` safety. Owner BOM: `1f87d058` COMPONENT_REGISTER; `b2fadde5` POWER_TREE; `346b4592` POWER_THERMAL_DESIGN; `4f74c18c` safety; `fc5bef40` PROJECT_STATE; `bb0d50c9` HANDOVER; `b5c8d4d7` / `8eaa265e` ESP32-S3 input wording. Latest 13 V/pump/PWM review: `5683ded8` COMPONENT_REGISTER; `6effcd01` POWER_TREE; `06b3db0d` POWER_THERMAL_DESIGN; `c011b1b8` SYSTEM_ARCHITECTURE; `9aae9a46` safety; `ad8a1740` PROJECT_STATE; `d587f15d` HANDOVER; `4decd3c4` checkpoint; `3ad4995b` TEC/fan PWM references; `ef7e7ba1` PROJECT_STATE pump/13 V reconciliation; `939e5fbf` COMPONENT_REGISTER pump clarification; `43084d67` POWER_TREE parallel pump/9 V clarification; `d3bd75b6` POWER_THERMAL_DESIGN pump analysis; `0b27f134` architecture; `b970a91c` RISK-021/022; `08f47d0f` PROJECT_STATE; `0af64339` HANDOVER; pump-voltage/hydraulic-parallel clarification: `939e5fbf` COMPONENT_REGISTER; `43084d67` POWER_TREE; `d3bd75b6` POWER_THERMAL_DESIGN; `0b27f134` SYSTEM_ARCHITECTURE; `b970a91c` RISK-021/022 and exact CI evidence; `08f47d0f` PROJECT_STATE; `0af64339` prior HANDOVER; `e017e451` checkpoint; `eb6034af` CHANGELOG; `3a3fec5f` COMPONENT_REGISTER owner 5 V observation; `3d55eb28` POWER_TREE; `293465e8` POWER_THERMAL_DESIGN; `aa29958e` SYSTEM_ARCHITECTURE; `81171b60` RISK-021 refinement; `4c6ea270` PROJECT_STATE; `5758b853` HANDOVER. |
 | Documentation Validation | SUCCESS — run `46299189350`, job `141459947145`, exact SHA `3630d1858e2a08c529f1391af1a45a948b45657e`; logs confirm checkout of the exact revision, Python 3.12.3, 12/12 checker unit tests, Markdown validation for 69 files and tracked inventory validation for 75 files. This revision includes the 1.8-inch photo-inspected header, no microSD decision, revised 10–13 GPIO shared-bus / 14–15 GPIO separate-SPI estimate, and the final cleanup marking SD inactive. Later PROJECT_STATE/HANDOVER/checkpoint/CHANGELOG/00_WORK_STATUS-only updates are excluded by workflow path filters. |
 | External operation | COMPLETED — Documentation Validation terminal SUCCESS; no build/release/device operation was started |
@@ -41,18 +41,104 @@ Shared cross-conversation memory, not a transcript. All three permanent workspac
 - `docs/HARDWARE_BASELINE.md`: records DevKitC-1 board revision dependence and provisional GPIO availability; N16R8 module suffix and PCB remain physically unverified.
 - `hardware/COMPONENT_REGISTER.md` and `docs/HARDWARE_BASELINE.md`: record owner no-SD decision and source-inspected 1.8-inch TFT header; voltage/logic/backlight details remain unverified.
 
+### CODE_WORK_PACKAGE — LOGOS-APP-001 — ANDROID UI SIMULATOR FOUNDATION
+
+- Status: `READY_FOR_EXECUTION_COMMAND`
+- Owner authorization: 2026-11-30 request for a buildable UI-trial app before hardware integration; owner delegates design/technical choices with “lakukan apapun yang terbaik”.
+- Workspace: `CODE_FULL`
+- Target branch: `main`
+
+#### Objective
+
+Create a complete, locally runnable Android application project under `app/` that lets the owner test the LOGOS S10 ULTRA UI and control-state behavior without physical hardware. Deliver source and tests only; the APK build/package is a later, separately authorized Build App task.
+
+#### Source selection and design decisions
+
+- Source rule: use the live `main` HEAD containing this ready WP when the owner dispatches the task. Re-fetch and record the exact SHA and recursive tree before the first write; stop and reconcile if the checkpoint or source has changed.
+- App identity: native Android, Kotlin + Jetpack Compose; application ID `com.horizon.logoss10ultra`.
+- The app is a standalone **UI simulator**, not embedded firmware and not a hardware-connected controller. It previews the 2.8-inch touchscreen role and the 1.8-inch read-only status role.
+- Reuse only the fixed-canvas layout principle inspected in `TenzoNkz/JEXFYZ-App` at `c50cf772b2a1d3ad077c849f07bda8dde0e858fc`: 360 dp master-canvas width; one width-derived uniform scale; text scaling held constant; safe-area insets transformed into canvas coordinates. Do not import Flutter code, JE product UI, dependencies or behavior.
+- No responsive breakpoint reflow or component reordering. Validate 350 dp and 420 dp logical widths and density factors 1.0, 1.5, 2.0, 3.0 and 4.0. Preserve at least 48 dp effective touch targets throughout the supported viewport range.
+- English-first; white liquid-glass surfaces; subtle state motion (roughly 180–220 ms); motion must respect the system animation-disabled setting. Header: `LOGOS S10 ULTRA`; subtitle: `DEVELOPED BY HORIZON`. UI copy stays short and functional.
+
+#### Toolchain baseline
+
+- Android Gradle Plugin: `9.5.0`
+- Gradle Wrapper: `9.6.0`
+- JDK: `17`
+- Compose Compiler Gradle plugin / Kotlin Gradle Plugin alignment: `2.4.21`; use AGP 9.x built-in Kotlin and do **not** apply `org.jetbrains.kotlin.android`.
+- Compose BOM: `2026.09.00`
+- `compileSdk = 37`, `targetSdk = 36`, `minSdk = 26`.
+- Keep dependencies minimal: AndroidX Activity Compose, Compose UI/Foundation/Material3, JUnit and Compose UI test support only. No external animation, icon, network or hardware libraries. If the exact pinned toolchain cannot resolve, stop and report the blocker instead of silently changing versions.
+
+#### Functional contract
+
+1. Peltier master ON/OFF. Fixed-voltage indicator only; no voltage selector. Label the percentage `Peltier Output`, not speed. Output steps are 0–100% by 10 points.
+2. Pump and fan have separate power and 10-point speed controls. While Peltier master is ON, force both ON and disable their individual OFF controls. When Peltier is switched OFF in the simulator, retain their last states and unlock their independent controls. This is only a demo state rule; physical cooldown logic is not decided.
+3. Manual and Adaptive modes. Adaptive lets the user change a battery-temperature target and exercises a demonstration output response using simulated temperature only. The simulator must not encode or imply an approved battery-temperature range or real cooling control law.
+4. Simulated temperature and power only. The 1.8-inch status preview is read-only and mirrors the same state owner. Display wattage as `SIM W`; never show a generated estimate as measured power.
+5. RGB ON/OFF, sample color presets, brightness and simple effects. All remain local presentation state.
+6. Keep the control screen compact and focused; provide a focused lighting surface if required. The status preview remains telemetry-only and cannot issue commands.
+
+#### Allowed paths
+
+- `README.md`
+- `app/README.md`
+- `app/build.gradle.kts`
+- `app/src/main/AndroidManifest.xml`
+- `app/src/main/java/com/horizon/logoss10ultra/MainActivity.kt`
+- `app/src/main/java/com/horizon/logoss10ultra/ui/LogosS10App.kt`
+- `app/src/main/java/com/horizon/logoss10ultra/ui/FixedCanvas.kt`
+- `app/src/main/java/com/horizon/logoss10ultra/ui/ControlScreen.kt`
+- `app/src/main/java/com/horizon/logoss10ultra/ui/StatusDisplay.kt`
+- `app/src/main/java/com/horizon/logoss10ultra/ui/LightingScreen.kt`
+- `app/src/main/java/com/horizon/logoss10ultra/simulation/SimulatorState.kt`
+- `app/src/main/java/com/horizon/logoss10ultra/simulation/SimulatorReducer.kt`
+- `app/src/test/java/com/horizon/logoss10ultra/simulation/SimulatorReducerTest.kt`
+- `app/src/androidTest/java/com/horizon/logoss10ultra/ui/FixedCanvasTest.kt`
+- `app/src/androidTest/java/com/horizon/logoss10ultra/ui/ControlFlowTest.kt`
+- `settings.gradle.kts`, `build.gradle.kts`, `gradle.properties`, `gradle/libs.versions.toml`
+- `gradle/wrapper/gradle-wrapper.properties`, `gradle/wrapper/gradle-wrapper.jar`, `gradlew`, `gradlew.bat`
+- `REPOSITORY_UPGRADE_PLAN.md`, `PROJECT_STATE.md`, `HANDOVER.md`, `CHANGELOG.md`, `CHAT_TRANSFER.md`, `00_WORK_STATUS.md`
+
+#### Explicit exclusions and invariants
+
+- No ESP32 code, firmware protocol, BLE, Wi-Fi, Bluetooth, USB, serial, network, GPIO, sensor input, permission prompt, or actuator control.
+- No Peltier/pump/fan physical power or current-control code; no pin mapping; no hardware test.
+- No release signing, Play publication, GitHub release or APK build/packaging in this Code WP. Build App must receive a new task after the source commit exists.
+- Do not change existing system requirements, power design, safety decisions or hardware assumptions. RISK-024 stays OPEN.
+- Do not import Flutter, ScreenUtil, JE application code/assets, or non-essential dependencies.
+- Any simulation values and watt calculations must be visibly identified as demo data. No “connected”, “measured”, “safe”, or “hardware active” states.
+
+#### Acceptance criteria
+
+- Gradle project imports/syncs with the pinned toolchain and contains a complete wrapper; manifest launches the app without requesting permissions.
+- UI shows both LOGOS brand lines, fixed-canvas control UI, the read-only 1.8-inch status preview and RGB controls.
+- No layout reflow/reordering across density variants or the 350/420 dp test widths; same 360 dp logical master canvas and one uniform transform. No overlap/clipping in supported viewports; touch hitboxes remain at least 48 dp effective.
+- Peltier output rounds/clamps to valid 10-point steps; Peltier OFF yields zero output. Turning Peltier ON forces pump and fan ON and disables their OFF controls. Turning Peltier OFF unlocks them without silently changing their retained values/states.
+- Adaptive demo changes only simulated state; invalid input is rejected; no hardware interface exists. All status-display values derive from the same state and remain read-only.
+- RGB state interactions work; transitions are smooth and do not run when Android animations are disabled.
+- Unit tests cover reducer boundaries, 10-point quantization, Peltier interlock, adaptive simulation and telemetry projection. Instrumentation tests cover fixed-canvas geometry and key UI flows.
+- Required source checks: formatter, `./gradlew testDebugUnitTest`, and available Android lint/static checks. Record exact commands/versions. Build App later verifies the APK.
+- Update tracked-file inventory for every newly created path. Review full diff and read back all changed files.
+
+#### Required evidence and stop condition
+
+- Record exact base/resulting commit SHA, final tree, changed-path diff, tests/checks and terminal outcomes. Label unrun checks `NOT RUN` or `BLOCKED`; do not claim a build or visual device pass without evidence.
+- Stop if app-vs-firmware scope, the toolchain, wrapper generation, or an acceptance dependency cannot be satisfied without an unapproved assumption. Do not create a Build App task or continue to another WP.
+
 ### Dispatch slots
 
 | Slot | State |
 |---|---|
-| CODE_WORK_PACKAGE | NONE READY — next candidate DRAFT / DISKUSI DECISION REQUIRED |
+| CODE_WORK_PACKAGE | READY_FOR_EXECUTION_COMMAND — LOGOS-APP-001 — Android UI Simulator Foundation |
 | BUILD_APP_TASK | NONE |
-| READY_FOR_EXECUTION_COMMAND count | 0 |
+| READY_FOR_EXECUTION_COMMAND count | 1 |
 | READY_FOR_BUILD_COMMAND count | 0 |
 
 ### Next exact owner action
 
-Provide clear photos of both sides of the ESP32-S3 board (module shield marking and PCB revision visible), then front/back and full header labels of the 2.8-inch TFT when delivered. Verify its exact touch CS/IRQ and power/logic levels; the 1.8-inch header is now photo-inspected and both SD interfaces are out of scope. Then choose shared SPI or independent SPI2/SPI3 based on final GPIO budget. Until then, no GPIO is allocated. Separately, the 9 V pump candidate still needs final-loop current/flow/restart evidence, and the 13 V main rail remains NOT APPROVED for nominal 12 V TEC/fans. Do not provide IMEI, serial number or other device-unique identifiers.
+Dispatch `LOGOS-APP-001` in the permanent Eksekusi Code conversation. After its exact source SHA is recorded, return to Diskusi for a separate Build App task to produce and verify the debug APK. Hardware inputs remain for the later embedded phase: ESP32-S3 module/PCB photos; 2.8-inch TFT/touch header and logic-level evidence; exact Peltier/fan/pump and power-stage identities; and complete-loop flow/current/restart evidence. No GPIO or power design is approved. Do not provide IMEI, serial number or other device-unique identifiers.
 <!-- ACTIVE_CHECKPOINT_END -->
 
 ## Historical checkpoint — LOGOS-FLOW-002 — COMPLETED

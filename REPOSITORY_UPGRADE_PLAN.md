@@ -134,7 +134,7 @@ Apply the anti-slop quality standard in MASTER_PROMPT.md to source, documentatio
 | [REPOSITORY_GUIDE.md](REPOSITORY_GUIDE.md) | How to navigate, copy and maintain the repository | TRACKED |
 | [REPOSITORY_UPGRADE_PLAN.md](REPOSITORY_UPGRADE_PLAN.md) | Exact tracked-file inventory and maintenance register | TRACKED |
 | [SKILLS_INDEX.md](SKILLS_INDEX.md) | Canonical engineering skill catalogue | TRACKED |
-| [app/README.md](app/README.md) | Reserved application workspace entrypoint | TRACKED |
+| [app/README.md](app/README.md) | Native Android simulator scope, build boundary and implementation status | TRACKED |
 | [archive/README.md](archive/README.md) | Immutable historical snapshot policy | TRACKED |
 | [docs/ENGINEERING_GLOSSARY.md](docs/ENGINEERING_GLOSSARY.md) | Project engineering terminology | TRACKED |
 | [docs/FIRMWARE_PLAN.md](docs/FIRMWARE_PLAN.md) | Firmware platform and architecture plan | TRACKED |

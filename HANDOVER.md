@@ -9,7 +9,7 @@
 | Workflow quality and anti-slop alignment | COMPLETED — LOGOS-FLOW-002 | Per-file disposition model, minimal-correct quality gate and clean transfer starters; no App/Firmware implementation |
 | Diskusi | ACTIVE REQUIREMENTS WORKSPACE | Handphone WTC target defined; owner-proposed 140 W USB-C EPR → 28 V / 5 A decoy → 12 V CC/CV buck path recorded as provisional, not approved |
 | Eksekusi Code | IDLE — NO READY WP | Next Code candidate is DRAFT — DISKUSI DECISION REQUIRED |
-| Build App | IDLE — TASK NONE | Companion-app framework and implementation are not selected |
+| Build App | IDLE — TASK NONE | Wait for source implementation and a separate exact-SHA build task; no APK exists yet |
 | Firmware flashing | OWNER-OPERATED | Owner manually uses ArduinoDroid; ChatGPT never flashes or operates devices |
 
 ## Completed Code WP evidence
@@ -24,7 +24,19 @@
 | Local validator environment | NOT RUN locally because the execution container could not resolve github.com; required commands ran successfully in hosted Actions on the exact commit |
 | App/Firmware builds and hardware operations | NOT RUN / NOT AUTHORIZED by this WP |
 
-## Exact next owner action
+## Immediate next owner action — LOGOS-APP-001
+
+Open the permanent **Logos S10 — Eksekusi Code** conversation and send exactly:
+
+```text
+@Thinking Eksekusi Code!
+```
+
+The active checkpoint contains exactly one `CODE_WORK_PACKAGE` marked `READY_FOR_EXECUTION_COMMAND`: `LOGOS-APP-001 — Android UI Simulator Foundation`. That command authorizes only that source task. It does not authorize an APK build, release, firmware change, device connection, GPIO operation, or physical test.
+
+After Code closes the source task and records its exact commit SHA, return to Diskusi to define a separate `BUILD_APP_TASK`. Build App remains `NONE` until then.
+
+## Hardware inputs for the later WTC integration phase
 
 Open the permanent **Logos S10 — Diskusi** conversation and send exactly:
 
