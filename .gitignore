@@ -1,0 +1,45 @@
+# Local environment and secrets
+.env
+.env.*
+!.env.example
+secrets/
+*.pem
+*.key
+*.p12
+*.pfx
+credentials.json
+secrets.json
+
+# ESP-IDF local outputs
+build/
+sdkconfig
+sdkconfig.old
+sdkconfig.backup
+managed_components/
+# Keep sdkconfig.defaults and checked-in component manifests visible.
+
+# PlatformIO and IDE
+.pio/
+.vscode/
+.idea/
+
+# Embedded build outputs
+*.elf
+*.bin
+*.hex
+*.map
+*.o
+*.a
+*.tmp
+*.log
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+
+# OS
+.DS_Store
+Thumbs.db
