@@ -8,6 +8,8 @@
 - Clarified that both pumps' combined startup/running current must fit the actual MP2315 module's thermal-derated capability. Do not assume supply undervoltage or arbitrary supply PWM is a valid speed-control method.
 - Added RISK-021 for pump startup/operation failure at 9 V and RISK-022 for parallel branch backflow/flow imbalance.
 - No exact pump model, flow target, pump curve, check valve/fitting, PWM frequency, pump driver, GPIO, current limit, wiring or hydraulic detailed layout was selected. No physical testing/energizing was performed.
+- Documentation Validation run 46295139001 / job 141447288598 completed SUCCESS on exact SHA b970a91c838e673f34a255120ed28385452d4f69. Workflow logs confirm checkout of that SHA, 12/12 checker unit tests, Markdown validation for 69 files and tracked-inventory validation for 75 files. Later PROJECT_STATE/HANDOVER/checkpoint/CHANGELOG/status-only commits are excluded by workflow path filters.
+
 
 References:
 - [Grundfos Pump Handbook — pumps in series and parallel](https://f.hubspotusercontent00.net/hubfs/4260356/WEB%20PUMP%20HANDBOOKS/Grundfos/engineering-manual-pump-handbook-2016-master-en.pdf)
