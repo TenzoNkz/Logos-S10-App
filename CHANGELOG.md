@@ -1,3 +1,13 @@
+## 2026-11-29 — Owner-proposed USB-C EPR to 12 V power path recorded
+
+- Recorded the owner's proposed supply chain: 140 W USB-C charger (target 28 V / 5 A) → Type-C PD EPR decoy/sink via an EPR-capable cable → 28 V DC → 300 W / 20 A CC/CV buck → 12 V bus.
+- Classified the chain as OWNER-PROPOSED / NOT APPROVED. Exact charger, PD decoy/controller, EPR cable and buck board identities remain unverified.
+- Calculated a source-limited 12 V estimate of approximately 10.0–11.1 A for illustrative 86–95% buck-efficiency assumptions. This is not measured or guaranteed; the buck's 15 A / 20 A label cannot override the 140 W input-power ceiling.
+- Recorded the candidate path in POWER_TREE.md, COMPONENT_REGISTER.md, POWER_THERMAL_DESIGN.md, SYSTEM_ARCHITECTURE.md, PROJECT_STATE.md, HANDOVER.md and the active checkpoint. Added RISK-012 (EPR source/cable/decoy mismatch) and RISK-013 (converter overload, polarity and protection assumptions).
+- Confirmed from Texas Instruments' USB Type-C guide that 28 V / 5 A is a USB PD EPR point requiring EPR-mode negotiation and an EPR-capable cable. A marketplace charger label or generic trigger-board claim is not sufficient evidence.
+- Documentation Validation run 46283725827 / job 141411482348 completed SUCCESS on exact SHA 93096c81158bcca6b24025515a71d426e42adf10: 12/12 checker unit tests, 69 Markdown files and 75 tracked inventory rows passed. That CI revision includes the core power-tree, component, thermal, architecture and safety updates; later checkpoint/state/handover/status-only commits are excluded by the workflow path filters.
+- No component was promoted to DATASHEET-VERIFIED, no wiring/protection/power topology was approved, and no source, firmware, build, flashing, energizing or physical operation was performed.
+
 ## 2026-11-29 — Handphone WTC cooling target recorded — LOGOS-REQ-003
 - Recorded the owner's input that the cooled object is a handphone and the intended method is WTC (Water Cooling). Evidence class is OWNER-DEFINED for the target category and concept only.
 - Added requirement SYS-011 and its traceability entry. Updated the system architecture and power/thermal design with a clearly labelled candidate external heat path; it is not an approved topology or a selected setpoint.
