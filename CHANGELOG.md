@@ -7,6 +7,8 @@
 - Visually recorded the two MOSFET devices marked D4184, the 2.8-inch TFT's 240 × 320 marking/T_* pins/microSD socket, and the 1.8-inch TFT's 128 × 160 marking. AOD4184A, XPT2046 and other module variants are not assumed to be exact matches.
 - Added RISK-014 through RISK-017 for MP2315 overvoltage, ACS712/ESP32-S3 analog-level mismatch, D4184 board/trigger assumptions and unquantified downstream loads. Updated POWER_TREE, POWER_THERMAL_DESIGN, PROJECT_STATE, HANDOVER and the active cross-chat checkpoint.
 - No GPIO, rail allocation, MOSFET-to-load mapping, fuse, wiring, current threshold, pump/radiator/cold-plate selection, thermal setpoint, firmware or source implementation was approved. No physical operation was performed.
+- Refined the ESP32-S3 analog-input wording to the datasheet's digital-input limit (VDD + 0.3 V) (about 3.6 V at 3.3 V supply), distinct from ADC measurable range. Documentation Validation run 46292688650 / job 141439652039 completed SUCCESS on exact correction SHA 8eaa265eb83cb65a72017df8420a25d5e579cfbe: 12/12 unit tests, 69 Markdown files and 75 tracked inventory rows passed. Later checkpoint/changelog/status-only commits are excluded by workflow filters.
+
 
 ## 2026-11-29 — Owner-proposed USB-C EPR to 12 V power path recorded
 
