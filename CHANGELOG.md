@@ -1,3 +1,20 @@
+## 2026-11-30 — Pump voltage clarified and hydraulic parallel connection defined
+
+- Owner clarifies that both pumps are originally nominal 12 V units, not 9 V-rated pumps. Because they run too fast at 12 V, the owner proposes reducing supply to 9 V through MP2315 #1.
+- Owner defines the two pump branches as hydraulically parallel. The 9 V value remains OWNER-PROPOSED / NOT VERIFIED until each pump's minimum start/operate voltage and speed-control specification are known.
+- Updated PMP-001 in COMPONENT_REGISTER and pump rail/branch assumptions in POWER_TREE. Updated POWER_THERMAL_DESIGN and SYSTEM_ARCHITECTURE to distinguish rated voltage from proposed undervoltage operation.
+- Recorded that 9 V is 75% of the 12 V nominal voltage but does not imply 75% pump speed or flow. Brushless internal electronics may require a higher startup/operating voltage. A Giant Electric Tech AD10B-1215 12 V pump datasheet example specifies 10 V start and 10–14 V operation; it is explicitly an illustration, not the owner's pump.
+- Recorded hydraulic parallel behavior: pump flows add at a common head according to pump/system curves; total flow is not automatically twice one pump's flow. Assess a non-return/check valve in each discharge branch to avoid backflow through a stopped pump, while accounting for valve pressure drop in a small loop.
+- Clarified that both pumps' combined startup/running current must fit the actual MP2315 module's thermal-derated capability. Do not assume supply undervoltage or arbitrary supply PWM is a valid speed-control method.
+- Added RISK-021 for pump startup/operation failure at 9 V and RISK-022 for parallel branch backflow/flow imbalance.
+- No exact pump model, flow target, pump curve, check valve/fitting, PWM frequency, pump driver, GPIO, current limit, wiring or hydraulic detailed layout was selected. No physical testing/energizing was performed.
+
+References:
+- [Grundfos Pump Handbook — pumps in series and parallel](https://f.hubspotusercontent00.net/hubfs/4260356/WEB%20PUMP%20HANDBOOKS/Grundfos/engineering-manual-pump-handbook-2016-master-en.pdf)
+- [ASHRAE Handbook — centrifugal pump parallel curves and check valves](https://handbook.ashrae.org/Handbooks/S24/IP/s24_ch44/s24_ch44_ip.aspx)
+- [KSB — parallel operation](https://www.ksb.com/en-global/centrifugal-pump-lexicon/p)
+- [Giant Electric Tech AD10B example pump datasheet](https://www.giantdcpump.com/Images/brochure/AD10B.pdf)
+
 ## 2026-11-30 — 13 V main bus, dual 9 V pumps and PWM proposal reviewed
 
 - Recorded the owner's latest proposal: main CC/CV buck at 13 V; MP2315 #1 at 9 V for two pumps; MP2315 #2 at 5 V for RGB; MP2315 #3 at 5 V for ESP32-S3 and two TFTs; one D4184 module proposed each for the pump pair, Peltier and two fans.
