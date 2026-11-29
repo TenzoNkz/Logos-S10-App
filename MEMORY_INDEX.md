@@ -1,26 +1,54 @@
 # Logos S10 — Canonical Memory Index
 
-This index identifies the authoritative home for each class of project information.
+This is the ownership map for durable project information. Update it whenever a canonical document is added, removed or changes role.
 
 | File | Authority / role |
 |---|---|
-| [MASTER_PROMPT.md](MASTER_PROMPT.md) | Sole operating policy, three workspace roles, permissions and safety boundaries |
-| [00_WORK_STATUS.md](00_WORK_STATUS.md) | Shared current interaction/workspace status snapshot |
-| [CHAT_TRANSFER.md](CHAT_TRANSFER.md) | One bounded shared checkpoint with separate Code WP and Build App task slots |
-| [CHAT_TRANSFER_PROMPTS.md](CHAT_TRANSFER_PROMPTS.md) | Three copy-ready starters: Diskusi, Eksekusi Code and Build App |
-| [PROJECT_STATE.md](PROJECT_STATE.md) | Current-only facts, unknowns and project maturity |
-| [HANDOVER.md](HANDOVER.md) | Immediate next owner discussion and action |
-| [CHANGELOG.md](CHANGELOG.md) | Dated repository and project history |
+| [MASTER_PROMPT.md](MASTER_PROMPT.md) | Sole workspace, permission, safety and status authority |
+| [00_WORK_STATUS.md](00_WORK_STATUS.md) | Shared current interaction/workspace snapshot |
+| [CHAT_TRANSFER.md](CHAT_TRANSFER.md) | One bounded checkpoint with separate Code WP and Build App task slots |
+| [CHAT_TRANSFER_PROMPTS.md](CHAT_TRANSFER_PROMPTS.md) | Three complete copy-ready starters |
+| [CHAT_RULES.md](CHAT_RULES.md) | Compatibility pointer to the master policy |
+| [AGENTS.md](AGENTS.md) | Lightweight repository/agent startup entrypoint |
+| [REPOSITORY_GUIDE.md](REPOSITORY_GUIDE.md) | Navigation, task flow, copy instructions and maintenance rules |
+| [REPOSITORY_UPGRADE_PLAN.md](REPOSITORY_UPGRADE_PLAN.md) | Exact tracked-file inventory and repository maturity roadmap |
+| [PROJECT_STATE.md](PROJECT_STATE.md) | Current-only verified facts and unresolved questions |
+| [HANDOVER.md](HANDOVER.md) | Immediate next owner action |
+| [CHANGELOG.md](CHANGELOG.md) | Dated notable history |
+| [SKILLS_INDEX.md](SKILLS_INDEX.md) | Canonical repeatable engineering workflows |
+| [BUILD_NOTES.md](BUILD_NOTES.md) | Conditional companion-app build/QC/release procedure |
+| [APP_BUILD_REPORT.md](APP_BUILD_REPORT.md) | Append-only app build and release evidence |
+| [FIRMWARE_NOTES.md](FIRMWARE_NOTES.md) | Root firmware status and canonical link map |
 | [docs/PROJECT_CHARTER.md](docs/PROJECT_CHARTER.md) | Purpose, scope and success principles |
-| [docs/SYSTEM_REQUIREMENTS.md](docs/SYSTEM_REQUIREMENTS.md) | Traceable functional and non-functional requirements |
-| [docs/SYSTEM_ARCHITECTURE.md](docs/SYSTEM_ARCHITECTURE.md) | System decomposition and interfaces |
+| [docs/SYSTEM_REQUIREMENTS.md](docs/SYSTEM_REQUIREMENTS.md) | Traceable system requirements |
+| [docs/REQUIREMENTS_TRACEABILITY.md](docs/REQUIREMENTS_TRACEABILITY.md) | Requirement-to-design-to-test evidence map |
+| [docs/SYSTEM_ARCHITECTURE.md](docs/SYSTEM_ARCHITECTURE.md) | System decomposition and interface ownership |
 | [docs/HARDWARE_BASELINE.md](docs/HARDWARE_BASELINE.md) | Controller identification and hardware evidence |
-| [docs/POWER_THERMAL_DESIGN.md](docs/POWER_THERMAL_DESIGN.md) | Electrical budget, Peltier and heat rejection |
+| [docs/POWER_THERMAL_DESIGN.md](docs/POWER_THERMAL_DESIGN.md) | Power budget, Peltier and hot-side heat rejection |
 | [docs/SAFETY_AND_RISK_REGISTER.md](docs/SAFETY_AND_RISK_REGISTER.md) | Hazard analysis and protective design constraints |
 | [docs/FIRMWARE_PLAN.md](docs/FIRMWARE_PLAN.md) | Firmware framework and module architecture |
-| [docs/VALIDATION_PLAN.md](docs/VALIDATION_PLAN.md) | Static, target, electrical and thermal validation |
-| [docs/decisions/ADR-0001-controller-platform.md](docs/decisions/ADR-0001-controller-platform.md) | Initial controller choice and identity gap |
-| [firmware/README.md](firmware/README.md) | Firmware source entry criteria |
-| [hardware/README.md](hardware/README.md) | Hardware evidence and design-record policy |
+| [docs/VALIDATION_PLAN.md](docs/VALIDATION_PLAN.md) | Static, target, electrical and thermal verification stages |
+| [docs/ENGINEERING_GLOSSARY.md](docs/ENGINEERING_GLOSSARY.md) | Project-specific terminology |
+| [docs/decisions/](docs/decisions/README.md) | Architecture decision records |
+| [docs/research/](docs/research/README.md) | Source-backed research |
+| [docs/records/](docs/records/README.md) | Inspection, validation and bench evidence |
+| [docs/templates/](docs/templates/README.md) | Copy-ready project templates |
+| [hardware/README.md](hardware/README.md) | Hardware workspace and evidence policy |
+| [hardware/COMPONENT_REGISTER.md](hardware/COMPONENT_REGISTER.md) | Exact components, ratings and datasheet evidence |
+| [hardware/POWER_TREE.md](hardware/POWER_TREE.md) | Source-to-load power distribution record |
+| [hardware/PINOUT_REGISTER.md](hardware/PINOUT_REGISTER.md) | GPIO and peripheral allocation register |
+| [firmware/README.md](firmware/README.md) | Firmware source workspace entrypoint |
+| [firmware/FIRMWARE_TECHNICAL_REFERENCE.md](firmware/FIRMWARE_TECHNICAL_REFERENCE.md) | Firmware architecture, configuration and build contract |
+| [firmware/ARDUINODROID_FLASH_HANDOFF.md](firmware/ARDUINODROID_FLASH_HANDOFF.md) | Owner-operated manual flash handoff |
+| [firmware/RELEASE_MANIFEST_TEMPLATE.md](firmware/RELEASE_MANIFEST_TEMPLATE.md) | Firmware artifact provenance template |
+| [app/README.md](app/README.md) | Reserved companion-application workspace |
+| [tests/README.md](tests/README.md) | Test placement and evidence guidance |
+| [archive/README.md](archive/README.md) | Historical snapshot retention policy |
+| [scripts/check_markdown_links.py](scripts/check_markdown_links.py) | Markdown local link and heading checker |
+| [scripts/check_repository_inventory.py](scripts/check_repository_inventory.py) | Git tracked-file inventory checker |
+| [scripts/test_check_markdown_links.py](scripts/test_check_markdown_links.py) | Markdown link checker unit tests |
+| [scripts/test_check_repository_inventory.py](scripts/test_check_repository_inventory.py) | Inventory checker unit tests |
+| [.github/workflows/documentation-validation.yml](.github/workflows/documentation-validation.yml) | Read-only documentation validation workflow |
 
-See [SKILLS_INDEX.md](SKILLS_INDEX.md) for engineering skills. Canonical skill files live under .agents/skills/ and byte-identical compatibility mirrors under .github/skills/.
+## Engineering skills
+Canonical skill files live under .agents/skills/; byte-identical GitHub compatibility mirrors live under .github/skills/. See SKILLS_INDEX.md.

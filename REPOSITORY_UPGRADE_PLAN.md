@@ -1,0 +1,141 @@
+# Repository Upgrade Plan and Tracked-File Inventory
+
+Last reconciled: 2026-11-29 (Asia/Jakarta)  
+Canonical repository: TenzoNkz/Logos-S10-App  
+Canonical branch: main
+
+## Purpose
+
+This document is the live file-level register for Logos S10. It records why each tracked file exists and prevents repository drift. It is an inventory and maintenance control, not an authorization to implement every planned folder.
+
+The inventory is checked against Git's tracked file list by scripts/check_repository_inventory.py in Documentation Validation. A tracked file missing from this table, an obsolete inventory path or a duplicate inventory row fails CI.
+
+## Repository structure
+
+| Area | Responsibility | Current policy |
+|---|---|---|
+| Root governance | Project identity, memory, status, workspace rules and navigation | Maintain one canonical owner per topic |
+| docs/ | Requirements, system architecture, ADRs, research, safety, validation and templates | English technical narrative; link to canonical memory |
+| hardware/ | Exact component records, power distribution and GPIO allocation | Never fill unverified ratings or pins |
+| firmware/ | Firmware contracts, source, build provenance and owner flash handoff | Framework and source remain unselected until design gates pass |
+| app/ | Future companion application | No framework or source scaffold until owner approval |
+| tests/ | Automated host and integration test plans | Separate source tests from physical evidence |
+| scripts/ | Repository consistency checkers and tests | Standard-library-only where practicable |
+| .agents/skills/ | Canonical repeatable engineering skills | Edit canonical first |
+| .github/skills/ | GitHub compatibility skill mirrors | Must be byte-identical to canonical |
+| .github/workflows/ | Documentation validation automation | Read-only; no build, signing, flash or release |
+| archive/ | Historical snapshots | Preserve; do not routinely load or rewrite |
+
+## Repository quality gates
+
+1. Every tracked file has a documented purpose in this inventory.
+2. Root README and MEMORY_INDEX link to all main entrypoints.
+3. Markdown local paths and heading fragments pass the link checker.
+4. Canonical and mirror skill files have identical content.
+5. Documentation Validation runs on the exact commit and its actual conclusion is inspected.
+6. Code, app builds, firmware compilation and physical hardware checks remain separate validation evidence.
+
+## Maintenance rules
+
+- Add a row when a new file is created and remove it only when the file is actually deleted with owner-approved scope.
+- Update the description if a file changes role.
+- Link every new subject document from the appropriate README or MEMORY_INDEX.
+- Do not create placeholder framework files just to make a tree appear complete.
+- Do not archive current truth in place of updating it; preserve only useful superseded history.
+- Keep the repository inventory checker and its tests in scripts/.
+
+## Tracked-file inventory
+
+| Path | Purpose | Retention |
+|---|---|---|
+| [.agents/skills/code-review-and-verification/SKILL.md](.agents/skills/code-review-and-verification/SKILL.md) | Canonical engineering skill: code-review-and-verification | TRACKED |
+| [.agents/skills/documentation-memory-governance/SKILL.md](.agents/skills/documentation-memory-governance/SKILL.md) | Canonical engineering skill: documentation-memory-governance | TRACKED |
+| [.agents/skills/esp32-s3-firmware-engineering/SKILL.md](.agents/skills/esp32-s3-firmware-engineering/SKILL.md) | Canonical engineering skill: esp32-s3-firmware-engineering | TRACKED |
+| [.agents/skills/firmware-build-and-arduinoDroid-handoff/SKILL.md](.agents/skills/firmware-build-and-arduinoDroid-handoff/SKILL.md) | Canonical engineering skill: firmware-build-and-arduinoDroid-handoff | TRACKED |
+| [.agents/skills/github-actions-triage/SKILL.md](.agents/skills/github-actions-triage/SKILL.md) | Canonical engineering skill: github-actions-triage | TRACKED |
+| [.agents/skills/hardware-power-thermal-analysis/SKILL.md](.agents/skills/hardware-power-thermal-analysis/SKILL.md) | Canonical engineering skill: hardware-power-thermal-analysis | TRACKED |
+| [.agents/skills/peltier-watercooling-safety/SKILL.md](.agents/skills/peltier-watercooling-safety/SKILL.md) | Canonical engineering skill: peltier-watercooling-safety | TRACKED |
+| [.agents/skills/repository-forensics/SKILL.md](.agents/skills/repository-forensics/SKILL.md) | Canonical engineering skill: repository-forensics | TRACKED |
+| [.agents/skills/technical-research-and-datasheet-review/SKILL.md](.agents/skills/technical-research-and-datasheet-review/SKILL.md) | Canonical engineering skill: technical-research-and-datasheet-review | TRACKED |
+| [.github/skills/code-review-and-verification/SKILL.md](.github/skills/code-review-and-verification/SKILL.md) | Byte-identical GitHub skill mirror: code-review-and-verification | TRACKED |
+| [.github/skills/documentation-memory-governance/SKILL.md](.github/skills/documentation-memory-governance/SKILL.md) | Byte-identical GitHub skill mirror: documentation-memory-governance | TRACKED |
+| [.github/skills/esp32-s3-firmware-engineering/SKILL.md](.github/skills/esp32-s3-firmware-engineering/SKILL.md) | Byte-identical GitHub skill mirror: esp32-s3-firmware-engineering | TRACKED |
+| [.github/skills/firmware-build-and-arduinoDroid-handoff/SKILL.md](.github/skills/firmware-build-and-arduinoDroid-handoff/SKILL.md) | Byte-identical GitHub skill mirror: firmware-build-and-arduinoDroid-handoff | TRACKED |
+| [.github/skills/github-actions-triage/SKILL.md](.github/skills/github-actions-triage/SKILL.md) | Byte-identical GitHub skill mirror: github-actions-triage | TRACKED |
+| [.github/skills/hardware-power-thermal-analysis/SKILL.md](.github/skills/hardware-power-thermal-analysis/SKILL.md) | Byte-identical GitHub skill mirror: hardware-power-thermal-analysis | TRACKED |
+| [.github/skills/peltier-watercooling-safety/SKILL.md](.github/skills/peltier-watercooling-safety/SKILL.md) | Byte-identical GitHub skill mirror: peltier-watercooling-safety | TRACKED |
+| [.github/skills/repository-forensics/SKILL.md](.github/skills/repository-forensics/SKILL.md) | Byte-identical GitHub skill mirror: repository-forensics | TRACKED |
+| [.github/skills/technical-research-and-datasheet-review/SKILL.md](.github/skills/technical-research-and-datasheet-review/SKILL.md) | Byte-identical GitHub skill mirror: technical-research-and-datasheet-review | TRACKED |
+| [.github/workflows/documentation-validation.yml](.github/workflows/documentation-validation.yml) | Read-only documentation and inventory CI | TRACKED |
+| [.gitignore](.gitignore) | Local secrets, generated output and build-file ignore policy | TRACKED |
+| [00_WORK_STATUS.md](00_WORK_STATUS.md) | Shared current interaction status | TRACKED |
+| [AGENTS.md](AGENTS.md) | Agent startup and workspace entrypoint | TRACKED |
+| [APP_BUILD_REPORT.md](APP_BUILD_REPORT.md) | Append-only application build evidence ledger | TRACKED |
+| [BUILD_NOTES.md](BUILD_NOTES.md) | Conditional companion-app build procedure | TRACKED |
+| [CHANGELOG.md](CHANGELOG.md) | Dated repository history | TRACKED |
+| [CHAT_RULES.md](CHAT_RULES.md) | Compatibility pointer to master policy | TRACKED |
+| [CHAT_TRANSFER.md](CHAT_TRANSFER.md) | Bounded shared checkpoint and task dispatch | TRACKED |
+| [CHAT_TRANSFER_PROMPTS.md](CHAT_TRANSFER_PROMPTS.md) | Three copy-ready dedicated chat starters | TRACKED |
+| [FIRMWARE_NOTES.md](FIRMWARE_NOTES.md) | Root firmware status and navigation | TRACKED |
+| [HANDOVER.md](HANDOVER.md) | Immediate owner action | TRACKED |
+| [MASTER_PROMPT.md](MASTER_PROMPT.md) | Sole operating, authorization and safety policy | TRACKED |
+| [MEMORY_INDEX.md](MEMORY_INDEX.md) | Canonical document ownership index | TRACKED |
+| [PROJECT_STATE.md](PROJECT_STATE.md) | Current-only project truth | TRACKED |
+| [README.md](README.md) | Repository landing page and navigation | TRACKED |
+| [REPOSITORY_GUIDE.md](REPOSITORY_GUIDE.md) | How to navigate, copy and maintain the repository | TRACKED |
+| [REPOSITORY_UPGRADE_PLAN.md](REPOSITORY_UPGRADE_PLAN.md) | Exact tracked-file inventory and maintenance register | TRACKED |
+| [SKILLS_INDEX.md](SKILLS_INDEX.md) | Canonical engineering skill catalogue | TRACKED |
+| [app/README.md](app/README.md) | Reserved application workspace entrypoint | TRACKED |
+| [archive/README.md](archive/README.md) | Immutable historical snapshot policy | TRACKED |
+| [docs/ENGINEERING_GLOSSARY.md](docs/ENGINEERING_GLOSSARY.md) | Project engineering terminology | TRACKED |
+| [docs/FIRMWARE_PLAN.md](docs/FIRMWARE_PLAN.md) | Firmware platform and architecture plan | TRACKED |
+| [docs/HARDWARE_BASELINE.md](docs/HARDWARE_BASELINE.md) | Controller identity and hardware evidence | TRACKED |
+| [docs/POWER_THERMAL_DESIGN.md](docs/POWER_THERMAL_DESIGN.md) | Electrical budget, Peltier and heat rejection | TRACKED |
+| [docs/PROJECT_CHARTER.md](docs/PROJECT_CHARTER.md) | Project purpose, boundaries and success criteria | TRACKED |
+| [docs/README.md](docs/README.md) | Engineering document index | TRACKED |
+| [docs/REQUIREMENTS_TRACEABILITY.md](docs/REQUIREMENTS_TRACEABILITY.md) | Requirement-to-design-to-test traceability | TRACKED |
+| [docs/SAFETY_AND_RISK_REGISTER.md](docs/SAFETY_AND_RISK_REGISTER.md) | Hazards, mitigations and safety design constraints | TRACKED |
+| [docs/SYSTEM_ARCHITECTURE.md](docs/SYSTEM_ARCHITECTURE.md) | System decomposition and interfaces | TRACKED |
+| [docs/SYSTEM_REQUIREMENTS.md](docs/SYSTEM_REQUIREMENTS.md) | Traceable system requirements | TRACKED |
+| [docs/VALIDATION_PLAN.md](docs/VALIDATION_PLAN.md) | Verification stages and acceptance gates | TRACKED |
+| [docs/decisions/ADR-0001-controller-platform.md](docs/decisions/ADR-0001-controller-platform.md) | Initial controller decision record | TRACKED |
+| [docs/decisions/README.md](docs/decisions/README.md) | ADR lifecycle and governance | TRACKED |
+| [docs/records/README.md](docs/records/README.md) | Measurement and validation evidence record policy | TRACKED |
+| [docs/research/README.md](docs/research/README.md) | Research record policy | TRACKED |
+| [docs/templates/ADR_TEMPLATE.md](docs/templates/ADR_TEMPLATE.md) | Copy-ready architecture decision record | TRACKED |
+| [docs/templates/BUILD_APP_TASK_TEMPLATE.md](docs/templates/BUILD_APP_TASK_TEMPLATE.md) | Copy-ready application build task | TRACKED |
+| [docs/templates/CODE_WORK_PACKAGE_TEMPLATE.md](docs/templates/CODE_WORK_PACKAGE_TEMPLATE.md) | Copy-ready source implementation work package | TRACKED |
+| [docs/templates/HARDWARE_COMPONENT_TEMPLATE.md](docs/templates/HARDWARE_COMPONENT_TEMPLATE.md) | Copy-ready hardware component record | TRACKED |
+| [docs/templates/README.md](docs/templates/README.md) | Reusable document template index | TRACKED |
+| [docs/templates/REQUIREMENT_TEMPLATE.md](docs/templates/REQUIREMENT_TEMPLATE.md) | Copy-ready requirement definition | TRACKED |
+| [docs/templates/RESEARCH_NOTE_TEMPLATE.md](docs/templates/RESEARCH_NOTE_TEMPLATE.md) | Copy-ready technical research note | TRACKED |
+| [docs/templates/TEST_RECORD_TEMPLATE.md](docs/templates/TEST_RECORD_TEMPLATE.md) | Copy-ready verification and bench record | TRACKED |
+| [firmware/ARDUINODROID_FLASH_HANDOFF.md](firmware/ARDUINODROID_FLASH_HANDOFF.md) | Owner-operated firmware artifact handoff | TRACKED |
+| [firmware/FIRMWARE_TECHNICAL_REFERENCE.md](firmware/FIRMWARE_TECHNICAL_REFERENCE.md) | Canonical firmware architecture and build contract | TRACKED |
+| [firmware/README.md](firmware/README.md) | Firmware source workspace entrypoint | TRACKED |
+| [firmware/RELEASE_MANIFEST_TEMPLATE.md](firmware/RELEASE_MANIFEST_TEMPLATE.md) | Firmware binary provenance template | TRACKED |
+| [hardware/COMPONENT_REGISTER.md](hardware/COMPONENT_REGISTER.md) | Exact component, rating and datasheet register | TRACKED |
+| [hardware/PINOUT_REGISTER.md](hardware/PINOUT_REGISTER.md) | GPIO and peripheral allocation register | TRACKED |
+| [hardware/POWER_TREE.md](hardware/POWER_TREE.md) | Source-to-load distribution design record | TRACKED |
+| [hardware/README.md](hardware/README.md) | Hardware evidence workspace index | TRACKED |
+| [scripts/check_markdown_links.py](scripts/check_markdown_links.py) | Local Markdown link and heading checker | TRACKED |
+| [scripts/check_repository_inventory.py](scripts/check_repository_inventory.py) | Tracked-file inventory consistency checker | TRACKED |
+| [scripts/test_check_markdown_links.py](scripts/test_check_markdown_links.py) | Unit tests for Markdown link checker | TRACKED |
+| [scripts/test_check_repository_inventory.py](scripts/test_check_repository_inventory.py) | Unit tests for inventory checker | TRACKED |
+| [tests/README.md](tests/README.md) | Automated test placement and evidence rules | TRACKED |
+
+## Current maturity and upgrade roadmap
+
+| Workstream | Status | Exit condition |
+|---|---|---|
+| Repository governance and navigation | BASELINE ESTABLISHED | All entrypoints and task memory remain synchronized |
+| Copy-ready three-chat workflow | BASELINE ESTABLISHED | Each chat loads live memory and obeys its permanent role |
+| Documentation and inventory automation | BASELINE ESTABLISHED / CI VERIFYING | Link, inventory and skill parity checks pass on exact SHA |
+| Controller physical identification | PENDING OWNER HARDWARE | Module shield marking, board model and PCB revision recorded |
+| Cooling requirements | OPEN | Cooling target, heat load, temperature and ambient envelope approved |
+| Peltier/power/thermal design | OPEN | Exact module and datasheets, power tree, heat rejection and protection reviewed |
+| Firmware framework and GPIO | NOT STARTED | Board verified, framework selected, pins and safe states approved |
+| Companion application | NOT DECIDED | Owner approves app scope and platform |
+| Physical validation | NOT STARTED | Owner-approved safe test procedures and actual measurements recorded |
+
+No future roadmap row is standing authorization. Every implementation and build still requires a task selected in the active checkpoint.

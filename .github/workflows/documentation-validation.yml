@@ -1,4 +1,4 @@
-# Documentation-only checks; this workflow never compiles, flashes or releases firmware.
+# Documentation-only checks; this workflow never builds, flashes or releases app/firmware.
 name: Logos S10 — Documentation Validation
 on:
   push:
@@ -34,7 +34,7 @@ concurrency:
   cancel-in-progress: true
 jobs:
   validate:
-    name: Markdown links and checker tests
+    name: Markdown links, inventory and unit tests
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     steps:
@@ -44,7 +44,9 @@ jobs:
           persist-credentials: false
       - name: Verify Python runtime
         run: python3 --version
-      - name: Run link-checker unit tests
+      - name: Run all repository checker unit tests
         run: python3 -m unittest discover -s scripts -p 'test_*.py' -v
       - name: Validate tracked Markdown links and fragments
         run: python3 scripts/check_markdown_links.py
+      - name: Validate tracked-file inventory
+        run: python3 scripts/check_repository_inventory.py
