@@ -40,11 +40,11 @@ The project uses exactly three separately maintained conversations. Their privat
 
 | Permanent chat | Responsibility | Exact owner command |
 |---|---|---|
-| Diskusi | Requirements, research, architecture, safety and task decisions | `@Thinking Diskusi!` |
-| Eksekusi Code | All approved application and firmware source changes within one Code WP | `@Thinking Eksekusi Code!` |
-| Build App | Companion-application build/QC/package and explicitly authorized app release | `@Thinking Build App!` |
+| Diskusi | Requirements, research, architecture, safety and task decisions | `Diskusi!` |
+| Eksekusi Code | All approved application and firmware source changes within one Code WP | `Eksekusi Code!` |
+| Build App | Companion-application build/QC/package and explicitly authorized app release | `Build App!` |
 
-Create/select each permanent chat separately. Copy exactly one matching starter from [CHAT_TRANSFER_PROMPTS.md](CHAT_TRANSFER_PROMPTS.md). A command received in the wrong permanent chat does not switch workspace. `@Thinking Chat Stuck!` is recovery only within the current workspace.
+Create/select each permanent chat separately. Copy exactly one matching starter from [CHAT_TRANSFER_PROMPTS.md](CHAT_TRANSFER_PROMPTS.md). A command received in the wrong permanent chat does not switch workspace. `Chat Stuck!` is recovery only within the current workspace.
 
 ## Shared project memory and one-task dispatch
 
