@@ -185,3 +185,31 @@ The three pictured D4184 modules have no verified schematic, continuous current,
 - [Thermonamic TEC1-12708 datasheet](https://www.thermonamic.com/TEC1-12708-English%2020220521.pdf) and [HB TEC1-12708 datasheet](https://www.hebeiltd.com.cn/peltier.datasheet/TEC1-12708.pdf): comparison references only; neither is matched to the owner's exact Peltier.
 - [Noctua — Microcontroller guide to PWM setup and RPM monitoring](https://www.noctua.at/en/support/faqs/microcontroller-guide-pwm-setup-and-rpm-monitoring): brand-specific example of 4-wire PWM fan control; its 25 kHz target and warning not to PWM the supply line must not be generalized to the owner's unidentified fans.
 - [Texas Instruments — Inductive loads and motor-driver switching](https://www.ti.com/document-viewer/lit/html/SSZTDF0/GUID-BA9D350B-9FDB-4FF7-BC2E-1517F8673F5E): describes current continuity and switching transients in inductive motor loads.
+
+## Owner clarification — 12 V nominal pumps, 9 V reduction proposal, parallel loop
+
+The owner clarifies that both pumps are originally specified as 12 V units, but they run too fast at nominal voltage. The owner proposes reducing their supply to 9 V through MP2315 #1 and states that the two pumps will be connected hydraulically in parallel.
+
+Evidence class:
+- 12 V nominal pump rating: OWNER-REPORTED; no exact model/datasheet supplied.
+- Hydraulic connection in parallel: OWNER-DEFINED.
+- 9 V supply: OWNER-PROPOSED UNDERVOLTAGE CONTROL; not yet supported by a datasheet for the exact pumps.
+
+A 9 V supply is 75% of the stated 12 V nominal voltage. It must not be interpreted as 75% speed or 75% flow. Pump speed, startup and flow behavior depend on motor type and internal drive electronics. As an example only, Giant Electric Tech's AD10B-1215 12 V brushless pump specifies a 10 V start voltage and a 10–14 V working range; 9 V would be below that example pump's stated operating range. This is not the owner's pump, and its limits cannot be transferred to the unidentified units. Verify each exact pump's minimum start/operate voltage, current, built-in controller, and any dedicated PWM/analog speed-control input.
+
+### Hydraulic parallel operation
+
+For two pumps connected hydraulically in parallel:
+- Each pump branch sees the common differential head; the branch flow rates add at the same head to form the composite pump curve.
+- The actual operating flow is set by the intersection of this composite curve with the full loop system curve. Total flow is not automatically twice the single-pump flow.
+- Pumps with similar performance curves and shutoff head are generally easier to operate in parallel; mismatched pumps require their separate curves to be combined carefully.
+- Engineering references recommend a non-return/check valve in each pump discharge to prevent reverse flow through a stopped pump. In this small watercooling loop, the chosen valve's cracking pressure and pressure drop must be checked because they may materially reduce branch flow.
+- Define common suction and discharge manifolds, air removal/priming, individual service isolation, and a way to detect one branch failing or becoming blocked. Do not assume one running pump guarantees adequate flow through all cooling components.
+
+Sources: [Grundfos Pump Handbook — pumps in series and parallel](https://f.hubspotusercontent00.net/hubfs/4260356/WEB%20PUMP%20HANDBOOKS/Grundfos/engineering-manual-pump-handbook-2016-master-en.pdf); [ASHRAE Handbook — centrifugal pumps, parallel pump curves and discharge check valves](https://handbook.ashrae.org/Handbooks/S24/IP/s24_ch44/s24_ch44_ip.aspx); [KSB — parallel operation](https://www.ksb.com/en-global/centrifugal-pump-lexicon/p); [Giant Electric Tech AD10B brushless pump datasheet example](https://www.giantdcpump.com/Images/brochure/AD10B.pdf).
+
+### Electrical disposition
+
+Do not classify the pumps as 9 V-rated. Keep PMP-001 rated voltage as 12 V owner-reported and record 9 V as a proposed reduced operating voltage only. Do not use 9 V or arbitrary supply PWM until each pump's start/operate range and speed-control instructions are known. The MP2315 IC's 3 A chip rating is not the module board's guaranteed continuous output; the combined current and simultaneous startup surge of both pumps must fit the exact board's thermal derating.
+
+The D4184 board is only a proposed switch. It is not a verified speed controller, soft starter, current regulator, or flow controller. Provide appropriate motor transient protection from the actual pump circuit design and retain independent proof of coolant flow before enabling the Peltier.
