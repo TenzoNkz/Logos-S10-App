@@ -7,7 +7,7 @@
 | Repository quality | BASELINE COMPLETE | Existing LOGOS repository/inventory/Documentation Validation structure remains the quality baseline |
 | Governance and prompt alignment | COMPLETED — LOGOS-GOV-001 | Documentation-only Code WP completed; exact-SHA Documentation Validation passed |
 | Workflow quality and anti-slop alignment | COMPLETED — LOGOS-FLOW-002 | Per-file disposition model, minimal-correct quality gate and clean transfer starters; no App/Firmware implementation |
-| Diskusi | ACTIVE REQUIREMENTS WORKSPACE | Handphone selected as the cooling target; WTC (Water Cooling) selected as the concept; exact device and operating profile still required |
+| Diskusi | ACTIVE REQUIREMENTS WORKSPACE | Handphone WTC target defined; owner-proposed 140 W USB-C EPR → 28 V / 5 A decoy → 12 V CC/CV buck path recorded as provisional, not approved |
 | Eksekusi Code | IDLE — NO READY WP | Next Code candidate is DRAFT — DISKUSI DECISION REQUIRED |
 | Build App | IDLE — TASK NONE | Companion-app framework and implementation are not selected |
 | Firmware flashing | OWNER-OPERATED | Owner manually uses ArduinoDroid; ChatGPT never flashes or operates devices |
@@ -32,7 +32,7 @@ Open the permanent **Logos S10 — Diskusi** conversation and send exactly:
 @Thinking Diskusi!
 ```
 
-The owner has now defined the cooled object as a handphone and the method as WTC (Water Cooling). The single next owner input is the exact phone brand and model (including model code if available). Then establish the workload/case state, safe temperature outcome, heat load and ambient envelope. In parallel, obtain the Peltier's exact physical marking or supplier listing and matching manufacturer datasheet. The external handset interface, liquid loop, setpoint, PSU/driver and GPIO remain unselected. Do not dispatch a Code WP until requirements and safety dependencies are complete.
+The owner has now proposed the source chain: 140 W USB-C charger (target 28 V / 5 A) → EPR-capable Type-C decoy via EPR cable → 300 W / 20 A CC/CV buck set to 12 V. Treat it as OWNER-PROPOSED, not an approved design. The immediate next evidence is the exact charger model/output PDO table, decoy model/controller, cable identity/EPR rating, and buck board model/markings. The exact phone model is deferred for this power-path discussion and remains needed later for handset-specific thermal design. The Peltier marking/datasheet remains pending. Do not dispatch a Code WP or energize hardware from this proposal.
 
 ## Workflow alignment completion
 
@@ -59,3 +59,14 @@ Owner selection is not equivalent to datasheet verification or design approval. 
 | 6 | Condensation strategy and independent electrical/thermal protections | Required for safe system architecture |
 
 Do not request or propose a GPIO map yet. It depends on exact module identity, PCB revision, peripheral interfaces and the approved architecture. Build App remains idle until a companion application exists and Diskusi selects a separate bounded build task.
+
+
+## Owner-proposed power chain — provisional
+
+- USB-C charger: owner proposes 140 W and a 28 V / 5 A output contract. Exact charger model and official PDO table are pending.
+- Type-C decoy: owner reports it can trigger 28 V / 5 A. Exact PD controller/SKU and USB PD EPR support are pending.
+- Cable: the proposed 28 V / 5 A point requires an EPR-capable USB-C cable; exact cable is not identified.
+- Buck: the supplied screenshot shows a 300 W / 20 A CC/CV buck class. Seller claims 15 A normal/recommended and 20 A maximum; exact board is not verified.
+- Calculation: 140 W input gives approximately 10.0–11.1 A at 12 V for illustrative 86–95% efficiency. This is not measured or guaranteed.
+- No fuse, wire, connector, isolation, branch protection, current limit, thermal margin or complete power tree is approved.
+- The phone model may remain deferred during this source-chain review, but is still needed before the handset-contact plate and thermal limits can be designed.
