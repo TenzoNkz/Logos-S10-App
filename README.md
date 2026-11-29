@@ -32,35 +32,39 @@ The project now uses one continuing conversation with exactly two modes: `Diskus
 1. [Repository Guide](REPOSITORY_GUIDE.md) — navigation, shared-memory rules and task flow.
 2. [Current Work Status](00_WORK_STATUS.md) — latest interaction, workspace and external-operation state.
 3. [Master Prompt](MASTER_PROMPT.md) — sole operating, permission and safety authority.
-4. [Active Checkpoint](CHAT_TRANSFER.md) — current one-WP / one-Build-task authorization gate.
-5. [Three Complete Workspace Prompts](CHAT_TRANSFER_PROMPTS.md) — copy-ready Diskusi, Eksekusi Code and Build App starters.
+4. [Active Checkpoint](CHAT_TRANSFER.md) — one bounded checkpoint and one unified execution-task authorization gate.
+5. [Single Conversation Starter](CHAT_TRANSFER_PROMPTS.md) — one copy-ready prompt for Diskusi! and Eksekusi! modes.
 6. [Handover](HANDOVER.md) — immediate next owner action.
 7. [Memory Index](MEMORY_INDEX.md) — canonical document ownership.
 8. [Repository Inventory](REPOSITORY_UPGRADE_PLAN.md) — tracked-file inventory and maturity register.
 9. [Engineering Skills](SKILLS_INDEX.md) — repeatable LOGOS workflows.
 10. [Project State](PROJECT_STATE.md) — current facts, unknowns and engineering maturity.
 
-## Three permanent ChatGPT conversations
+## Two-mode operation — one continuing conversation
 
-The project uses exactly three separately maintained conversations. Their private transcripts are not shared; GitHub `main` is the common durable memory.
+The project uses one continuing ChatGPT conversation with exactly two modes:
 
-| Permanent chat | Responsibility | Exact owner command |
-|---|---|---|
-| Diskusi | Requirements, research, architecture, safety and task decisions | `Diskusi!` |
-| Eksekusi Code | All approved application and firmware source changes within one Code WP | `Eksekusi Code!` |
-| Build App | Companion-application build/QC/package and explicitly authorized app release | `Build App!` |
+| Mode | Responsibility |
+|---|---|
+| `Diskusi!` | Requirements, research, architecture, safety, bug/tool evaluation, owner decisions, memory and direct changes to files outside App source and Firmware source. |
+| `Eksekusi!` | Execute exactly one complete task marked `READY_FOR_EXECUTION`, including App/Firmware implementation, tests, build/QC or tooling only when included in that task's exact scope. |
 
-Create/select each permanent chat separately. Copy exactly one matching starter from [CHAT_TRANSFER_PROMPTS.md](CHAT_TRANSFER_PROMPTS.md). A command received in the wrong permanent chat does not switch workspace. `Chat Stuck!` is recovery only within the current workspace.
+Paste the single starter in [CHAT_TRANSFER_PROMPTS.md](CHAT_TRANSFER_PROMPTS.md) once as the initial message. Switch modes later by sending `Diskusi!` or `Eksekusi!` in the same conversation. Build, QC, packaging and release are task phases within Eksekusi!, not separate modes or chats.
 
-## Shared project memory and one-task dispatch
+Physical flashing, serial/device access, energizing hardware, production changes, signing and publication require separate explicit authorization and safety gates.
 
-All three chats reload live main and share `00_WORK_STATUS.md`, `MASTER_PROMPT.md`, the bounded active section of `CHAT_TRANSFER.md`, `MEMORY_INDEX.md`, `PROJECT_STATE.md` and `HANDOVER.md`.
+## Shared Brain, local authority and one-task dispatch
 
-The active checkpoint has two independent slots:
-- `CODE_WORK_PACKAGE` — one complete application/firmware source implementation task.
-- `BUILD_APP_TASK` — one complete companion-application build/QC/package/release task.
+[Brain-Memory](BRAIN_MEMORY.md) is the global source for reusable standards, shared bug intelligence, tool/plugin intelligence and cross-project lessons. This repository remains authoritative for LOGOS requirements, App/Firmware source, hardware, electrical/power/thermal design, safety, tests, builds and physical validation.
 
-Diskusi publishes a task only after objective, verified base/source rule, exact allowed paths, exclusions, dependencies, owner decisions, invariants, acceptance criteria, required evidence and stop conditions are complete. Only exactly one matching READY task may be dispatched. A short command never invents or widens a task. After completion the execution workspace closes only its own task and stops.
+Every project interaction reloads live Brain-Memory and LOGOS `main`, then reads `00_WORK_STATUS.md`, `MASTER_PROMPT.md`, the bounded active section in `CHAT_TRANSFER.md`, `MEMORY_INDEX.md`, `PROJECT_STATE.md` and `HANDOVER.md`, plus relevant skills and subject references.
+
+The active checkpoint has one unified slot:
+- `EXECUTION_TASK` — one complete App, Firmware, build/QC, documentation or tooling task. Only `READY_FOR_EXECUTION` authorizes execution.
+
+Diskusi publishes a task only after objective, verified base/source rule, exact allowed paths, exclusions, dependencies, owner decisions, invariants, acceptance criteria, required evidence and stop conditions are complete. If no unique complete READY task exists, Eksekusi! stops. Completion closes only that task and execution then stops.
+
+A bug or useful tool discovered in one body is recorded in Brain-Memory and evaluated in every potentially affected/compatible body. Global updates do not automatically alter separate repositories; each adoption is explicitly committed and verified.
 
 ## Owner-selected DIY hardware and safety boundary
 
@@ -74,7 +78,7 @@ Diskusi publishes a task only after objective, verified base/source rule, exact 
 
 ## Companion App and Build App boundary
 
-`LOGOS-APP-001` selects a standalone native Android UI simulator using Kotlin and Jetpack Compose. It is a local-only preview of the embedded 2.8-inch control surface and 1.8-inch read-only status display; it is not firmware and does not connect to the ESP32-S3 or physical loads. The first phase has no Bluetooth, Wi-Fi, serial, GPIO, sensor, or hardware-command integration. The fixed-layout contract and exact source scope are in the active checkpoint. `BUILD_APP_TASK` remains `NONE` until the source implementation has a verified commit SHA and Diskusi publishes a separate complete build task. Build App never edits source or builds/flashes firmware.
+`LOGOS-APP-001` is retained as a DRAFT candidate for a standalone native Android UI simulator using Kotlin and Jetpack Compose. It is a proposed local-only preview of the embedded 2.8-inch control surface and 1.8-inch read-only status display; it is not firmware and must not connect to the ESP32-S3 or physical loads unless a later owner decision explicitly changes the architecture. The owner will discuss the App Template in the LOGOS project conversation before a new task is prepared. The active checkpoint currently has `EXECUTION_TASK: NONE`; no App implementation, build or hardware integration is authorized by this migration.
 
 ## Repository map
 
@@ -97,7 +101,7 @@ Repository governance, documentation and inventory validation are established. T
 
 ## Documentation validation and evidence
 
-The GitHub Actions **Documentation Validation** workflow checks repository checker unit tests, local Markdown links/heading fragments and tracked-file inventory. It runs only when its configured path filters match. The current workflow intentionally excludes status/checkpoint-only updates to `00_WORK_STATUS.md`, `CHAT_TRANSFER.md`, `PROJECT_STATE.md`, `HANDOVER.md` and `CHANGELOG.md`; a skipped or absent run is **NOT RUN**, not PASS. For any required validation, verify the terminal run and job results against the exact commit SHA. This workflow does not build the companion application or firmware and does not validate physical hardware. After a Code WP is closed, its exact validation commit SHA, run ID and terminal result are retained in the active checkpoint and changelog; later status-only close-marker commits are not represented as having been tested by that run.
+The GitHub Actions **Documentation Validation** workflow checks repository checker unit tests, local Markdown links/heading fragments and tracked-file inventory. It runs only when its configured path filters match. The current workflow intentionally excludes status/checkpoint-only updates to `00_WORK_STATUS.md`, `CHAT_TRANSFER.md`, `PROJECT_STATE.md`, `HANDOVER.md` and `CHANGELOG.md`; a skipped or absent run is **NOT RUN**, not PASS. For any required validation, verify the terminal run and job results against the exact commit SHA. This workflow does not build the companion application or firmware and does not validate physical hardware. After an Eksekusi task is closed, its exact validation commit SHA, run ID and terminal result are retained in the active checkpoint and changelog; later status-only close-marker commits are not represented as having been tested by that run.
 
 ## Primary repository/process reference
 
