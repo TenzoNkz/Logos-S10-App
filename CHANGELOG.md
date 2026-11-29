@@ -1,3 +1,12 @@
+## 2026-11-30 — Workspace command names use plain labels
+
+- Standardized the three transfer starter first lines to `Diskusi!`, `Eksekusi Code!` and `Build App!`; no `@Thinking` prefix is used.
+- Applied the same plain command names in `MASTER_PROMPT.md`, `REPOSITORY_GUIDE.md`, `CHAT_RULES.md`, `README.md` and `HANDOVER.md`. The recovery command is now labelled `Chat Stuck!`.
+- Preserved all three complete workspace prompt bodies, their workspace responsibilities, permission boundaries and one-task READY gates.
+- The live checkpoint remains unchanged: `LOGOS-APP-001` is the sole Code WP marked READY; `BUILD_APP_TASK` remains NONE.
+- This is a documentation-only naming change. It did not dispatch Code or Build App, implement app/firmware source, run an Android build, create an APK, or perform hardware operations.
+- Documentation Validation for this change is NOT RUN; no CI pass is claimed.
+
 ## 2026-11-30 — Removed dispatch prefixes from transfer starter payloads
 
 - Removed all `@Thinking` command tokens from `CHAT_TRANSFER_PROMPTS.md` copy-ready starter content. Each block again begins with its own `MASTER PROMPT LOAD + CONTINUE` heading.
