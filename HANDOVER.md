@@ -104,3 +104,11 @@ The two SPI TFTs can likely share one ESP32 GP-SPI bus despite different control
 The canonical preliminary no-use/reserve list and SPI architecture are in [hardware/PINOUT_REGISTER.md](hardware/PINOUT_REGISTER.md). Critical exclusions: strap GPIO0/3/45/46; Octal memory GPIO33–37 (DevKitC-1 guide explicitly marks GPIO35–37); USB GPIO19/20; UART0 GPIO43/44; onboard RGB pin GPIO48 (initial board) or GPIO38 (v1.1); preserve JTAG GPIO39–42 if debug is required.
 
 Before a final pin allocation, obtain clear photos of both sides of the ESP32 board showing full module shield marking and PCB revision, plus the full header labels of both TFT boards. This confirms whether each screen exposes TFT CS, D/C, RESET, backlight, touch CS/IRQ and SD CS, and whether all logic signals are 3.3 V compatible. No GPIO map is approved yet.
+
+## TFT header / no microSD clarification — 2026-11-30
+
+Owner confirms neither display's microSD socket will be used. The 1.8-inch board photos show the main 8-pin header: LED, SCK, SDA, A0, RESET, CS, GND, VCC. Its separate SD_CS/SD_MOSI/SD_MISO/SD_SCK pads are intentionally unused. SDA is SPI MOSI/data-in, A0 is D/C, and LED is the backlight connection. Six signal/control pins are available for a fully independent 1.8-inch display bus (five if backlight is handled safely without GPIO).
+
+The owner is considering separate SPI buses per screen. ESP32-S3 hardware supports independent SPI2 and SPI3 GP-SPI hosts; shared bus remains the lower-pin default. Preliminary totals with 2.8-inch touch and no SD: shared bus approximately 10–13 GPIO; separate buses approximately 14–15 GPIO. These are estimates pending the 2.8-inch board's actual header and the exact ESP32 PCB/module marking.
+
+Next required evidence remains clear photos of both sides of the ESP32 board (full shield marking and PCB revision) and the 2.8-inch TFT when delivered (both sides, full header labels). Then finalize the topology and calculate complete project GPIO budget. No GPIO map is approved yet.
