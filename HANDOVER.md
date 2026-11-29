@@ -70,3 +70,28 @@ Do not request or propose a GPIO map yet. It depends on exact module identity, P
 - Calculation: 140 W input gives approximately 10.0–11.1 A at 12 V for illustrative 86–95% efficiency. This is not measured or guaranteed.
 - No fuse, wire, connector, isolation, branch protection, current limit, thermal margin or complete power tree is approved.
 - The phone model may remain deferred during this source-chain review, but is still needed before the handset-contact plate and thermal limits can be designed.
+
+## Owner-supplied DIY hardware list — 2026-11-30
+
+The owner supplied a planned list of physical components and quantities; procurement status was not stated. Canonical detailed entries and identity limits are in [hardware/COMPONENT_REGISTER.md](hardware/COMPONENT_REGISTER.md).
+
+| Planned component | Qty | Immediate unresolved evidence |
+|---|---:|---|
+| Peltier 12708 [12 V / 8 A] | 1 | Exact physical marking and matching manufacturer datasheet |
+| 12 V fan | 2 | Exact model, running/startup current and airflow/static-pressure curve |
+| MP2315 step-down module | 3 | Exact board variant, output assignments and thermal capability; input must never be 28 V EPR |
+| ACS712 20 A current-sensor module | 1 | Exact IC/module variant, calibration and analog conditioning before ESP32-S3 ADC |
+| D4184 MOSFET switch module | 3 | Exact fitted MOSFET/board, trigger compatibility, board current and thermal rating |
+| 2.8-inch SPI TFT touchscreen, owner-reported ST7789 | 1 | Exact LCD/touch controller, logic voltage and header map |
+| 1.8-inch SPI TFT, owner-reported ST7735 | 1 | Exact controller variant, logic voltage and header map |
+| RGB LED | TBD | LED family/type, count, current and driver |
+
+### Immediate electrical constraints
+
+- MP2315 IC input range is 4.5–24 V. It may be considered downstream of a verified 12 V bus, but it must not receive 28 V directly from the USB-C EPR decoy. The 3 A chip rating does not prove the small module's continuous thermal rating.
+- ACS712 20 A is a bidirectional ±20 A sensor with 100 mV/A nominal sensitivity at 5 V. Its output is not directly approved for ESP32-S3 ADC connection; condition and calibrate the signal first.
+- The D4184 marking does not establish module-level “50 A” capacity or 3.3 V trigger compatibility.
+- Two fan currents, display/backlight/SD/touch currents and RGB LED current are still unknown. They must be added to the 12 V budget with the Peltier, pump and MP2315 conversion losses.
+- The pump, cold plate/water block, reservoir, radiator/heat exchanger, tubing, coolant, temperature sensors, flow proof, fuses, wiring and independent protection are still not included as verified items in the current list.
+
+The exact phone model may remain deferred for the source-power discussion, but handset-specific thermal/contact design remains blocked until it is provided.
