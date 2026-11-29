@@ -33,7 +33,7 @@ Do not treat generic DevKitC-1 pin diagrams as authoritative for an unverified t
 
 Owner-selected displays:
 - DISP-001: 2.8-inch SPI TFT, 240 × 320; owner reports ST7789. The supplied rear-board photo visibly shows separate T_* signals and a microSD socket. The touch-controller IC and complete header order are NOT VERIFIED.
-- DISP-002: 1.8-inch SPI TFT, 128 × 160; owner reports ST7735. The supplied rear-board photo shows microSD interface markings; the complete TFT header order is NOT VERIFIED.
+- DISP-002: 1.8-inch SPI TFT, 128 × 160; owner reports ST7735. Owner-supplied front/back board photos now show an 8-pin TFT header labelled LED, SCK, SDA, A0, RESET, CS, GND and VCC, plus separate microSD pads labelled SD_CS, SD_MOSI, SD_MISO and SD_SCK. Owner confirms microSD will NOT be used; those SD pads remain unconnected.
 
 A different LCD controller does not by itself require a second SPI bus. ST7789 and ST7735 are distinct display-controller drivers, but both can be devices on one ESP32-S3 general-purpose SPI bus when the modules expose compatible SPI signals and each peripheral can be individually deselected.
 
@@ -54,7 +54,7 @@ A different LCD controller does not by itself require a second SPI bus. ST7789 a
 | 2.8-inch SD CS | Dedicated CS only if that microSD socket is used | 0–1 |
 | 1.8-inch SD CS | Dedicated CS only if that microSD socket is used | 0–1 |
 
-With touch and both SD sockets enabled, the preliminary budget is about **13–15 GPIOs**, depending on whether D/C and RESET can be shared and whether both backlights need independent control. With both SD sockets unused, remove their two CS signals. If the actual display modules do not expose independent TFT CS pins, or a device holds the bus active while deselected, the shared-bus assumption must be revisited.
+The earlier **13–15 GPIO** estimate assumed touch and both SD sockets enabled. The owner has now confirmed no microSD will be used, so remove both SD CS functions. For both TFTs plus the 2.8-inch touch controller, the revised shared-bus estimate is approximately **10–13 GPIOs**, depending on whether D/C, RESET and backlight control can be shared. This remains an estimate until the 2.8-inch board header is physically inspected. If the actual display modules do not expose independent TFT CS pins, or a device holds the bus active while deselected, the shared-bus assumption must be revisited.
 
 This is a pin-budget estimate, not a final wiring diagram. The exact display pin labels and module schematics must be checked before assigning GPIOs.
 
@@ -63,7 +63,7 @@ This is a pin-budget estimate, not a final wiring diagram. The exact display pin
 - Configure DISP-001 with its own ST7789 driver object and DISP-002 with its own ST7735 driver object.
 - Give every active SPI peripheral its own CS. Only one CS should be asserted at a time.
 - The SPI host may use per-device clock settings and transaction parameters; do not assume both panels require the same maximum SPI clock.
-- The touchscreen and each microSD device are separate SPI peripherals, each with its own CS. Their CLK/MOSI/MISO wires can be shared with the TFT bus when electrical compatibility and tri-state behavior are confirmed.
+- The 2.8-inch touchscreen is a separate SPI peripheral with its own touch CS and optional IRQ; its CLK/MOSI/MISO wires can share the bus with the 2.8-inch TFT after its pinout is confirmed. No microSD peripheral is planned or allocated.
 - A single D/C line can be shared by the two TFTs because the inactive TFT is deselected, but separate D/C pins simplify independent driver wiring. A shared RESET resets both panels together.
 - Serialize SPI transactions. If different tasks access the same bus, use the framework's SPI bus arbitration/mutex mechanism; do not issue simultaneous independent transactions.
 - Verify all display/touch/SD logic pins are 3.3 V compatible with ESP32-S3. A board powered from 5 V does not prove that its SPI signals are 5 V tolerant. Never apply 5 V logic to ESP32-S3 GPIO.
@@ -113,3 +113,59 @@ Official references:
 - [ESP32-S3-DevKitC-1 initial/v1.1 revision differences](https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32s3/esp32-s3-devkitc-1/user_guide_v1.1.html)
 - [ESP32-S3 hardware design guidelines — strapping pins and GPIO defaults](https://documentation.espressif.com/esp-hardware-design-guidelines/en/latest/esp32s3/esp-hardware-design-guidelines-en-master-esp32s3.pdf)
 - [ESP32-S3 Technical Reference Manual — Chip Boot Control](https://documentation.espressif.com/esp32-s3_technical_reference_manual_en.pdf)
+
+## Owner photo inspection — 1.8-inch TFT header and no microSD use — 2026-11-30
+
+Evidence class: SOURCE-INSPECTED owner photographs of the actual 1.8-inch module rear and front; owner-confirmed no microSD use. The module marking reads `1.8 TFT SPI 128*160`. Driver remains owner-reported ST7735, not independently verified by the photo.
+
+### 1.8-inch TFT main 8-pin header
+
+| Board label | Electrical role | GPIO use if this display gets its own SPI bus |
+|---|---|---:|
+| LED | Backlight enable / backlight supply input; exact active level/current not established from photo | 1 if independently switched/PWM; 0 if safely connected to a documented fixed supply/driver |
+| SCK | SPI clock input | 1 |
+| SDA | SPI serial data input (MOSI/SDI), not I²C SDA on this SPI-marked module | 1 |
+| A0 | Display command/data select (D/C), not an analog input | 1 |
+| RESET | Display hardware reset | 1 |
+| CS | TFT chip-select | 1 |
+| GND | Power return | 0 |
+| VCC | Module power input; supported 3.3 V/5 V range still needs module documentation | 0 |
+
+The visible 1.8-inch TFT header has **six signal/control pins and two power pins**. No MISO/SDO signal appears on this 8-pin TFT header; treat this panel as write-only unless its exact module documentation proves otherwise.
+
+Separate edge pads are labelled `SD_CS`, `SD_MOSI`, `SD_MISO` and `SD_SCK`. The owner states no SD card will be used, so do not route or allocate GPIOs to those pads. Do not confuse the four SD pads with the eight-pin TFT connector.
+
+Important naming:
+- `SDA` on this SPI module is the display's serial data input, electrically the SPI MOSI/SDI function; it is not an I²C bus signal.
+- `A0` is the D/C (data/command) control signal; it is not connected to an ADC.
+- `LED` is the backlight connection. Do not assume it is safe to drive directly from an ESP32 GPIO; verify current and module circuitry or use an appropriate external transistor/driver.
+
+### Two valid screen wiring architectures
+
+**Option A — one shared SPI bus (recommended first choice)**
+
+- Both displays share SCLK and MOSI.
+- The 2.8-inch touch controller shares SCLK/MOSI/MISO with its own touch CS and optional IRQ.
+- Each TFT retains its own CS.
+- The 1.8-inch `A0` and 2.8-inch `DC` may share one D/C GPIO if the firmware drives it before each serialized transaction and only one TFT CS is active.
+- RESET may be shared if reset polarity/timing match.
+- Backlights may be independent (one GPIO/driver per screen) or shared if equal brightness is acceptable.
+- The 1.8-inch panel needs no MISO line.
+- Revised estimate for both TFTs plus 2.8-inch touch, with no SD: approximately **10–13 GPIOs**.
+
+**Option B — independent SPI bus for each display**
+
+- The 1.8-inch display uses its own SCK and SDA/MOSI GPIOs, plus A0/D-C, RESET, CS and optional LED/backlight control: **6 GPIOs maximum** when LED is controlled independently; **5** if LED is handled safely by a fixed supply/driver.
+- The 2.8-inch TFT and its touch controller use a second independent SPI bus. The touch controller can share that display's SCLK/MOSI/MISO and have its own T_CS and optional T_IRQ. The exact board header has not arrived, so its count remains provisional.
+- ESP32-S3 provides two user GP-SPI hosts, SPI2 and SPI3, with independent signal buses. SPI0/SPI1 are reserved for internal flash access and are not the project display buses. Framework/library support must still be confirmed when firmware architecture is selected.
+- Expected total is approximately **14–15 GPIOs** for separate display buses plus 2.8-inch touch, subject to its eventual header and LED wiring.
+
+Separate buses are technically valid but consume about 2–5 more GPIOs than the revised shared-bus estimate. Different display-driver ICs do not require separate buses: one SPI host can serve multiple devices with per-device CS and transaction configuration. The driver must serialize access.
+
+### Current disposition
+
+- Owner decision: NO microSD use on either display.
+- Owner preference: separate per-display pins is being considered; this is not yet a final architecture decision.
+- Recommended candidate: share SCLK/MOSI initially, retain separate CS for each device; decide whether to split SPI2/SPI3 only after receiving the 2.8-inch module and completing the total GPIO budget.
+- Exact 2.8-inch header, touch controller, power input, logic level and backlight current remain NOT VERIFIED.
+- No ESP32 GPIO number has been assigned.
