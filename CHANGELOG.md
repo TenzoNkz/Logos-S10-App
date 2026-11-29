@@ -213,3 +213,14 @@ References:
 - Final Documentation Validation run 46234937950 completed SUCCESS on exact implementation commit dd08354d2e2c1b0f808bd8586041c60a8d5e1077: 12/12 tests, 69 Markdown files scanned, 75 tracked files matched to 75 inventory rows, nine skill mirror pairs identical.
 - Intermediate CI runs 46234688215 and 46234766661 failed because README linked to REPOSITORY_UPGRADE_PLAN.md before that file was added in the staged repository upgrade. The missing target was added; follow-up runs 46234862238 and 46234937950 passed. No tests were skipped to obtain the pass.
 - No app source, firmware source, GPIO assignment, electrical design, Peltier selection, generated artifact, firmware flashing or physical hardware operation was performed.
+
+
+## 2026-11-30 — Adopt Tenzo Shared Brain and two-mode governance
+
+- Added BRAIN_MEMORY.md pinned to Brain-Memory revision a4a96884bec9964010686cbc16d87afaac218c7e.
+- Replaced three permanent workspace starters with one single-chat Diskusi!/Eksekusi! starter.
+- Replaced separate Code and Build App dispatch slots with one unified EXECUTION_TASK checkpoint model.
+- Updated Master Prompt, README, AGENTS, CHAT_RULES, MEMORY_INDEX and Repository Guide.
+- Mapped mature reusable JE X FYZ workflows to LOGOS's existing repository-forensics, documentation-governance, code-review, technical-research and GitHub Actions skills.
+- Added shared plugin/tool compatibility guidance while keeping Flutter-only tooling out of the current Kotlin/Compose stack.
+- Preserved LOGOS-APP-001 as DRAFT pending the owner's App Template discussion. No App/Firmware source, build, flash or physical operation was performed.

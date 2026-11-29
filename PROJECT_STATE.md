@@ -209,3 +209,15 @@ The owner requests a buildable app for UI trials before hardware-command integra
 - Simulation only: battery temperature, Peltier/Pump/Fan values, output response, RGB state and watts are generated demo values; label watts `SIM W`. No network, BLE, Wi-Fi, serial, sensor, GPIO, firmware protocol, or physical output permission is part of the app.
 - Safety boundary: adaptive behavior must not be treated as real battery control. RISK-024 remains OPEN; handset sensor location/accuracy, cell/phone limits, dew-point guard and fault handling are unresolved.
 - Dispatch: the active checkpoint contains one ready Code WP. No application source or APK exists yet. `BUILD_APP_TASK` remains `NONE` until the exact source SHA exists and a separate build task is published.
+
+
+## Global Shared Brain integration — 2026-11-30
+
+- Global repository: `TenzoNkz/Brain-Memory`.
+- Pinned revision: `a4a96884bec9964010686cbc16d87afaac218c7e` (see `BRAIN_MEMORY.md`).
+- Operating model: one continuing conversation with `Diskusi!` and `Eksekusi!` only.
+- Global shared intelligence includes engineering standards, anti-AI-slop/minimal-correct rules, bug impact assessment and tool/plugin compatibility/adoption.
+- Mature JE X FYZ process references are mapped to LOGOS local skills in `SKILLS_INDEX.md`.
+- Flutter/Dart plugins and Flutter-only tools are classified as not applicable to the current Kotlin/Jetpack Compose and ESP32-S3 project unless architecture changes by owner decision.
+- LOGOS hardware, power, thermal, coolant, GPIO, condensation, safety and ArduinoDroid contracts remain project-local and authoritative.
+- Shared Brain migration changed documentation/governance only. App/Firmware source, App Template, builds, flashing and physical operation were not changed or run.

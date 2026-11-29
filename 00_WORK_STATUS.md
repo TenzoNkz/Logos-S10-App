@@ -1,27 +1,20 @@
-| Last updated | 2026-11-30 (Asia/Jakarta) |
+# LOGOS S10 — Current Work Status
 
-> Event-driven project marker. It is not a live heartbeat or a GitHub lock.
+Last updated: 2026-11-30 (Asia/Jakarta)
 
-## Current marker
+> Event-driven status snapshot; not a background heartbeat or lock.
 
 | Field | Value |
 |---|---|
-| **STATUS** | **COMPLETED** |
-| SESSION STATUS | COMPLETED — Standardized workspace command names to `Diskusi!`, `Eksekusi Code!` and `Build App!` without the `@Thinking` prefix. Updated the active command guidance and verified all three starter first lines. |
-| WORK STATUS | WAITING_OWNER — LOGOS-APP-001 remains the sole CODE_WORK_PACKAGE marked READY_FOR_EXECUTION_COMMAND. BUILD_APP_TASK remains NONE. No implementation or app build was dispatched. |
-| WORKSPACE | DISKUSI |
-| Mode | Documentation-only repair to transfer starters and command guidance. No application or firmware source, tests, executable configuration, Android build, APK, release, hardware connection, GPIO, flashing or physical operation was performed. |
-| Request | 2026-11-30 — Keep Diskusi!/Eksekusi Code!/Build App! command names but remove the @Thinking prefix. |
-| Started / completed | 2026-11-30 / 2026-11-30 (Asia/Jakarta; exact closeout time not recorded) |
-| Completed phase | Updated first lines of the three starter blocks to `Diskusi!`, `Eksekusi Code!` and `Build App!`. Standardized command naming in `MASTER_PROMPT.md`, `REPOSITORY_GUIDE.md`, `CHAT_RULES.md`, `README.md` and `HANDOVER.md`; `Chat Stuck!` is the recovery label. Preserved full prompts and the one-task READY gates. Read-back confirms the requested plain names. |
-| Last verified content commit / CI | Latest substantive documentation commit `f8d8fc30eea6308bd945e20b8bdfcb5e2c6c7d09`; read-back verification of all updated current documents is recorded. Documentation Validation for this command-name change is NOT RUN; no CI pass is claimed. |
-| Last verified main HEAD / tree before this status closeout | Latest substantive documentation commit `f8d8fc30eea6308bd945e20b8bdfcb5e2c6c7d09`; recursive tree enumeration was NOT RUN. |
-| App source state | Unchanged. `LOGOS-APP-001` is still pending execution; no Android project scaffold, Kotlin source, Gradle wrapper, tests or APK was created here. |
-| External operation | COMPLETED — six current documentation files updated (`CHAT_TRANSFER_PROMPTS.md`, `MASTER_PROMPT.md`, `REPOSITORY_GUIDE.md`, `CHAT_RULES.md`, `README.md`, `HANDOVER.md`) plus `CHANGELOG.md`; read-back verification performed. Documentation Validation NOT RUN. No Android build/release or hardware/device operation started. |
-| Next action | Paste Prompt 2 as the initial message in the permanent Eksekusi Code chat. Its first line is `Eksekusi Code!`, which dispatches only `LOGOS-APP-001` while that WP remains READY. After the resulting source SHA is recorded, return to Diskusi for a separate Build App task. |
-| Scope boundary | Starter prompts select workspace roles but do not grant task permission. The live Master Prompt and active checkpoint control authorization. The app remains local-only simulation: no BLE/Wi-Fi/USB/serial, sensors, firmware protocol, GPIO or physical outputs. RISK-024 remains OPEN for real Adaptive battery cooling. |
-
-## Status vocabulary
-SESSION / WORK STATUS: IN_PROGRESS | COMPLETED | BLOCKED | WAITING_OWNER | FAILED | CANCELLED
-WORK STATUS may also be RECOVERY_REQUIRED.
-EXTERNAL OPERATION STATUS: NONE | QUEUED | IN_PROGRESS | COMPLETED | FAILED | CANCELLED
+| Session status | COMPLETED — adopted Tenzo Brain-Memory and migrated LOGOS to the two-mode single-conversation model. |
+| Work status | WAITING_OWNER — next action is App Template discussion in the LOGOS project conversation; no execution task is READY. |
+| Workspace | EKSEKUSI |
+| Request | Apply shared memory and operating rules to JE X FYZ and LOGOS S10, using mature JE process references in LOGOS. |
+| Resulting commits | Core governance: `11dc584fd1ec8002ef9b7d0f60ed09b78ce21dc4`; unified checkpoint/skills crosswalk: `022d9215c5afc8c07ee05f97a70e748dac9eec37`. |
+| Brain pin | `a4a96884bec9964010686cbc16d87afaac218c7e` — see `BRAIN_MEMORY.md`. |
+| Scope | Master Prompt, single-chat starter, Brain pointer, README, Agent entry, Chat Rules, Memory Index, Repository Guide, Skills Index, checkpoint, inventory, state, handover and changelog. |
+| App/Firmware state | No App source, Firmware source, App Template, build, APK, firmware compilation, flashing or physical operation was changed or performed by this migration. |
+| Execution checkpoint | `EXECUTION_TASK: NONE`. `LOGOS-APP-001` is retained as DRAFT pending App Template discussion. |
+| Validation | Read-back and final tree verification pending. Documentation Validation must be inspected on the exact commits if triggered; no CI pass is claimed here. |
+| External operation | NONE — no build/release/flash/device operation was started. |
+| Next action | Open/continue the LOGOS project conversation with `Diskusi!` and discuss the App Template. Only after the owner decides its scope should a new task be published and dispatched with `Eksekusi!`. |
