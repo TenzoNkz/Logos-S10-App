@@ -4,13 +4,13 @@
 - Updated the project rule to hold GPIO33–GPIO37 unavailable on Octal memory configurations; the DevKitC-1 header guide explicitly identifies GPIO35–GPIO37 as internal memory signals.
 - Updated PINOUT_REGISTER, HARDWARE_BASELINE, PROJECT_STATE, HANDOVER, SAFETY_AND_RISK_REGISTER and the active checkpoint. No GPIO was allocated.
 - The exact N16R8/N16R8V module suffix and actual third-party board schematic/PCB revision remain unverified; use the more conservative exclusion until the physical board is identified.
-- Documentation Validation for the current core review SHA 8f9242c7aa76c9e285d1837fb28c91e539860575 is still pending at run 46297233801 at the time this entry is prepared. No CI success is claimed for the dual-TFT/GPIO review.
+- Documentation Validation for the current core review passed on exact SHA  fe5d4102d2cbe441f76554193248a71e95a30c77: run 46297720992, job 141455380642, SUCCESS. Workflow logs confirm checkout of that exact SHA, Python 3.12.3, 12/12 checker unit tests, Markdown validation for 69 files and tracked inventory validation for 75 files. Later HANDOVER/checkpoint/CHANGELOG/00_WORK_STATUS-only commits are excluded by path filters.
 
 ## 2026-11-30 — Dual TFT shared SPI and ESP32-S3 pin exclusions reviewed
 
 - Reviewed the owner's plan to connect the 2.8-inch owner-reported ST7789 touch TFT and 1.8-inch owner-reported ST7735 TFT directly to one ESP32-S3 DevKitC-1.
 - Recorded that different display-controller drivers can share one GP-SPI host: shared SCLK/MOSI/MISO, individual CS per TFT/touch/SD peripheral, per-device driver and SPI settings, serialized transactions. The preliminary estimate is about 13–15 GPIOs when touch and both SD sockets are enabled and most control signals are kept separate; D/C/reset/backlight sharing or unused SD sockets reduce it.
-- Documented boot strapping exclusions GPIO0/3/45/46; Octal flash/PSRAM exclusions GPIO35/36/37; native USB D−/D+ GPIO19/20; UART0 programming/logging GPIO43/44; board RGB LED GPIO48 (initial DevKitC-1) or GPIO38 (v1.1); and optional pad-JTAG GPIO39–42.
+- Documented boot strapping exclusions GPIO0/3/45/46; Octal flash/PSRAM exclusions GPIO33–37 (DevKitC-1 header guide explicitly marks 35–37); native USB D−/D+ GPIO19/20; UART0 programming/logging GPIO43/44; board RGB LED GPIO48 (initial DevKitC-1) or GPIO38 (v1.1); and optional pad-JTAG GPIO39–42.
 - Added RISK-023 for external peripherals/pull networks loading strap or otherwise reserved pins and causing boot, memory, USB or programming conflicts.
 - Updated HARDWARE_BASELINE, SYSTEM_ARCHITECTURE, PINOUT_REGISTER, SAFETY_AND_RISK_REGISTER, PROJECT_STATE, HANDOVER and the active checkpoint. The register retains NO PROJECT GPIO ALLOCATION APPROVED.
 - A conservative provisional candidate pool is approximately 19 GPIOs if JTAG remains reserved and both possible LED pins are held pending revision identification; the count changes once physical board revision is confirmed. This estimate is not a final pin map.
