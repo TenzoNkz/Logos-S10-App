@@ -100,3 +100,14 @@ The owner has defined the cooled object as a handphone and the intended cooling 
 | TEC-001 | Peltier 12708 [12 V / 8 A] | OWNER-SELECTED; manufacturer, complete variant and matching datasheet pending |
 
 Neither selection authorizes electrical sizing, GPIO allocation, Peltier energization or physical testing. Owner manual flashing via ArduinoDroid remains the only flashing path; ChatGPT never flashes or operates hardware.
+
+
+## Owner-proposed USB-C input and 12 V conversion path — 2026-11-29
+
+The owner has proposed this power chain: 140 W USB-C charger targeting 28 V / 5 A → Type-C PD EPR decoy via cable → 28 V DC → 300 W / 20 A CC/CV buck → 12 V output bus. Evidence class: OWNER-PROPOSED, NOT APPROVED.
+
+A power calculation gives (28\,V\times5\,A=140\,W) maximum input. Using 86% nominal efficiency from a reference sheet for a similar converter family gives about 120.4 W / 10.0 A at 12 V. Using the seller's “up to 95%” claim for the pictured converter class gives about 133 W / 11.1 A. Exact converter identity, efficiency, continuous output and thermal derating are not verified. The 15 A / 20 A converter label cannot overcome the 140 W source limit.
+
+A 28 V / 5 A USB-C point requires USB PD EPR negotiation and an EPR-capable cable. The exact charger PDO table, decoy model/controller and cable identity remain pending. The pictured buck's exact manufacturer/model, non-isolated behavior and protection details also need verification. No protection devices, wiring, connector, branch allocation or 12 V load budget is approved.
+
+The phone's exact model is deliberately deferred for this source-power-path discussion; it remains required later for handset thermal-interface and condensation design.
