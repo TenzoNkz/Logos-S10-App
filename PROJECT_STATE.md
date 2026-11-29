@@ -160,3 +160,15 @@ Five new open safety items are recorded: RISK-018 (13 V overvoltage on nominal 1
 ## Owner-reported pump operation at 5 V — 2026-11-30
 
 Owner says both nominal 12 V pumps remain running and still feel fast even at 5 V. The owner therefore considers 9 V safe and appropriate to reduce speed. Evidence class is OWNER-REPORTED qualitative operation, not a documented bench-validation record: no measured pump-terminal voltage, current, flow, head, test duration, individual/both-pump status, or restart conditions were supplied. This supports 9 V as a plausible preferred operating point for the owner's actual pumps; it does not prove the final parallel loop will meet the required flow/pressure. The pump voltage rating remains 12 V owner-reported; do not reclassify them as 5 V or 9 V rated.
+
+## Owner request — dual SPI TFT displays and ESP32-S3 pin planning — 2026-11-30
+
+The owner wants both displays attached directly to the same ESP32-S3 DevKitC-1. DISP-001 is a 2.8-inch SPI TFT with owner-reported ST7789, visible T_* touch signals and a microSD socket. DISP-002 is a 1.8-inch SPI TFT with owner-reported ST7735 and microSD markings. Exact touch-controller IC, header pin order and display-board voltage/logic details remain unverified.
+
+The two display controllers can share one general-purpose SPI bus if each peripheral has an individually controlled CS and compatible SPI/logic behavior. Shared SCLK/MOSI/MISO lines plus per-device CS are the normal multi-device topology. The touch peripheral and each SD socket can also be bus devices, with their own CS and touch IRQ if used. A preliminary budget is approximately 13–15 GPIOs if both displays, touch and both SD sockets are all enabled with mostly separate control signals; sharing D/C/reset/backlight or leaving SD unused reduces the count.
+
+Official ESP32-S3-DevKitC-1 family references identify GPIO0, GPIO3, GPIO45 and GPIO46 as strapping pins; GPIO35/36/37 are used for internal Octal flash/PSRAM communication on applicable modules; GPIO19/20 are native USB D−/D+; GPIO43/44 are UART0 TX/RX connected to the USB-to-UART bridge. The onboard addressable RGB LED uses GPIO48 on initial DevKitC-1 and GPIO38 on v1.1. Reserve those pins as appropriate. GPIO39–42 are pad-JTAG signals and should remain available if JTAG debugging is intended.
+
+A provisional pool of about 19 GPIO candidates exists if the above pins and pad-JTAG are reserved. This suggests two displays are feasible but leaves a tight budget for independent MOSFET controls, current/temperature/flow sensing, fan tach/PWM, RGB and buttons. An I2C GPIO expander can add low-speed digital I/O if needed; do not use it for timing-critical PWM/tach without validating the interface.
+
+No GPIO is allocated or approved. The selected N16R8 board's exact module marking, N16R8/N16R8V suffix, vendor and PCB revision remain to be physically confirmed; the initial/v1.1 LED pin difference makes this mandatory. See hardware/PINOUT_REGISTER.md for the complete pin exclusions and preliminary SPI topology.
