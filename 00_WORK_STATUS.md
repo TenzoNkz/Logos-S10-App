@@ -1,4 +1,4 @@
-| Last updated | 2026-11-30T02:09:26+07:00 (Asia/Jakarta) |
+| Last updated | 2026-11-30T02:10:30+07:00 (Asia/Jakarta) |
 
 > Event-driven project marker. It is not a live heartbeat or a GitHub lock.
 
@@ -6,12 +6,12 @@
 
 | Field | Value |
 |---|---|
-| **STATUS** | **COMPLETED** |
-| SESSION STATUS | COMPLETED — Inspected the owner-supplied 1.8-inch TFT photos and recorded its main 8-pin header; owner confirms neither display microSD will be used. Compared shared SPI against independent SPI2/SPI3 buses, revised the GPIO budget, corrected no-SD documentation and checkpoint, and validated exact core SHA. |
+| **STATUS** | **IN_PROGRESS** |
+| SESSION STATUS | IN_PROGRESS — Designing the LOGOS S10 UI sample: English-first interface, 2.8-inch primary touch controls, 1.8-inch telemetry panel, Peltier output in 10% steps, forced pump/fan interlock, RGB and adaptive battery-temperature target. |
 | WORK STATUS | WAITING_OWNER — 1.8-inch header source-inspected; 2.8-inch display remains in transit and ESP32 module suffix/PCB revision remain unverified. Shared bus estimate is 10–13 GPIO; separate SPI2/SPI3 estimate 14–15 GPIO including 2.8-inch touch, subject to actual header. No GPIO map assigned. 13 V main rail remains NOT APPROVED for nominal 12 V TEC/fans. No Code WP READY; BUILD_APP_TASK NONE. |
 | WORKSPACE | DISKUSI |
 | Mode | Diskusi-only hardware research and documentation. No source, tests, executable configuration/workflow, build, release, flashing, GPIO, energizing or physical operation. |
-| Request | 2026-11-30 — Owner confirms no microSD use and asks about dedicated per-display pins; supplied front/back photos of the actual 1.8-inch TFT. 2.8-inch screen is still in transit. |
+| Request | 2026-11-30 — Owner requests app/interface feature design and an animated white liquid-glass sample UI, full English, with LOGOS S10 ULTRA / DEVELOPED BY HORIZON branding. |
 | Started / completed | 2026-11-30T02:00:00+07:00 / 2026-11-30T02:09:26+07:00 (Asia/Jakarta) |
 | Completed phase | Read live status, full MASTER_PROMPT, active checkpoint, memory/state/handover and subject docs; inspected both supplied 1.8-inch TFT photos; verified 8-pin header labels and separate unused SD pads; researched ESP32-S3 shared SPI and independent SPI2/SPI3 hosts; updated PINOUT_REGISTER, COMPONENT_REGISTER, HARDWARE_BASELINE, SYSTEM_ARCHITECTURE, PROJECT_STATE, HANDOVER, checkpoint and CHANGELOG; verified exact CI logs and readbacks. |
 | Last verified checkpoint | CHAT_TRANSFER.md — LOGOS-REQ-003 active; owner confirms no SD; 1.8-inch 8-pin header recorded; options are shared SPI (10–13 GPIO) or independent SPI2/SPI3 (14–15 GPIO including 2.8-inch touch estimate); no final topology or GPIO number assigned; wait for 2.8-inch screen and exact ESP32 board/module photos. |
