@@ -14,7 +14,7 @@ Canonical engineering repository for the Logos S10 Peltier-based watercooling pr
 | Physical board verification | Pending module marking and PCB revision inspection |
 | Repository | TenzoNkz/Logos-S10-App |
 | Integration branch | main |
-| Project phase | Bootstrap complete / requirements discovery |
+| Project phase | Repository quality and JE reference alignment complete / requirements discovery |
 | Firmware flashing | Owner-operated manually using ArduinoDroid |
 
 The controller name above records the owner's selected product, not independent physical inspection. See the [Hardware Baseline](docs/HARDWARE_BASELINE.md) and [ADR-0001](docs/decisions/ADR-0001-controller-platform.md).
@@ -42,7 +42,7 @@ The project uses exactly three separate chats. Their transcripts are not shared;
 | Eksekusi Code | All application and firmware source changes, tests and code-related configuration | @Thinking Eksekusi Code! |
 | Build App | Application build, QC, packaging and explicitly authorized app release | @Thinking Build App! |
 
-Open [CHAT_TRANSFER_PROMPTS.md](CHAT_TRANSFER_PROMPTS.md) and copy the complete matching prompt into each separate conversation. Never switch a chat's permanent role by changing only its command.
+Open [CHAT_TRANSFER_PROMPTS.md](CHAT_TRANSFER_PROMPTS.md) and copy exactly one complete matching fenced prompt into each separate conversation. The payloads are standalone and do not use an @Thinking prefix. Never switch a chat's permanent role by changing only its command.
 
 ## Shared project memory
 
@@ -82,4 +82,8 @@ Diskusi selects and records one bounded task. The owner then sends the matching 
 
 Repository governance and documentation automation are established. Application framework, firmware framework, hardware component selection, pin assignment, electrical design and physical validation remain open. See [PROJECT_STATE.md](PROJECT_STATE.md) and [HANDOVER.md](HANDOVER.md).
 
-JE X FYZ is a process-quality reference only. Its project-specific source, app design and ESP32-C3 hardware assumptions do not transfer to Logos S10.
+## Primary repository/process reference
+
+TenzoNkz/JEXFYZ-App is the primary reusable reference for LOGOS S10 repository governance, documentation presentation, shared-memory lifecycle, work-package handoff, risk-adaptive review, inventory discipline and validation organization. Reuse established patterns by adapting existing LOGOS files rather than rebuilding from zero.
+
+The LOGOS S10 repository, owner-approved decisions and LOGOS-specific subject documents remain authoritative for this project. JE-specific App/source code, Flutter, ESP32-C3, BLE/P1, OTA, electrical design, pin maps, hardware selections and release workflows do not transfer automatically.

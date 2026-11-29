@@ -1,25 +1,35 @@
 # Logos S10 — Immediate Handover
 
 ## Current disposition
-The repository-quality upgrade is complete and verified. The three chat roles, shared memory, copy-ready prompts, reusable engineering templates, hardware/firmware records, skill mirrors, tracked-file inventory and documentation CI are in place.
 
-- Diskusi: planning, research, architecture, decisions and documentation.
-- Eksekusi Code: all application and firmware source-code changes and scoped tests.
-- Build App: companion-application build, QC, packaging and explicitly authorized app release only.
-- Firmware flashing: owner-operated manually using ArduinoDroid.
+| Workstream | State | Boundary |
+|---|---|---|
+| Repository quality | BASELINE COMPLETE | Existing LOGOS structure refined using JE X FYZ as the primary reusable process/documentation reference |
+| Diskusi | ACTIVE WORKSPACE | Requirements, research, architecture, safety and owner decisions |
+| Eksekusi Code | IDLE — NO READY WP | All App/Firmware source changes require one complete approved Code WP |
+| Build App | IDLE — TASK NONE | Companion app framework and implementation are not selected |
+| Firmware flashing | OWNER-OPERATED | Owner manually uses ArduinoDroid; ChatGPT never flashes or operates devices |
 
 No Code Work Package or Build App task is currently authorized. No firmware framework, GPIO map, Peltier component, power supply or physical system design is approved.
 
+## Repository reference standard
+
+Use the live TenzoNkz/JEXFYZ-App repository as the primary reference for reusable repository governance, status presentation, memory lifecycle, work-package handoff, risk-adaptive review and documentation quality. Reuse existing LOGOS documents and templates. Do not copy JE product, App, ESP32-C3, BLE/P1, OTA, electrical or hardware assumptions.
+
 ## Next owner discussion
-Define what the cooling loop must cool and under what conditions. Then identify the exact Peltier module and electrical supply so the power/thermal design can use the correct datasheets.
+
+**First decision:** define what the cooling loop must cool, the required temperature range, the expected heat load and the ambient/operating conditions.
 
 ## Inputs that unblock engineering
-1. Exact module shield marking and photographs of both sides of the controller board when available.
-2. Exact Peltier module part number or clear label/photo.
-3. Cooling target and heat load to be removed.
-4. Candidate supply voltage/current and source type.
-5. Known pump, radiator, fan, coolant and sensor parts, if already selected.
+
+| Priority | Required input | Why it is needed |
+|---|---|---|
+| 1 | Cooling target, temperature range, heat load and operating environment | Establishes the system duty and thermal design basis |
+| 2 | Exact controller module shield marking and clear photographs of both board sides | Confirms module suffix and PCB revision before GPIO/interface planning |
+| 3 | Exact Peltier part number or clear label/photo and manufacturer datasheet | Required before driver, PSU, wiring, fuse or heat-rejection sizing |
+| 4 | Candidate supply voltage/current and source type | Establishes the electrical input and protection design basis |
+| 5 | Known pump, radiator/heat exchanger, fan, coolant and sensor parts | Allows interface and compatibility review without inventing ratings |
 
 Do not request or propose a GPIO map yet. It depends on exact module memory configuration, board revision, peripheral interfaces and final architecture.
 
-Build App remains idle until a companion application exists and Diskusi selects a bounded app build task.
+Build App remains idle until a companion application exists and Diskusi selects one bounded app build task.

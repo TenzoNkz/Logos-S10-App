@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-11-29 — JE X FYZ primary reference alignment and documentation presentation
+- Compared the live JE X FYZ main repository with the live LOGOS S10 main repository; recorded exact reference HEAD/tree snapshot and reuse boundaries.
+- Established JE X FYZ as the primary reusable reference for repository governance, status lifecycle, document presentation, shared memory, bounded handoffs, risk-adaptive review and fail-closed quality gates.
+- Kept LOGOS S10 MASTER_PROMPT.md, owner decisions and LOGOS engineering/safety documents authoritative for all LOGOS-specific requirements.
+- Standardized structured work status, checkpoint tables, project state, handover and repository guide presentation.
+- Removed every @Thinking prefix from the three copy-ready transfer prompt payloads and added a consistent owner-facing output-format contract.
+- No App/Firmware source, tests, executable configuration, workflow, build, firmware artifact, flashing or physical hardware operation changed.
+
 ## 2026-11-29 — Full repository quality and usability baseline
 - Added repository navigation, operating guide, compatibility chat-rules pointer and full tracked-file inventory.
 - Added reusable Code WP, Build App, ADR, requirement, component, research and test templates.

@@ -44,6 +44,23 @@ The inventory is checked against Git's tracked file list by scripts/check_reposi
 - Do not archive current truth in place of updating it; preserve only useful superseded history.
 - Keep the repository inventory checker and its tests in scripts/.
 
+## Primary reference model
+
+| Reference | Verified snapshot | Adopted use | Excluded from transfer |
+|---|---|---|---|
+| LOGOS S10 — canonical main | Baseline before reference-alignment pass: 3e1521a1cd9762dc922e46d6df88f376f91ca7bc; 109 entries / 75 blobs; truncated=false | Sole project memory and engineering authority for LOGOS | No external repository may override owner decisions or LOGOS safety contracts |
+| JE X FYZ — TenzoNkz/JEXFYZ-App main | HEAD 406a824bc4f0f394a85d14b4b1f7135126994070; tree 1b624139a8aa716ae44e3dc8cbdb89167280861c; 189 entries / 142 blobs; truncated=false | Primary reusable model for status lifecycle, document presentation, memory ownership, bounded handoff, risk-adaptive review, fail-closed gates and inventory discipline | JE product/App source, Flutter, ESP32-C3, BLE/P1, OTA, hardware/electrical/pinout and release assumptions |
+
+### Reusable process patterns now reflected in LOGOS
+
+- Structured work-status fields with separate session, work-item and external-operation states.
+- Repository-first memory with one canonical owner per document/fact and one bounded active checkpoint.
+- Copy-ready prompts with permanent workspace roles and no @Thinking prefix in the starter payloads.
+- Complete task handoff requirements and fail-closed execution/build gates.
+- Risk-adaptive review depth with explicit evidence classes, NOT RUN states and hardware-safety stop conditions.
+- Table-first presentation for status, decisions, task scope, traceability, risks and handover.
+
+This reference snapshot is dated comparison evidence, not a promise that the external JE main branch will remain unchanged. Re-fetch it before relying on later changes. The LOGOS tracked-file inventory below remains the authoritative list for this repository.
 ## Tracked-file inventory
 
 | Path | Purpose | Retention |
@@ -128,8 +145,8 @@ The inventory is checked against Git's tracked file list by scripts/check_reposi
 
 | Workstream | Status | Exit condition |
 |---|---|---|
-| Repository governance and navigation | BASELINE ESTABLISHED | All entrypoints and task memory remain synchronized |
-| Copy-ready three-chat workflow | BASELINE ESTABLISHED | Each chat loads live memory and obeys its permanent role |
+| Repository governance and navigation | BASELINE ESTABLISHED / JE REFERENCE-ALIGNED | All entrypoints and task memory remain synchronized with LOGOS authority and the reusable JE process model |
+| Copy-ready three-chat workflow | BASELINE ESTABLISHED / PREFIX-FREE STARTERS | Each chat loads live memory, uses a standalone prompt and obeys its permanent role |
 | Documentation and inventory automation | BASELINE ESTABLISHED / CI VERIFYING | Link, inventory and skill parity checks pass on exact SHA |
 | Controller physical identification | PENDING OWNER HARDWARE | Module shield marking, board model and PCB revision recorded |
 | Cooling requirements | OPEN | Cooling target, heat load, temperature and ambient envelope approved |

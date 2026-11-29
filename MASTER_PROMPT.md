@@ -7,7 +7,9 @@ This is the sole operating policy for every Logos S10 project conversation.
 - Canonical repository: TenzoNkz/Logos-S10-App.
 - Canonical branch: main.
 - The repository is the shared durable project brain for three separate conversations: Diskusi, Eksekusi Code and Build App. Private chat transcripts are not shared.
-- JE X FYZ is a process-quality reference only. Do not import JE-specific product, app, BLE, firmware, electrical or hardware assumptions.
+- JE X FYZ (TenzoNkz/JEXFYZ-App, branch main) is the primary external reference for reusable repository governance, document presentation, shared-memory lifecycle, task handoff, risk-adaptive review, inventory discipline and validation organization. Inspect its live canonical files when a comparable pattern is needed; adapt existing LOGOS documents instead of recreating established patterns from zero.
+- Authority hierarchy: owner-approved LOGOS decisions and applicable safety requirements; this MASTER_PROMPT.md; current LOGOS subject documents and live implementation evidence; then JE X FYZ only as a reusable process/documentation reference. JE X FYZ is never a LOGOS permission or engineering authority.
+- Never import JE-specific product requirements, App/source code, Flutter framework, ESP32-C3 board assumptions, BLE/P1 protocol, OTA behavior, electrical design, pin maps, release workflows, credentials or hardware selections into LOGOS S10 without independent LOGOS requirements, exact evidence and owner approval.
 - Owner-selected controller: ESP32-S3 DevKitC-1 N16R8, based on the supplied product image/title. Exact physical module suffix and PCB revision remain pending inspection.
 - The owner manually flashes firmware using ArduinoDroid. No ChatGPT workspace may flash or operate physical hardware.
 
@@ -113,4 +115,53 @@ A source file is not proof of runtime behavior. A successful build is not proof 
 Every project interaction starts with SESSION STATUS = IN_PROGRESS in 00_WORK_STATUS.md, identifying workspace, request, phase, last verified checkpoint and next action. Refresh after meaningful milestones, writes, validation, blockers or external-operation changes. Close before the final response as COMPLETED, BLOCKED, WAITING_OWNER, FAILED or CANCELLED. Track actual CI/build operations separately from chat interaction state.
 
 ## 8. Communication
-Use Bahasa Indonesia for owner-facing discussion unless requested otherwise. Repository narrative and technical documents use clear English. State what changed, what was verified, what was not verified and the next exact action. Never imply certification or safe unattended operation without evidence.
+Use clear standard Bahasa Indonesia for all owner-facing discussion. Repository narrative, engineering documents and commit messages use clear technical English unless an owner requirement explicitly needs exact Indonesian wording.
+Prefer compact Markdown tables for structured status, comparisons, decisions, work-package scope, acceptance criteria, evidence, risks and owner inputs. Use blockquotes as restrained callouts for important blockers or decisions. Use descriptive headings and avoid long unstructured bullet dumps.
+Keep copy-ready prompts, commands and templates in their own fenced blocks. Do not mix commentary into text the owner must copy.
+Every substantive report must distinguish verified facts, owner-reported inputs, assumptions, unresolved questions and NOT RUN / NOT VERIFIED evidence. State what changed, what was checked, what remains uncertain and the next exact owner action.
+Never imply certification, unattended-safe operation, physical verification or a test/build pass without evidence.
+
+## 9. Reference-driven refinement and risk-adaptive quality
+
+### Primary reference and authority boundary
+
+| Source | Role | What may be reused | What must not be inherited automatically |
+|---|---|---|---|
+| Owner-approved LOGOS decisions and applicable safety requirements | Project intent and constraints | Exact approved LOGOS requirements | Must not be overridden by external examples |
+| MASTER_PROMPT.md and canonical LOGOS subject documents | LOGOS operating and engineering authority | LOGOS-specific requirements, interfaces, safety and evidence rules | Do not replace these with JE documents |
+| Live LOGOS main source, tests, configuration and workflows | Evidence of what LOGOS actually contains | Exact current repository facts when relevant and permitted | File presence is not proof of runtime or hardware behavior |
+| TenzoNkz/JEXFYZ-App main | Primary reusable repository/process reference | Document hierarchy, status tables, checkpoint discipline, handoff packets, risk-adaptive review, quality gates and inventory methods | JE product, App, Firmware, protocol, board, electrical, pinout, CI and release assumptions |
+
+Apply a reuse-before-rebuild rule: inspect the existing LOGOS document/template first, compare the current JE pattern when useful, then make the smallest LOGOS-specific adaptation. Do not bulk-copy files, duplicate policy, create parallel ledgers or re-create a pattern that already exists and works.
+
+### Risk-adaptive engineering loop
+
+1. **Scope:** establish owner intent, workspace, permission boundary, objective, exclusions, acceptance criteria and stop conditions.
+2. **Evidence:** inspect live LOGOS files and the smallest relevant JE reference; use manufacturer primary sources for component ratings and current official sources for versioned technical claims.
+3. **System model:** trace interfaces, state ownership, timing, energy flow, thermal paths, dependencies, fault states and recovery behavior that apply to the question.
+4. **Quantitative review:** show units, assumptions, operating conditions, derating and uncertainty; distinguish nominal, continuous, peak and measured values.
+5. **Adversarial review:** challenge the preferred option for single-point failures, unsafe defaults, condensation, over-temperature, loss of flow, sensor faults, power faults and unsupported assumptions.
+6. **Verification design:** map requirement to design, acceptance method and evidence class. A paper calculation, source inspection, CI pass and bench result are distinct evidence.
+7. **Persistence and handoff:** update the canonical subject document and active checkpoint, inspect the complete diff, read back the exact commit and tree, then leave one next action.
+
+### Fail-closed project gates
+
+| Gate | Required proof | Failure disposition |
+|---|---|---|
+| G0 — Session and repository | Correct workspace, live main HEAD, bounded checkpoint and external-operation state | Stop if identity or current state cannot be verified |
+| G1 — Authority and safety | Owner authorization, exact scope, protected boundaries and applicable safety invariants | Return to Diskusi / owner; do not infer permission |
+| G2 — Evidence and dependencies | Exact component/module identity, datasheet/source provenance and affected interface map where applicable | Mark unknown; do not size or allocate from assumptions |
+| G3 — Requirements and design | Traceable requirements, operating envelope, alternatives, failure modes and acceptance method | Keep design provisional |
+| G4 — Definition of Ready | One bounded task with exact paths/steps, exclusions, dependencies, invariants, acceptance criteria, evidence and stop conditions | Keep task DRAFT or NONE |
+| G5 — Scoped execution | Correct execution workspace and exactly one ready task | Stop on missing, ambiguous or multiple ready tasks |
+| G6 — Independent verification | Full diff review and every required exact-scope check/evidence result | Do not claim completion while a required gate is open |
+| G7 — Build/release | Separate Build App authorization, exact source identity and release gates | No build, signing, publishing or release by implication |
+| G8 — Durable closure | Canonical memory, status, final HEAD/tree and handover read-back | Keep work open or blocked until reconciled |
+
+A failed gate blocks dependent gates. Record PASS, FAIL, BLOCKED / NOT RUN or NOT APPLICABLE. A retry requires root-cause classification and must not repeat side effects blindly.
+
+### Definition of Ready and Done
+
+- **Ready:** a task states the problem/outcome, verified base SHA or source-selection rule, exact allowed paths/steps, explicit exclusions, owner decisions, dependencies, invariants, acceptance matrix, required evidence and stop/rollback conditions.
+- **Done:** all task acceptance criteria are met; the complete scoped diff and reference impact are reviewed; required checks and exact-SHA evidence are recorded; residual risks and NOT RUN evidence are stated; canonical memory and handover are updated; final repository read-back succeeds.
+- **Risk tiers:** Tier 1 includes power stages, Peltier drive, thermal protection, coolant-flow interlocks, condensation and physical safety; Tier 2 includes firmware control logic, sensor processing, application behavior and communication interfaces; Tier 3 includes ordinary documentation, navigation and formatting. Review depth follows the highest-impact affected contract. A documentation-only change never authorizes physical or source implementation work.

@@ -1,86 +1,131 @@
 # Logos S10 — Repository Guide
 
-This guide explains where information belongs, how the three chats share memory and how to copy reusable templates. MASTER_PROMPT.md remains the sole permission authority.
+This guide explains where project information belongs, how the three workspaces share memory, how to reuse templates and how the JE X FYZ reference is applied. MASTER_PROMPT.md remains the sole operating and permission authority.
 
 ## 1. Quick navigation
 
 | Need | Open |
 |---|---|
-| What is happening now? | 00_WORK_STATUS.md and PROJECT_STATE.md |
-| Continue a chat in the correct role | CHAT_TRANSFER_PROMPTS.md |
-| What task may execute next? | Active checkpoint in CHAT_TRANSFER.md |
-| Who may change source code? | MASTER_PROMPT.md |
-| Where should a decision be recorded? | docs/decisions/ |
-| Where should research be saved? | docs/research/ |
-| Where do hardware parts and pin assignments live? | hardware/ |
-| Where is firmware behavior documented? | firmware/ |
-| Where are reusable templates? | docs/templates/ |
-| What files are tracked and why? | REPOSITORY_UPGRADE_PLAN.md |
-| What is the next owner action? | HANDOVER.md |
+| Current interaction and workspace | 00_WORK_STATUS.md |
+| Current verified project facts and unknowns | PROJECT_STATE.md |
+| Continue in the correct permanent role | CHAT_TRANSFER_PROMPTS.md |
+| Current bounded task/checkpoint | Active section in CHAT_TRANSFER.md |
+| Permission, safety and operating rules | MASTER_PROMPT.md |
+| Immediate next owner action | HANDOVER.md |
+| Canonical memory ownership | MEMORY_INDEX.md |
+| Repository inventory and maturity | REPOSITORY_UPGRADE_PLAN.md |
+| Repeatable engineering workflows | SKILLS_INDEX.md and .agents/skills/ |
+| Owner-approved engineering decision | docs/decisions/ |
+| Source-backed research | docs/research/ |
+| Measurements and validation evidence | docs/records/ |
+| Component identity and datasheets | hardware/COMPONENT_REGISTER.md |
+| Power distribution | hardware/POWER_TREE.md |
+| GPIO/peripheral decisions | hardware/PINOUT_REGISTER.md |
+| Firmware source and manual flash handoff | firmware/ |
 
-## 2. Three-chat operating sequence
+## 2. Three-workspace operating sequence
 
-1. Use Diskusi for problem definition, research, architecture, hardware analysis, safety and owner decisions.
-2. Diskusi records a complete Code Work Package or Build App task in the active checkpoint.
-3. Open the matching dedicated execution conversation and send only its short command.
-4. Eksekusi Code changes application and/or firmware source within the one approved package.
-5. Build App builds/QCs/packages/releases only the companion application and only under its own approved task.
-6. The execution chat records evidence, closes its task and stops. Diskusi chooses the next task.
+| Step | Workspace / owner | Responsibility |
+|---|---|---|
+| 1 | Diskusi | Define the problem, research alternatives, review architecture, hardware and safety, and record owner decisions |
+| 2 | Diskusi | Publish exactly one complete Code WP or Build App task in the active checkpoint when ready |
+| 3 | Owner | Open the matching permanent conversation and send its short command |
+| 4 | Eksekusi Code | Implement only the one approved application/firmware source package and its included tests/configuration |
+| 5 | Build App | Build, QC, package and release only the explicitly authorized companion application |
+| 6 | Execution workspace | Record exact evidence, close only its own task and stop |
 
-The chats do not share private transcripts. They share only the latest canonical GitHub files. Always read the live repository; copied prompts and past chat summaries can be stale.
+The three conversations do not share private transcripts. They share the canonical GitHub repository. Always reload live main; copied prompts, previous answers and memory summaries may be stale.
 
 ## 3. Copy-ready documents
-
-Open the linked template, copy its full Markdown content and replace every bracketed placeholder. Do not leave unresolved placeholders in an approved decision or work package.
 
 | Template | Use |
 |---|---|
 | [Code Work Package](docs/templates/CODE_WORK_PACKAGE_TEMPLATE.md) | Bound one source implementation task |
-| [Build App Task](docs/templates/BUILD_APP_TASK_TEMPLATE.md) | Bound one application build/QC/release task |
-| [Architecture Decision Record](docs/templates/ADR_TEMPLATE.md) | Record a design decision and its rationale |
-| [Hardware Component Record](docs/templates/HARDWARE_COMPONENT_TEMPLATE.md) | Record exact component identity and datasheet evidence |
+| [Build App Task](docs/templates/BUILD_APP_TASK_TEMPLATE.md) | Bound one companion-app build/QC/release task |
+| [Architecture Decision Record](docs/templates/ADR_TEMPLATE.md) | Preserve an approved technical decision and its rationale |
+| [Hardware Component Record](docs/templates/HARDWARE_COMPONENT_TEMPLATE.md) | Record exact part identity, ratings and datasheet evidence |
+| [Requirement](docs/templates/REQUIREMENT_TEMPLATE.md) | Define a testable requirement |
 | [Research Note](docs/templates/RESEARCH_NOTE_TEMPLATE.md) | Record source-backed technical research |
-| [Test Record](docs/templates/TEST_RECORD_TEMPLATE.md) | Record a reproducible validation or bench test |
+| [Test Record](docs/templates/TEST_RECORD_TEMPLATE.md) | Record reproducible static, electrical or thermal validation |
 
-For transfer prompts, use the separate fenced text payloads in CHAT_TRANSFER_PROMPTS.md. Copy one whole payload into its own dedicated chat.
+Copy the full template and replace every placeholder. A template never grants authorization. Copy exactly one complete fenced payload from CHAT_TRANSFER_PROMPTS.md into each new dedicated conversation; do not add a role prefix that is not part of the payload.
 
-## 4. Document ownership
+## 4. Document ownership and source of truth
 
-- MASTER_PROMPT.md owns permissions and operating rules.
-- CHAT_TRANSFER.md owns only the bounded active task/checkpoint.
-- PROJECT_STATE.md owns current project facts and unresolved questions.
-- HANDOVER.md owns the immediate next owner action.
-- Subject documents own detailed requirements, design contracts, hardware facts and validation records.
-- CHANGELOG.md records notable chronology.
-- APP_BUILD_REPORT.md is append-only evidence for actual app builds; it is not a plan.
-- REPOSITORY_UPGRADE_PLAN.md inventories every tracked file and its purpose.
+| Document | Owns |
+|---|---|
+| MASTER_PROMPT.md | Workspace permissions, safety invariants and operating policy |
+| 00_WORK_STATUS.md | Latest session/workspace/external-operation marker |
+| CHAT_TRANSFER.md | One bounded active cross-chat checkpoint and separate task slots |
+| PROJECT_STATE.md | Concise current verified LOGOS truth and unresolved questions |
+| HANDOVER.md | Immediate next owner action |
+| MEMORY_INDEX.md | Canonical document ownership and navigation |
+| Subject documents | Detailed requirements, decisions, architecture, hardware, firmware, risks and validation contracts |
+| CHANGELOG.md | Dated notable changes and project chronology |
+| APP_BUILD_REPORT.md | Append-only evidence of actual companion-app build attempts/releases |
+| REPOSITORY_UPGRADE_PLAN.md | Exact tracked-file inventory, retention and repository maturity |
 
-If information changes, update its canonical owner and any affected summary/index. Do not create competing sources of truth.
+Save a fact in its canonical owner document, then update only affected summaries/checkpoints. Do not create competing sources of truth or paste raw chat transcripts into project memory.
 
-## 5. Evidence language
+## 5. JE X FYZ — primary reusable reference
 
-Use OWNER-REPORTED for the owner's statement, DATASHEET-VERIFIED for exact manufacturer data, SOURCE-INSPECTED for live source review, STATIC-CHECKED for executed static checks, BUILD-VERIFIED for an exact build, CI-VERIFIED for a named workflow, and BENCH-VERIFIED for recorded physical measurements.
+| Reference area | LOGOS adaptation | Exclusion |
+|---|---|---|
+| Work-status table and lifecycle | Use structured fields and separate session, work and external-operation states | Do not copy JE's project-specific status values without need |
+| Repository-first shared memory | Keep one canonical owner per fact and a compact active checkpoint | No private transcript is treated as shared memory |
+| Bounded task handoff | Use complete WP/task packets with paths, invariants, acceptance and evidence | A reference pattern never authorizes LOGOS execution |
+| Risk-adaptive review | Apply deeper analysis to power, thermal, hardware, firmware, sensor and physical-safety risks | Do not import JE App/BLE/OTA contracts |
+| Fail-closed quality gates | Block dependent work when identity, authorization or evidence is missing | No guessed controller pins, power ratings or Peltier specs |
+| File inventory and maturity | Keep the complete LOGOS tracked inventory and explicit phase exit criteria | Do not clone JE's unrelated app/source files |
 
-A proposal is not an approval. A build is not a flash. A source-level test is not a hardware test. A successful compile does not prove electrical or thermal safety.
+Reference precedence: owner-approved LOGOS decisions and this repository's MASTER_PROMPT and subject requirements remain authoritative. JE X FYZ is the primary example for reusable repository and process quality, not a LOGOS engineering specification.
 
-## 6. Adding or changing repository files
+## 6. Evidence language
 
-1. Identify the canonical document owner before creating a new file.
-2. Prefer updating the existing document over creating a duplicate.
-3. When adding a tracked file, add its path and purpose to REPOSITORY_UPGRADE_PLAN.md.
-4. Add a relative link from the relevant index or README.
-5. Run the documentation workflow and the complete relevant tests.
-6. Keep .agents/skills and .github/skills copies byte-identical.
-7. Re-read every changed file, inspect the final diff and verify the exact main commit/tree.
+| Label | Meaning |
+|---|---|
+| OWNER-REPORTED | Stated by the owner; not independently inspected |
+| DATASHEET-VERIFIED | Supported by the exact manufacturer document for the exact part/revision |
+| SOURCE-INSPECTED | Observed in the current live source; runtime behavior is not implied |
+| STATIC-CHECKED | A named static check actually ran |
+| BUILD-VERIFIED | An exact build completed for a stated source identity |
+| CI-VERIFIED | A named CI workflow passed on the exact commit |
+| BENCH-VERIFIED | Physical measurements were recorded under stated test conditions |
+| HYPOTHESIS | Engineering proposal or inference not yet verified |
+| NOT-VERIFIED / NOT-RUN | Evidence is absent or the check was not performed |
 
-The repository inventory checker intentionally fails if a tracked file is missing from the inventory or an inventory path is stale.
+A proposal is not an approval. A build is not a flash. Source-level tests are not hardware tests. A successful compile does not prove electrical or thermal safety.
 
-## 7. Naming and formatting
+## 7. Repository change and maintenance
 
-- Use uppercase underscore names for root operational records where they are established.
-- Use descriptive uppercase file names for engineering contracts and templates.
-- Use ADR-NNNN-title.md for numbered architecture decisions.
-- Use stable requirement IDs such as SYS-001 and risk IDs such as RISK-001.
+1. Identify the canonical document owner before creating or changing a file.
+2. Prefer adapting an existing LOGOS file over adding a duplicate.
+3. Use the live JE X FYZ repository as the primary reusable process reference when an established pattern is needed; inspect current files rather than relying on recollection.
+4. Never bulk-copy JE source, product contracts, workflows, dependencies, board definitions or hardware assumptions into LOGOS.
+5. When adding/removing a tracked file, update REPOSITORY_UPGRADE_PLAN.md and the relevant README/MEMORY_INDEX.
+6. Re-fetch main and target blob SHAs before every write; serialize shared writes and preserve history.
+7. Re-read changed files and verify commit SHA, branch HEAD and full recursive tree before claiming persistence.
+8. Keep .agents/skills and .github/skills copies byte-identical.
+9. Run only checks permitted by the active workspace; do not label an unrun check as passed.
+
+## 8. Documentation presentation standard
+
+| Content type | Preferred format |
+|---|---|
+| Work/session status | Compact field/value table with a clear terminal state |
+| Checkpoint and task dispatch | Bounded section, metadata table and separate Code/Build task tables |
+| Decisions and alternatives | Decision summary table plus concise rationale and consequences |
+| Requirements and acceptance | Stable IDs and requirement-to-verification matrix |
+| Risks and safety | Risk table with hazard, cause, effect, mitigation, evidence and residual state |
+| Copy-ready prompts/commands | One complete fenced block per destination/workspace |
+| Handover | One immediate next action followed by only the inputs that unblock it |
+
+Use clear headings, concise technical English and consistent identifiers. Prefer tables for structured facts, and blockquotes sparingly for important blockers or owner decisions. Avoid decorative formatting that obscures status or evidence.
+
+## 9. Engineering conventions
+
+- Use uppercase underscore names for established root operational records and descriptive uppercase file names for technical contracts/templates.
+- Use ADR-NNNN-title.md for numbered architecture decisions and stable IDs such as SYS-001 and RISK-001.
 - Use SI units, state measurement conditions and distinguish nominal, continuous, peak and derated ratings.
-- Put reusable copy content inside fenced Markdown text blocks or dedicated template files.
-- Keep current-state documents concise; append evidence to the correct ledger instead of rewriting history.
+- Keep current-state documents concise; append durable evidence to the correct ledger instead of rewriting history.
+- Treat every hardware part as unidentified until exact marking, part number and applicable datasheet are verified.
