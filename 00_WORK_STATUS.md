@@ -6,19 +6,19 @@
 
 | Field | Value |
 |---|---|
-| **STATUS** | **IN_PROGRESS** |
-| SESSION STATUS | IN_PROGRESS — Repair the missing @Thinking workspace prefixes at the beginning of all three copy-ready transfer starters, while preserving the active dispatch gates. |
-| WORK STATUS | IN_PROGRESS — Inspecting starter-prefix and dispatch-token alignment. LOGOS-APP-001 remains the sole CODE_WORK_PACKAGE marked READY_FOR_EXECUTION_COMMAND; BUILD_APP_TASK remains NONE. |
+| **STATUS** | **COMPLETED** |
+| SESSION STATUS | COMPLETED — Restored all three missing @Thinking first-line prefixes, aligned dispatch policy and repository guidance, recorded the change, and read back the updated files. |
+| WORK STATUS | WAITING_OWNER — LOGOS-APP-001 remains the sole CODE_WORK_PACKAGE marked READY_FOR_EXECUTION_COMMAND. BUILD_APP_TASK remains NONE. No source implementation or app build was started in this Diskusi interaction. |
 | WORKSPACE | DISKUSI |
-| Mode | Documentation-only starter prompt/master-state/build-baseline maintenance. No application or firmware source, tests, executable configuration, Android build, APK, release, hardware connection, GPIO, flashing or physical operation was performed. |
+| Mode | Documentation-only repair to transfer starters and command guidance. No application or firmware source, tests, executable configuration, Android build, APK, release, hardware connection, GPIO, flashing or physical operation was performed. |
 | Request | 2026-11-30 — Restore the missing @Thinking prefix at the start of each LOGOS transfer prompt. |
-| Started / completed | 2026-11-30T03:09:08+07:00 / 2026-11-30T03:11:56+07:00 (Asia/Jakarta) |
-| Completed phase | Startup inspection confirms all three starter blocks are missing their role-specific @Thinking first line. Current Master Prompt dispatch semantics are being reconciled before editing so Code/Build starters do not silently bypass their READY gates. |
-| Last verified content commit / CI | Prompt/master/build alignment commit 3713ea8b6d757e496a970b4901dae200d8f9ae8d; Documentation Validation run 46305084063, job 141478474998, terminal SUCCESS. Logs verify Python 3.12.3, 12/12 unit tests, 69 Markdown files and 75 tracked inventory entries. Changelog evidence recorded in subsequent commit 4b2266c700b2a90606d6b3a6a06ae71639a0b4b0. |
-| Last verified main HEAD / tree before this status closeout | 4b2266c700b2a90606d6b3a6a06ae71639a0b4b0; recursive tree 109 entries / 75 blobs / 34 tree nodes; truncated=false. |
-| App source state | app/ still contains only README.md. No Android project scaffold, Kotlin source, dependency lock/build wrapper, tests or APK exists yet. |
-| External operation | COMPLETED — five documentation files updated and read back; exact-commit Documentation Validation SUCCESS. No Android build/release or hardware/device operation started. |
-| Next action | In the permanent Logos S10 — Eksekusi Code conversation, send exactly @Thinking Eksekusi Code! to execute only LOGOS-APP-001. After its exact source commit is recorded, return to Diskusi for a separate Build App task. |
+| Started / completed | 2026-11-30 / 2026-11-30 (Asia/Jakarta; exact closeout time not recorded) |
+| Completed phase | Restored `@Thinking Diskusi!`, `@Thinking Eksekusi Code!` and `@Thinking Build App!` as the first line of Prompts 1, 2 and 3. Updated `MASTER_PROMPT.md` so the Code/Build prefixes are the actual dispatch tokens and the one-task READY gate remains mandatory. Updated `REPOSITORY_GUIDE.md` to preserve the included prefix, and recorded the correction in `CHANGELOG.md`. Read-back confirms all three exact first lines. The active checkpoint still has one Code WP READY (`LOGOS-APP-001`) and zero Build App tasks READY. |
+| Last verified content commit / CI | Latest substantive documentation commit `3e99ea51db4837d1a59db439c0706b1a720c3fff`; preceding prompt/master/guide commits `920e7c4190ba7595ba0a823d82e114fcc9c11b65`, `e4cf223b2210fa82d188938ac186496f40f457c5` and `e9e4fbef9b9eb73177a7d0c26360b00ae5dac5d9`. Exact file read-back passed. Documentation Validation for this prefix repair is NOT RUN / no CI result attached. Earlier CI run `46305084063` predates this repair and is not evidence for these commits. |
+| Last verified main HEAD / tree before this status closeout | `3e99ea51db4837d1a59db439c0706b1a720c3fff` was the latest content commit before status closeout. Recursive tree enumeration was NOT RUN in this repair; all four changed content files were read back from live `main`. |
+| App source state | Unchanged by this task. `LOGOS-APP-001` is still pending execution; no Android project scaffold, Kotlin source, Gradle wrapper, tests or APK was created here. |
+| External operation | COMPLETED — four documentation files updated (`CHAT_TRANSFER_PROMPTS.md`, `MASTER_PROMPT.md`, `REPOSITORY_GUIDE.md`, `CHANGELOG.md`) and read back. Documentation Validation NOT RUN for this repair. No Android build/release or hardware/device operation started. |
+| Next action | Use Prompt 2 from `CHAT_TRANSFER_PROMPTS.md` in the permanent Eksekusi Code conversation. Its first line is the actual dispatch token `@Thinking Eksekusi Code!`; because `LOGOS-APP-001` is currently READY, sending the complete starter there will dispatch that one WP. After its exact source SHA is recorded, return to Diskusi for a separate Build App task. |
 | Scope boundary | Starter prompts select workspace roles but do not grant task permission. The live Master Prompt and active checkpoint control authorization. The app remains local-only simulation: no BLE/Wi-Fi/USB/serial, sensors, firmware protocol, GPIO or physical outputs. RISK-024 remains OPEN for real Adaptive battery cooling. |
 
 ## Status vocabulary
