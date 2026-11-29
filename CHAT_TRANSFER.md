@@ -3,24 +3,24 @@
 Shared cross-conversation memory, not a transcript. All three permanent workspaces use this checkpoint. Only the section between the active markers authorizes current work.
 
 <!-- ACTIVE_CHECKPOINT_START -->
-## Active checkpoint — LOGOS-REQ-003 — HANDSET WTC TARGET IDENTIFIED — REQUIREMENTS OPEN
+## Active checkpoint — LOGOS-REQ-003 — HANDSET WTC + POWER INPUT PROPOSAL — REQUIREMENTS OPEN
 
 | Field | Current value |
 |---|---|
 | Checkpoint ID | LOGOS-REQ-003 |
 | Current workspace | DISKUSI — owner requirement recorded; requirements discovery remains open |
 | Project phase | SYSTEM REQUIREMENTS — handset cooling target and WTC concept are OWNER-DEFINED; thermal design basis remains incomplete |
-| Owner input | "Ke Handphone sebagai Cooler WTC (Water Cooling)" — the intended cooled object is a handphone and the intended method is WTC (Water Cooling) |
+| Owner input | Handphone as the WTC cooling target; now also proposes 140 W USB-C charger (28 V / 5 A) → Type-C PD decoy → 300 W / 20 A CC/CV buck → 12 V bus |
 | Evidence class | OWNER-DEFINED — target category and cooling concept only; no handset model, temperature limit, heat load, surface/interface design or performance is verified |
 | Candidate external heat path | Phone exterior/case interface → external cold plate or water block → sealed circulating coolant → Peltier cold-side heat exchanger → hot-side heat-rejection assembly. HYPOTHESIS ONLY; not an approved topology. |
 | Relevant requirement | `SYS-011` added as OWNER-DEFINED — external WTC cooling for a handphone; design and verification remain open |
 | Component record | `IFC-001` added as a category placeholder for a handset-to-coolant thermal interface; NOT SELECTED |
 | Safety impact | Handset damage from leakage/condensation added as `RISK-011` OPEN. Coolant must remain in a sealed isolated loop and must not touch the phone. |
-| Remaining owner inputs | Exact phone brand/model/model code; case/accessory state; intended workload and duration; required thermal outcome; ambient temperature/humidity |
-| Other unresolved evidence | Exact Peltier physical marking and matching datasheet; exact ESP32 module marking/PCB revision; all power, pump, heat exchanger, fan, coolant, sensor, protection and interface component identities |
-| Execution state | No Code WP READY; `BUILD_APP_TASK: NONE`; no source, test, executable config, workflow, build, release, flashing or physical operation authorized |
-| Final content commit | `84e10c2633b6b0945e5c5dac8885acdec804dab8` — initial owner-requirement documentation commit; Markdown table line breaks corrected in follow-up commit `3f0b9282b1d8558f7f934f0148e581d32f89e726` (final content tree `24f2c171cf0e444fa814cd36d807aebde15c23d5`) |
-| Documentation Validation | SUCCESS — run `46279992183`, job `141399754047`, exact head SHA `3f0b9282b1d8558f7f934f0148e581d32f89e726`; 12/12 checker unit tests, 69 Markdown files and 75 tracked inventory rows passed |
+| Remaining owner inputs | Exact charger model and 28 V / 5 A EPR PDO; exact PD decoy/controller and EPR capability; EPR cable identity; exact buck board model/markings and datasheet; exact Peltier marking and datasheet. Phone model is DEFERRED for this power-path discussion and remains required later for handset thermal design. |
+| Other unresolved evidence | Exact charger/decoy/cable/buck variants; Peltier physical marking and matching datasheet; exact ESP32 module marking/PCB revision; pump, heat exchanger, fan, coolant, sensor, protection, wiring and interface identities |
+| Power-path estimate | 28 V × 5 A = 140 W maximum source power. At 86–95% assumed buck efficiency, calculated 12 V output is 120.4–133 W / 10.0–11.1 A. Not measured or guaranteed; 15 A / 20 A buck label cannot override the 140 W input ceiling. |\n| Execution state | No Code WP READY; `BUILD_APP_TASK: NONE`; no source, test, executable config, workflow, build, release, flashing or physical operation authorized |
+| Power-path documentation commits | `d0de3661` POWER_TREE; `7666b431` component register; `5ef8e7a3` power/thermal budget; `fd58238d` architecture; `93096c81` safety risks; later summary updates: `1eaab716` project state and `150015ea` handover. All records keep the chain OWNER-PROPOSED / NOT APPROVED. |
+| Documentation Validation | SUCCESS — run `46283725827`, job `141411482348`, exact SHA `93096c81158bcca6b24025515a71d426e42adf10`; 12/12 checker unit tests, 69 Markdown files and 75 tracked inventory rows passed. This exact CI head includes POWER_TREE, COMPONENT_REGISTER, POWER_THERMAL_DESIGN, SYSTEM_ARCHITECTURE and SAFETY_AND_RISK_REGISTER. Later PROJECT_STATE/HANDOVER/checkpoint/status edits are excluded by workflow path filters and are not claimed as part of that CI SHA. |
 | External operation | COMPLETED — Documentation Validation terminal SUCCESS; no build/release/device operation was started |
 
 ### Canonical updates for LOGOS-REQ-003
@@ -30,7 +30,7 @@ Shared cross-conversation memory, not a transcript. All three permanent workspac
 - `docs/SYSTEM_ARCHITECTURE.md`: recorded the owner-defined target and labelled candidate external heat path as a hypothesis, not approved design.
 - `docs/POWER_THERMAL_DESIGN.md`: added handset load/interface requirements and dew-point constraints without selecting a component or temperature setpoint.
 - `docs/SAFETY_AND_RISK_REGISTER.md`: added RISK-011 for leakage/condensation at the handset interface.
-- `hardware/COMPONENT_REGISTER.md`: added IFC-001 as an unselected interface category only.
+- `hardware/COMPONENT_REGISTER.md`: added IFC-001 as an unselected interface category; recorded PSU-001, PD-001, CBL-001 and REG-001 as OWNER-PROPOSED / NOT VERIFIED.\n- `hardware/POWER_TREE.md`: recorded the proposed USB-C EPR → 28 V DC → 12 V CC/CV path and an explicit 10.0–11.1 A calculated estimate.\n- `docs/POWER_THERMAL_DESIGN.md` and `docs/SYSTEM_ARCHITECTURE.md`: recorded power-budget assumptions, EPR requirements, non-isolated-buck caveats and unresolved protection.\n- `docs/SAFETY_AND_RISK_REGISTER.md`: added RISK-012 for EPR source/cable/decoy mismatch and RISK-013 for converter overload/polarity/protection assumptions.
 - `PROJECT_STATE.md` and `HANDOVER.md`: updated the current owner input and immediate next action.
 
 ### Dispatch slots
