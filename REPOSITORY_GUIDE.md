@@ -10,8 +10,8 @@ This guide explains where project information belongs and how LOGOS consumes the
 | Current verified project facts and unknowns | PROJECT_STATE.md |
 | Continue in the correct permanent role | CHAT_TRANSFER_PROMPTS.md |
 | Current bounded task/checkpoint | Active section in CHAT_TRANSFER.md |
-| Permission, safety and operating rules | BRAIN_MEMORY.md | Pinned global shared rules, bug/tool registry and cross-project memory pointer |
-| MASTER_PROMPT.md |
+| Permission, safety and operating rules | [MASTER_PROMPT.md](MASTER_PROMPT.md) |
+| Global reusable rules, bug/tool registry | [BRAIN_MEMORY.md](BRAIN_MEMORY.md) |
 | Immediate next owner action | HANDOVER.md |
 | Canonical memory ownership | MEMORY_INDEX.md |
 | Repository inventory and maturity | REPOSITORY_UPGRADE_PLAN.md |
@@ -120,7 +120,7 @@ A proposal is not an approval. A build is not a flash. Source-level tests are no
 | Decisions and alternatives | Decision summary table plus concise rationale and consequences |
 | Requirements and acceptance | Stable IDs and requirement-to-verification matrix |
 | Risks and safety | Risk table with hazard, cause, effect, mitigation, evidence and residual state |
-| Copy-ready prompts/commands | One complete fenced block per destination/workspace |
+| Copy-ready prompts/commands | One complete starter block for the single continuing conversation |
 | Handover | One immediate next action followed by only the inputs that unblock it |
 
 Use clear headings, concise technical English and consistent identifiers. Prefer tables for structured facts, and blockquotes sparingly for important blockers or owner decisions. Avoid decorative formatting that obscures status or evidence.
@@ -133,22 +133,31 @@ Use clear headings, concise technical English and consistent identifiers. Prefer
 - Keep current-state documents concise; append durable evidence to the correct ledger instead of rewriting history.
 - Treat every hardware part as unidentified until exact marking, part number and applicable datasheet are verified.
 
-## 6. Interaction lifecycle and command-only execution
+## 6. Interaction lifecycle and one-task execution
 
-Every project message is a new interaction. Read and update `00_WORK_STATUS.md` first, set `SESSION STATUS = IN_PROGRESS`, and record the permanent workspace, exact request, Asia/Jakarta timestamp, phase, last verified checkpoint, actual external-operation state and next action. Refresh the marker after meaningful milestones, writes, validation, blockers and closeout. The interaction status, work-item status and external-operation status are independent.
+Every project message is a new interaction in the same continuing conversation. Only two modes exist:
+- `Diskusi!` — research, decisions, memory and permitted non-App/non-Firmware repository changes.
+- `Eksekusi!` — execute exactly one complete task marked `READY_FOR_EXECUTION` in the active checkpoint.
 
-The active section in `CHAT_TRANSFER.md` is the sole cross-chat dispatch record. It has independent Code and Build App slots. The exact commands are:
+At the start of every project interaction, read `00_WORK_STATUS.md`, the active checkpoint, `BRAIN_MEMORY.md`, the pinned Brain policy and the local `MASTER_PROMPT.md`. Then read `MEMORY_INDEX.md`, `PROJECT_STATE.md`, `HANDOVER.md` and the smallest relevant skills/subject references. Verify live LOGOS main HEAD and the Brain main revision before making decisions dependent on repository state.
 
-| Command | Required state |
-|---|---|
-| `Diskusi!` | Planning/research/documentation in the permanent Diskusi chat |
-| `Eksekusi Code!` | Exactly one complete `CODE_WORK_PACKAGE` marked `READY_FOR_EXECUTION_COMMAND` |
-| `Build App!` | Exactly one complete `BUILD_APP_TASK` marked `READY_FOR_BUILD_COMMAND` |
-| `Chat Stuck!` | Recover only the latest valid in-progress operation in the same permanent chat |
+The active section in `CHAT_TRANSFER.md` is the sole task authority. It has one unified `EXECUTION_TASK` slot for App source, Firmware source, tests, build/QC, documentation, tooling or configuration. A task must include exact target repository, base/source SHA rule, allowlisted paths, exclusions, owner decisions, dependencies, safety invariants, acceptance criteria, required evidence and stop conditions. If there is no unique complete `READY_FOR_EXECUTION` task, Eksekusi! must stop before implementation or side effects.
 
-Zero, multiple, stale, conflicting or incomplete ready tasks mean STOP before side effects. A completed task is not revived by a subsequent command. The owner must use the matching permanent conversation; a command does not change a chat's permanent role.
+Build, packaging, QC and release are task phases within the same execution task, not separate workspaces. Firmware flashing, serial/device access, physical hardware operation, energizing loads, production changes, signing and publishing require separate explicit authorization and safety gates. A generic Eksekusi! command does not imply permission for those operations.
+
+Keep session state, work-item state and external-operation state separate. Refresh `00_WORK_STATUS.md` after meaningful milestones, writes, validation outcomes, failures, blockers and external-operation transitions. Before final response, update the local/global canonical memory, read back changed files and close the interaction truthfully.
 
 ## 7. Change, recovery and evidence closeout
+
+Before each repository write, re-fetch live `main` HEAD and exact target blob SHA; reconcile concurrent commits and serialize writes. Inspect the complete diff, preserve history and read back changed files, final commit and recursive tree.
+
+Before relying on CI, inspect the workflow's actual triggers, path filters and steps. Verify terminal run/job results on the exact resulting commit SHA. Record absent triggers, unavailable tools or unrun checks as `NOT RUN` or `BLOCKED`; never claim PASS without evidence. Documentation validation does not establish App build, Firmware compilation or physical safety.
+
+Recovery occurs inside the currently selected Diskusi! or Eksekusi! mode. It may resume only an already authorized operation verified as unfinished; it cannot create a new task, revive a completed task or widen scope.
+
+The owner performs firmware flashing manually using ArduinoDroid. No workspace flashes, controls a device, writes GPIO, energizes Peltier/pump/fan or performs physical testing.
+
+
 
 For every repository write, re-fetch current `main` HEAD and the exact target blob SHA, reconcile concurrent commits, serialize writes and inspect the full diff. Normal Code WP changes are made directly to `main`; never force-push or rewrite history. Read back changed files, commit SHA and recursive tree.
 
