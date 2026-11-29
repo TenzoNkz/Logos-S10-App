@@ -28,3 +28,88 @@ The selected product is owner-reported as ESP32-S3 DevKitC-1 N16R8. The exact mo
 - Record source links and review date for every assigned pin.
 
 Do not treat generic DevKitC-1 pin diagrams as authoritative for an unverified third-party board variant.
+
+## Shared SPI architecture for the two TFT modules — reviewed 2026-11-30
+
+Owner-selected displays:
+- DISP-001: 2.8-inch SPI TFT, 240 × 320; owner reports ST7789. The supplied rear-board photo visibly shows separate T_* signals and a microSD socket. The touch-controller IC and complete header order are NOT VERIFIED.
+- DISP-002: 1.8-inch SPI TFT, 128 × 160; owner reports ST7735. The supplied rear-board photo shows microSD interface markings; the complete TFT header order is NOT VERIFIED.
+
+A different LCD controller does not by itself require a second SPI bus. ST7789 and ST7735 are distinct display-controller drivers, but both can be devices on one ESP32-S3 general-purpose SPI bus when the modules expose compatible SPI signals and each peripheral can be individually deselected.
+
+### Shared-bus signal model
+
+| Shared or separate signal | Suggested electrical topology | GPIO count |
+|---|---|---:|
+| SCLK / CLK | One ESP32 SPI clock shared by both TFTs, touch controller and enabled SD devices | 1 |
+| MOSI / DIN / SDI | One ESP32 data-out line shared by all SPI devices | 1 |
+| MISO / DO / SDO | One ESP32 data-in line shared by touch and SD peripherals that return data; TFT panels may not need readback | 1 |
+| TFT 2.8-inch CS | Dedicated chip-select for DISP-001 | 1 |
+| TFT 1.8-inch CS | Dedicated chip-select for DISP-002 | 1 |
+| TFT D/C | One per display for maximum independence; may be shared if both driver implementations control it consistently and only one TFT CS is active | 1–2 |
+| TFT RESET | May be shared if both modules have compatible reset polarity and timing; separate lines allow independent reset | 1–2 |
+| Backlight enable/PWM | One per screen for independent brightness, or one shared signal / always-on only if the modules' backlight circuitry permits it | 1–2 |
+| Touch CS | Dedicated CS for the 2.8-inch board's SPI touch peripheral | 1 |
+| Touch IRQ | Separate input if the touch board exposes/uses its interrupt signal | 1 |
+| 2.8-inch SD CS | Dedicated CS only if that microSD socket is used | 0–1 |
+| 1.8-inch SD CS | Dedicated CS only if that microSD socket is used | 0–1 |
+
+With touch and both SD sockets enabled, the preliminary budget is about **13–15 GPIOs**, depending on whether D/C and RESET can be shared and whether both backlights need independent control. With both SD sockets unused, remove their two CS signals. If the actual display modules do not expose independent TFT CS pins, or a device holds the bus active while deselected, the shared-bus assumption must be revisited.
+
+This is a pin-budget estimate, not a final wiring diagram. The exact display pin labels and module schematics must be checked before assigning GPIOs.
+
+### Transaction and driver rules
+
+- Configure DISP-001 with its own ST7789 driver object and DISP-002 with its own ST7735 driver object.
+- Give every active SPI peripheral its own CS. Only one CS should be asserted at a time.
+- The SPI host may use per-device clock settings and transaction parameters; do not assume both panels require the same maximum SPI clock.
+- The touchscreen and each microSD device are separate SPI peripherals, each with its own CS. Their CLK/MOSI/MISO wires can be shared with the TFT bus when electrical compatibility and tri-state behavior are confirmed.
+- A single D/C line can be shared by the two TFTs because the inactive TFT is deselected, but separate D/C pins simplify independent driver wiring. A shared RESET resets both panels together.
+- Serialize SPI transactions. If different tasks access the same bus, use the framework's SPI bus arbitration/mutex mechanism; do not issue simultaneous independent transactions.
+- Verify all display/touch/SD logic pins are 3.3 V compatible with ESP32-S3. A board powered from 5 V does not prove that its SPI signals are 5 V tolerant. Never apply 5 V logic to ESP32-S3 GPIO.
+- Do not drive a TFT backlight directly from a GPIO unless its measured/documented current is within the GPIO electrical limits; use a suitable external transistor/driver for backlight power or PWM.
+
+Espressif documents SPI devices sharing MOSI/MISO/SCLK with an individual CS line on the same host: [ESP-IDF SPI Master](https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-reference/peripherals/spi_master.html).
+
+## ESP32-S3-DevKitC-1 N16R8 pin exclusion review — preliminary, not a project pin map
+
+The owner-selected board identity is still OWNER-REPORTED. The module shield marking, exact N16R8 versus N16R8V suffix, board vendor and PCB revision have not been physically verified. The constraints below are source-inspected for the Espressif ESP32-S3-DevKitC-1 family and the octal-memory module configuration; validate them against the exact physical board before wiring.
+
+### Do not allocate these GPIOs to project peripherals
+
+| GPIO | Reason | Recommendation |
+|---|---|---|
+| GPIO0 | Boot strapping pin; sampled during reset. Pulling it low with GPIO46 low can select Joint Download Boot instead of normal SPI boot. | Keep unused by external displays, CS, MOSFET gates or pull networks. |
+| GPIO46 | Boot-mode strapping pin; default pull-down participates in boot selection with GPIO0. | Keep unused by project peripherals. |
+| GPIO45 | VDD_SPI voltage strapping pin. An external pull/load can select the wrong memory supply voltage. | Keep unused by project peripherals. |
+| GPIO3 | Strapping pin used for JTAG signal-source selection. It is not the main GPIO0 boot selector, but an external level at reset can change the JTAG source configuration. | Keep unused by project peripherals. |
+| GPIO35, GPIO36, GPIO37 | Used for internal Octal SPI flash/PSRAM communication on applicable Octal-memory WROOM configurations. | Treat as unavailable; do not connect external devices. |
+
+These four strapping pins are captured at startup/reset; after reset they can function as normal GPIO, but this project should leave them unallocated to avoid boot/debug/memory configuration sensitivity. Do not attach a TFT CS, touch IRQ, MOSFET enable, fan PWM or external pull-up/down to them.
+
+### Reserve unless the corresponding onboard interface is intentionally abandoned
+
+| GPIO | Board function | Recommendation |
+|---|---|---|
+| GPIO19 / GPIO20 | Native USB D− / D+ on ESP32-S3 USB OTG connector | Reserve if USB OTG, USB download or USB-JTAG will be used. |
+| GPIO43 / GPIO44 | UART0 TX/RX connected to the DevKitC-1 USB-to-UART bridge | Keep free for ArduinoDroid/programming and serial diagnostics. |
+| GPIO38 or GPIO48 | Addressable RGB LED pin depends on board revision: v1.1 uses GPIO38; initial v1.0 uses GPIO48 | Reserve both until the physical PCB revision and LED net are identified; afterward, reserve the pin actually connected to the onboard LED. |
+| GPIO39–GPIO42 | Pad-JTAG signals MTCK/MTDO/MTDI/MTMS | Reserve while pad-JTAG debugging is required; may be reclaimed only after deciding not to use that JTAG interface. |
+
+### Provisional GPIO candidate pool — not allocated
+
+If strapping pins, Octal-memory pins, USB, UART0 and both possible onboard RGB LED pins are excluded, the candidate pool visible on the documented DevKitC-1 header is approximately:
+
+GPIO1, GPIO2, GPIO4–GPIO18, GPIO21, GPIO39–GPIO42, GPIO47.
+
+This gives 23 candidates before reserving GPIO39–42 for JTAG. If JTAG is kept available, the conservative pool falls to approximately 19. Once board revision is confirmed, the one LED pin not occupied by the onboard LED may also be considered. This count is only a family-level budget; it is not a statement that every candidate is suitable for every function. ADC, PWM, interrupt, boot-safe output, USB/JTAG and board-net constraints must still be checked per signal.
+
+### Pin-control safety rule
+
+External MOSFET/driver inputs must have a hardware-defined default OFF state while ESP32 pins are high-impedance during reset and before firmware initializes. Use a correctly designed external pull resistor or driver enable circuit matched to the actual module's active-high/active-low behavior. Firmware initialization alone is not a boot-safe state.
+
+Official references:
+- [ESP32-S3-DevKitC-1 v1.1 hardware reference and J1/J3 header table](https://docs.espressif.com/projects/esp-idf/en/v5.3/esp32s3/hw-reference/esp32s3/user-guide-devkitc-1.html)
+- [ESP32-S3-DevKitC-1 initial/v1.1 revision differences](https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32s3/esp32-s3-devkitc-1/user_guide_v1.1.html)
+- [ESP32-S3 hardware design guidelines — strapping pins and GPIO defaults](https://documentation.espressif.com/esp-hardware-design-guidelines/en/latest/esp32s3/esp-hardware-design-guidelines-en-master-esp32s3.pdf)
+- [ESP32-S3 Technical Reference Manual — Chip Boot Control](https://documentation.espressif.com/esp32-s3_technical_reference_manual_en.pdf)
