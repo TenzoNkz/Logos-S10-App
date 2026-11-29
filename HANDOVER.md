@@ -16,8 +16,8 @@
 | Item | Result |
 |---|---|
 | WP | LOGOS-GOV-001 — Governance & Prompt System Alignment |
-| Code validation commit | [dcde089d40240418ffbc9304091b3863d58cbd51](https://github.com/TenzoNkz/Logos-S10-App/commit/dcde089d40240418ffbc9304091b3863d58cbd51) |
-| Documentation Validation | SUCCESS — [run 46275208025](https://github.com/TenzoNkz/Logos-S10-App/actions/runs/46275208025), job 141384789932 |
+| Code validation commit | [fe33ed21a50f42ffa091e9062abaeb5904f8b013](https://github.com/TenzoNkz/Logos-S10-App/commit/fe33ed21a50f42ffa091e9062abaeb5904f8b013) |
+| Documentation Validation | SUCCESS — [run 46275543302](https://github.com/TenzoNkz/Logos-S10-App/actions/runs/46275543302), job 141385857277 |
 | Evidence | 12/12 unit tests; 69 Markdown files; 75 tracked-file inventory rows |
 | Changed implementation path | README.md; session/checkpoint closeout remains confined to the WP allowlist |
 | Local validator environment | NOT RUN locally because the execution container could not resolve github.com; required commands ran successfully in hosted Actions on the exact commit |
