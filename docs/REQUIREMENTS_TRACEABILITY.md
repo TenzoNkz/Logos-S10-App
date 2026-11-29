@@ -13,7 +13,8 @@ The matrix links owner intent to design records and future verification. A blank
 | SYS-007 | SYSTEM_REQUIREMENTS.md | POWER_THERMAL_DESIGN.md | Dew-point analysis and condensation inspection | docs/records/ | PROPOSED |
 | SYS-008 | SYSTEM_REQUIREMENTS.md | POWER_THERMAL_DESIGN.md / hardware/POWER_TREE.md | Schematic and wiring review | hardware/ | PROPOSED |
 | SYS-009 | SYSTEM_REQUIREMENTS.md | FIRMWARE_PLAN.md | Telemetry contract and tests | firmware/ and tests/ | PROPOSED |
-| SYS-010 | SYSTEM_REQUIREMENTS.md | VALIDATION_PLAN.md | Reproducible test report for any performance claim | docs/records/ | PROPOSED |\n| SYS-011 | SYSTEM_REQUIREMENTS.md | SYSTEM_ARCHITECTURE.md / POWER_THERMAL_DESIGN.md / SAFETY_AND_RISK_REGISTER.md | Confirm handset identity and external interface; controlled thermal test under documented workload/ambient conditions; inspect condensation, leakage and device temperature response | docs/records/ | OWNER-DEFINED — target/method only; design and verification open |
+| SYS-010 | SYSTEM_REQUIREMENTS.md | VALIDATION_PLAN.md | Reproducible test report for any performance claim | docs/records/ | PROPOSED |
+| SYS-011 | SYSTEM_REQUIREMENTS.md | SYSTEM_ARCHITECTURE.md / POWER_THERMAL_DESIGN.md / SAFETY_AND_RISK_REGISTER.md | Confirm handset identity and external interface; controlled thermal test under documented workload/ambient conditions; inspect condensation, leakage and device temperature response | docs/records/ | OWNER-DEFINED — target/method only; design and verification open |
 
 ## Update rules
 

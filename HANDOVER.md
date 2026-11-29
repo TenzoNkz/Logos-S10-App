@@ -51,7 +51,8 @@ Owner selection is not equivalent to datasheet verification or design approval. 
 
 | Priority | Required input | Why it is needed |
 |---|---|---|
-| 1 | Exact phone brand/model and intended workload/case state | Establishes the device's applicable thermal limits, contact geometry and realistic test condition |\n| 2 | Required temperature outcome, heat load and ambient temperature/humidity envelope | Establishes the system duty, condensation risk and thermal design basis |
+| 1 | Exact phone brand/model and intended workload/case state | Establishes the device's applicable thermal limits, contact geometry and realistic test condition |
+| 2 | Required temperature outcome, heat load and ambient temperature/humidity envelope | Establishes the system duty, condensation risk and thermal design basis |
 | 3 | Exact Peltier physical marking/supplier listing and matching manufacturer datasheet | Required before driver, PSU, wiring, fuse or heat-rejection sizing |
 | 4 | Exact controller module shield marking and DevKitC-1 PCB revision | Confirms module suffix and board revision before GPIO/interface planning |
 | 5 | Candidate supply, pump, heat exchanger, fan, coolant and sensor identities | Enables evidence-based electrical, thermal and interface review |
