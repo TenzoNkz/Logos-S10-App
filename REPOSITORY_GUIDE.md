@@ -129,3 +129,28 @@ Use clear headings, concise technical English and consistent identifiers. Prefer
 - Use SI units, state measurement conditions and distinguish nominal, continuous, peak and derated ratings.
 - Keep current-state documents concise; append durable evidence to the correct ledger instead of rewriting history.
 - Treat every hardware part as unidentified until exact marking, part number and applicable datasheet are verified.
+
+## 6. Interaction lifecycle and command-only execution
+
+Every project message is a new interaction. Read and update `00_WORK_STATUS.md` first, set `SESSION STATUS = IN_PROGRESS`, and record the permanent workspace, exact request, Asia/Jakarta timestamp, phase, last verified checkpoint, actual external-operation state and next action. Refresh the marker after meaningful milestones, writes, validation, blockers and closeout. The interaction status, work-item status and external-operation status are independent.
+
+The active section in `CHAT_TRANSFER.md` is the sole cross-chat dispatch record. It has independent Code and Build App slots. The exact commands are:
+
+| Command | Required state |
+|---|---|
+| `@Thinking Diskusi!` | Planning/research/documentation in the permanent Diskusi chat |
+| `@Thinking Eksekusi Code!` | Exactly one complete `CODE_WORK_PACKAGE` marked `READY_FOR_EXECUTION_COMMAND` |
+| `@Thinking Build App!` | Exactly one complete `BUILD_APP_TASK` marked `READY_FOR_BUILD_COMMAND` |
+| `@Thinking Chat Stuck!` | Recover only the latest valid in-progress operation in the same permanent chat |
+
+Zero, multiple, stale, conflicting or incomplete ready tasks mean STOP before side effects. A completed task is not revived by a subsequent command. The owner must use the matching permanent conversation; a command does not change a chat's permanent role.
+
+## 7. Change, recovery and evidence closeout
+
+For every repository write, re-fetch current `main` HEAD and the exact target blob SHA, reconcile concurrent commits, serialize writes and inspect the full diff. Normal Code WP changes are made directly to `main`; never force-push or rewrite history. Read back changed files, commit SHA and recursive tree.
+
+Before relying on CI, inspect its workflow triggers/path filters and steps. Verify the terminal run/job result against the exact resulting commit SHA. Record missing triggers, unavailable tools or unrun checks as `NOT RUN` / `BLOCKED`, never as PASS. Documentation CI does not establish app/firmware build or physical safety.
+
+`@Thinking Chat Stuck!` is a same-workspace recovery command, not a fourth workspace or new authorization. Inspect existing run/build/job/log state first and never repeat commits or other side effects blindly. If the last task is already complete or authorization cannot be recovered, stop safely.
+
+The owner performs firmware flashing manually using ArduinoDroid. No workspace flashes, controls a device, writes GPIO, energizes Peltier/pump/fan or performs physical testing.
