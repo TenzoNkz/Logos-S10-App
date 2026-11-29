@@ -1,4 +1,4 @@
-| Last updated | 2026-11-30T01:34:42+07:00 (Asia/Jakarta) |
+| Last updated | 2026-11-30T01:36:00+07:00 (Asia/Jakarta) |
 
 > Event-driven project marker. It is not a live heartbeat or a GitHub lock.
 
@@ -6,12 +6,12 @@
 
 | Field | Value |
 |---|---|
-| **STATUS** | **COMPLETED** |
-| SESSION STATUS | COMPLETED — Reconciled the owner's report that both nominal 12 V pumps remain running and still feel fast at 5 V; recorded 9 V as the preferred reduced-supply candidate and the owner-defined parallel hydraulic layout. Updated component register, power tree, thermal analysis, architecture, RISK-021, project state, handover, checkpoint and changelog. Verified exact-SHA documentation CI. |
+| **STATUS** | **IN_PROGRESS** |
+| SESSION STATUS | IN_PROGRESS — Reviewing shared SPI architecture for the two owner-supplied TFT modules, estimating required GPIOs, and verifying ESP32-S3-DevKitC-1 N16R8 boot/memory/USB/UART reserved pins. |
 | WORK STATUS | WAITING_OWNER — 9 V is the preferred owner operating candidate, supported by the qualitative report of continued operation at 5 V; test conditions/current/flow/head/duration were not supplied. Need both pumps' current and flow under the complete parallel loop, plus restart confirmation. 13 V main rail remains NOT APPROVED for nominal 12 V TEC/fans. No Code WP READY; BUILD_APP_TASK NONE. |
 | WORKSPACE | DISKUSI |
 | Mode | Diskusi-only hardware research and documentation. No source, tests, executable configuration/workflow, build, release, flashing, GPIO, energizing or physical operation. |
-| Request | 2026-11-30 — Owner clarifies both nominal 12 V pumps remain running and feel fast even at 5 V; prefers 9 V and confirms hydraulic parallel arrangement. |
+| Request | 2026-11-30 — Owner wants both different-driver SPI displays connected directly to the same ESP32; asks GPIO count sufficiency and pins to avoid to preserve reliable boot/programming. |
 | Started / completed | 2026-11-30T01:30:37+07:00 / 2026-11-30T01:34:42+07:00 (Asia/Jakarta) |
 | Completed phase | Read live status, MASTER_PROMPT and active checkpoint; recorded 5 V pump operation as qualitative owner observation; revised PMP-001, POWER_TREE, POWER_THERMAL_DESIGN, SYSTEM_ARCHITECTURE, RISK-021, PROJECT_STATE, HANDOVER, CHAT_TRANSFER and CHANGELOG; inspected exact-SHA CI job logs and final main tree. |
 | Last verified checkpoint | CHAT_TRANSFER.md — LOGOS-REQ-003 active; two nominal 12 V pumps, owner-reported continued/fast operation at 5 V, 9 V preferred candidate, hydraulic parallel arrangement recorded; final-loop flow/current/restart data pending; 13 V main rail not approved; no Code WP READY; BUILD_APP_TASK NONE. |
