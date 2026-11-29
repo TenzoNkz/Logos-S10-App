@@ -7,6 +7,8 @@
 - The two pumps remain owner-defined as hydraulically parallel. Their combined curve/system curve, manifold losses and per-discharge non-return valve pressure drop still require assessment.
 - The next useful system evidence is both pumps operating simultaneously at the preferred 9 V in the complete loop, with combined current, total/branch flow and restart behavior recorded. A 5 V rotation/subjective-speed observation alone is not a flow measurement.
 - No exact pump model, current, flow threshold, valve/fitting, PWM frequency, GPIO, wiring, fuse, pump driver or physical test was selected or performed. No firmware/build or physical operation was performed by ChatGPT.
+- Documentation Validation run 46295795007 / job 141449372424 completed SUCCESS on exact core documentation SHA 81171b60652adf56dd8beb028b37fc0b1b63589c. Workflow logs confirm checkout of that SHA, 12/12 unit tests, Markdown validation for 69 files and tracked inventory validation for 75 files. Later PROJECT_STATE/HANDOVER/checkpoint/CHANGELOG/status-only commits are excluded by workflow path filters.
+
 
 ## 2026-11-30 — Pump voltage clarified and hydraulic parallel connection defined
 
