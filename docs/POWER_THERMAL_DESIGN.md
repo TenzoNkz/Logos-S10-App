@@ -186,30 +186,31 @@ The three pictured D4184 modules have no verified schematic, continuous current,
 - [Noctua — Microcontroller guide to PWM setup and RPM monitoring](https://www.noctua.at/en/support/faqs/microcontroller-guide-pwm-setup-and-rpm-monitoring): brand-specific example of 4-wire PWM fan control; its 25 kHz target and warning not to PWM the supply line must not be generalized to the owner's unidentified fans.
 - [Texas Instruments — Inductive loads and motor-driver switching](https://www.ti.com/document-viewer/lit/html/SSZTDF0/GUID-BA9D350B-9FDB-4FF7-BC2E-1517F8673F5E): describes current continuity and switching transients in inductive motor loads.
 
-## Owner clarification — 12 V nominal pumps, 9 V reduction proposal, parallel loop
+## Owner clarification — 12 V nominal pumps, 9 V preferred operating candidate, parallel loop
 
-The owner clarifies that both pumps are originally specified as 12 V units, but they run too fast at nominal voltage. The owner proposes reducing their supply to 9 V through MP2315 #1 and states that the two pumps will be connected hydraulically in parallel.
+The owner clarifies that both pumps are originally specified as 12 V units and run too fast at nominal voltage. The owner prefers 9 V using MP2315 #1 and defines the hydraulic connection as parallel.
 
-Evidence class:
-- 12 V nominal pump rating: OWNER-REPORTED; no exact model/datasheet supplied.
-- Hydraulic connection in parallel: OWNER-DEFINED.
-- 9 V supply: OWNER-PROPOSED UNDERVOLTAGE CONTROL; not yet supported by a datasheet for the exact pumps.
+### Low-voltage operating observation
 
-A 9 V supply is 75% of the stated 12 V nominal voltage. It must not be interpreted as 75% speed or 75% flow. Pump speed, startup and flow behavior depend on motor type and internal drive electronics. As an example only, Giant Electric Tech's AD10B-1215 12 V brushless pump specifies a 10 V start voltage and a 10–14 V working range; 9 V would be below that example pump's stated operating range. This is not the owner's pump, and its limits cannot be transferred to the unidentified units. Verify each exact pump's minimum start/operate voltage, current, built-in controller, and any dedicated PWM/analog speed-control input.
+The owner further reports that the pumps remain running and still feel fast even at 5 V. Evidence class: OWNER-REPORTED qualitative operating observation on the intended physical pumps; the owner considers 9 V safe and suitable. The 5 V observation makes 9 V a plausible and more conservative speed-reduction candidate than the initial assumption that 9 V may be below startup voltage.
+
+The observation has no accompanying record of whether each pump was tested separately or both together, pump-terminal voltage under load, supply current limit, priming, hydraulic head, current, measured flow, duration, temperature, or restart after a stop. It therefore supports that the pumps can rotate at low voltage under the owner's observed conditions, but it does not quantify flow or prove adequate circulation through the completed waterblock/radiator loop. Keep the pump's nominal rating recorded as 12 V; do not relabel the units as 5 V or 9 V pumps. 9 V remains the owner's preferred candidate supply for the final loop.
 
 ### Hydraulic parallel operation
 
 For two pumps connected hydraulically in parallel:
-- Each pump branch sees the common differential head; the branch flow rates add at the same head to form the composite pump curve.
-- The actual operating flow is set by the intersection of this composite curve with the full loop system curve. Total flow is not automatically twice the single-pump flow.
-- Pumps with similar performance curves and shutoff head are generally easier to operate in parallel; mismatched pumps require their separate curves to be combined carefully.
-- Engineering references recommend a non-return/check valve in each pump discharge to prevent reverse flow through a stopped pump. In this small watercooling loop, the chosen valve's cracking pressure and pressure drop must be checked because they may materially reduce branch flow.
+- Each pump branch sees the common differential head; branch flow rates add at the same head to form the composite pump curve.
+- The actual operating flow is set by the intersection of this composite curve with the complete loop system curve. Total flow is not automatically twice the single-pump flow.
+- Pumps with similar performance curves and shutoff heads are generally easier to operate in parallel; mismatched pumps need their curves combined carefully.
+- Assess a non-return/check valve in each pump discharge to prevent reverse flow through a stopped pump. Check cracking pressure and pressure drop because these can materially reduce flow in a small loop.
 - Define common suction and discharge manifolds, air removal/priming, individual service isolation, and a way to detect one branch failing or becoming blocked. Do not assume one running pump guarantees adequate flow through all cooling components.
 
-Sources: [Grundfos Pump Handbook — pumps in series and parallel](https://f.hubspotusercontent00.net/hubfs/4260356/WEB%20PUMP%20HANDBOOKS/Grundfos/engineering-manual-pump-handbook-2016-master-en.pdf); [ASHRAE Handbook — centrifugal pumps, parallel pump curves and discharge check valves](https://handbook.ashrae.org/Handbooks/S24/IP/s24_ch44/s24_ch44_ip.aspx); [KSB — parallel operation](https://www.ksb.com/en-global/centrifugal-pump-lexicon/p); [Giant Electric Tech AD10B brushless pump datasheet example](https://www.giantdcpump.com/Images/brochure/AD10B.pdf).
+Sources: [Grundfos Pump Handbook — pumps in series and parallel](https://f.hubspotusercontent00.net/hubfs/4260356/WEB%20PUMP%20HANDBOOKS/Grundfos/engineering-manual-pump-handbook-2016-master-en.pdf); [ASHRAE Handbook — centrifugal pumps, parallel pump curves and discharge check valves](https://handbook.ashrae.org/Handbooks/S24/IP/s24_ch44/s24_ch44_ip.aspx); [KSB — parallel operation](https://www.ksb.com/en-global/centrifugal-pump-lexicon/p).
 
 ### Electrical disposition
 
-Do not classify the pumps as 9 V-rated. Keep PMP-001 rated voltage as 12 V owner-reported and record 9 V as a proposed reduced operating voltage only. Do not use 9 V or arbitrary supply PWM until each pump's start/operate range and speed-control instructions are known. The MP2315 IC's 3 A chip rating is not the module board's guaranteed continuous output; the combined current and simultaneous startup surge of both pumps must fit the exact board's thermal derating.
-
-The D4184 board is only a proposed switch. It is not a verified speed controller, soft starter, current regulator, or flow controller. Provide appropriate motor transient protection from the actual pump circuit design and retain independent proof of coolant flow before enabling the Peltier.
+- Treat 9 V as the owner's preferred reduced operating candidate, supported by the owner's qualitative observation at 5 V; do not treat it as a manufacturer-verified rating or a measured final-loop performance result.
+- The two pumps' combined running and startup current at 9 V must fit the exact MP2315 module's thermal-derated capability. The MP2315 IC's 3 A chip rating is not a guarantee that the small board can deliver 3 A continuously.
+- Record current and flow for both pumps operating simultaneously at 9 V under the final loop restriction. Confirm reliable restart after power cycling and priming.
+- The D4184 board remains a proposed switch, not a verified speed controller, soft starter, current regulator, or flow controller. Do not add arbitrary supply PWM until the pump's internal driver and allowed control method are known.
+- Retain independent proof of coolant flow and automatic Peltier shutdown on loss of flow.
