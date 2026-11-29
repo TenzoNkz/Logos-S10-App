@@ -1,6 +1,6 @@
 # Logos S10 — Project State
 
-Last reconciled: 2026-11-29 (Asia/Jakarta) — LOGOS-FLOW-002 workflow alignment evidence
+Last reconciled: 2026-11-30 (Asia/Jakarta) — owner-supplied DIY BOM and electrical constraints recorded
 
 ## Current phase
 
