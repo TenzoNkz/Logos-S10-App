@@ -1,50 +1,67 @@
 # Logos S10 — Active Chat Transfer Checkpoint
 
-This is a cross-conversation checkpoint, not a transcript. Routine loading reads only the bounded active section.
+Shared cross-conversation memory, not a transcript. All three workspaces load this same bounded checkpoint.
 
 <!-- ACTIVE_CHECKPOINT_START -->
 ## Active checkpoint
-- CHECKPOINT ID: LOGOS-BOOTSTRAP-001
-- LAST UPDATED: 2026-11-29T13:28:00+07:00 (Asia/Jakarta)
+- CHECKPOINT ID: LOGOS-WORKSPACES-001
+- LAST UPDATED: 2026-11-29T13:45:00+07:00 (Asia/Jakarta)
 - PROJECT: Logos S10 — Peltier Watercooling System
 - CANONICAL REPOSITORY: TenzoNkz/Logos-S10-App
 - CANONICAL BRANCH: main
-- WORKSPACE: DISKUSI
-- PROJECT PHASE: BOOTSTRAP / REQUIREMENTS_DISCOVERY
+- CURRENT WORKSPACE: DISKUSI
+- PROJECT PHASE: BOOTSTRAP COMPLETE / REQUIREMENTS DISCOVERY
 - CHECKPOINT STATUS: WAITING_OWNER
-- OWNER-REPORTED CONTROLLER: ESP32 DevKitC-1 N16R8
-- CONTROLLER IDENTITY: PROVISIONAL — exact module marking, board SKU and PCB revision not physically verified
-- IMPLEMENTATION STATUS: NONE — no firmware or GPIO map exists
 
-### Verified repository bootstrap
-- Root governance and project records are present.
-- Requirements, architecture, controller baseline, power/thermal design, safety, firmware and validation documents are present.
+### Owner-confirmed inputs
+- Project concept: Peltier-based watercooling.
+- Controller selection: ESP32-S3 DevKitC-1 N16R8 (OWNER-REPORTED from supplied product image/title).
+- Physical module suffix and PCB revision: NOT YET PHYSICALLY INSPECTED.
+- Firmware flashing: owner performs manually using ArduinoDroid.
+- ChatGPT workspaces never flash, upload firmware or operate hardware.
+
+### Repository state
+- Repository bootstrap and engineering documentation are committed to main.
 - Six canonical engineering skills and six byte-identical compatibility mirrors are present.
-- Documentation Validation run 46233418321 completed SUCCESS on exact commit c48a126a77d02840e826e70d5255bc9ce694d7e4.
-- The workflow is documentation-only; it does not compile or validate firmware or hardware.
-- No firmware source, component pinout, power-stage design or physical test result was added.
+- Documentation Validation run 46233418321 passed on commit c48a126a77d02840e826e70d5255bc9ce694d7e4.
+- No companion app framework/architecture has been selected or implemented.
+- No firmware source, GPIO map, power-stage design or physical test result has been approved.
 
-### Verified hardware evidence
-1. Espressif distinguishes WROOM-1-N16R8 from the DevKitC-1-N16R8V / WROOM-2-N16R8V ordering designation.
-2. Applicable octal-memory variants use GPIO35, GPIO36 and GPIO37 for internal memory communication.
-3. Initial and v1.1 DevKitC-1 board revisions differ in onboard RGB LED GPIO assignment.
-4. No Peltier, supply, switching stage, pump, fan, sensor, coolant or mechanical configuration is selected or verified.
+### Workspace contracts
+1. DISKUSI — requirements, research, architecture, hardware/safety analysis, owner decisions and documentation/memory updates. No source implementation or builds.
+2. CODE_FULL — all application and firmware source changes, tests and code-related configuration within exactly one approved Code Work Package.
+3. BUILD_APP — application build, QC, packaging and explicitly authorized app release only. No source authoring, firmware build/flash or hardware operation.
 
-### Active decision
-The owner-reported controller is the starting point only. Exact physical board/module identity remains pending. No firmware framework, pin assignment, supply rating, control algorithm, temperature target or safety threshold is approved.
-
-### Work package
-- BUILD_APP_TASK: NONE
-- CODE_WORK_PACKAGE_STATUS: NONE
+### CODE_WORK_PACKAGE
+- STATUS: NONE
 - READY_FOR_EXECUTION_COMMAND count: 0
+- OBJECTIVE: NONE
+- ALLOWED_PATHS: NONE
+- EXCLUSIONS: ALL SOURCE CHANGES UNTIL A WORK PACKAGE IS APPROVED
+- INVARIANTS: Follow MASTER_PROMPT.md and project safety contracts.
+- ACCEPTANCE_CRITERIA: NONE
 - NEXT_CANDIDATE: DRAFT — DISKUSI DECISION REQUIRED
 
-### Immediate next actions
-1. Continue use-case and cooling-system requirements discussion.
-2. Obtain exact module shield marking and both-side board photos before pin mapping.
-3. Identify the Peltier module, cooling target, heat load and power source before electrical sizing.
-4. Approve safety interlocks before actuator implementation.
+### BUILD_APP_TASK
+- STATUS: NONE
+- READY_FOR_BUILD_COMMAND count: 0
+- APP_SOURCE_SHA: NONE
+- APP_TARGET / PROFILE: NONE
+- BUILD_AND_QC_STEPS: NONE
+- RELEASE_SCOPE: NONE
+- ACCEPTANCE_CRITERIA: NONE
+- NOTE: Keep NONE until a companion application exists and Diskusi explicitly selects an app build.
+
+### Immediate owner discussion
+1. Define cooling target, required temperature range, heat load and operating environment.
+2. Inspect the ESP32-S3 module shield marking and DevKitC-1 PCB revision when the physical board is available.
+3. Identify the exact Peltier module, power source, pump, heat exchanger, fans and sensors before electrical sizing.
+4. Define condensation strategy and independent electrical/thermal protections before actuator implementation.
+5. Do not allocate GPIO or select firmware framework until board identity and interface needs are reviewed.
+
+### Cross-chat dispatch
+Diskusi defines one bounded Code Work Package or Build App task and marks only that task READY. The owner opens its dedicated chat and sends the matching short command. The execution chat stops if its matching task is absent, ambiguous or incomplete.
 <!-- ACTIVE_CHECKPOINT_END -->
 
 ## History policy
-When superseded, preserve prior checkpoints in an archive file and replace only the bounded active section. Never put raw chat transcripts in the routine loading path.
+This file is a bounded checkpoint, not a transcript. Preserve useful superseded history separately and replace only the active section.

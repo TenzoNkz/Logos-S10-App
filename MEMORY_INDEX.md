@@ -1,14 +1,14 @@
 # Logos S10 — Canonical Memory Index
 
-This index identifies the authoritative home for each class of project information. Avoid duplicate sources of truth.
+This index identifies the authoritative home for each class of project information.
 
 | File | Authority / role |
 |---|---|
-| [MASTER_PROMPT.md](MASTER_PROMPT.md) | Sole operating, workspace and safety authorization policy |
-| [00_WORK_STATUS.md](00_WORK_STATUS.md) | Current interaction and work status snapshot |
-| [CHAT_TRANSFER.md](CHAT_TRANSFER.md) | One bounded active cross-chat checkpoint |
-| [CHAT_TRANSFER_PROMPTS.md](CHAT_TRANSFER_PROMPTS.md) | Diskusi and Eksekusi Code workspace starters |
-| [PROJECT_STATE.md](PROJECT_STATE.md) | Current-only facts, unknowns and maturity |
+| [MASTER_PROMPT.md](MASTER_PROMPT.md) | Sole operating policy, three workspace roles, permissions and safety boundaries |
+| [00_WORK_STATUS.md](00_WORK_STATUS.md) | Shared current interaction/workspace status snapshot |
+| [CHAT_TRANSFER.md](CHAT_TRANSFER.md) | One bounded shared checkpoint with separate Code WP and Build App task slots |
+| [CHAT_TRANSFER_PROMPTS.md](CHAT_TRANSFER_PROMPTS.md) | Three copy-ready starters: Diskusi, Eksekusi Code and Build App |
+| [PROJECT_STATE.md](PROJECT_STATE.md) | Current-only facts, unknowns and project maturity |
 | [HANDOVER.md](HANDOVER.md) | Immediate next owner discussion and action |
 | [CHANGELOG.md](CHANGELOG.md) | Dated repository and project history |
 | [docs/PROJECT_CHARTER.md](docs/PROJECT_CHARTER.md) | Purpose, scope and success principles |
@@ -23,4 +23,4 @@ This index identifies the authoritative home for each class of project informati
 | [firmware/README.md](firmware/README.md) | Firmware source entry criteria |
 | [hardware/README.md](hardware/README.md) | Hardware evidence and design-record policy |
 
-See [SKILLS_INDEX.md](SKILLS_INDEX.md) for the canonical skill catalogue. Canonical skill files live under .agents/skills/ and byte-identical compatibility mirrors live under .github/skills/.
+See [SKILLS_INDEX.md](SKILLS_INDEX.md) for engineering skills. Canonical skill files live under .agents/skills/ and byte-identical compatibility mirrors under .github/skills/.
