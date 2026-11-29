@@ -52,3 +52,12 @@ This is the ownership map for durable project information. Update it whenever a 
 
 ## Engineering skills
 Canonical skill files live under .agents/skills/; byte-identical GitHub compatibility mirrors live under .github/skills/. See SKILLS_INDEX.md.
+
+## Workspace and task-dispatch ownership
+
+- `MASTER_PROMPT.md` is the sole permission, lifecycle, safety and stop-condition authority.
+- `CHAT_TRANSFER_PROMPTS.md` contains the three permanent copy-ready starters. Each starter must remain aligned with the Master Prompt; it cannot override it.
+- `CHAT_TRANSFER.md` holds one bounded active checkpoint and two independent dispatch slots: one Code WP and one Build App task. Only one complete task per slot may be READY at a time.
+- `00_WORK_STATUS.md` tracks each new interaction separately from the current work item and external CI/build operation.
+- `CHAT_RULES.md` and `AGENTS.md` are lightweight compatibility/startup pointers, not alternate permission sources.
+- `PROJECT_STATE.md` owns current verified facts and unresolved questions; `HANDOVER.md` owns the exact next owner action; `CHANGELOG.md` owns dated notable history.
