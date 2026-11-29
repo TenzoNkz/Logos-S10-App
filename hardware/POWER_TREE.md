@@ -80,3 +80,28 @@ A matching reference document for this buck family states a minimum 3 V input/ou
 - Check protection coordination and failure modes.
 
 No current or voltage value may be promoted from this provisional estimate to an approved rating without exact component identity and measured evidence.
+
+## Owner-supplied downstream modules and 12 V load envelope — 2026-11-30
+
+The owner has listed one Peltier, two 12 V fans, three MP2315 buck modules, one ACS712 20 A module, three D4184 MOSFET switch modules, two TFT displays and RGB LEDs (count/type TBD). These are owner-reported planned quantities, not a verified load schedule.
+
+| Planned item | Qty | Candidate supply domain / role | Current or power budget | Evidence / constraint |
+|---|---:|---|---|---|
+| TEC-001 Peltier 12708 | 1 | Proposed 12 V branch via a separately protected switch/driver | Conditional arithmetic only: 12 V × 8 A = 96 W if the owner-reported operating point is confirmed | Exact Peltier variant/current remains unverified; no driver or branch protection selected |
+| FAN-001 12 V fan | 2 | Proposed 12 V fan branch | Unknown; obtain each fan's running and startup current | No exact fan model/datasheet |
+| REG-002 MP2315 module | 3 | Candidate downstream conversion from the 12 V bus to lower-voltage rails | MP2315 IC supports up to 3 A continuous output per chip, but input current depends on each rail's output power/efficiency; module-board thermal rating unknown | IC input limit 24 V maximum; 28 V EPR is prohibited at its input |
+| SNS-002 ACS712 “20A” | 1 | Measurement signal only; its current path placement is not assigned | Does not define or limit load current | Sensor is not a power switch or branch protection; safe analog interface to MCU remains TBD |
+| SW-001 D4184 MOSFET module | 3 | Candidate DC load switching modules; no load allocation approved | Board-level current and thermal limits unknown | Verify exact device, gate drive, heat dissipation, screw terminals and trigger logic |
+| DISP-001 2.8-inch TFT | 1 | Logic/display supply domain TBD | Display/backlight/touch current unknown | Board voltage and touch controller unverified |
+| DISP-002 1.8-inch TFT | 1 | Logic/display supply domain TBD | Display/backlight/SD current unknown | Board voltage and exact driver variant unverified |
+| LED-001 RGB LED | TBD | Logic/indicator branch TBD | Count, type and current unknown | No LED part or driver selected |
+
+If the Peltier actually draws 8 A at 12 V, it would consume 96 W of the 120.4–133 W calculated converter-output scenario, leaving only 24.4–37 W (about 2.0–3.1 A at 12 V) before fan loads, MP2315 conversion losses, display/LED loads, wiring losses, transients and design margin. This is not an available guaranteed reserve; the Peltier operating point itself is not datasheet-verified.
+
+### MP2315 placement rule
+
+MP2315 is a 4.5–24 V input buck IC. Do not connect REG-002 modules to the proposed 28 V EPR decoy output. If retained, their input must come from a separately verified rail within the module's own input range (the proposed 12 V bus is inside the IC range), and the module output current must be thermally derated from the actual board. Three modules must not be paralleled or treated as one 9 A supply without a designed current-sharing topology.
+
+### Power-budget closure still blocked
+
+No branch current, fuse, wire gauge, connector, output setpoint, MOSFET assignment, sensor location, power return, or total system load is approved by the parts list. Close the 12 V load budget only after exact Peltier, fan, pump, display, LED and regulator module data are known.
