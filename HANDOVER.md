@@ -34,8 +34,8 @@ Use the live TenzoNkz/JEXFYZ-App repository as the primary reference for reusabl
 | Priority | Required input | Why it is needed |
 |---|---|---|
 | 1 | Cooling target, temperature range, heat load and operating environment | Establishes the system duty and thermal design basis |
-| 3 | Exact controller module shield marking and clear photographs of both board sides | Confirms module suffix and PCB revision before GPIO/interface planning |
 | 2 | Full marking/photo or exact supplier listing for the owner-selected Peltier 12708 [12 V / 8 A], plus matching manufacturer datasheet | Confirms the actual 12708 variant before driver, PSU, wiring, fuse or heat-rejection sizing |
+| 3 | Exact controller module shield marking and clear photographs of both board sides | Confirms module suffix and PCB revision before GPIO/interface planning |
 | 4 | Candidate supply voltage/current and source type | Establishes the electrical input and protection design basis after TEC operating conditions are verified |
 | 5 | Known pump, radiator/heat exchanger, fan, coolant, sensor and protection parts | Allows interface and compatibility review without inventing ratings |
 
