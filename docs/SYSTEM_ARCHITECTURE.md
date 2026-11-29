@@ -114,3 +114,20 @@ Two architecture options remain open:
 2. Separate SPI hosts: put the 1.8-inch TFT on one independent bus and the 2.8-inch TFT/touch on another. ESP32-S3 has independent GP-SPI hosts SPI2 and SPI3; SPI0/SPI1 are tied to internal flash access. Approximate GPIO budget is 14–15, pending the actual 2.8-inch header. Driver/framework support must be checked once the firmware platform is selected.
 
 The owner has not selected either bus topology. Recommendation for the current design phase: preserve the option for two buses, but prefer one shared bus unless a measured electrical or software integration issue justifies spending additional GPIO. The 2.8-inch screen is still in transit; no final pin assignment is approved.
+
+## Owner UI direction — LOGOS S10 ULTRA — 2026-11-30
+
+The owner requests an English-first embedded UI branded “LOGOS S10 ULTRA” with “DEVELOPED BY HORIZON” immediately below, white liquid-glass styling and fluid animation. The visual hierarchy has two independent display roles:
+
+- **2.8-inch touchscreen — Primary Control:** system overview; Peltier master ON/OFF and output command in 10% steps; pump and fan speed commands in 10% steps with forced ON/no independent OFF whenever the Peltier is active; Manual/Adaptive mode; battery-temperature target; RGB control.
+- **1.8-inch TFT — Read-only Telemetry:** watts, Peltier output, pump speed, fan speed and RGB state. It has no control inputs.
+
+The requested Peltier “speed” is represented in the UI as **Peltier Output** (0–100% in 10-point increments) because a thermoelectric module has no RPM/speed. The owner wants its supply voltage fixed at the approved rail; output modulation is a command to a future verified TEC power stage, not an endorsement of a generic MOSFET module as a current regulator. The 13 V main rail remains NOT APPROVED for the nominal 12 V TEC/fans.
+
+Pump and fan speed values may be adjusted while Peltier is active, but there shall be no independent OFF control in that active state. Their actual control interfaces, minimum safe commands and post-run cooldown behavior remain unresolved. Preserve the mandatory flow/hot-side interlocks and fault-safe behavior.
+
+Adaptive mode is intended to target handset battery temperature. The sample UI may use simulated temperature and a demonstration response only. The battery-temperature sensing method, sensor position, calibration, approved target range, control algorithm, hysteresis/rate limit, dew-point protection and behavior on stale/invalid sensing remain OPEN. Do not deploy a closed-loop battery target from sample values.
+
+The telemetry watts figure must ultimately be sourced from a defined, calibrated voltage/current measurement path; the 1.8-inch display must not present a simulated estimate as measured power. RGB controls are included in the visual concept; color presets/brightness/effects are illustrative until exact LED type and driver are selected.
+
+The sample is an embedded two-TFT interface concept. It does not select a companion-app framework or authorize source/firmware implementation. See SYS-012 through SYS-018 in SYSTEM_REQUIREMENTS.md.
