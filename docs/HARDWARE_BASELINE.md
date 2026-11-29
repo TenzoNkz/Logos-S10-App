@@ -3,6 +3,25 @@
 ## Evidence status
 The controller selection below is OWNER-REPORTED from the supplied product image/title and the owner's explicit confirmation. The physical board has not yet been inspected.
 
+## Owner-selected DIY hardware inventory
+
+The following items are confirmed by the owner as the intended hardware for the DIY build. This records selection intent, not physical inspection or design approval.
+
+| Component ID | Owner-selected hardware | Evidence class | Remaining identity gate |
+|---|---|---|---|
+| CTRL-001 | ESP32-S3 DevKitC-1 N16R8 | OWNER-REPORTED | Exact module suffix, board vendor and PCB revision from physical inspection |
+| TEC-001 | Peltier 12708 [12 V / 8 A] | OWNER-REPORTED | Full physical marking, manufacturer/supplier, ordering variant and matching datasheet |
+
+See [Hardware Component Register](../hardware/COMPONENT_REGISTER.md) for the canonical DIY BOM and the evidence/status rules.
+
+## Peltier selection — TEC-001
+
+- Owner-selected designation: `12708 [12 V / 8 A]`.
+- The generic designation is not yet confirmed as a complete `TEC1-12708` manufacturer part number. Manufacturer, supplier, ordering suffix and exact module variant remain NOT VERIFIED.
+- The owner's 12 V / 8 A notation is retained as OWNER-REPORTED only. It is not yet an approved operating point, continuous rating or basis for sizing the supply and protection.
+- Public documents for products named TEC1-12708 report different electrical and thermal parameters. They are useful for identifying the exact datasheet requirement, but must not be substituted for the owner's physical part without a positive identity match.
+- Do not select or approve PSU, driver/switch, fuse, wire, connector, heat exchanger, cold plate, mounting pressure or thermal interface from the model shorthand alone.
+
 ## Owner-selected controller
 - Owner-confirmed product name: ESP32-S3 DevKitC-1 N16R8.
 - Supplied product-image title: ESP32 S3 16R8 DEVKITC-1.
