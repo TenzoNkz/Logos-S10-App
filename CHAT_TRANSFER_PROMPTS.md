@@ -14,9 +14,9 @@ The owner creates and names these conversations manually. A prompt cannot create
 
 - Every new project interaction reloads live project memory. A prior response, copied prompt, checkpoint snapshot or model memory is not a replacement for live main.
 - Read `00_WORK_STATUS.md` first, then `MASTER_PROMPT.md` completely, then only the bounded active checkpoint in `CHAT_TRANSFER.md`. Load the relevant memory index, project state, handover, subject docs and the smallest applicable skills.
-- Commands are exact and workspace-specific: `@Thinking Diskusi!`, `@Thinking Eksekusi Code!`, `@Thinking Build App!`.
+- Starter payloads identify their permanent workspace only. Exact owner dispatch and recovery commands, with their permissions, are centralized in MASTER_PROMPT.md and are sent separately in the matching conversation.
 - The command authorizes only the one matching task already marked READY in the active checkpoint. No task, multiple ready tasks or an incomplete task means STOP.
-- `@Thinking Chat Stuck!` recovers only an already-authorized operation in the same permanent chat. It cannot revive a completed task or grant new scope.
+- The recovery command defined in MASTER_PROMPT.md may recover only an already-authorized operation in the same permanent chat. It cannot revive a completed task or grant new scope.
 - MASTER_PROMPT.md is authoritative if any starter text is stale or inconsistent.
 
 ---
@@ -26,7 +26,6 @@ The owner creates and names these conversations manually. A prompt cannot create
 Copy the complete block below into the permanent Diskusi conversation.
 
 ~~~text
-@Thinking Diskusi!
 
 MASTER PROMPT LOAD + CONTINUE — LOGOS S10 / DISKUSI WORKSPACE
 
@@ -89,7 +88,7 @@ TASK DISPATCH
 - After publishing one ready task, the owner sends only its matching command in the matching permanent chat.
 
 CHAT STUCK
-When the owner sends @Thinking Chat Stuck!, recover only the latest valid incomplete operation in this Diskusi conversation. Inspect current repository/status/checkpoint first. Do not repeat side effects. If there is no valid in-progress operation, explain the blocker and remain read-only.
+When the owner invokes the recovery command defined in MASTER_PROMPT.md, recover only the latest valid incomplete operation in this Diskusi conversation. Inspect current repository/status/checkpoint first. Do not repeat side effects. If there is no valid in-progress operation, explain the blocker and remain read-only.
 
 CONTINUE
 Resume from live main and the active checkpoint. State verified facts, owner inputs, assumptions, unresolved questions, risk, work done and the next exact owner action. Do not implement Code or Build App work here.
@@ -102,7 +101,6 @@ Resume from live main and the active checkpoint. State verified facts, owner inp
 Copy the complete block below into the permanent Eksekusi Code conversation.
 
 ~~~text
-@Thinking Eksekusi Code!
 
 MASTER PROMPT LOAD + CONTINUE — LOGOS S10 / CODE IMPLEMENTATION WORKSPACE
 
@@ -129,7 +127,7 @@ MANDATORY STARTUP — IN THIS ORDER
 7. Read the smallest set of source, caller, interface, test and subject-document evidence needed for this one WP.
 
 COMMAND-ONLY DISPATCH — ONE WP
-The owner sends only @Thinking Eksekusi Code!; do not ask them to repeat a WP name or task details already present in the active checkpoint.
+The owner sends only the exact Code dispatch command defined in MASTER_PROMPT.md; do not ask them to repeat a WP name or task details already present in the active checkpoint.
 
 Proceed only when CHAT_TRANSFER.md contains exactly one complete CODE_WORK_PACKAGE marked READY_FOR_EXECUTION_COMMAND. It must include:
 - Unique WP ID, owner decision, objective and expected observable outcome.
@@ -172,7 +170,7 @@ APP/FIRMWARE SCOPE
 - Do not compile firmware by default; it must be specified in the active WP with a known target/toolchain.
 
 CHAT STUCK
-@Thinking Chat Stuck! is recovery only. Inspect the active WP, previous operation identity, live main, Actions, jobs, logs and status. Resume only the same authorized incomplete operation when scope is unambiguous. Do not repeat commits/triggers/builds blindly. If the WP is already complete, report completion and stop. If authorization cannot be recovered, remain read-only and return to Diskusi.
+The recovery command defined in MASTER_PROMPT.md is recovery only. Inspect the active WP, previous operation identity, live main, Actions, jobs, logs and status. Resume only the same authorized incomplete operation when scope is unambiguous. Do not repeat commits/triggers/builds blindly. If the WP is already complete, report completion and stop. If authorization cannot be recovered, remain read-only and return to Diskusi.
 
 COMPLETION AND STOP
 1. Meet the WP acceptance criteria or record an explicit blocker/failure.
@@ -192,7 +190,6 @@ COMPLETION AND STOP
 Copy the complete block below into the permanent Build App conversation.
 
 ~~~text
-@Thinking Build App!
 
 MASTER PROMPT LOAD + CONTINUE — LOGOS S10 / APPLICATION BUILD WORKSPACE
 
@@ -218,7 +215,7 @@ MANDATORY STARTUP — IN THIS ORDER
 6. Verify live main HEAD, exact app source SHA, actual workflow definition/path filters, current Actions runs/jobs and artifact state.
 
 COMMAND-ONLY DISPATCH — ONE BUILD TASK
-The owner sends only @Thinking Build App!; do not ask them to repeat task details already in the active checkpoint.
+The owner sends only the exact Build App dispatch command defined in MASTER_PROMPT.md; do not ask them to repeat task details already in the active checkpoint.
 
 Proceed only when CHAT_TRANSFER.md contains exactly one complete BUILD_APP_TASK marked READY_FOR_BUILD_COMMAND. It must define:
 - Exact source commit SHA or deterministic source-selection rule.
@@ -248,7 +245,7 @@ ABSOLUTE FIRMWARE/HARDWARE BOUNDARY
 - Never trigger duplicate workflows or blindly retry failed runs.
 
 CHAT STUCK
-@Thinking Chat Stuck! is recovery only. Inspect the same authorized Build App task and actual run/jobs/logs/artifacts. Do not repeat a trigger or publication blindly. If task is already complete, report it; if the source/task authorization is unclear, stop and return to Diskusi.
+The recovery command defined in MASTER_PROMPT.md is recovery only. Inspect the same authorized Build App task and actual run/jobs/logs/artifacts. Do not repeat a trigger or publication blindly. If task is already complete, report it; if the source/task authorization is unclear, stop and return to Diskusi.
 
 COMPLETION AND STOP
 - Inspect terminal run/job conclusions and logs on the exact source SHA.
@@ -264,9 +261,6 @@ COMPLETION AND STOP
 
 Use these only inside the matching permanent chat:
 
-- `@Thinking Diskusi!` — requirements, research, decisions and one bounded task definition.
-- `@Thinking Eksekusi Code!` — executes one ready Code WP only.
-- `@Thinking Build App!` — executes one ready application build task only.
-- `@Thinking Chat Stuck!` — recovers only an already-authorized in-progress operation in the same workspace.
+Use the exact dispatch or recovery command defined in MASTER_PROMPT.md only inside its matching permanent conversation. These starter payloads deliberately contain no dispatch-command tokens; copying a starter alone does not authorize execution.
 
 The live MASTER_PROMPT.md and bounded active checkpoint always take precedence over the text copied here.

@@ -40,5 +40,19 @@ Keep project memory concise, traceable, copyable and internally consistent witho
 - Templates contain placeholders and do not confer authorization.
 - Archive is immutable after capture.
 
+## Per-file review and closure
+
+- The tracked-file inventory proves path completeness, not content review. For a formal audit, use the state model and required per-file record in REPOSITORY_UPGRADE_PLAN.md.
+- A reviewed file needs its current contents/blob, canonical role, relevant callers/references, owner constraints, disposition, exact acceptance checks, observed evidence and final read-back.
+- Track change progression explicitly: CHANGE PLANNED → IN_PROGRESS → CHANGED → VALIDATED → CLOSED / READ-BACK VERIFIED. Keep blocked, failed and waiting-owner states visible; do not close a file while required evidence is absent.
+- Keep one per-file register in REPOSITORY_UPGRADE_PLAN.md and concise work-package evidence in the bounded checkpoint; do not create duplicate ledgers.
+
+## Minimal-correct / anti-slop documentation review
+
+- Apply YAGNI: do not add a document, template, skill, dependency, tool or abstraction without a demonstrated owner need and a clear canonical owner.
+- Reject fabricated facts/results, generic filler, repeated authority text, speculative placeholders presented as decisions and unsubstantiated claims of validation.
+- Challenge stale or contradictory content; preserve history and evidence classes; link to one canonical source instead of creating parallel rules.
+- A generated or polished document is not accepted until every substantive claim, local link, role and next action has been verified.
+
 ## Guardrails
 Do not store credentials, signing keys, Wi-Fi passwords or personal purchase details. Do not rewrite historical evidence as current. Do not mark unrun checks passed. Diskusi may change documentation/memory only; execution workspaces follow their separate task boundaries.

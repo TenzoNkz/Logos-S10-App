@@ -77,6 +77,8 @@ Save a fact in its canonical owner document, then update only affected summaries
 | Risk-adaptive review | Apply deeper analysis to power, thermal, hardware, firmware, sensor and physical-safety risks | Do not import JE App/BLE/OTA contracts |
 | Fail-closed quality gates | Block dependent work when identity, authorization or evidence is missing | No guessed controller pins, power ratings or Peltier specs |
 | File inventory and maturity | Keep the complete LOGOS tracked inventory and explicit phase exit criteria | Do not clone JE's unrelated app/source files |
+| Per-file review and disposition | Record actual content review, keep/change/protect decision, acceptance evidence and read-back in the existing upgrade register | A path inventory alone is not a content audit |
+| Minimal-correct / anti-slop | Apply evidence-first, YAGNI and no-fabrication checks to every deliverable | Do not import JE product-specific tools, dependencies or design rules |
 
 Reference precedence: owner-approved LOGOS decisions and this repository's MASTER_PROMPT and subject requirements remain authoritative. JE X FYZ is the primary example for reusable repository and process quality, not a LOGOS engineering specification.
 
@@ -107,6 +109,7 @@ A proposal is not an approval. A build is not a flash. Source-level tests are no
 7. Re-read changed files and verify commit SHA, branch HEAD and full recursive tree before claiming persistence.
 8. Keep .agents/skills and .github/skills copies byte-identical.
 9. Run only checks permitted by the active workspace; do not label an unrun check as passed.
+10. For a repository-wide content audit, track each file's actual disposition and closure evidence in REPOSITORY_UPGRADE_PLAN.md; do not infer review status from inventory presence.
 
 ## 8. Documentation presentation standard
 

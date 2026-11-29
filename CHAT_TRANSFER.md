@@ -3,6 +3,56 @@
 Shared cross-conversation memory, not a transcript. All three permanent workspaces use this checkpoint. Only the section between the active markers authorizes current work.
 
 <!-- ACTIVE_CHECKPOINT_START -->
+## Active checkpoint — LOGOS-FLOW-002 — COMPLETED — 2026-11-29
+
+| Field | Current value |
+|---|---|
+| Checkpoint ID | LOGOS-FLOW-002 |
+| Current workspace | DISKUSI — workflow/process alignment completed; no implementation task dispatched |
+| Project phase | WORKFLOW HARDENING — reusable JE X FYZ process patterns adapted; LOGOS requirements discovery remains open |
+| Owner request | Align LOGOS operating workflow with the live JE X FYZ process model, excluding project-specific App/Firmware source and contracts; remove literal `@Thinking` text from the three transfer starter payloads |
+| LOGOS comparison baseline | `main` HEAD `ae0a6dcd628fe0898d7dd5a318dad013f9c0c7d2`; tree `cee8c0d6e914a794dec577116cb784170404b904`; 109 entries / 75 blobs / 34 tree nodes; `truncated=false` |
+| JE reference snapshot | `TenzoNkz/JEXFYZ-App` `main` HEAD `c50cf772b2a1d3ad077c849f07bda8dde0e858fc`; tree `3023020de7789c712930a1b17a02e819b2fed466`; 207 entries / 152 blobs / 55 tree nodes; `truncated=false` |
+| Reusable patterns adopted | Progressive context loading; explicit per-file review/disposition/closure; risk-adaptive inspection; evidence-class separation; exact-SHA validation/read-back; minimal-correct/YAGNI and anti-AI-slop review; no invented facts/results; one canonical owner per document |
+| Transfer-prompt change | All literal `@Thinking` tokens removed from `CHAT_TRANSFER_PROMPTS.md`. The file contains role-specific starter payloads only; exact dispatch and recovery command strings remain in `MASTER_PROMPT.md`. |
+| Exclusions preserved | No JE App/Firmware source, Flutter/Android assumptions, BLE/P1, OTA, product UI, hardware/electrical/pinout, plugin/dependency installation, release workflow, credentials or third-party tooling copied. No LOGOS app/firmware source, tests, executable configuration or workflows changed. |
+| Repository impact | Documentation/governance only; no tracked-file additions/deletions; the 75-path inventory remains unchanged. |
+| External operation | NONE started by Diskusi. A push-triggered Documentation Validation run, if created by the final documentation commit, must be inspected against that exact commit SHA; no CI result is pre-claimed here. |
+
+### LOGOS-FLOW-002 — deliverables
+
+- Strengthened `MASTER_PROMPT.md` with progressive context loading, minimal-correct/YAGNI, anti-fabrication, anti-AI-slop, substantiated review findings and evidence-bound completion.
+- Added a per-file review-state and closure protocol to the existing `REPOSITORY_UPGRADE_PLAN.md`; clarified that the 75-path inventory is not proof that every file has been content-audited.
+- Extended the canonical documentation/memory-governance and code-review skills and their byte-identical GitHub mirrors.
+- Updated `CHAT_TRANSFER_PROMPTS.md` to remove every literal `@Thinking` token while keeping workspace identity and master-policy routing intact.
+- Reconciled `README.md`, `REPOSITORY_GUIDE.md`, `PROJECT_STATE.md`, `HANDOVER.md` and `CHANGELOG.md`.
+
+### Acceptance and verification
+
+| Check | Required evidence | State |
+|---|---|---|
+| No `@Thinking` in transfer starter file | Full content read-back / string search | Pending final write verification |
+| JE and LOGOS repository snapshots | Live metadata + recursive tree | PASS — both complete and untruncated |
+| Canonical/mirror skill parity | Exact content/blob equality after write | Pending final write verification |
+| Documentation Validation | Exact resulting main SHA; terminal run/job/step result | Pending post-commit observation; no manual trigger |
+| Source/test/workflow exclusion | Changed-path diff | No such paths are planned; final diff/read-back pending |
+
+### Dispatch slots
+
+| Slot | State |
+|---|---|
+| CODE_WORK_PACKAGE | NONE READY — next candidate DRAFT / DISKUSI DECISION REQUIRED |
+| BUILD_APP_TASK | NONE |
+| READY_FOR_EXECUTION_COMMAND count | 0 |
+| READY_FOR_BUILD_COMMAND count | 0 |
+
+### Next owner action
+
+Resume LOGOS requirements discovery: identify the object to be cooled, target range, expected heat load and ambient/operating envelope; in parallel provide the exact Peltier physical marking or supplier listing so its matching manufacturer datasheet can be verified. Do not select power hardware or allocate GPIO until the required evidence is available.
+<!-- ACTIVE_CHECKPOINT_END -->
+
+## Historical checkpoint — LOGOS-GOVERNANCE-PROMPT-001 — COMPLETED
+
 ## Active checkpoint — LOGOS-GOVERNANCE-PROMPT-001 — COMPLETED
 
 | Field | Current value |
@@ -178,7 +228,8 @@ The repository-quality and documentation baseline remains complete. Hardware-dep
 ### Cross-chat dispatch and stop rule
 
 LOGOS-GOV-001 is COMPLETED and no Code WP is currently READY. Return to Diskusi for the next owner requirements decision. No second WP is authorized and Build App remains NONE.
-<!-- ACTIVE_CHECKPOINT_END -->
+
+
 
 ## History policy
 

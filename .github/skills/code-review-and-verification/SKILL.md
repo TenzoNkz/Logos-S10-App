@@ -36,5 +36,13 @@ Review implementation against the accepted Code Work Package, approved requireme
 ## Evidence rules
 A test file is not a pass. A source-contract test is not runtime behavior proof. Host tests do not prove GPIO behavior. A successful compile does not prove thermal performance. Keep CI, build, owner-reported and bench evidence distinct.
 
+## Finding quality and anti-slop review
+
+- Review the actual diff and its surrounding behavior, not the author's intent or the commit message. Verify every finding against exact changed lines and current callers/invariants.
+- Report only actionable, substantiated defects. Do not invent findings to fill a quota; explicitly report no findings when none are proven. Separate correctness/safety defects from style preferences and optional refactors.
+- Rank findings consistently: P0 critical safety/security/data-loss exposure; P1 high-impact functional failure or protected-invariant violation; P2 meaningful normal defect or missing essential regression coverage; P3 low-risk maintainability issue only when concrete and worth fixing.
+- Prefer the smallest correct fix. Reject speculative abstractions, duplicate state, unnecessary dependencies, generic boilerplate, unused options and mechanical comments. Keep comments only where they protect non-obvious intent, units, sequencing, state ownership, safety invariants or side effects.
+- Do not treat AI-generated code or prose as verified by virtue of polish. Re-check assumptions, API/source evidence, tests and exact results independently.
+
 ## Stop conditions
 Stop for absent/ambiguous task, scope expansion, unknown protected invariant, unverified required component, unavailable toolchain or failed acceptance gate without an in-scope repair.

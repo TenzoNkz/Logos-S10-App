@@ -87,7 +87,7 @@ No companion-app framework or implementation is approved at present. Do not assu
 
 ## Current maturity
 
-Repository governance, documentation and inventory validation are established. The active task, current engineering decisions, evidence and next owner action are always defined by the live checkpoint and current-state documents. Application framework, firmware framework, physical component identification, electrical design, GPIO assignment and bench validation remain open as detailed in [PROJECT_STATE.md](PROJECT_STATE.md) and [HANDOVER.md](HANDOVER.md).
+Repository governance, documentation and inventory validation are established. The workflow now distinguishes path-complete inventory from per-file content-review dispositions, uses evidence-backed minimal-correct / anti-slop checks, and loads context progressively without skipping risk-driven validation. The active task, current engineering decisions, evidence and next owner action are always defined by the live checkpoint and current-state documents. Application framework, firmware framework, physical component identification, electrical design, GPIO assignment and bench validation remain open as detailed in [PROJECT_STATE.md](PROJECT_STATE.md) and [HANDOVER.md](HANDOVER.md).
 
 ## Documentation validation and evidence
 
@@ -97,4 +97,4 @@ The GitHub Actions **Documentation Validation** workflow checks repository check
 
 TenzoNkz/JEXFYZ-App is the primary reusable reference for repository governance, status lifecycle, document presentation, shared-memory ownership, bounded work-package dispatch, recovery, risk-adaptive review, validation and inventory discipline. Reuse existing LOGOS structures and adapt them to this project.
 
-The LOGOS S10 repository, owner-approved decisions and LOGOS-specific subject documents remain authoritative. JE-specific App/source code, Flutter, ESP32-C3, BLE/P1, OTA, electrical design, GPIO maps, hardware selections and release workflows do not transfer automatically.
+The LOGOS S10 repository, owner-approved decisions and LOGOS-specific subject documents remain authoritative. Reuse JE's process discipline only; JE-specific App/source code, Flutter, ESP32-C3, BLE/P1, OTA, electrical design, GPIO maps, hardware selections, plugins and release workflows do not transfer automatically.

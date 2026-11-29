@@ -8,7 +8,7 @@ Canonical branch: main
 
 This document is the live file-level register for Logos S10. It records why each tracked file exists and prevents repository drift. It is an inventory and maintenance control, not an authorization to implement every planned folder.
 
-The inventory is checked against Git's tracked file list by scripts/check_repository_inventory.py in Documentation Validation. A tracked file missing from this table, an obsolete inventory path or a duplicate inventory row fails CI.
+The inventory is checked against Git's tracked file list by scripts/check_repository_inventory.py in Documentation Validation. A tracked file missing from this table, an obsolete inventory path or a duplicate inventory row fails CI. This path inventory proves repository completeness only; a TRACKED row does not imply the file's content has been reviewed or approved.
 
 ## Repository structure
 
@@ -48,8 +48,8 @@ The inventory is checked against Git's tracked file list by scripts/check_reposi
 
 | Reference | Verified snapshot | Adopted use | Excluded from transfer |
 |---|---|---|---|
-| LOGOS S10 — canonical main | Baseline before reference-alignment pass: 3e1521a1cd9762dc922e46d6df88f376f91ca7bc; 109 entries / 75 blobs; truncated=false | Sole project memory and engineering authority for LOGOS | No external repository may override owner decisions or LOGOS safety contracts |
-| JE X FYZ — TenzoNkz/JEXFYZ-App main | HEAD 406a824bc4f0f394a85d14b4b1f7135126994070; tree 1b624139a8aa716ae44e3dc8cbdb89167280861c; 189 entries / 142 blobs; truncated=false | Primary reusable model for status lifecycle, document presentation, memory ownership, bounded handoff, risk-adaptive review, fail-closed gates and inventory discipline | JE product/App source, Flutter, ESP32-C3, BLE/P1, OTA, hardware/electrical/pinout and release assumptions |
+| LOGOS S10 — canonical main | Workflow-alignment comparison snapshot (2026-11-29): HEAD ae0a6dcd628fe0898d7dd5a318dad013f9c0c7d2; tree cee8c0d6e914a794dec577116cb784170404b904; 109 entries / 75 blobs / 34 tree nodes; truncated=false | Sole project memory and engineering authority for LOGOS | No external repository may override owner decisions or LOGOS safety contracts |
+| JE X FYZ — TenzoNkz/JEXFYZ-App main | Live comparison snapshot (2026-11-29): HEAD c50cf772b2a1d3ad077c849f07bda8dde0e858fc; tree 3023020de7789c712930a1b17a02e819b2fed466; 207 entries / 152 blobs / 55 tree nodes; truncated=false | Primary reusable model for process governance, progressive loading, per-file disposition, bounded handoff, risk-adaptive review, fail-closed gates, anti-slop discipline and exact-SHA evidence | JE product/App source, Flutter, ESP32-C3, BLE/P1, OTA, hardware/electrical/pinout, product UI and release assumptions |
 
 ### Reusable process patterns now reflected in LOGOS
 
@@ -59,8 +59,40 @@ The inventory is checked against Git's tracked file list by scripts/check_reposi
 - Complete task handoff requirements and fail-closed execution/build gates.
 - Risk-adaptive review depth with explicit evidence classes, NOT RUN states and hardware-safety stop conditions.
 - Table-first presentation for status, decisions, task scope, traceability, risks and handover.
+- Per-file audit states that distinguish path inventory from actual content review, disposition, validation and read-back closure.
+- Progressive context loading and efficient tool use without skipping risk-driven inspection or acceptance evidence.
+- Minimal-correct / anti-AI-slop review: no invented facts, generic filler, redundant documents, unnecessary dependencies or unsubstantiated findings.
 
 This reference snapshot is dated comparison evidence, not a promise that the external JE main branch will remain unchanged. Re-fetch it before relying on later changes. The LOGOS tracked-file inventory below remains the authoritative list for this repository.
+## Per-file disposition and review protocol
+
+The complete path inventory above is mandatory, but it is not a content-audit result. A file may be marked reviewed only after its actual contents and relevant dependencies have been inspected. Use this state model for formal file review:
+
+`INVENTORIED — CONTENT REVIEW PENDING` → `REVIEWED — DECISION RECORDED` → one of:
+- `KEEP / VERIFIED`
+- `UPGRADE APPROVED`
+- `REPLACE APPROVED`
+- `PROTECTED — NO CHANGE`
+- `RETIRE CANDIDATE — OWNER REVIEW REQUIRED`
+- `IMMUTABLE — RETAIN`
+
+For an approved change, track `CHANGE PLANNED` → `IN_PROGRESS` → `CHANGED` → `VALIDATED` → `CLOSED / READ-BACK VERIFIED`. Exceptional states are `BLOCKED`, `RECOVERY_REQUIRED`, `FAILED` and `WAITING_OWNER`. Do not close a file while a required acceptance check or evidence item is missing.
+
+Each formal per-file review record must identify:
+1. Exact path, file role, reviewed blob/commit and canonical authority.
+2. Relevant callers, imports, references, links, workflow consumers, data owners and protected invariants.
+3. Substantiated findings and why KEEP / CHANGE / REPLACE is the best disposition.
+4. Explicit included/excluded scope and any owner decision required.
+5. Acceptance checks, exact commands/workflows where applicable, and rationale for NOT APPLICABLE checks.
+6. Actual observed results and evidence class; test-source existence is not a pass.
+7. Complete diff review, committed content read-back and closing main/tree evidence.
+
+Keep the register in this document and concise work-package records in the bounded active checkpoint. Do not create a parallel per-file ledger or duplicate large logs.
+
+## Minimal-correct and anti-AI-slop gate
+
+Apply the anti-slop quality standard in MASTER_PROMPT.md to source, documentation, skills, requirements and task packets. Reject invented facts/results, boilerplate without a concrete purpose, duplicate sources of truth, placeholder decisions presented as complete, unneeded abstractions/dependencies/tools, cosmetic-only diffs and findings that cannot be tied to the exact content and evidence. Prefer evidence-backed, small, maintainable changes. This is a quality control, not a reason to copy JE-specific product tooling or install third-party plugins.
+
 ## Tracked-file inventory
 
 | Path | Purpose | Retention |

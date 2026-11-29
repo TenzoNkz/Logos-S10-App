@@ -1,6 +1,6 @@
 # Logos S10 — Project State
 
-Last reconciled: 2026-11-29 (Asia/Jakarta) — LOGOS-GOV-001 completion evidence
+Last reconciled: 2026-11-29 (Asia/Jakarta) — LOGOS-FLOW-002 workflow alignment evidence
 
 ## Current phase
 
@@ -26,7 +26,7 @@ The controller and Peltier selections establish the intended DIY BOM, not comple
 | LOGOS S10 canonical repository | AUTHORITATIVE | Owns all LOGOS requirements, hardware facts, safety constraints, approvals and execution checkpoint |
 | JE X FYZ repository | PRIMARY REUSABLE REFERENCE | Provides proven patterns for repository governance, documentation layout, status lifecycle, handoffs, risk-adaptive review and quality gates |
 
-Reference snapshot used for this refinement: JE X FYZ main HEAD 406a824bc4f0f394a85d14b4b1f7135126994070; tree 1b624139a8aa716ae44e3dc8cbdb89167280861c; 189 recursive entries, 142 file blobs, truncated=false. This is a dated comparison snapshot, not a permanent pin to future JE main.
+Live comparison snapshot verified 2026-11-29: JE X FYZ main HEAD c50cf772b2a1d3ad077c849f07bda8dde0e858fc; tree 3023020de7789c712930a1b17a02e819b2fed466; 207 recursive entries, 152 file blobs, 55 tree nodes, truncated=false. LOGOS comparison baseline for the same review: main HEAD ae0a6dcd628fe0898d7dd5a318dad013f9c0c7d2; tree cee8c0d6e914a794dec577116cb784170404b904; 109 entries / 75 blobs / 34 tree nodes, truncated=false. These are dated comparison snapshots, not permanent pins to future main branches.
 
 JE-specific product, application, Flutter, ESP32-C3, BLE/P1, OTA, electrical, GPIO, build and release assumptions are explicitly excluded unless independently required and approved for LOGOS.
 
@@ -78,6 +78,14 @@ Define the cooling target, required temperature range, expected heat load and op
 - Documentation Validation is `CI-VERIFIED` on exact final Code validation commit `fe33ed21a50f42ffa091e9062abaeb5904f8b013`: run `46275543302`, job `141385857277`, SUCCESS; 12/12 checker unit tests passed, 69 Markdown files passed link/fragment validation, and all 75 tracked files matched the inventory.
 - Local validator execution was `NOT RUN` because the execution container could not resolve `github.com`; the hosted workflow executed the required commands against the exact Code commit.
 - The companion-app framework remains unselected and `BUILD_APP_TASK: NONE`. The next Code candidate is `DRAFT — DISKUSI DECISION REQUIRED`.
+
+## Workflow quality alignment — LOGOS-FLOW-002 COMPLETED
+
+- Reconciled LOGOS workflow governance against the live JE X FYZ process reference without transferring JE application/firmware source, product requirements, frameworks, dependencies, plugins, hardware assumptions or release behavior.
+- Added a formal per-file review/disposition/closure model to the existing repository upgrade register; the 75-path inventory remains path-completeness evidence and does not falsely imply all content has been individually audited.
+- Added minimal-correct / anti-AI-slop controls: evidence traceability, YAGNI, no fabricated claims/results, no generic filler or duplicate authority, and findings only when substantiated.
+- The three starter payloads no longer include dispatch/recovery command tokens. MASTER_PROMPT.md remains the sole authority for the exact owner commands and workspace permissions.
+- No application/firmware source, tests, executable configuration, workflow, dependency, release, build or physical operation was changed or run.
 
 ## Current owner-selected hardware — evidence unchanged
 

@@ -1,3 +1,11 @@
+## 2026-11-29 — LOGOS-FLOW-002 workflow alignment and anti-slop controls completed
+- Compared live LOGOS S10 and JE X FYZ main metadata and complete recursive trees: LOGOS comparison baseline 109 entries / 75 blobs / 34 tree nodes; JE 207 entries / 152 blobs / 55 tree nodes; both untruncated.
+- Adapted reusable process patterns only: progressive context loading, explicit per-file dispositions and closure evidence, minimal-correct / YAGNI review, anti-fabrication and substantiated-findings standards, and one-source-of-truth documentation governance.
+- Updated MASTER_PROMPT.md, REPOSITORY_UPGRADE_PLAN.md and existing review/documentation skills. Canonical and GitHub mirror skill pairs were kept in sync.
+- Removed all literal `@Thinking` command tokens from CHAT_TRANSFER_PROMPTS.md. Exact dispatch/recovery commands remain centralized in MASTER_PROMPT.md and the README; starter payloads do not authorize execution.
+- Reconciled PROJECT_STATE.md, HANDOVER.md, README.md, REPOSITORY_GUIDE.md and the active checkpoint. Preserved LOGOS's 75-path tracked inventory and all hardware evidence classes.
+- No App/Firmware source, tests, executable configuration, workflows, third-party plugins/dependencies, hardware decisions, build/release or physical operation changed or ran. Documentation Validation is to be verified only if the repository's configured push path filter starts it for the resulting commit.
+
 # Changelog
 
 ## 2026-11-29 — LOGOS-GOV-001 governance and prompt alignment completed

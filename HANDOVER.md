@@ -6,6 +6,7 @@
 |---|---|---|
 | Repository quality | BASELINE COMPLETE | Existing LOGOS repository/inventory/Documentation Validation structure remains the quality baseline |
 | Governance and prompt alignment | COMPLETED — LOGOS-GOV-001 | Documentation-only Code WP completed; exact-SHA Documentation Validation passed |
+| Workflow quality and anti-slop alignment | COMPLETED — LOGOS-FLOW-002 | Per-file disposition model, minimal-correct quality gate and clean transfer starters; no App/Firmware implementation |
 | Diskusi | NEXT WORKSPACE | Resume requirements discovery and obtain cooling-system owner inputs |
 | Eksekusi Code | IDLE — NO READY WP | Next Code candidate is DRAFT — DISKUSI DECISION REQUIRED |
 | Build App | IDLE — TASK NONE | Companion-app framework and implementation are not selected |
@@ -32,6 +33,10 @@ Open the permanent **Logos S10 — Diskusi** conversation and send exactly:
 ```
 
 The next engineering decision is the cooling target, required temperature range, expected heat load and ambient/operating envelope. Obtain the exact physical marking or supplier listing and matching datasheet for the selected Peltier before electrical/thermal sizing. Do not dispatch a new Code WP until Diskusi defines one complete bounded package.
+
+## Workflow alignment completion
+
+LOGOS-FLOW-002 adapted JE X FYZ process patterns for progressive loading, file-by-file review dispositions, evidence-bound closeout and minimal-correct anti-slop quality. Exact dispatch/recovery commands remain centralized in MASTER_PROMPT.md; starter payloads contain only workspace role and instructions. No JE App/Firmware source, Flutter/Android skills, plugins, dependencies, product assumptions or release workflows were imported. The next engineering input remains the cooling target, required range, heat load and operating environment, plus the exact Peltier marking and matching manufacturer datasheet.
 
 ## Owner-selected DIY hardware baseline
 
