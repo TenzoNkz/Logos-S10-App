@@ -182,3 +182,17 @@ The owner asks about assigning fully separate GPIO/SPI pins to each display. Bot
 - Independent buses: ESP32-S3 has user GP-SPI hosts SPI2 and SPI3 with independent signals. The 1.8-inch display uses up to six GPIOs (LED, SCK, SDA/MOSI, A0/D-C, RESET, CS); 2.8-inch display and touch use the second bus. Total preliminary estimate is approximately 14–15 GPIO and depends on the not-yet-arrived 2.8-inch board.
 
 The owner has not yet selected a final bus topology. No GPIO numbers are assigned. Recommended default is the shared bus for lower GPIO consumption unless the physical modules or later software integration justify separate buses. See hardware/PINOUT_REGISTER.md for the inspected header and detailed pin budget.
+
+## Owner feature direction — LOGOS S10 ULTRA embedded UI — 2026-11-30
+
+Owner requests an English-first embedded interface branded “LOGOS S10 ULTRA” with “DEVELOPED BY HORIZON” below, white liquid-glass styling and fluid animation.
+
+Two-screen role split:
+- 2.8-inch touchscreen: primary control for Peltier master ON/OFF and 10%-step output command; pump/fan 10%-step speed commands, forced ON with no individual OFF while Peltier is active; Manual/Adaptive mode; battery-temperature target; RGB control.
+- 1.8-inch TFT: read-only telemetry for watts, Peltier output, pump speed, fan speed and RGB state.
+
+UI semantic constraints: label the Peltier percentage “Output”, not “Speed”; it is a command percentage, not RPM or proven linear cooling capacity. The supply rail remains a fixed approved voltage, but no voltage is approved here. Generic D4184 modules remain unverified and are not accepted as TEC current regulators.
+
+Adaptive mode is a feature intent only. Battery sensor source/position/accuracy, handset/cell limits, approved target range, control law, dew-point guard and fault override remain unresolved. Fan/pump minimum safe output, interlock details and post-run cooldown sequence remain unresolved. The 1.8-inch watts display requires a defined calibrated measurement path.
+
+An interactive white liquid-glass UI simulation was presented in chat. Its temperature, watts, power outputs and adaptive response are demo data; no app/firmware source or hardware connection was created. Requirements SYS-012–SYS-018 were added; RISK-024 covers unvalidated adaptive battery-temperature measurement/limits. No Code WP or Build App task is READY.
