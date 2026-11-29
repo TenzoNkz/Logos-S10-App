@@ -99,6 +99,17 @@ A bug or useful tool discovered in one body is recorded in Brain-Memory and eval
 
 `LOGOS-APP-001` is retained as a DRAFT candidate for a standalone native Android UI simulator using Kotlin and Jetpack Compose. It is a proposed local-only preview of the embedded 2.8-inch control surface and 1.8-inch read-only status display; it is not firmware and must not connect to the ESP32-S3 or physical loads unless a later owner decision explicitly changes the architecture. The owner will discuss the App Template in the LOGOS project conversation before a new task is prepared. The active checkpoint currently has `EXECUTION_TASK: NONE`; no App implementation, build or hardware integration is authorized by this migration.
 
+## Documentation validation scope
+
+| Check | What it covers | What it does not prove |
+|---|---|---|
+| Repository checker tests | Markdown-link and tracked-inventory checker behavior | App or Firmware behavior |
+| Markdown validation | Local links and heading fragments in tracked Markdown files | Runtime rendering or visual acceptance |
+| Inventory validation | Tracked-file set against the canonical repository inventory | Whether every file has received a content review |
+| Hosted CI result | Terminal result for the exact commit SHA shown by GitHub Actions | App/Firmware build, release or physical safety |
+
+A status/checkpoint-only change may be excluded by workflow path filters. Such a change is NOT RUN by that workflow, not implicitly passed.
+
 ## Repository map
 
 | Path | Purpose |
