@@ -29,7 +29,7 @@
 Open the permanent **Logos S10 — Eksekusi Code** conversation and send exactly:
 
 ```text
-@Thinking Eksekusi Code!
+Eksekusi Code!
 ```
 
 The active checkpoint contains exactly one `CODE_WORK_PACKAGE` marked `READY_FOR_EXECUTION_COMMAND`: `LOGOS-APP-001 — Android UI Simulator Foundation`. That command authorizes only that source task. It does not authorize an APK build, release, firmware change, device connection, GPIO operation, or physical test.
@@ -41,7 +41,7 @@ After Code closes the source task and records its exact commit SHA, return to Di
 Open the permanent **Logos S10 — Diskusi** conversation and send exactly:
 
 ```text
-@Thinking Diskusi!
+Diskusi!
 ```
 
 The owner reports both pumps are nominal 12 V units, remain running and still feel fast even at 5 V, and considers 9 V safe and suitable to reduce speed. Record the 5 V behavior as OWNER-REPORTED qualitative operating observation; 9 V is now the preferred candidate rail, not a new pump rating. The owner defines the pumps as hydraulically parallel. Exact pump model/current/flow curve and final-loop performance are still unknown. The next validation target is both pumps running together at 9 V in the completed loop, recording combined current and total/branch flow, and restart behavior. Assess a non-return valve on each discharge branch and include its pressure drop in the small-loop flow budget. Check total combined current against the derated MP2315 module, not just the 3 A IC headline. The 13 V main bus remains NOT APPROVED for nominal 12 V TEC/fans; use 12 V nominal until exact datasheets justify higher operation. Also obtain exact Peltier/fan, charger/decoy/EPR cable/main-buck, MP2315 and D4184 identities. Do not dispatch a Code WP or energize hardware.
