@@ -1,5 +1,14 @@
 # Changelog
 
+## 2026-11-29 — LOGOS-GOV-001 governance and prompt alignment completed
+- Executed the single authorized documentation-only Code WP, `LOGOS-GOV-001`, from the live active checkpoint.
+- Reviewed MASTER_PROMPT.md, all three complete permanent-chat starters and the repository entry/navigation/state/handover records. MASTER_PROMPT remains the sole authority; the three starters retain exact permanent owner commands and distinct workspace boundaries.
+- Added README guidance that distinguishes Documentation Validation from App/Firmware builds and physical validation, documents the actual path-filter exclusions and requires exact-commit terminal evidence.
+- Documentation Validation run 46275208025 / job 141384789932 completed SUCCESS on exact Code validation commit dcde089d40240418ffbc9304091b3863d58cbd51: 12/12 unit tests passed, Markdown links/fragments passed for 69 files, and inventory validation passed for 75 tracked files.
+- Local validator execution was NOT RUN because the execution container could not resolve github.com; the hosted GitHub Actions workflow executed the prescribed commands on the exact commit.
+- All changes made by this Code interaction remained within the 12-file WP allowlist. No App/Firmware source, tests, dependencies, executable configuration, workflows, skills, hardware design, firmware artifacts, builds, release or physical operation changed or ran.
+- Closed LOGOS-GOV-001 as COMPLETED. No Code WP remains READY; the next candidate is DRAFT — DISKUSI DECISION REQUIRED. BUILD_APP_TASK remains NONE.
+
 ## 2026-11-29 — LOGOS-GOV-001 governance and prompt alignment prepared
 - Expanded MASTER_PROMPT.md with command-only one-task dispatch, independent session/work/external-operation lifecycle, same-workspace Chat Stuck recovery, direct-main change discipline, exact-SHA CI evidence, fail-closed gates and LOGOS-specific risk tiers.
 - Replaced the three copy-ready workspace starters with complete Diskusi, Eksekusi Code and Build App prompts using exact owner commands and permanent-chat boundaries.
