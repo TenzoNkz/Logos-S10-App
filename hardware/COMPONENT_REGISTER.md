@@ -1,11 +1,11 @@
 # Hardware Component Register
 
-No component is approved by being listed here. Record exact part numbers and source evidence before using a part in calculations or implementation.
+This register distinguishes owner-selected DIY build intent from verified identity and design approval. An OWNER-SELECTED item belongs in the intended bill of materials, but its exact manufacturer SKU, variant, ratings and matching datasheet must be verified before electrical/thermal sizing or implementation.
 
 | Component ID | Function | Manufacturer | Exact part number/marking | Key ratings | Datasheet | Qty | Status |
 |---|---|---|---|---|---|---:|---|
-| CTRL-001 | MCU development board | Espressif / board vendor TBD | ESP32-S3 DevKitC-1 N16R8 — exact SKU pending | Memory/board variant pending physical confirmation | [Hardware baseline](../docs/HARDWARE_BASELINE.md) | 1 | OWNER-SELECTED / IDENTITY PROVISIONAL |
-| TEC-001 | Peltier module | TBD | TBD | TBD | TBD | TBD | NOT SELECTED |
+| CTRL-001 | MCU development board | Espressif / board vendor TBD | ESP32-S3 DevKitC-1 N16R8 — owner-selected; exact module suffix and PCB revision pending | Board identity and applicable memory/pin restrictions pending physical confirmation | [Hardware baseline](../docs/HARDWARE_BASELINE.md) | 1 | OWNER-SELECTED / IDENTITY PROVISIONAL |
+| TEC-001 | Thermoelectric Peltier module | TBD — manufacturer/supplier not identified | 12708 [12 V / 8 A] — owner-reported designation; likely TEC1-12708 family, exact variant not verified | 12 V / 8 A owner-reported only; no rating is datasheet-verified for the physical unit | Comparison only: [Thermonamic TEC1-12708 datasheet](https://www.thermonamic.com.cn/TEC1-12708-English%2020220521.pdf); [HB TEC1-12708 datasheet](https://www.hebeiltd.com.cn/peltier.datasheet/TEC1-12708.pdf) | TBD | OWNER-SELECTED / IDENTITY AND DATASHEET MATCH PENDING |
 | PSU-001 | Main power source | TBD | TBD | TBD | TBD | TBD | NOT SELECTED |
 | DRV-001 | Peltier driver stage | TBD | TBD | TBD | TBD | TBD | NOT SELECTED |
 | PMP-001 | Coolant pump | TBD | TBD | TBD | TBD | TBD | NOT SELECTED |
@@ -21,3 +21,29 @@ No component is approved by being listed here. Record exact part numbers and sou
 - Link the exact datasheet revision and relevant page/section.
 - Record procurement/inspection status separately from design approval.
 - Do not use marketplace copy as a substitute for a manufacturer datasheet.
+
+
+## Owner-selected DIY hardware
+
+### CTRL-001 — ESP32-S3 DevKitC-1 N16R8
+- Owner decision: selected as the project controller.
+- Evidence class: OWNER-REPORTED.
+- Board family/name is recorded, but the exact module shield suffix, manufacturer SKU, board vendor and PCB revision remain NOT VERIFIED.
+- Physical acceptance evidence: legible module shield marking and clear photographs of both PCB sides.
+- Do not allocate GPIO until the exact module and PCB revision are confirmed.
+
+### TEC-001 — Peltier 12708 [12 V / 8 A]
+- Owner decision: selected as the Peltier module for the DIY build.
+- Evidence class: OWNER-REPORTED.
+- The designation is recorded exactly as supplied by the owner. `TEC1-12708` is a likely family-level expansion for research only; it is not yet confirmed as the complete physical marking or manufacturer SKU.
+- Manufacturer, supplier, ordering suffix, dimensions, wire gauge, quantity, procurement state and matching datasheet remain TBD / NOT VERIFIED.
+- The stated 12 V / 8 A is not yet a verified continuous rating, maximum limit or confirmed operating point for the physical module.
+- Comparison references show why the generic model label is insufficient: Thermonamic's own TEC1-12708 sheet reports Imax 8.2 A and Umax 16.2 V at Th=27 °C, with Qcmax 81.7 W at ΔT=0 °C and ±10% tolerance; an HB TEC1-12708 sheet reports a different set of values (including Imax 8.5 A and Vmax 15.4 V at Th=25 °C). These figures describe those suppliers' variants and test conditions, not the owner's unit.
+- Reference documents: [Thermonamic TEC1-12708 datasheet](https://www.thermonamic.com.cn/TEC1-12708-English%2020220521.pdf) and [HB TEC1-12708 datasheet](https://www.hebeiltd.com.cn/peltier.datasheet/TEC1-12708.pdf). Neither is designated applicable to the owner's part until identity is matched.
+
+## DIY BOM approval rule
+
+- OWNER-SELECTED means the owner intends to use the item; it does not mean the item is fully identified, electrically/thermally approved, purchased, inspected or tested.
+- DATASHEET-VERIFIED may be applied only after the exact physical/product marking and relevant manufacturer document are matched.
+- Do not select the PSU, Peltier switching stage, fuse, wiring, connectors, heat sink/radiator, cold plate or thermal interface from the generic `12708 [12 V / 8 A]` title alone.
+- All other component rows remain NOT SELECTED until the owner chooses them and their exact identity is recorded.
