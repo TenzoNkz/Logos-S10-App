@@ -96,3 +96,11 @@ The owner supplied a planned list of physical components and quantities; procure
 - Two pumps are owner-reported as 12 V nominal and remain running/fast even at 5 V by owner observation; 9 V is the preferred reduced-supply candidate. The two pumps are owner-defined as hydraulically parallel. Test conditions, current, actual flow/head, duration and restart behavior for the 5 V observation are not recorded. Exact pump models, combined current and final-loop flow/head remain unverified. Assess per-branch non-return valves and pressure-loss impact. Cold plate/water block, reservoir, radiator/heat exchanger, tubing, coolant, temperature sensors, flow proof, fuses, wiring and independent protection remain unresolved.
 
 The exact phone model may remain deferred for the source-power discussion, but handset-specific thermal/contact design remains blocked until it is provided.
+
+## ESP32-S3 and dual TFT pin planning — 2026-11-30
+
+The two SPI TFTs can likely share one ESP32 GP-SPI bus despite different controller drivers. Preliminary estimate: approximately 13–15 GPIOs when touch and both microSD sockets are enabled, with separate CS per device. Sharing D/C/reset/backlight or omitting SD use lowers the requirement. The full system GPIO budget must also include 3 external switch controls, current/temperature/flow sensing, fan tach/PWM, RGB and buttons; an I2C GPIO expander may be needed for slow digital signals.
+
+The canonical preliminary no-use/reserve list and SPI architecture are in [hardware/PINOUT_REGISTER.md](hardware/PINOUT_REGISTER.md). Critical exclusions: strap GPIO0/3/45/46; Octal memory GPIO35/36/37; USB GPIO19/20; UART0 GPIO43/44; onboard RGB pin GPIO48 (initial board) or GPIO38 (v1.1); preserve JTAG GPIO39–42 if debug is required.
+
+Before a final pin allocation, obtain clear photos of both sides of the ESP32 board showing full module shield marking and PCB revision, plus the full header labels of both TFT boards. This confirms whether each screen exposes TFT CS, D/C, RESET, backlight, touch CS/IRQ and SD CS, and whether all logic signals are 3.3 V compatible. No GPIO map is approved yet.
