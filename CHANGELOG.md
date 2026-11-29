@@ -1,3 +1,19 @@
+## 2026-11-30 — Dual TFT shared SPI and ESP32-S3 pin exclusions reviewed
+
+- Reviewed the owner's plan to connect the 2.8-inch owner-reported ST7789 touch TFT and 1.8-inch owner-reported ST7735 TFT directly to one ESP32-S3 DevKitC-1.
+- Recorded that different display-controller drivers can share one GP-SPI host: shared SCLK/MOSI/MISO, individual CS per TFT/touch/SD peripheral, per-device driver and SPI settings, serialized transactions. The preliminary estimate is about 13–15 GPIOs when touch and both SD sockets are enabled and most control signals are kept separate; D/C/reset/backlight sharing or unused SD sockets reduce it.
+- Documented boot strapping exclusions GPIO0/3/45/46; Octal flash/PSRAM exclusions GPIO35/36/37; native USB D−/D+ GPIO19/20; UART0 programming/logging GPIO43/44; board RGB LED GPIO48 (initial DevKitC-1) or GPIO38 (v1.1); and optional pad-JTAG GPIO39–42.
+- Added RISK-023 for external peripherals/pull networks loading strap or otherwise reserved pins and causing boot, memory, USB or programming conflicts.
+- Updated HARDWARE_BASELINE, SYSTEM_ARCHITECTURE, PINOUT_REGISTER, SAFETY_AND_RISK_REGISTER, PROJECT_STATE, HANDOVER and the active checkpoint. The register retains NO PROJECT GPIO ALLOCATION APPROVED.
+- A conservative provisional candidate pool is approximately 19 GPIOs if JTAG remains reserved and both possible LED pins are held pending revision identification; the count changes once physical board revision is confirmed. This estimate is not a final pin map.
+- No firmware, display-driver source, GPIO mapping, wiring, power connection or physical test was created or performed.
+
+References:
+- [ESP-IDF SPI Master](https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-reference/peripherals/spi_master.html)
+- [ESP32-S3-DevKitC-1 v1.1 User Guide](https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32s3/esp32-s3-devkitc-1/user_guide_v1.1.html)
+- [ESP32-S3 Hardware Design Guidelines](https://documentation.espressif.com/esp-hardware-design-guidelines/en/latest/esp32s3/esp-hardware-design-guidelines-en-master-esp32s3.pdf)
+- [ESP32-S3 Technical Reference Manual](https://documentation.espressif.com/esp32-s3_technical_reference_manual_en.pdf)
+
 ## 2026-11-30 — Owner reports pump operation remains fast at 5 V
 
 - Owner reiterates that both pumps are nominal 12 V units and reports they remain running and still feel fast even at a 5 V supply. Owner considers 9 V a safe and suitable reduced-voltage operating point; 9 V is recorded as the preferred candidate rail, not a new pump rating.
