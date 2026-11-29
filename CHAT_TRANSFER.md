@@ -8,11 +8,11 @@ Shared cross-conversation memory, not a transcript. All three workspaces load th
 | Field | Current value |
 |---|---|
 | Checkpoint ID | LOGOS-REPOSITORY-QUALITY-001 |
-| Last updated | 2026-11-29T14:02:48+07:00 (Asia/Jakarta) |
+| Last updated | 2026-11-29T14:11:00+07:00 (Asia/Jakarta) |
 | Project | Logos S10 — Peltier Watercooling System |
 | Canonical repository / branch | TenzoNkz/Logos-S10-App / main |
 | Current workspace | DISKUSI |
-| Project phase | REPOSITORY QUALITY + JE REFERENCE ALIGNMENT COMPLETE / REQUIREMENTS DISCOVERY |
+| Project phase | REPOSITORY QUALITY COMPLETE / DIY HARDWARE IDENTIFICATION + REQUIREMENTS DISCOVERY |
 | Checkpoint status | WAITING_OWNER |
 
 ### Owner-confirmed inputs
@@ -21,6 +21,7 @@ Shared cross-conversation memory, not a transcript. All three workspaces load th
 |---|---|---|
 | Project concept | Peltier-based watercooling | OWNER-REPORTED |
 | Controller selection | ESP32-S3 DevKitC-1 N16R8 | OWNER-REPORTED from supplied product image/title and explicit confirmation; physical module not yet inspected |
+| Peltier selection | Peltier 12708 [12 V / 8 A] | OWNER-REPORTED as the intended DIY module; exact manufacturer, complete marking/variant and matching datasheet not yet verified |
 | Physical controller identity | Exact module suffix, manufacturer SKU and PCB revision | NOT YET PHYSICALLY INSPECTED |
 | Firmware flashing | Owner performs manual flashing using ArduinoDroid | OWNER-REPORTED / owner-operated boundary |
 | ChatGPT physical operation | No workspace may flash, upload firmware or operate hardware | MASTER_PROMPT invariant |
@@ -92,8 +93,8 @@ Reuse JE patterns for status tables, shared-memory ownership, start/milestone/cl
 | Priority | Required input / decision | Current state |
 |---|---|---|
 | 1 | Cooling target, required temperature range, heat load and operating environment | OWNER INPUT REQUIRED |
-| 2 | Exact controller module shield marking and DevKitC-1 PCB revision | Pending physical inspection |
-| 3 | Exact Peltier part number and datasheet | Not supplied / not verified |
+| 3 | Exact controller module shield marking and DevKitC-1 PCB revision | Pending physical inspection |
+| 2 | Full marking/photo or exact supplier listing for the owner-selected Peltier 12708 [12 V / 8 A], plus matching manufacturer datasheet | OWNER INPUT REQUIRED — selection recorded; exact variant and datasheet match pending |
 | 4 | Supply, pump, heat exchanger, fans, coolant and sensors | Not selected / not verified |
 | 5 | Condensation strategy and independent electrical/thermal protections | Design work not started |
 
