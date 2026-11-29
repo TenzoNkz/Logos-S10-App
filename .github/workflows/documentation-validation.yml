@@ -10,6 +10,10 @@ on:
       - "scripts/*.py"
       - ".github/workflows/documentation-validation.yml"
       - "!00_WORK_STATUS.md"
+      - "!CHAT_TRANSFER.md"
+      - "!PROJECT_STATE.md"
+      - "!HANDOVER.md"
+      - "!CHANGELOG.md"
   pull_request:
     branches: [main]
     paths:
@@ -19,6 +23,10 @@ on:
       - "scripts/*.py"
       - ".github/workflows/documentation-validation.yml"
       - "!00_WORK_STATUS.md"
+      - "!CHAT_TRANSFER.md"
+      - "!PROJECT_STATE.md"
+      - "!HANDOVER.md"
+      - "!CHANGELOG.md"
 permissions:
   contents: read
 concurrency:

@@ -5,7 +5,7 @@ Last reconciled: 2026-11-29 (Asia/Jakarta)
 ## Current phase
 **BOOTSTRAP / REQUIREMENTS DISCOVERY**
 
-The repository has an engineering documentation and governance baseline. Product requirements, detailed electrical design, thermal design, firmware architecture and physical test procedures remain to be developed.
+The repository engineering baseline is present. Requirements, detailed electrical design, thermal design, firmware architecture and physical test procedures remain to be developed.
 
 ## Owner-provided inputs
 - Project name: Logos S10.
@@ -14,11 +14,17 @@ The repository has an engineering documentation and governance baseline. Product
 
 These are owner inputs, not proof of inspected hardware.
 
-## Verified findings
-- Initial repository tree contained only README.md.
-- Official Espressif documentation identifies ESP32-S3-DevKitC-1 as a board family using ESP32-S3-WROOM-1, WROOM-1U or WROOM-2 modules.
-- Espressif's official DevKitC-1 ordering table lists N16R8V / WROOM-2-N16R8V, while the WROOM-1 datasheet separately lists WROOM-1-N16R8.
-- If WROOM-1-N16R8 is the exact module, its published variant is 16 MB Quad SPI Flash, 8 MB Octal SPI PSRAM and a -40 to +65 °C module ambient operating range.
+## Verified repository state
+- Initial repository contained only README.md.
+- Documentation and governance bootstrap is committed to main.
+- Six canonical engineering skills and six byte-identical compatibility mirrors are present.
+- Documentation Validation run 46233292118 completed SUCCESS on implementation commit abe964b1bdf5c12d0ed25237ad6f3908f79ea2dd.
+- The documentation check does not compile or validate firmware or hardware.
+
+## Verified manufacturer findings
+- ESP32-S3-DevKitC-1 is a board family using ESP32-S3-WROOM-1, WROOM-1U or WROOM-2 modules.
+- Espressif's official DevKitC-1 ordering table includes N16R8V / WROOM-2-N16R8V; the WROOM-1 datasheet separately lists WROOM-1-N16R8.
+- If WROOM-1-N16R8 is the exact module, its published variant is 16 MB Quad SPI Flash, 8 MB Octal SPI PSRAM and a -40 to +65 °C module ambient range.
 - Applicable octal-memory configurations reserve GPIO35, GPIO36 and GPIO37 for internal memory communication.
 
 ## Not established
