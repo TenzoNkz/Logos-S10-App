@@ -1,24 +1,49 @@
 # LOGOS S10 — Immediate Handover
 
-## Shared Brain integration — verified
+> **Current phase:** REQUIREMENTS DISCOVERY  
+> **Execution state:** EXECUTION_TASK = NONE
 
-LOGOS S10 is integrated with Tenzo Brain-Memory policy revision `a4a96884bec9964010686cbc16d87afaac218c7e` through [BRAIN_MEMORY.md](BRAIN_MEMORY.md).
+## Current status
 
-Current LOGOS main HEAD: `bfcf343e2e163ae8dda759fafac9201d2e161951`.
+| Topic | Current record |
+|---|---|
+| Global Brain | Integrated; adopted policy revision: a4a96884bec9964010686cbc16d87afaac218c7e ([BRAIN_MEMORY.md](BRAIN_MEMORY.md)) |
+| Conversation model | One continuing conversation with Diskusi! and Eksekusi! only |
+| Active checkpoint | LOGOS-REQ-003 — handset WTC requirements and system design evidence remain open |
+| App candidate | LOGOS-APP-001 — DRAFT / WAITING FOR APP TEMPLATE DISCUSSION |
+| Execution authorization | NONE — no task is READY_FOR_EXECUTION |
+| Selected controller | ESP32-S3 DevKitC-1 N16R8 — OWNER-SELECTED; exact module suffix and PCB revision pending physical inspection |
+| Selected Peltier | 12708 [12 V / 8 A] — OWNER-SELECTED; exact manufacturer, full variant and matching datasheet pending |
+| Latest validated Brain-governance content | Commit a6067125a9495eef0bf5e426d8bb19146bfecd5a |
+| Documentation Validation | SUCCESS — [run 46310288786](https://github.com/TenzoNkz/Logos-S10-App/actions/runs/46310288786), job 141494908126; exact validated content commit above; 12/12 checker tests, 70 Markdown files and 76 tracked-file inventory entries passed |
+| Current main revision | Fetch live main at the start of the next interaction; do not use an old handover SHA as a write target |
 
-Documentation Validation: SUCCESS — [run 46310099608](https://github.com/TenzoNkz/Logos-S10-App/actions/runs/46310099608), job `141494318513`, exact current HEAD; 12/12 checker tests passed, 70 Markdown files validated, and 76 tracked files matched the inventory.
+## Immediate next owner action
 
-LOGOS now uses one continuing conversation with exactly two modes: `Diskusi!` and `Eksekusi!`. Reusable JE methods are mapped to LOGOS local skills; LOGOS hardware, power, thermal, coolant, firmware, App and physical evidence remain local authorities.
+Continue requirements discovery in Diskusi! mode. The owner has defined the cooled object as a handphone and the intended concept as WTC, but the thermal/performance basis is incomplete.
 
-## Immediate next owner action — App Template discussion
+| Required input | Current state |
+|---|---|
+| 2.8-inch touchscreen | Await delivery; inspect full header, touch-controller identity, supply and logic levels |
+| 1.8-inch TFT | Main eight-pin header inspected from owner photos; verify VCC, backlight current and logic levels against module documentation |
+| ESP32-S3 board | Confirm exact module marking/suffix and DevKitC-1 PCB revision physically |
+| Peltier 12708 | Obtain full physical marking or supplier listing and matching manufacturer datasheet |
+| Pumps, fans and converters | Confirm exact models, operating/current data and board variants; no rail or driver is approved |
+| Cooling envelope | Define heat load, ambient conditions, target performance and phone interface after the thermal design basis is available |
 
-Continue in the LOGOS project conversation using `Diskusi!` to discuss and decide the App Template. Do not start implementation or build work during that discussion.
+The active checkpoint records the no-microSD decision and the current SPI/display options. No GPIO assignment, PSU, driver, fuse, wire, thermal setpoint or power path is approved.
 
-`LOGOS-APP-001` remains preserved as a DRAFT candidate only. The active checkpoint has `EXECUTION_TASK: NONE`. Reconcile the candidate against the App Template decisions before publishing one new bounded execution task.
+**Copy-ready next command:**
 
-## Work boundaries
+~~~text
+Diskusi!
+~~~
 
-- No App source or Firmware source was changed in the Shared Brain migration.
-- No App Template implementation, Android build, APK, firmware compilation, flash, serial/device operation or physical hardware test was started.
-- Preserve the owner-selected ESP32-S3 DevKitC-1 N16R8 and Peltier 12708 [12 V / 8 A] as owner-selected only; exact suffix/variant and datasheet verification remain outstanding.
-- Do not invent GPIO, electrical ratings, power topology, thermal setpoints or safety approvals. Owner-operated ArduinoDroid flashing remains separate.
+## Work and safety boundaries
+
+- Do not modify App source or Firmware source in Diskusi!.
+- Do not dispatch LOGOS-APP-001 until the owner completes the App Template discussion and a new complete execution task is marked READY.
+- Never drive Peltier, pump or fan loads directly from ESP32 GPIO.
+- Do not approve or energize the proposed power path from generic product labels or unverified ratings.
+- Preserve hot-side heat rejection, coolant-flow interlocks, condensation/leak controls, sensor validity, safe output defaults and independent protection.
+- Firmware flashing remains owner-operated through ArduinoDroid. No workspace flashes, connects to serial/device, energizes loads or performs physical testing.
