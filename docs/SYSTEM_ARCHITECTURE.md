@@ -80,3 +80,13 @@ This is a conceptual hypothesis, not an approved topology or a claim about inter
 7. Select firmware framework and module boundaries.
 
 No GPIO assignment may precede controller pin/strap/memory review and interface ownership.
+
+## Owner clarification — dual 12 V pumps proposed at 9 V, hydraulic parallel — provisional
+
+The owner clarifies that both coolant pumps are originally rated 12 V, but run too fast at their nominal voltage. The owner proposes supplying them at 9 V from MP2315 #1, and defines their hydraulic connection as parallel.
+
+Evidence: OWNER-REPORTED nominal voltage 12 V; OWNER-PROPOSED reduced operating voltage 9 V; OWNER-DEFINED hydraulic parallel connection. Exact pump models and datasheets are not yet known. Do not classify these pumps as 9 V-rated. A 9 V rail is a 25% undervoltage from the 12 V nominal label; minimum start voltage and internal brushless-driver behavior are unknown. Obtain exact datasheets before accepting the 9 V operating point. A published 12 V brushless-pump example requires 10 V to start and operates at 10–14 V; this illustrates why 9 V cannot be assumed to work, but is not the owner's pump.
+
+Hydraulic parallel means two pump branches share suction and discharge manifolds. Their flows add at a common head according to the pump and system curves; total flow is not automatically twice one pump's flow. Each discharge branch should be assessed for a non-return valve to prevent backflow through a stopped pump, while accounting for small-loop valve pressure loss. The loop still requires a defined flow-verification method and an independent Peltier shutdown on loss of flow.
+
+This remains a concept note, not a plumbing diagram. Branch balancing, pump order, fittings, check valves, service isolation, reservoir inlet/outlet, radiator/waterblock order, tubing diameter, air bleed and flow sensor location remain TBD. Do not energize the pumps or Peltier from this note.
