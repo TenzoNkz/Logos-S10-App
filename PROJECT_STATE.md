@@ -119,21 +119,22 @@ The owner has provided a planned component list and quantities. Evidence class: 
 | Component | Qty | Current record | Open verification |
 |---|---:|---|---|
 | Peltier 12708 [12 V / 8 A] | 1 | Previously owner-selected | Exact manufacturer/physical variant and matching datasheet |
-| 12 V DC fan | 2 | Owner-selected intent | Fan model, current/startup current, airflow/static-pressure curves |
-| MP2315 buck modules | 3 | Photo shows small adjustable modules | Exact module PCB variant and output rails; MP2315 IC input limit is 24 V, so never feed directly from 28 V EPR |
+| 12 V DC fan | 2 | Owner-selected intent; owner now proposes a 13 V main-bus feed, not approved | Fan model, current/startup current, airflow/static-pressure curves and explicit permission for 13 V if retained |
+| Coolant pump | 2 | Owner proposes 9 V DC pumps from MP2315 #1, switched by one D4184 module | Exact model, current/startup current, brushless/brushed topology, flow/head curves, PWM support and hydraulic arrangement |
+| MP2315 buck modules | 3 | Owner proposes 9 V for two pumps, 5 V for RGB and 5 V for ESP32/display from the latest 13 V main bus | Exact module PCB variant and thermal derating; 13 V is inside MP2315 IC input range (4.5–24 V), but never feed directly from 28 V EPR |
 | ACS712 20 A current sensor module | 1 | Photo shows terminal block and VCC/OUT/GND | Exact IC suffix, module variant, terminal rating, calibration and safe ESP32-S3 analog conditioning |
 | D4184 MOSFET switch module | 3 | Photo shows two devices marked D4184 and GND/TRIG/PWM area | Exact fitted MOSFET suffix, board schematic, trigger compatibility, current/voltage and thermal ratings |
 | TFT SPI 2.8-inch touchscreen | 1 | Photo marking 240 × 320, microSD socket, T_* signal labels; owner reports ST7789 | Exact controller IC, touch IC, logic/supply voltage, backlight current and pinout |
 | TFT SPI 1.8-inch | 1 | Photo marking 128 × 160; owner reports ST7735 | Exact controller variant, voltage, pinout and SD behavior |
-| RGB LED | TBD | Category only | LED type, quantity, current, driver and topology |
+| RGB LED | TBD | Owner proposes 5 V auxiliary rail | LED type, quantity, current, driver and topology |
 
-MPS specifies the MP2315 IC for 4.5–24 V input and up to 3 A continuous output, with the module board's thermal limit still dependent on its physical implementation. The proposed 12 V main bus is inside the IC input range; the 28 V EPR bus is not. The MP2315 product page is currently marked not recommended for new designs, although production continues for existing customers.
+MPS specifies the MP2315 IC for 4.5–24 V input and up to 3 A continuous output, with the module board's thermal limit still dependent on its physical implementation. The latest proposed 13 V main bus is inside the IC input range; the 28 V EPR bus is not. The MP2315 product page is currently marked not recommended for new designs, although production continues for existing customers.
 
 Allegro specifies the ACS712 20 A IC variant as a ±20 A bidirectional sensor with 100 mV/A nominal sensitivity and 5 V supply. Its analog output can exceed the ESP32-S3's 3.6 V absolute input maximum near the positive full-scale current. No direct connection to an ESP32-S3 ADC is approved; signal conditioning and calibration remain required.
 
 The D4184 MOSFET modules, touch/display controllers and module-level current ratings remain SOURCE-INSPECTED only at visual/family level. Device datasheets do not approve a complete module board. No GPIO, driver/load assignment, power branch, fuse or thermal setpoint is approved.
 
-The current 12 V load budget remains open: two fans, three MP2315 input loads, display/backlight/SD/touch, RGB LEDs and the yet-unselected pump are not quantified. If the Peltier actually draws 8 A at 12 V, its conditional 96 W load leaves only about 2.0–3.1 A from the prior calculated 10.0–11.1 A source-limited bus estimate before all remaining loads and design margin.
+The earlier 12 V load estimate is superseded by the latest 13 V proposal. At 13 V, the total output-current estimate is 9.26–10.23 A across all branches. The two 9 V pumps, two fans, three MP2315 inputs, displays/backlight/SD/touch and RGB loads remain unquantified. A fixed-resistance illustration for the TEC gives 8.67 A / 112.7 W at 13 V but is not an operating-point prediction; margin for all other loads could be very small.
 
 
 ## Latest owner-proposed 13 V / 9 V / 5 V power and pump allocation — 2026-11-30
