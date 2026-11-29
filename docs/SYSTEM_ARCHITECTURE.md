@@ -97,10 +97,20 @@ The owner wants both screens wired directly to the same ESP32-S3 DevKitC-1 N16R8
 
 The two display controllers can share one GP-SPI bus: SCLK/MOSI/MISO are shared, and each TFT/touch/SD peripheral has its own CS. Use each screen's own driver initialization and per-device SPI settings. D/C can potentially be shared if only one TFT CS is active; reset can be shared if both reset inputs are compatible. Backlights may be shared only if identical brightness behavior is acceptable and the module circuitry permits it. Both SD sockets can share SPI data/clock lines but need separate CS if both are used. The touchscreen uses its own touch CS and optional IRQ input, while its SPI data/clock can share the bus.
 
-The provisional GPIO requirement is about 13–15 pins if both SD sockets and touch are used, separate brightness control is desired, and the two displays keep separate D/C signals. It may be lower if some functions are shared or SD slots are omitted. The ESP32-S3 family has enough potential GPIO for this, but the total project budget must also include MOSFET enables/PWM, ACS712 ADC after safe signal conditioning, temperature/flow sensors, fan tach/PWM, RGB and buttons. A final count and allocation remain OPEN.
+The earlier 13–15 GPIO estimate included both microSD sockets. The owner now confirms no microSD will be used. With both TFTs and the 2.8-inch touch controller active, the revised shared-bus estimate is approximately 10–13 GPIOs; fully separate SPI buses for the two screens are expected to require approximately 14–15 GPIOs, depending on the 2.8-inch board's exact header, touch signals and backlight/reset implementation. The ESP32-S3 family has enough potential GPIO for this, but the total project budget must also include MOSFET enables/PWM, ACS712 ADC after safe signal conditioning, temperature/flow sensors, fan tach/PWM, RGB and buttons. A final count and allocation remain OPEN.
 
 A conservative pool of approximately 19 GPIO candidates exists if strapping, Octal-memory, native USB, UART0, onboard RGB and JTAG pins are all reserved on the currently assumed board family. The physical revision and exact module suffix must be inspected before a final pin map. See [PINOUT_REGISTER](../hardware/PINOUT_REGISTER.md) for the detailed exclusion list and shared-bus estimate.
 
 The shared SPI bus must be serialized through one owner/driver or a bus mutex when used by multiple tasks. If a module has CS tied permanently active, lacks a separate CS, has incompatible logic levels or drives MISO while deselected, it cannot safely share this bus without changing module topology.
 
 No GPIO mapping or firmware display-driver implementation is approved by this discussion record.
+
+## Owner clarification — no microSD and optional independent TFT buses — 2026-11-30
+
+Owner confirms microSD will not be used. The 1.8-inch TFT photos show main header LED, SCK, SDA, A0, RESET, CS, GND and VCC; separate SD pads are intentionally unused. SDA is the SPI data/MOSI input, and A0 is the D/C signal. This gives six signal/control lines if the 1.8-inch display has an entirely dedicated bus and independently controlled backlight; it has no MISO line on the visible main header. Its VCC range and signal voltage compatibility remain unverified.
+
+Two architecture options remain open:
+1. Shared SPI host: both TFTs share SCLK/MOSI (and touch MISO where needed), with separate CS per TFT and touch. D/C/RESET can be shared only if compatible; backlight may be shared or separate. Revised estimate with 2.8-inch touch active and no SD: approximately 10–13 GPIO.
+2. Separate SPI hosts: put the 1.8-inch TFT on one independent bus and the 2.8-inch TFT/touch on another. ESP32-S3 has independent GP-SPI hosts SPI2 and SPI3; SPI0/SPI1 are tied to internal flash access. Approximate GPIO budget is 14–15, pending the actual 2.8-inch header. Driver/framework support must be checked once the firmware platform is selected.
+
+The owner has not selected either bus topology. Recommendation for the current design phase: preserve the option for two buses, but prefer one shared bus unless a measured electrical or software integration issue justifies spending additional GPIO. The 2.8-inch screen is still in transit; no final pin assignment is approved.
