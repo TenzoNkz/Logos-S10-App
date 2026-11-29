@@ -7,7 +7,10 @@ This register distinguishes owner-selected DIY build intent from verified identi
 | CTRL-001 | MCU development board | Espressif / board vendor TBD | ESP32-S3 DevKitC-1 N16R8 — owner-selected; exact module suffix and PCB revision pending | Board identity and applicable memory/pin restrictions pending physical confirmation | [Hardware baseline](../docs/HARDWARE_BASELINE.md) | 1 | OWNER-SELECTED / IDENTITY PROVISIONAL |
 | TEC-001 | Thermoelectric Peltier module | TBD — manufacturer/supplier not identified | 12708 [12 V / 8 A] — owner-reported designation; likely TEC1-12708 family, exact variant not verified | 12 V / 8 A owner-reported only; no rating is datasheet-verified for the physical unit | Comparison only: [Thermonamic TEC1-12708 datasheet](https://www.thermonamic.com.cn/TEC1-12708-English%2020220521.pdf); [HB TEC1-12708 datasheet](https://www.hebeiltd.com.cn/peltier.datasheet/TEC1-12708.pdf) | TBD | OWNER-SELECTED / IDENTITY AND DATASHEET MATCH PENDING |
 | IFC-001 | Handset-to-coolant thermal interface | TBD | External phone-contact cold plate / water block — concept only; exact design and part not selected | Contact area, thermal resistance, clamping pressure and material TBD | TBD | 1 | OWNER-DEFINED CONCEPT / NOT SELECTED |
-| PSU-001 | Main power source | TBD | TBD | TBD | TBD | TBD | NOT SELECTED |
+| PSU-001 | Main power source | TBD | USB-C charger; owner proposes 140 W with 28 V / 5 A output | 28 V / 5 A is 140 W only under a supported USB PD EPR contract | Official charger datasheet TBD | 1 | OWNER-PROPOSED / IDENTITY NOT VERIFIED |
+| PD-001 | USB-C PD EPR sink / decoy | TBD | Type-C PD decoy/trigger; owner says it can request 28 V / 5 A | Exact EPR capability, PD controller and current rating NOT VERIFIED | TBD | 1 | OWNER-PROPOSED / IDENTITY NOT VERIFIED |
+| CBL-001 | USB-C supply cable | TBD | USB-C cable between charger and decoy; EPR-capable cable required for 28 V / 5 A | Cable identity, EPR marking and current/voltage ratings TBD | TBD | 1 | REQUIRED BY PROPOSED PATH / NOT IDENTIFIED |
+| REG-001 | Main DC/DC conversion | TBD | CC/CV buck converter shown in owner image; seller description: 6–40 V input, 1.2–36 V output, 300 W, 20 A maximum, 15 A normal/recommended; owner proposes 12 V CV | Output is source-limited by proposed 140 W supply; calculated 10.0–11.1 A at 12 V for 86–95% efficiency assumptions; exact continuous rating and thermal derating NOT VERIFIED | No exact manufacturer datasheet matched | 1 | OWNER-PROPOSED / IDENTITY NOT VERIFIED |
 | DRV-001 | Peltier driver stage | TBD | TBD | TBD | TBD | TBD | NOT SELECTED |
 | PMP-001 | Coolant pump | TBD | TBD | TBD | TBD | TBD | NOT SELECTED |
 | HX-001 | Hot-side heat exchanger | TBD | TBD | TBD | TBD | TBD | NOT SELECTED |
@@ -55,3 +58,13 @@ This register distinguishes owner-selected DIY build intent from verified identi
 - DATASHEET-VERIFIED may be applied only after the exact physical/product marking and relevant manufacturer document are matched.
 - Do not select the PSU, Peltier switching stage, fuse, wiring, connectors, heat sink/radiator, cold plate or thermal interface from the generic `12708 [12 V / 8 A]` title alone.
 - All other component rows remain NOT SELECTED until the owner chooses them and their exact identity is recorded.
+
+
+## Owner-proposed power input and conversion path — 2026-11-29
+
+- Proposed chain: USB-C charger (140 W, target 28 V / 5 A) → EPR-capable USB-C cable → USB-C PD EPR sink/decoy → 28 V DC output → CC/CV buck converter → 12 V output bus.
+- Evidence class: OWNER-PROPOSED. Exact charger make/model, decoy SKU/controller, cable identity/EPR marking and buck manufacturer/part number have not been supplied or verified.
+- USB PD 28 V / 5 A is an EPR operating point; it requires an EPR-capable source, sink/decoy and cable with successful negotiation. A generic “140 W” label is not proof of a 28 V / 5 A contract.
+- The pictured buck listing claims 300 W / 20 A, with 15 A as normal/recommended and up to 95% efficiency. A similar reference datasheet states 86% nominal efficiency; neither efficiency value has been measured on the owner's exact board.
+- The 12 V bus estimate is approximately 10.0–11.1 A from a 140 W input at 86–95% efficiency. This is a calculation only, not a guaranteed continuous output. The buck's own 15 A / 20 A label does not override the 140 W source limit.
+- Do not promote these entries to OWNER-SELECTED / DATASHEET-VERIFIED or approve their use until exact part identity, ratings, protection, cable/connector suitability and controlled validation are established.
