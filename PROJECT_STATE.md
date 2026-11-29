@@ -1,6 +1,6 @@
 # Logos S10 — Project State
 
-Last reconciled: 2026-11-29 (Asia/Jakarta) — 2026-11-29T14:01:04+07:00
+Last reconciled: 2026-11-29 (Asia/Jakarta) — 2026-11-29T14:11:00+07:00
 
 ## Current phase
 
@@ -14,9 +14,10 @@ The repository governance and documentation baseline is established and now foll
 |---|---|---|
 | Project | Logos S10, Peltier-based watercooling system | OWNER-REPORTED |
 | Selected controller | ESP32-S3 DevKitC-1 N16R8 | OWNER-REPORTED from supplied product image/title and explicit confirmation |
+| Selected Peltier | 12708 [12 V / 8 A] | OWNER-REPORTED selection; exact manufacturer, full marking/variant and matching datasheet not verified |
 | Firmware flashing | Owner manually uses ArduinoDroid | OWNER-REPORTED; all flashing remains owner-operated |
 
-The supplied product image/title and owner statement establish selection intent, not physical confirmation of the exact module shield marking, manufacturer SKU or PCB revision.
+The controller and Peltier selections establish the intended DIY BOM, not complete physical identification or design approval. The controller's exact module shield suffix, manufacturer SKU and PCB revision remain uninspected. The Peltier's '12708 [12 V / 8 A]' designation is owner-reported; manufacturer/supplier, complete model/ordering suffix and matching datasheet remain unverified. The rating must not be used for electrical or thermal sizing until the physical part is matched to its manufacturer document.
 
 ## Repository reference policy
 
@@ -58,7 +59,7 @@ The historical documentation CI result records 12/12 unit tests, 69 Markdown fil
 |---|---|
 | Controller | Exact physical module suffix, manufacturer SKU and PCB revision |
 | Cooling requirement | Target object, temperature range, heat load, ambient envelope and operating duty |
-| Thermoelectric stage | Exact Peltier model, datasheet, drive conditions and thermal interface |
+| Thermoelectric stage | Owner-selected 12708 [12 V / 8 A]; exact manufacturer/variant, matching datasheet, drive conditions and thermal interface |
 | Power | Supply, current capacity, driver, wiring, fuse and protection |
 | Watercooling | Pump, radiator/heat exchanger, fans, coolant, flow sensing and plumbing |
 | Instrumentation | Sensor models, placement, calibration and independent cut-outs |
@@ -67,4 +68,4 @@ The historical documentation CI result records 12/12 unit tests, 69 Markdown fil
 
 ## Next decision
 
-Define the cooling target, required temperature range, expected heat load and operating environment. Then identify the exact Peltier module and its datasheet before electrical sizing. Do not allocate GPIO or select the power stage from generic product titles.
+Define the cooling target, required temperature range, expected heat load and operating environment. In parallel, obtain the selected Peltier's full physical marking or supplier listing and the matching manufacturer datasheet. Only then can electrical/thermal sizing begin. Do not allocate GPIO or select the power stage from generic product titles.
