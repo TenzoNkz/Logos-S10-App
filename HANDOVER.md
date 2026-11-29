@@ -1,17 +1,17 @@
 # Logos S10 — Immediate Handover
 
 ## Current disposition
-Repository bootstrap and the three-workspace shared-memory structure are established.
+Repository quality and shared-memory improvements are recorded. The project is ready to continue requirements discovery.
 
 - Diskusi: planning, research, architecture, decisions and documentation.
 - Eksekusi Code: all application and firmware source-code changes and scoped tests.
-- Build App: application build, QC, packaging and explicitly authorized app release only.
+- Build App: companion-application build, QC, packaging and explicitly authorized app release only.
 - Firmware flashing: owner-operated manually using ArduinoDroid.
 
-No Code Work Package or Build App task is currently authorized. No firmware framework, GPIO map, component selection or physical system design is approved.
+No Code Work Package or Build App task is currently authorized. No firmware framework, GPIO map, Peltier component, power supply or physical system design is approved.
 
 ## Next owner discussion
-Define what the cooling loop must cool and under what conditions. Confirm the controller module marking and exact Peltier module so electrical and thermal analysis can use the correct datasheets.
+Define what the cooling loop must cool and under what conditions. Then identify the exact Peltier module and electrical supply so the power/thermal design can use the correct datasheets.
 
 ## Inputs that unblock engineering
 1. Exact module shield marking and photographs of both sides of the controller board when available.

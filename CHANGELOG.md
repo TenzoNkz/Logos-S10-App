@@ -1,11 +1,12 @@
 # Changelog
 
-## 2026-11-29 — Three-workspace shared-memory protocol
-- Defined three permanent conversations: Diskusi, Eksekusi Code and Build App.
-- Clarified that Eksekusi Code owns all application and firmware source-code changes within one approved Code Work Package.
-- Clarified that Build App is limited to application build, QC, packaging and explicitly authorized app release; it is not a firmware build or flashing workspace.
-- Recorded that firmware flashing is performed manually by the owner using ArduinoDroid.
-- Added three complete copy-ready shared-memory transfer prompts.
-- Updated canonical operating policy, active checkpoint, repository entry instructions, memory index, project state and handover.
-- Documentation Validation run 46234085327 completed SUCCESS on policy commit f44048d34a17d84200ac65cca35348480ab3fd51.
-- No source code, firmware, app build or hardware operation was performed as part of this governance update.
+## 2026-11-29 — Repository quality and usability upgrade
+- Expanded the repository landing page and added a repository guide, compatibility chat-rules pointer, file inventory and copy-ready engineering templates.
+- Added application build procedure/report records without assuming a companion-app framework or claiming a build.
+- Added hardware component, power-tree and pinout registers; firmware technical reference and owner ArduinoDroid handoff.
+- Added requirement traceability, glossary, research/records/ADR navigation and an archive policy.
+- Reworked all three chat starters into complete fenced text blocks that can be copied independently.
+- Expanded the engineering skills catalogue to nine canonical skills and nine byte-identical GitHub mirrors.
+- Added a tracked-file inventory checker and unit tests; Documentation Validation now checks links, exact inventory and test suite.
+- Clarified the owner-selected ESP32-S3 DevKitC-1 N16R8 while retaining physical module/revision verification as pending.
+- No firmware source, app source, GPIO assignment, electrical design, Peltier component selection, build artifact, flash or physical hardware operation was performed.

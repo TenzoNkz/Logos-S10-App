@@ -1,31 +1,32 @@
 # Hardware Baseline
 
 ## Evidence status
-The controller description below is OWNER-REPORTED. No physical board has been inspected in this repository session.
+The controller selection below is OWNER-REPORTED from the supplied product image/title and the owner's explicit confirmation. The physical board has not yet been inspected.
 
-## Controller reported by owner
-- Reported label: ESP32 DevKitC-1 N16R8.
-- Likely family to verify: ESP32-S3-DevKitC-1 with an ESP32-S3-WROOM module.
-- Exact Espressif SKU, module variant, board vendor and PCB revision: NOT VERIFIED.
-- Physical evidence: pending module shield and PCB photographs or exact markings.
+## Owner-selected controller
+- Owner-confirmed product name: ESP32-S3 DevKitC-1 N16R8.
+- Supplied product-image title: ESP32 S3 16R8 DEVKITC-1.
+- Canonical project shorthand: ESP32-S3 DevKitC-1 N16R8.
+- Exact Espressif ordering code, module shield suffix, board vendor and PCB revision: NOT VERIFIED.
+- Physical evidence required: clear module shield marking and photographs of both board sides.
 
 ## Why exact identification matters
-Espressif's ESP32-S3-DevKitC-1 guide describes the board family as using ESP32-S3-WROOM-1, WROOM-1U or WROOM-2 modules. Its current official ordering table includes ESP32-S3-DevKitC-1-N16R8V with a WROOM-2-N16R8V module. The separate WROOM-1 datasheet lists ESP32-S3-WROOM-1-N16R8.
+Espressif's ESP32-S3-DevKitC-1 guide describes a board family using ESP32-S3-WROOM-1, WROOM-1U or WROOM-2 modules. The official ordering table includes ESP32-S3-DevKitC-1-N16R8V with a WROOM-2-N16R8V module. The separate WROOM-1 datasheet lists ESP32-S3-WROOM-1-N16R8.
 
 For the exact WROOM-1-N16R8 module, Espressif specifies:
 - 16 MB Quad SPI Flash.
 - 8 MB Octal SPI PSRAM.
 - Module ambient operating range: -40 to +65 °C.
 
-Do not attribute these details to the physical board until its module marking is confirmed. N16R8 and N16R8V are not interchangeable designations.
+Those specifications must not be applied to the physical board until the exact module shield marking is confirmed. N16R8 and N16R8V are different designations and must not be silently merged.
 
 ## Pin and board-revision constraints
 - On applicable octal-memory module configurations, GPIO35, GPIO36 and GPIO37 are used for internal memory communication and are unavailable for external use.
-- ESP32-S3-DevKitC-1 initial and v1.1 revisions differ in the onboard RGB LED GPIO assignment: GPIO48 on initial revision and GPIO38 on v1.1.
+- ESP32-S3-DevKitC-1 initial and v1.1 revisions differ in onboard RGB LED GPIO assignment: GPIO48 on the initial revision and GPIO38 on v1.1.
 - These are reasons to inspect the physical board before reserving pins. This document is not a project pinout.
 
 ## Board power
-The Espressif guide describes mutually exclusive board supply approaches: USB-to-UART/USB, 5 V and GND pins, or 3.3 V and GND pins. Check the exact board revision and regulator limits before selecting a supply method.
+Espressif's guide describes mutually exclusive board supply approaches: USB-to-UART/USB, 5 V and GND pins, or 3.3 V and GND pins. Check the exact board revision and regulator limits before selecting a supply method.
 
 The development board is a logic controller, not a Peltier, pump or fan power supply. High-current actuators need a separately engineered power path and external driver stage.
 

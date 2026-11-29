@@ -1,13 +1,14 @@
 # Project Charter — Logos S10
 
 ## Purpose
-Develop a controlled Peltier-based watercooling system with measurable thermal behavior, defined electrical protection and maintainable embedded control. The initial phase is engineering discovery and architecture definition; no completed design or cooling performance is claimed.
+Develop a controlled Peltier-based watercooling system with measurable thermal behavior, defined electrical protection and maintainable embedded control. The current phase is engineering discovery and architecture definition; no completed design or cooling performance is claimed.
 
 ## Owner-provided starting point
 - Project name: Logos S10.
 - Core concept: watercooling using a thermoelectric Peltier element.
-- Reported controller: ESP32 DevKitC-1 N16R8.
-- Hardware details beyond that starting point are not yet confirmed.
+- Owner-selected controller: ESP32-S3 DevKitC-1 N16R8, based on the supplied product image/title and explicit owner confirmation.
+- Firmware flashing: manually performed by the owner using ArduinoDroid.
+- Physical module marking, exact SKU and PCB revision remain to be inspected.
 
 ## Scope
 Expected engineering scope:
@@ -15,7 +16,8 @@ Expected engineering scope:
 - Controller, sensors, actuators and interface selection.
 - DC power distribution, protection and Peltier switching.
 - Pump and fan control where required by the final system.
-- Embedded firmware, diagnostics, telemetry and user interaction if selected.
+- Embedded firmware, diagnostics and telemetry.
+- Companion application or user interface only if the owner approves that requirement.
 - Mechanical integration, insulation, condensation management and serviceability.
 - Verification from software tests through owner-operated hardware validation.
 
@@ -25,7 +27,7 @@ The product target and whether a companion app or network interface is required 
 - Unverified mains-side modification.
 - Production certification or safety-compliance claims.
 - Unattended operation before protections and fault handling are validated.
-- Firmware flashing or actuator operation during a documentation/code-only work package.
+- Firmware flashing or actuator operation by ChatGPT workspaces.
 - Performance claims without documented measurement methods and test conditions.
 
 ## Success principles
@@ -42,4 +44,4 @@ The product target and whether a companion app or network interface is required 
 - What heat load must be removed, continuously and transiently?
 - What temperature range is desired and what overshoot is allowed?
 - What are the size, noise, cost, input-power and portability constraints?
-- Is remote monitoring or a local display required?
+- Is a companion application, local display or remote telemetry required?
