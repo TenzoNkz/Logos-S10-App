@@ -148,9 +148,9 @@ Use explicit labels where relevant:
 - `BUILD-VERIFIED`
 - `CI-VERIFIED`
 - `BENCH-VERIFIED`
-- `HYPOTHESIS)
+- `HYPOTHESIS`
 - `NOT-VERIFIED` / `NOT-RUN`
-- `BLOCKED)
+- `BLOCKED`
 
 Evidence boundaries:
 - A product title or owner selection is not a verified part identity or datasheet rating.
