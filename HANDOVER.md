@@ -32,7 +32,7 @@ Open the permanent **Logos S10 — Diskusi** conversation and send exactly:
 @Thinking Diskusi!
 ```
 
-The owner has supplied a planned hardware list. The immediate safety clarification is whether all three MP2315 modules are intended to take input from the 12 V bus of the main buck, never from the 28 V EPR decoy (the MP2315 IC input maximum is 24 V). Then obtain exact charger PDO, PD decoy/controller, EPR cable, main buck, fan current/model, MP2315 board variants, ACS712/D4184 markings and display controller/touch identities. Peltier physical marking and matching datasheet remain required for final load sizing. Phone model is deferred until handset-specific thermal design. Do not dispatch a Code WP or energize hardware.
+The owner now proposes a 13 V main bus, 9 V for two pumps via MP2315 #1, 5 V RGB via MP2315 #2, and 5 V ESP32/display via MP2315 #3; D4184 boards are proposed for pump, TEC and fan ON/OFF/PWM. Treat this as OWNER-PROPOSED / NOT APPROVED. The recommended design basis remains 12 V nominal for the stated 12 V TEC/fans until exact datasheets explicitly permit 13 V. The 13 V proposal is 8.3% over the stated nominal voltage and leaves a tight total power budget. Obtain exact Peltier marking/datasheet, fan model/pin count/datasheet, both pump models and running/startup current, MP2315 module variant, and hydraulic arrangement (series/parallel/separate loops). Verify the main charger/decoy/EPR cable/buck identities as before. Do not dispatch a Code WP or energize hardware.
 
 ## Workflow alignment completion
 
@@ -88,10 +88,10 @@ The owner supplied a planned list of physical components and quantities; procure
 
 ### Immediate electrical constraints
 
-- MP2315 IC input range is 4.5–24 V. It may be considered downstream of a verified 12 V bus, but it must not receive 28 V directly from the USB-C EPR decoy. The 3 A chip rating does not prove the small module's continuous thermal rating.
+- MP2315 IC input range is 4.5–24 V. The latest owner-proposed 13 V main bus is inside this IC input range, but the module board's own thermal/current capability is not verified. It must never receive 28 V directly from the USB-C EPR decoy. The 3 A chip rating does not prove the small module's continuous thermal rating.
 - ACS712 20 A is a bidirectional ±20 A sensor with 100 mV/A nominal sensitivity at 5 V. Its output is not directly approved for ESP32-S3 ADC connection; condition and calibrate the signal first.
 - The D4184 marking does not establish module-level “50 A” capacity or 3.3 V trigger compatibility.
-- Two fan currents, display/backlight/SD/touch currents and RGB LED current are still unknown. They must be added to the 12 V budget with the Peltier, pump and MP2315 conversion losses.
-- The pump, cold plate/water block, reservoir, radiator/heat exchanger, tubing, coolant, temperature sensors, flow proof, fuses, wiring and independent protection are still not included as verified items in the current list.
+- Two fan currents, two pump currents/startup surge, display/backlight/SD/touch currents and RGB LED current are still unknown. They must be included in the total 13 V main-bus power budget, including Peltier input and MP2315 conversion losses.
+- Two 9 V pumps are now owner-proposed, but exact pump models, current, flow/head curves and hydraulic arrangement remain unverified. Cold plate/water block, reservoir, radiator/heat exchanger, tubing, coolant, temperature sensors, flow proof, fuses, wiring and independent protection remain unresolved.
 
 The exact phone model may remain deferred for the source-power discussion, but handset-specific thermal/contact design remains blocked until it is provided.
