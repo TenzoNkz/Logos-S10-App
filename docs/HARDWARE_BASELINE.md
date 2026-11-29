@@ -73,3 +73,17 @@ References:
 - [ESP-IDF SPI Master — multiple devices share bus lines with individual CS](https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-reference/peripherals/spi_master.html)
 - [ESP32-S3-DevKitC-1 v1.1 hardware reference](https://docs.espressif.com/projects/esp-idf/en/v5.3/esp32s3/hw-reference/esp32s3/user-guide-devkitc-1.html)
 - [ESP32-S3 hardware design guidelines — strapping pins](https://documentation.espressif.com/esp-hardware-design-guidelines/en/latest/esp32s3/esp-hardware-design-guidelines-en-master-esp32s3.pdf)
+
+## Owner clarification — no microSD and dedicated TFT buses — 2026-11-30
+
+The owner confirms microSD will not be used on either TFT. The separate microSD pads shown on the 1.8-inch board and the microSD socket on the 2.8-inch module must not receive GPIO assignments.
+
+Owner-supplied photos of the actual 1.8-inch board show the main header labels: LED, SCK, SDA, A0, RESET, CS, GND, VCC. This is six signal/control pins plus VCC/GND. On this SPI-marked board, SDA is the serial data input (MOSI/SDI), A0 is the display D/C control, and LED is the backlight connection. No MISO signal is present on the visible main 8-pin header. The exact driver IC, VCC range, logic-level compatibility and backlight current are not established by the photo.
+
+The owner is considering fully separate GPIO/SPI signals for each display. This is technically possible: ESP32-S3 exposes two user general-purpose SPI hosts (SPI2 and SPI3) with independent signal buses. The 1.8-inch display would require up to six GPIOs if the LED/backlight is independently controlled, or five if the backlight is handled by a verified fixed supply/driver. The 2.8-inch display plus touch would use the second bus; its eventual header is still pending. Estimated total for separate buses is about 14–15 GPIOs, subject to that module's actual touch and reset/backlight arrangement.
+
+The preferred lower-pin option remains a shared bus: common SCLK/MOSI and MISO where the 2.8-inch touch controller requires return data; separate CS for each display and touch. D/C and RESET may be shared if both modules and driver logic support it; backlights can be independent or shared. With no SD and the 2.8-inch touch enabled, the revised estimate is approximately 10–13 GPIOs. This replaces the earlier 13–15 estimate that included both SD sockets.
+
+References:
+- [ESP-IDF SPI Master — multiple devices on one bus](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-reference/peripherals/spi_master.html)
+- [ESP32-S3 SPI2/SPI3 independent buses, SPI0/SPI1 internal flash](https://docs.espressif.com/projects/esp-idf/en/v5.1/esp32s3/api-reference/peripherals/spi_master.html)
