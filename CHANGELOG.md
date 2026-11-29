@@ -1,3 +1,18 @@
+## 2026-11-30 — 1.8-inch TFT header inspected; microSD removed; bus options updated
+
+- Inspected owner-supplied front/back photographs of the actual 1.8-inch SPI TFT. Its main 8-pin header is labelled LED, SCK, SDA, A0, RESET, CS, GND and VCC: six signal/control pins plus two power pins. No MISO signal is visible on that main header.
+- Interpreted SDA as SPI data/MOSI and A0 as display D/C (not I2C SDA or analog input). LED is the backlight connection; its current/active level and module VCC/logic range remain unverified.
+- Owner explicitly confirms no microSD use on either display. The 1.8-inch SD_CS/SD_MOSI/SD_MISO/SD_SCK pads remain unconnected, and no microSD GPIO is budgeted.
+- Recorded two valid topologies: one shared SPI bus (common SCLK/MOSI and MISO for 2.8-inch touch, individual CS; about 10–13 GPIO including touch with no SD) or independent SPI buses using ESP32-S3 SPI2 and SPI3 (about 14–15 GPIO, pending the 2.8-inch screen header). The 1.8-inch module needs up to six GPIO when its backlight is independently controlled, or five with a documented safe fixed backlight supply.
+- Updated PINOUT_REGISTER, COMPONENT_REGISTER, HARDWARE_BASELINE, SYSTEM_ARCHITECTURE, PROJECT_STATE, HANDOVER and the active checkpoint. The owner has asked about fully separate pins but has not made a final bus-topology decision. No GPIO number is assigned.
+- The 2.8-inch ST7789 touchscreen remains in transit; exact header, touch-controller interface, power input, signal voltage and backlight current are still unverified. The ESP32 board suffix and PCB revision are also still unknown.
+- Documentation Validation run 46298845086 / job 141458878932 passed on exact core documentation SHA 10cedc80db8152e47f312522cf8ea9962dae4c1b. Logs confirm Python 3.12.3, 12/12 unit tests, 69 Markdown files and 75 tracked inventory rows.
+- No firmware, display-driver source, final GPIO map, electrical wiring or physical test was created/performed.
+
+References:
+- [ESP-IDF SPI Master — shared bus and per-device CS](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-reference/peripherals/spi_master.html)
+- [ESP32-S3 SPI2/SPI3 independent user buses](https://docs.espressif.com/projects/esp-idf/en/v5.1/esp32s3/api-reference/peripherals/spi_master.html)
+
 ## 2026-11-30 — GPIO exclusion detail cross-checked against ESP32-S3 octal memory guidance
 
 - Cross-checked the conservative Octal flash/PSRAM exclusion against both the ESP32-S3 hardware design guidelines and the ESP32-S3-DevKitC-1 v1.1 header reference.
