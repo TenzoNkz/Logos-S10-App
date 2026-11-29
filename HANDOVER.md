@@ -51,12 +51,12 @@ Owner selection is not equivalent to datasheet verification or design approval. 
 
 | Priority | Required input | Why it is needed |
 |---|---|---|
-| 1 | Exact phone brand/model and intended workload/case state | Establishes the device's applicable thermal limits, contact geometry and realistic test condition |
-| 2 | Required temperature outcome, heat load and ambient temperature/humidity envelope | Establishes the system duty, condensation risk and thermal design basis |
-| 3 | Exact Peltier physical marking/supplier listing and matching manufacturer datasheet | Required before driver, PSU, wiring, fuse or heat-rejection sizing |
+| 1 | Exact USB-C charger model and official 28 V / 5 A EPR output PDO; exact PD decoy/controller; exact EPR cable | Confirms the negotiated 140 W source contract and safe 28 V USB-C path |
+| 2 | Exact buck converter board model/markings and matching manufacturer documentation | Confirms continuous current, thermal derating, isolation, polarity and protection behavior |
+| 3 | Exact Peltier physical marking/supplier listing and matching manufacturer datasheet | Required before allocating the 12 V rail or sizing its switching stage and heat rejection |
 | 4 | Exact controller module shield marking and DevKitC-1 PCB revision | Confirms module suffix and board revision before GPIO/interface planning |
-| 5 | Candidate supply, pump, heat exchanger, fan, coolant and sensor identities | Enables evidence-based electrical, thermal and interface review |
-| 6 | Condensation strategy and independent electrical/thermal protections | Required for safe system architecture |
+| 5 | Exact phone brand/model and intended workload/case state — deliberately deferred | Establishes handset thermal limits, contact geometry and test conditions when WTC interface design resumes |
+| 6 | Ambient temperature/humidity, thermal outcome, pump/fan/sensor identities and independent protection strategy | Establishes thermal duty, condensation controls and complete system verification |
 
 Do not request or propose a GPIO map yet. It depends on exact module identity, PCB revision, peripheral interfaces and the approved architecture. Build App remains idle until a companion application exists and Diskusi selects a separate bounded build task.
 
