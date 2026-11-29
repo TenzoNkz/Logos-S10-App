@@ -176,3 +176,12 @@ The three pictured D4184 modules have no verified schematic, continuous current,
 - Do not use 13 V as a blanket “overclock” rail for the TEC and 12 V fans.
 - Do not claim adjustable current from a generic MOSFET PWM module.
 - The 12 V load budget and 13 V proposal remain OPEN / NOT APPROVED. No branch fuse, wire gauge, connector, current limit, PWM frequency, GPIO, hydraulic topology, or safe operating threshold is selected.
+
+### Manufacturer and application references used for the latest rail/PWM review
+
+- [MPS MP2315 datasheet](https://www.monolithicpower.com/en/documentview/productdocument/index/version/2/document_type/Datasheet/lang/EN/sku/MP2315): 4.5–24 V input, 0.8–22.8 V adjustable output and 3 A continuous chip capability; the exact module board remains unverified.
+- [Texas Instruments — Driving a Peltier Element (TEC): Efficiency and Aging](https://www.ti.com/lit/an/slua979a/slua979a.pdf): compares constant-current and PWM-current drive; discusses why TEC impedance variation with temperature matters.
+- [Ferrotec — FTC1200 TEC Controller Manual](https://thermal.ferrotec.com/wp-content/uploads/sites/4/FTC1200-00-TEC-Controller-Manual-2021XXMAN-Rev-C-Dec-2023-min.pdf): describes TEC supply requirements and current/duty-cycle control under thermal feedback.
+- [Thermonamic TEC1-12708 datasheet](https://www.thermonamic.com/TEC1-12708-English%2020220521.pdf) and [HB TEC1-12708 datasheet](https://www.hebeiltd.com.cn/peltier.datasheet/TEC1-12708.pdf): comparison references only; neither is matched to the owner's exact Peltier.
+- [Noctua — Microcontroller guide to PWM setup and RPM monitoring](https://www.noctua.at/en/support/faqs/microcontroller-guide-pwm-setup-and-rpm-monitoring): brand-specific example of 4-wire PWM fan control; its 25 kHz target and warning not to PWM the supply line must not be generalized to the owner's unidentified fans.
+- [Texas Instruments — Inductive loads and motor-driver switching](https://www.ti.com/document-viewer/lit/html/SSZTDF0/GUID-BA9D350B-9FDB-4FF7-BC2E-1517F8673F5E): describes current continuity and switching transients in inductive motor loads.
