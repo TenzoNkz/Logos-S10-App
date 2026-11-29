@@ -1,0 +1,42 @@
+# Documentation-only checks; this workflow never compiles, flashes or releases firmware.
+name: Logos S10 — Documentation Validation
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".gitignore"
+      - "*.md"
+      - "**/*.md"
+      - "scripts/*.py"
+      - ".github/workflows/documentation-validation.yml"
+      - "!00_WORK_STATUS.md"
+  pull_request:
+    branches: [main]
+    paths:
+      - ".gitignore"
+      - "*.md"
+      - "**/*.md"
+      - "scripts/*.py"
+      - ".github/workflows/documentation-validation.yml"
+      - "!00_WORK_STATUS.md"
+permissions:
+  contents: read
+concurrency:
+  group: logos-s10-documentation-validation
+  cancel-in-progress: true
+jobs:
+  validate:
+    name: Markdown links and checker tests
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Checkout exact revision
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Verify Python runtime
+        run: python3 --version
+      - name: Run link-checker unit tests
+        run: python3 -m unittest discover -s scripts -p 'test_*.py' -v
+      - name: Validate tracked Markdown links and fragments
+        run: python3 scripts/check_markdown_links.py
