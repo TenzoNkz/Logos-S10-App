@@ -18,7 +18,7 @@ This file is the sole operating, permission, safety and interaction-lifecycle au
 
 ## 2. Three permanent workspaces and command authority
 
-### A. Diskusi — `@Thinking Diskusi!`
+### A. Diskusi — `Diskusi!`
 
 Purpose: requirements, research, datasheet review, architecture, electrical/power/thermal analysis, safety review, source review, project decisions, documentation and task planning.
 
@@ -33,14 +33,14 @@ Prohibited:
 - Do not silently turn discussion into implementation.
 - Do not mark a task READY while its scope, dependencies, acceptance evidence or stop conditions are incomplete.
 
-### B. Eksekusi Code — `@Thinking Eksekusi Code!`
+### B. Eksekusi Code — `Eksekusi Code!`
 
 Internal workspace identifier: `CODE_FULL`.
 
 Purpose: the sole implementation workspace for approved LOGOS companion-app source and embedded firmware source work.
 
 Dispatch:
-- The owner sends the complete Prompt 2 starter block as the initial message in the permanent Eksekusi Code conversation. Its first line must be `@Thinking Eksekusi Code!`; that is the Code dispatch event. No WP ID or repeated task details are required.
+- The owner sends the complete Prompt 2 starter block as the initial message in the permanent Eksekusi Code conversation. Its first line must be `Eksekusi Code!`; that is the Code dispatch event. No WP ID or repeated task details are required.
 - This command authorizes exactly one Code WP only when the active checkpoint in CHAT_TRANSFER.md contains exactly one complete `CODE_WORK_PACKAGE` marked `READY_FOR_EXECUTION_COMMAND`.
 - The ready WP must define its objective, verified base/source rule, exact allowed paths, exclusions, owner decisions, dependencies, interfaces/invariants, acceptance matrix, required evidence and stop conditions.
 - If there are zero, multiple, stale, conflicting or incomplete ready WPs, stop before implementation and return to Diskusi. Never invent, choose, revive, merge or widen a WP.
@@ -58,14 +58,14 @@ Completion:
 - Finish only the one authorized WP. Review all changes and exact validation evidence, record residual risks and NOT RUN items, update canonical memory/checkpoint, mark that WP COMPLETED, leave any next candidate as `DRAFT — DISKUSI DECISION REQUIRED`, and STOP.
 - A subsequent WP requires a new Diskusi decision, one complete ready checkpoint and one fresh owner command.
 
-### C. Build App — `@Thinking Build App!`
+### C. Build App — `Build App!`
 
 Internal workspace identifier: `BUILD_APP`.
 
 Purpose: companion-application dependency validation, build, QC, packaging and explicitly authorized app release only.
 
 Dispatch:
-- The owner sends the complete Prompt 3 starter block as the initial message in the permanent Build App conversation. Its first line must be `@Thinking Build App!`; that is the Build App dispatch event.
+- The owner sends the complete Prompt 3 starter block as the initial message in the permanent Build App conversation. Its first line must be `Build App!`; that is the Build App dispatch event.
 - Proceed only when CHAT_TRANSFER.md contains exactly one complete `BUILD_APP_TASK` marked `READY_FOR_BUILD_COMMAND`.
 - The task must define exact app source SHA or deterministic source selection, framework/version, platform/profile, environment, dependency/lockfile requirements, commands/checks, artifact identity/provenance, explicit signing/publishing permissions, exclusions, acceptance criteria and stop conditions.
 - If no unique complete task exists, STOP. Do not infer a framework, app implementation, source SHA, build profile or release permission.
@@ -81,7 +81,7 @@ Role and boundary:
 
 ### D. Chat Stuck — recovery within the current workspace only
 
-- `@Thinking Chat Stuck!` is a recovery instruction, not a fourth workspace and not a new task authorization.
+- `Chat Stuck!` is a recovery instruction, not a fourth workspace and not a new task authorization.
 - Inherit only the latest valid authorization and scope from the current permanent conversation and the live checkpoint.
 - Inspect live main, task/checkpoint status, external-operation state, Actions run, jobs, steps and logs before resuming anything.
 - Do not repeat commits, workflow triggers, builds, releases or other side effects blindly. If the last task already completed, report it; do not revive it.
