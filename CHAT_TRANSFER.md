@@ -3,24 +3,25 @@
 Shared cross-conversation memory, not a transcript. All three permanent workspaces use this checkpoint. Only the section between the active markers authorizes current work.
 
 <!-- ACTIVE_CHECKPOINT_START -->
-## Active checkpoint — LOGOS-REQ-003 — HANDSET WTC + POWER INPUT PROPOSAL — REQUIREMENTS OPEN
+## Active checkpoint — LOGOS-REQ-003 — HANDSET WTC + POWER PATH + OWNER BOM — REQUIREMENTS OPEN
 
 | Field | Current value |
 |---|---|
 | Checkpoint ID | LOGOS-REQ-003 |
 | Current workspace | DISKUSI — owner requirement recorded; requirements discovery remains open |
 | Project phase | SYSTEM REQUIREMENTS — handset cooling target and WTC concept are OWNER-DEFINED; thermal design basis remains incomplete |
-| Owner input | Handphone as the WTC cooling target; now also proposes 140 W USB-C charger (28 V / 5 A) → Type-C PD decoy → 300 W / 20 A CC/CV buck → 12 V bus |
-| Evidence class | Handset target/method: OWNER-DEFINED. Power chain: OWNER-PROPOSED / NOT APPROVED. No handset model, temperature limit, heat load, exact power component identity or performance is verified |
+| Owner input | Handphone as the WTC cooling target; proposes 140 W USB-C charger (28 V / 5 A EPR) → Type-C PD decoy → 300 W / 20 A CC/CV buck → 12 V bus; has now supplied a planned DIY BOM with quantities for fans, MP2315 modules, ACS712, D4184 switches, two TFTs and RGB LEDs |
+| Evidence class | Handset target/method: OWNER-DEFINED. Power chain: OWNER-PROPOSED / NOT APPROVED. New component list: OWNER-REPORTED planned BOM/quantities; exact SKUs, board variants, ratings, procurement and physical inspection mostly unverified |
 | Candidate external heat path | Phone exterior/case interface → external cold plate or water block → sealed circulating coolant → Peltier cold-side heat exchanger → hot-side heat-rejection assembly. HYPOTHESIS ONLY; not an approved topology. |
 | Relevant requirement | `SYS-011` added as OWNER-DEFINED — external WTC cooling for a handphone; design and verification remain open |
 | Component record | `IFC-001` added as a category placeholder for a handset-to-coolant thermal interface; NOT SELECTED |
 | Safety impact | Handset damage from leakage/condensation added as `RISK-011` OPEN. Coolant must remain in a sealed isolated loop and must not touch the phone. |
-| Remaining owner inputs | Exact charger model and 28 V / 5 A EPR PDO; exact PD decoy/controller and EPR capability; EPR cable identity; exact buck board model/markings and datasheet; exact Peltier marking and datasheet. Phone model is DEFERRED for this power-path discussion and remains required later for handset thermal design. |
-| Other unresolved evidence | Exact charger/decoy/cable/buck variants; Peltier physical marking and matching datasheet; exact ESP32 module marking/PCB revision; pump, heat exchanger, fan, coolant, sensor, protection, wiring and interface identities |
-| Power-path estimate | 28 V × 5 A = 140 W maximum source power. At 86–95% assumed buck efficiency, calculated 12 V output is 120.4–133 W / 10.0–11.1 A. Not measured or guaranteed; 15 A / 20 A buck label cannot override the 140 W input ceiling. |
+| Remaining owner inputs | Confirm the three MP2315 modules are intended to receive 12 V from the main buck, never 28 V EPR; exact fan model/current; exact MP2315 board variant/output; exact ACS712 and D4184 board markings; display board/controller/touch identities and RGB LED type/count; exact charger PDO, decoy/controller, EPR cable and 300 W buck; exact Peltier marking/datasheet. Phone model is DEFERRED until handset thermal design. |
+| Other unresolved evidence | Exact charger/decoy/cable/buck; MP2315 PCB variants and outputs; fan current/startup current; ACS712 conditioning/calibration; D4184 board schematic/thermal limits; TFT logic voltage/touch IC/headers; RGB type/count; Peltier and controller markings; pump, cold plate, reservoir, radiator, coolant, flow/temperature sensors, protection, wiring and interface identities |
+| Power-path estimate | 28 V × 5 A = 140 W maximum source power. At 86–95% assumed main-buck efficiency, calculated 12 V output is 120.4–133 W / 10.0–11.1 A. Not measured or guaranteed; 15 A / 20 A buck label cannot override the 140 W input ceiling. If Peltier draws 8 A, only about 2.0–3.1 A theoretical headroom remains for every other 12 V load before margin. |
+| Component-level constraints | MP2315 IC input is 4.5–24 V / 3 A output; never feed 28 V EPR directly. ACS712 20 A is ±20 A / 100 mV/A / 5 V nominal; its analog output needs conditioning before ESP32-S3 ADC. D4184 board ratings/3.3 V trigger and module thermal limits are not verified. |
 | Execution state | No Code WP READY; `BUILD_APP_TASK: NONE`; no source, test, executable config, workflow, build, release, flashing or physical operation authorized |
-| Power-path documentation commits | `d0de3661` POWER_TREE; `7666b431` component register; `5ef8e7a3` power/thermal budget; `fd58238d` architecture; `93096c81` safety risks; later summary updates: `1eaab716` project state and `150015ea` handover. All records keep the chain OWNER-PROPOSED / NOT APPROVED. |
+| Power-path / BOM documentation commits | Power path: `d0de3661` POWER_TREE; `7666b431` component register; `5ef8e7a3` power/thermal budget; `fd58238d` architecture; `93096c81` safety risks; later summaries `1eaab716` PROJECT_STATE and `150015ea` HANDOVER. Owner BOM: `1f87d058` COMPONENT_REGISTER; `b2fadde5` POWER_TREE; `346b4592` POWER_THERMAL_DESIGN; `4f74c18c` SAFETY; `fc5bef40` PROJECT_STATE; `bb0d50c9` HANDOVER. |
 | Documentation Validation | SUCCESS — run `46283725827`, job `141411482348`, exact SHA `93096c81158bcca6b24025515a71d426e42adf10`; 12/12 checker unit tests, 69 Markdown files and 75 tracked inventory rows passed. This exact CI head includes POWER_TREE, COMPONENT_REGISTER, POWER_THERMAL_DESIGN, SYSTEM_ARCHITECTURE and SAFETY_AND_RISK_REGISTER. Later PROJECT_STATE/HANDOVER/checkpoint/status edits are excluded by workflow path filters and are not claimed as part of that CI SHA. |
 | External operation | COMPLETED — Documentation Validation terminal SUCCESS; no build/release/device operation was started |
 
@@ -31,10 +32,10 @@ Shared cross-conversation memory, not a transcript. All three permanent workspac
 - `docs/SYSTEM_ARCHITECTURE.md`: recorded the owner-defined target and labelled candidate external heat path as a hypothesis, not approved design.
 - `docs/POWER_THERMAL_DESIGN.md`: added handset load/interface requirements and dew-point constraints without selecting a component or temperature setpoint.
 - `docs/SAFETY_AND_RISK_REGISTER.md`: added RISK-011 for leakage/condensation at the handset interface.
-- `hardware/COMPONENT_REGISTER.md`: added IFC-001 as an unselected interface category; recorded PSU-001, PD-001, CBL-001 and REG-001 as OWNER-PROPOSED / NOT VERIFIED.
-- `hardware/POWER_TREE.md`: recorded the proposed USB-C EPR → 28 V DC → 12 V CC/CV path and an explicit 10.0–11.1 A calculated estimate.
+- `hardware/COMPONENT_REGISTER.md`: added IFC-001 as an unselected interface category; recorded PSU-001, PD-001, CBL-001 and REG-001 as OWNER-PROPOSED / NOT VERIFIED; added REG-002, SNS-002, SW-001, DISP-001, DISP-002 and LED-001, and updated FAN-001 quantity.
+- `hardware/POWER_TREE.md`: recorded the proposed USB-C EPR → 28 V DC → 12 V CC/CV path and an explicit 10.0–11.1 A calculated estimate; added downstream load inventory and conditional Peltier headroom.
 - `docs/POWER_THERMAL_DESIGN.md` and `docs/SYSTEM_ARCHITECTURE.md`: recorded power-budget assumptions, EPR requirements, non-isolated-buck caveats and unresolved protection.
-- `docs/SAFETY_AND_RISK_REGISTER.md`: added RISK-012 for EPR source/cable/decoy mismatch and RISK-013 for converter overload/polarity/protection assumptions.
+- `docs/SAFETY_AND_RISK_REGISTER.md`: added RISK-012/013 for EPR/buck faults and RISK-014 through RISK-017 for MP2315 overvoltage, ACS712-to-ADC overvoltage, D4184 board/trigger assumptions and unbudgeted downstream loads.
 - `PROJECT_STATE.md` and `HANDOVER.md`: updated the current owner input and immediate next action.
 
 ### Dispatch slots
@@ -48,7 +49,7 @@ Shared cross-conversation memory, not a transcript. All three permanent workspac
 
 ### Next exact owner action
 
-Provide the exact product identities or links/photos for the proposed 140 W charger, Type-C PD decoy, USB-C EPR cable and 300 W / 20 A buck board (front/back markings). These identify the source PDO, EPR compatibility and converter ratings. The phone model is deferred until handset-specific WTC interface and thermal design resumes. Do not provide IMEI, serial number or other device-unique identifiers.
+Confirm the three MP2315 modules will take input from the main buck's 12 V bus, not directly from the 28 V EPR decoy. Then provide exact charger/decoy/EPR cable/main-buck identities and fan/MP2315/ACS712/D4184/display markings or supplier links when available. Phone model is deferred until handset-specific WTC interface and thermal design resumes. Do not provide IMEI, serial number or other device-unique identifiers.
 <!-- ACTIVE_CHECKPOINT_END -->
 
 ## Historical checkpoint — LOGOS-FLOW-002 — COMPLETED
