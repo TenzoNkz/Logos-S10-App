@@ -5,7 +5,7 @@ This is a cross-conversation checkpoint, not a transcript. Routine loading reads
 <!-- ACTIVE_CHECKPOINT_START -->
 ## Active checkpoint
 - CHECKPOINT ID: LOGOS-BOOTSTRAP-001
-- LAST UPDATED: 2026-11-29T13:25:00+07:00 (Asia/Jakarta)
+- LAST UPDATED: 2026-11-29T13:28:00+07:00 (Asia/Jakarta)
 - PROJECT: Logos S10 — Peltier Watercooling System
 - CANONICAL REPOSITORY: TenzoNkz/Logos-S10-App
 - CANONICAL BRANCH: main
@@ -17,11 +17,12 @@ This is a cross-conversation checkpoint, not a transcript. Routine loading reads
 - IMPLEMENTATION STATUS: NONE — no firmware or GPIO map exists
 
 ### Verified repository bootstrap
-- Root governance, project records and engineering documentation are present.
-- Six engineering skills are present under .agents/skills/ and have byte-identical mirrors under .github/skills/.
-- Documentation-only GitHub Actions validation is configured.
-- Initial V0 Documentation Validation run 46233292118 completed SUCCESS on commit abe964b1bdf5c12d0ed25237ad6f3908f79ea2dd.
-- A final metadata commit is being closed out; its workflow result is pending at this checkpoint update.
+- Root governance and project records are present.
+- Requirements, architecture, controller baseline, power/thermal design, safety, firmware and validation documents are present.
+- Six canonical engineering skills and six byte-identical compatibility mirrors are present.
+- Documentation Validation run 46233418321 completed SUCCESS on exact commit c48a126a77d02840e826e70d5255bc9ce694d7e4.
+- The workflow is documentation-only; it does not compile or validate firmware or hardware.
+- No firmware source, component pinout, power-stage design or physical test result was added.
 
 ### Verified hardware evidence
 1. Espressif distinguishes WROOM-1-N16R8 from the DevKitC-1-N16R8V / WROOM-2-N16R8V ordering designation.

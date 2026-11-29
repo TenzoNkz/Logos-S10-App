@@ -1,7 +1,7 @@
 # Logos S10 — Immediate Handover
 
 ## Current disposition
-The documentation-first repository bootstrap is implemented. The documentation workflow has passed on the main implementation commit. No firmware, pinout, component selection or physical system design is approved.
+Repository bootstrap is complete. Documentation Validation passed on the verified configuration commit. No firmware, pinout, component selection or physical system design is approved.
 
 ## Next owner discussion
 Define what the cooling loop must cool and under what conditions. Identify the exact controller and Peltier module so electrical and thermal analysis can use the correct datasheets.
