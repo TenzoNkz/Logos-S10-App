@@ -19,5 +19,6 @@ Last updated: 2026-11-30 (Asia/Jakarta)
 | Documentation Validation | SUCCESS — run [46310288786](https://github.com/TenzoNkz/Logos-S10-App/actions/runs/46310288786), job `141494908126`, exact commit `a6067125a9495eef0bf5e426d8bb19146bfecd5a`. Python 3.12.3; 12/12 checker tests passed; 70 Markdown files validated; 76 tracked files matched the inventory. |
 | Execution checkpoint | `EXECUTION_TASK: NONE`. `LOGOS-APP-001` remains DRAFT / WAITING FOR APP TEMPLATE DISCUSSION. |
 | App/Firmware state | No App source, Firmware source, App Template implementation, build, APK, Firmware compilation, flashing or physical operation was changed or performed by this migration. |
-| Status-only closeout | This marker may advance the branch after the validated governance commit; the Documentation Validation workflow excludes status-only changes to this file. |\n| External operation | NONE — no build, release, flash or device operation started. |
+| Status-only closeout | This marker may advance the branch after the validated governance commit; the Documentation Validation workflow excludes status-only changes to this file. |
+| External operation | NONE — no build, release, flash or device operation started. |
 | Next action | Continue in the LOGOS project conversation with `Diskusi!` to discuss the App Template. Only after the owner decides its structure should a new bounded execution task be published. |
