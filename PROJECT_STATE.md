@@ -41,7 +41,7 @@ JE-specific product, application, Flutter, ESP32-C3, BLE/P1, OTA, electrical, GP
 | Skills | Nine canonical engineering skills and nine byte-identical compatibility mirrors |
 | Reusable templates | Code WP, Build App task, ADR, requirement, component, research and test templates |
 | Inventory | 75 tracked files matched 75 inventory rows at the verified baseline |
-| Documentation CI | Run 46234937950 passed on exact implementation commit dd08354d2e2c1b0f808bd8586041c60a8d5e1077 |
+| Documentation CI | Baseline run 46234937950 passed on dd08354d2e2c1b0f808bd8586041c60a8d5e1077; JE reference-alignment run 46236128446 passed on exact policy/prompt commit 8324fc05ee2e49a4e17d375b0a1d2585d6b2311e |
 
 The historical documentation CI result records 12/12 unit tests, 69 Markdown files scanned, 75/75 inventory entries and nine identical skill mirror pairs. It does not compile App/Firmware or validate physical hardware.
 
