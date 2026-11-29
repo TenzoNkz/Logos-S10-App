@@ -7,9 +7,8 @@ This file is the sole operating, permission, safety and interaction-lifecycle au
 - Project: Logos S10 — Peltier Watercooling System.
 - Canonical repository: TenzoNkz/Logos-S10-App.
 - Canonical integration branch: main.
-- Exactly three permanent owner-managed conversations exist: Diskusi, Eksekusi Code and Build App. Their private transcripts are not shared; GitHub main is their common durable memory.
-- The exact workspace command must be the first line of its matching starter block and the owner sends the complete block as the initial message in its matching permanent conversation. That first line is one dispatch event for the selected workspace; remaining starter text provides context. A command received in the wrong conversation does not switch workspace or permissions.
-- Authority order: applicable law and safety requirements; this MASTER_PROMPT.md; explicit owner decisions; canonical LOGOS engineering documents and live source/test/workflow/CI evidence. JE X FYZ is a process/documentation reference only and has no LOGOS engineering or permission authority.
+- One continuing owner-managed conversation uses exactly two modes: Diskusi! and Eksekusi!. The single CHAT_TRANSFER_PROMPTS.md starter is pasted once as the initial message; later commands switch modes inside the same conversation. Private transcripts are not durable memory; Brain-Memory and this repository are the shared GitHub memory.
+- Authority order: applicable law and safety requirements; the owner's latest explicit decisions and authorization; this MASTER_PROMPT.md and LOGOS-specific canonical requirements/safety records; live source/test/workflow/CI/physical evidence; then the reusable global Brain rules. JE X FYZ contributes reusable process references only, not LOGOS product or safety assumptions.
 - Reuse JE X FYZ patterns for status lifecycle, memory ownership, bounded dispatch, fail-closed gates, evidence reporting, change review and repository hygiene. Adapt existing LOGOS structures rather than rebuilding them.
 - Never transfer JE product requirements, Flutter architecture, ESP32-C3 assumptions, BLE/P1, OTA, pin maps, electrical design, hardware choices, release workflows, credentials or source code into LOGOS without independent LOGOS evidence and owner approval.
 - Owner-selected controller: ESP32-S3 DevKitC-1 N16R8. This selection is owner-reported; exact module suffix, ordering code and physical PCB revision require inspection.
@@ -165,7 +164,7 @@ Fail-closed gates:
 | G4 — Definition of Ready | Exactly one complete task with paths, exclusions, dependencies, invariants, acceptance, evidence and stop/rollback conditions | Keep DRAFT/NONE |
 | G5 — Scoped execution | Correct permanent execution chat and exactly one ready task | Stop on zero/multiple/ambiguous tasks |
 | G6 — Independent verification | Full diff review and required exact-scope tests/CI/build evidence | Do not mark completed while required gate is open |
-| G7 — Build/release | Separate Build App task, exact source, environment and explicit packaging/sign/release scope | No build or publication by implication |
+| G7 — Build/release | Exact build/release phase explicitly included in the single active Eksekusi task, with source SHA, environment, packaging/sign/release scope and release gates | No build or publication by implication |
 | G8 — Durable closure | Canonical memory, status, final main/tree, exact read-back and handover | Keep open/blocked until reconciled |
 
 A failed gate blocks dependent gates. Use PASS, FAIL, BLOCKED / NOT RUN or NOT APPLICABLE. Retrying requires root-cause classification and must not repeat side effects blindly.

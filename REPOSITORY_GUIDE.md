@@ -10,7 +10,8 @@ This guide explains where project information belongs and how LOGOS consumes the
 | Current verified project facts and unknowns | PROJECT_STATE.md |
 | Continue in the correct permanent role | CHAT_TRANSFER_PROMPTS.md |
 | Current bounded task/checkpoint | Active section in CHAT_TRANSFER.md |
-| Permission, safety and operating rules | MASTER_PROMPT.md |
+| Permission, safety and operating rules | BRAIN_MEMORY.md | Pinned global shared rules, bug/tool registry and cross-project memory pointer |
+| MASTER_PROMPT.md |
 | Immediate next owner action | HANDOVER.md |
 | Canonical memory ownership | MEMORY_INDEX.md |
 | Repository inventory and maturity | REPOSITORY_UPGRADE_PLAN.md |
@@ -40,7 +41,7 @@ There is one continuing conversation with two modes. Private transcripts are not
 | Template | Use |
 |---|---|
 | [Code Work Package](docs/templates/CODE_WORK_PACKAGE_TEMPLATE.md) | Bound one source implementation task |
-| [build/QC/release tasks Task](docs/templates/BUILD_APP_TASK_TEMPLATE.md) | Bound one companion-app build/QC/release task |
+| [Execution Build/Release Scope](docs/templates/BUILD_APP_TASK_TEMPLATE.md) | Legacy template retained for historical reference; use it as a task section within the unified Eksekusi work package |
 | [Architecture Decision Record](docs/templates/ADR_TEMPLATE.md) | Preserve an approved technical decision and its rationale |
 | [Hardware Component Record](docs/templates/HARDWARE_COMPONENT_TEMPLATE.md) | Record exact part identity, ratings and datasheet evidence |
 | [Requirement](docs/templates/REQUIREMENT_TEMPLATE.md) | Define a testable requirement |
@@ -55,7 +56,7 @@ Copy the full template and replace every placeholder. A template never grants au
 |---|---|
 | MASTER_PROMPT.md | Workspace permissions, safety invariants and operating policy |
 | 00_WORK_STATUS.md | Latest session/workspace/external-operation marker |
-| CHAT_TRANSFER.md | One bounded active cross-chat checkpoint and separate task slots |
+| CHAT_TRANSFER.md | One bounded active checkpoint with a single unified EXECUTION_TASK slot |
 | PROJECT_STATE.md | Concise current verified LOGOS truth and unresolved questions |
 | HANDOVER.md | Immediate next owner action |
 | MEMORY_INDEX.md | Canonical document ownership and navigation |
@@ -115,7 +116,7 @@ A proposal is not an approval. A build is not a flash. Source-level tests are no
 | Content type | Preferred format |
 |---|---|
 | Work/session status | Compact field/value table with a clear terminal state |
-| Checkpoint and task dispatch | Bounded section, metadata table and separate Code/Build task tables |
+| Checkpoint and task dispatch | One bounded active section and one unified EXECUTION_TASK slot |
 | Decisions and alternatives | Decision summary table plus concise rationale and consequences |
 | Requirements and acceptance | Stable IDs and requirement-to-verification matrix |
 | Risks and safety | Risk table with hazard, cause, effect, mitigation, evidence and residual state |

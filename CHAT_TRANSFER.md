@@ -1,6 +1,6 @@
 # Logos S10 — Active Chat Transfer Checkpoint
 
-Shared cross-conversation memory, not a transcript. All three permanent workspaces use this checkpoint. Only the section between the active markers authorizes current work.
+Shared durable memory for one continuing conversation with Diskusi! and Eksekusi! modes. Only the section between the active markers authorizes current work; historical workspace/task records below remain archive context.
 
 <!-- ACTIVE_CHECKPOINT_START -->
 ## Active checkpoint — LOGOS-REQ-003 — HANDSET WTC + POWER PATH + OWNER BOM — REQUIREMENTS OPEN
@@ -45,12 +45,12 @@ Shared cross-conversation memory, not a transcript. All three permanent workspac
 
 - Status: `DRAFT — DISKUSI DECISION REQUIRED — WAITING FOR APP TEMPLATE DISCUSSION`
 - Owner authorization: 2026-11-30 request for a buildable UI-trial app before hardware integration; owner delegates design/technical choices with “lakukan apapun yang terbaik”.
-- Workspace: `CODE_FULL`
+- Legacy task type: `CODE_FULL` (historical record only; not a current workspace)
 - Target branch: `main`
 
 #### Objective
 
-Create a complete, locally runnable Android application project under `app/` that lets the owner test the LOGOS S10 ULTRA UI and control-state behavior without physical hardware. Deliver source and tests only; the APK build/package is a later, separately authorized Build App task.
+Create a complete, locally runnable Android application project under `app/` that lets the owner test the LOGOS S10 ULTRA UI and control-state behavior without physical hardware. Deliver source and tests only; any APK build/package must be explicitly listed as a later phase in a separate unified EXECUTION_TASK.
 
 #### Source selection and design decisions
 
@@ -105,7 +105,7 @@ Create a complete, locally runnable Android application project under `app/` tha
 
 - No ESP32 code, firmware protocol, BLE, Wi-Fi, Bluetooth, USB, serial, network, GPIO, sensor input, permission prompt, or actuator control.
 - No Peltier/pump/fan physical power or current-control code; no pin mapping; no hardware test.
-- No release signing, Play publication, GitHub release or APK build/packaging in this Code WP. Build App must receive a new task after the source commit exists.
+- No release signing, Play publication, GitHub release or APK build/packaging in this Code WP. the build/QC phase must be explicitly authorized in a later unified EXECUTION_TASK after the source commit exists.
 - Do not change existing system requirements, power design, safety decisions or hardware assumptions. RISK-024 stays OPEN.
 - Do not import Flutter, ScreenUtil, JE application code/assets, or non-essential dependencies.
 - Any simulation values and watt calculations must be visibly identified as demo data. No “connected”, “measured”, “safe”, or “hardware active” states.
@@ -119,7 +119,7 @@ Create a complete, locally runnable Android application project under `app/` tha
 - Adaptive demo changes only simulated state; invalid input is rejected; no hardware interface exists. All status-display values derive from the same state and remain read-only.
 - RGB state interactions work; transitions are smooth and do not run when Android animations are disabled.
 - Unit tests cover reducer boundaries, 10-point quantization, Peltier interlock, adaptive simulation and telemetry projection. Instrumentation tests cover fixed-canvas geometry and key UI flows.
-- Required source checks: formatter, `./gradlew testDebugUnitTest`, and available Android lint/static checks. Record exact commands/versions. Build App later verifies the APK.
+- Required source checks: formatter, `./gradlew testDebugUnitTest`, and available Android lint/static checks. Record exact commands/versions. the explicitly scoped build/QC phase later verifies the APK.
 - Update tracked-file inventory for every newly created path. Review full diff and read back all changed files.
 
 #### Required evidence and stop condition
@@ -230,7 +230,7 @@ Owner-selected names are not datasheet verification or engineering approval. No 
 
 Adopt process patterns only: per-interaction status lifecycle; separation of session/work/external-operation state; canonical memory ownership; bounded one-WP dispatch; exact main/blob-SHA write discipline; full diff/read-back; workflow/path-filter and exact-SHA CI evidence; same-workspace Chat Stuck recovery; fail-closed G0–G8 gates; risk-adaptive review and durable closeout.
 
-Do not transfer JE product requirements, source code, Flutter, ESP32-C3, BLE/P1, OTA, electrical/power design, board/pin assumptions, hardware choices, credentials, Build App workflows or release assumptions. LOGOS MASTER_PROMPT and LOGOS subject docs remain authoritative.
+Do not transfer JE product requirements, source code, Flutter, ESP32-C3, BLE/P1, OTA, electrical/power design, board/pin assumptions, hardware choices, credentials, build tooling or release assumptions. LOGOS MASTER_PROMPT and LOGOS subject docs remain authoritative.
 
 ### CODE_WORK_PACKAGE — LOGOS-GOV-001 — Governance & Prompt System Alignment
 

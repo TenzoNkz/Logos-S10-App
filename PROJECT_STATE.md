@@ -36,12 +36,12 @@ JE-specific product, application, Flutter, ESP32-C3, BLE/P1, OTA, electrical, GP
 | Area | Verified state |
 |---|---|
 | Canonical repository | TenzoNkz/Logos-S10-App, branch main |
-| Workspaces | Diskusi, Eksekusi Code and Build App have separate permanent roles |
-| Source ownership | Eksekusi Code owns all application and firmware source changes within an approved Code WP |
-| Build ownership | Build App owns companion-application build/QC/packaging and explicitly authorized app release only |
+| Operating modes | One continuing conversation with Diskusi! and Eksekusi! only |
+| Source ownership | Eksekusi! owns App and Firmware source changes only within one unified READY execution task |
+| Build/QC ownership | Build/QC/packaging/release are task phases within Eksekusi! when explicitly included in the active task |
 | Physical operations | Firmware flashing and hardware operation remain owner-operated |
 | Skills | Nine canonical engineering skills and nine byte-identical compatibility mirrors |
-| Reusable templates | Code WP, Build App task, ADR, requirement, component, research and test templates |
+| Reusable templates | Unified execution task, legacy Code/Build templates for reference, ADR, requirement, component, research and test templates |
 | Inventory | 75 tracked files matched 75 inventory rows at the verified baseline |
 | Documentation CI | Baseline run 46234937950 passed on dd08354d2e2c1b0f808bd8586041c60a8d5e1077; JE reference-alignment run 46236128446 passed on exact policy/prompt commit 8324fc05ee2e49a4e17d375b0a1d2585d6b2311e |
 
@@ -221,3 +221,10 @@ The owner requests a buildable app for UI trials before hardware-command integra
 - Flutter/Dart plugins and Flutter-only tools are classified as not applicable to the current Kotlin/Jetpack Compose and ESP32-S3 project unless architecture changes by owner decision.
 - LOGOS hardware, power, thermal, coolant, GPIO, condensation, safety and ArduinoDroid contracts remain project-local and authoritative.
 - Shared Brain migration changed documentation/governance only. App/Firmware source, App Template, builds, flashing and physical operation were not changed or run.
+
+
+## Shared Brain governance update — 2026-11-30
+
+The local three-workspace model has been retired for current operations. LOGOS now uses one conversation with Diskusi! and Eksekusi!, one unified execution task slot, and a pinned global Brain at `a4a96884bec9964010686cbc16d87afaac218c7e`. See `BRAIN_MEMORY.md`, `SKILLS_INDEX.md` and `CHAT_TRANSFER.md` for adoption and task status.
+
+The global Brain owns reusable bugs, tools/plugins and common engineering rules. LOGOS remains the authority for all LOGOS-specific requirements and hardware/safety evidence. The prior separate Code/Build task records remain historical; they do not create separate active authorization slots.
