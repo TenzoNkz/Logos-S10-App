@@ -32,7 +32,7 @@ Do not treat generic DevKitC-1 pin diagrams as authoritative for an unverified t
 ## Shared SPI architecture for the two TFT modules — reviewed 2026-11-30
 
 Owner-selected displays:
-- DISP-001: 2.8-inch SPI TFT, 240 × 320; owner reports ST7789. The supplied rear-board photo visibly shows separate T_* signals and a microSD socket. The touch-controller IC and complete header order are NOT VERIFIED.
+- DISP-001: 2.8-inch SPI TFT, 240 × 320; owner reports ST7789. A prior product image shows separate T_* touch signals and a microSD socket. The touch-controller IC and complete header order remain NOT VERIFIED. Owner confirms no microSD will be used.
 - DISP-002: 1.8-inch SPI TFT, 128 × 160; owner reports ST7735. Owner-supplied front/back board photos now show an 8-pin TFT header labelled LED, SCK, SDA, A0, RESET, CS, GND and VCC, plus separate microSD pads labelled SD_CS, SD_MOSI, SD_MISO and SD_SCK. Owner confirms microSD will NOT be used; those SD pads remain unconnected.
 
 A different LCD controller does not by itself require a second SPI bus. ST7789 and ST7735 are distinct display-controller drivers, but both can be devices on one ESP32-S3 general-purpose SPI bus when the modules expose compatible SPI signals and each peripheral can be individually deselected.
@@ -43,7 +43,7 @@ A different LCD controller does not by itself require a second SPI bus. ST7789 a
 |---|---|---:|
 | SCLK / CLK | One ESP32 SPI clock shared by both TFTs, touch controller and enabled SD devices | 1 |
 | MOSI / DIN / SDI | One ESP32 data-out line shared by all SPI devices | 1 |
-| MISO / DO / SDO | One ESP32 data-in line shared by touch and SD peripherals that return data; TFT panels may not need readback | 1 |
+| MISO / DO / SDO | One ESP32 data-in line for the 2.8-inch touch controller if required; TFT panels may not require readback | 1 |
 | TFT 2.8-inch CS | Dedicated chip-select for DISP-001 | 1 |
 | TFT 1.8-inch CS | Dedicated chip-select for DISP-002 | 1 |
 | TFT D/C | One per display for maximum independence; may be shared if both driver implementations control it consistently and only one TFT CS is active | 1–2 |
@@ -51,8 +51,8 @@ A different LCD controller does not by itself require a second SPI bus. ST7789 a
 | Backlight enable/PWM | One per screen for independent brightness, or one shared signal / always-on only if the modules' backlight circuitry permits it | 1–2 |
 | Touch CS | Dedicated CS for the 2.8-inch board's SPI touch peripheral | 1 |
 | Touch IRQ | Separate input if the touch board exposes/uses its interrupt signal | 1 |
-| 2.8-inch SD CS | Dedicated CS only if that microSD socket is used | 0–1 |
-| 1.8-inch SD CS | Dedicated CS only if that microSD socket is used | 0–1 |
+| 2.8-inch SD CS | Not allocated — owner confirms no microSD use | 0 |
+| 1.8-inch SD CS | Not allocated — owner confirms no microSD use | 0 |
 
 The earlier **13–15 GPIO** estimate assumed touch and both SD sockets enabled. The owner has now confirmed no microSD will be used, so remove both SD CS functions. For both TFTs plus the 2.8-inch touch controller, the revised shared-bus estimate is approximately **10–13 GPIOs**, depending on whether D/C, RESET and backlight control can be shared. This remains an estimate until the 2.8-inch board header is physically inspected. If the actual display modules do not expose independent TFT CS pins, or a device holds the bus active while deselected, the shared-bus assumption must be revisited.
 
