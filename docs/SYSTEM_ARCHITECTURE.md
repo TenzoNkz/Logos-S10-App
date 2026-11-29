@@ -18,15 +18,39 @@ Input power is divided into protected load branches and a regulated logic domain
 
 This is a functional decomposition, not an electrical wiring diagram.
 
-## Owner-proposed input power path — provisional, not approved
+## Owner-proposed input power path and load branches — provisional, not approved
 
-The owner proposes:
+The owner proposes this source chain:
 
-`USB-C charger (140 W; target 28 V / 5 A) → EPR-capable USB-C cable → PD EPR decoy/sink → 28 V DC output → CC/CV buck converter (300 W / 20 A class) → 12 V bus`.
+`USB-C charger (140 W; target 28 V / 5 A) → EPR-capable USB-C cable → PD EPR decoy/sink → 28 V DC output → CC/CV buck converter (300 W / 20 A class) → 13 V main bus`.
 
-Evidence class: OWNER-PROPOSED. This is a candidate source/conversion chain, not an approved electrical design or wiring diagram. Exact charger, decoy/PD controller, cable and buck identities remain unknown. USB PD 28 V / 5 A requires EPR-mode support and negotiation by the source and sink, plus an EPR-capable cable. The proposed 140 W input limits calculated 12 V output to roughly 10.0–11.1 A for illustrative 86–95% conversion-efficiency assumptions; actual output current, thermal derating and transient behavior are NOT VERIFIED.
+The latest 13 V target supersedes the earlier owner-proposed 12 V target as the current proposal. Evidence class: OWNER-PROPOSED; it is not an approved electrical design. Exact charger, decoy/PD controller, cable and main buck identities remain unknown. USB PD 28 V / 5 A requires EPR-mode support and negotiation by the source and sink, plus an EPR-capable cable.
 
-The buck is expected to be treated as non-isolated until the exact board is verified. Protection, input/output branch fusing, reverse-polarity strategy, cable/connector ratings, return path, and load allocation remain undefined. The 12 V rail must not be treated as an approved supply for the Peltier, pump or fan yet.
+Using the previously documented illustrative 86–95% main-buck efficiency assumptions, 140 W input gives 120.4–133 W output. At 13 V this is approximately 9.26–10.23 A total for all downstream branches combined; it is not a measured or guaranteed continuous rating.
+
+### Latest owner-proposed downstream allocation
+
+- Main 13 V rail → direct Peltier branch via one D4184 module.
+- Main 13 V rail → two nominal 12 V fans via one D4184 module.
+- Main 13 V rail → MP2315 #1 at 9 V → two 9 V pumps via one D4184 module.
+- Main 13 V rail → MP2315 #2 at 5 V → RGB LEDs.
+- Main 13 V rail → MP2315 #3 at 5 V → ESP32-S3 and two TFT displays.
+
+This is a functional owner proposal, not a wiring diagram. The 13 V main rail is 8.3% above the stated 12 V nominal values of the Peltier and fans; neither is approved for 13 V without exact datasheet support. The recommended nominal main rail remains 12 V until that evidence exists.
+
+The proposed 9 V pump rail must support both pumps' combined running and startup current within the exact MP2315 module's derated capacity. The MP2315 IC is specified for 4.5–24 V input and up to 3 A continuous output; 13 V input is within the IC range, but this does not verify the small board's continuous thermal performance. Do not feed any MP2315 from the 28 V EPR decoy.
+
+The two 5 V branches remain provisional. Confirm each ESP/display board's supported 5 V power input; do not infer that its SPI/touch/SD signal pins tolerate 5 V. RGB type and current requirements also remain TBD.
+
+### Switching and speed/current control boundary
+
+The owner proposes one D4184 MOSFET board for the pump pair, one for the Peltier and one for the two fans. The pictured boards' exact schematic, fitted MOSFET suffix, gate-driver behavior, 3.3 V trigger compatibility, thermal/current rating and PWM limits are unknown.
+
+A MOSFET power switch can turn a load on/off. PWM changes average power only when the load and driver are designed for it; it is not, by itself, closed-loop current regulation. TEC current control needs an appropriately designed current-controlled power stage and thermal feedback. Fan speed control depends on whether the fan is 2-, 3- or 4-wire and on the exact manufacturer's control specification. Pump power-line PWM also depends on pump topology and manufacturer's instructions.
+
+The two pumps' hydraulic arrangement—series, parallel or separate loops—has not been selected. Flow/head capability, reservoir, radiator, waterblock, tubing, flow proof and loss-of-flow response remain unapproved. Do not energize the Peltier without verified coolant flow, hot-side heat rejection, thermal sensing and independent protection.
+
+The buck remains potentially non-isolated until the exact board is verified. Protection, branch fusing, reverse-polarity strategy, cable/connector ratings, return path and current allocations remain undefined.
 
 ## Handset WTC concept — provisional heat path
 
