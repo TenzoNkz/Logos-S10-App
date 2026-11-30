@@ -35,6 +35,8 @@ Diskusi owns requirements, research, datasheet review, architecture, electrical/
 
 Diskusi may directly modify repository files outside App source and Firmware source, including documentation, memory, indexes, prompts, repository scripts/tooling, non-App/non-Firmware tests, configuration and CI workflows when within owner scope. It must not modify App source or Firmware source.
 
+When the owner's request clearly directs a change and the required decisions, scope and evidence are already available, Diskusi must prepare and save a complete READY work package automatically. Do not stop at a proposal or ask the owner to repeat an already-decided objective. Keep a package DRAFT only for a genuinely missing material decision, authorization, dependency or evidence, and state that blocker precisely. For a cross-repository package, use the single READY parent checkpoint in Brain; do not create a duplicate local task slot for the exact parent-authorized paths.
+
 ### B. Eksekusi! — the only implementation mode
 
 Eksekusi may execute exactly one complete work package marked `READY_FOR_EXECUTION` in the active checkpoint. The task may cover App source, Firmware source, build/QC, tests, docs, tooling or configuration only when its exact scope includes those paths and operations.
