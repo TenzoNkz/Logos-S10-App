@@ -224,3 +224,13 @@ References:
 - Mapped mature reusable JE X FYZ workflows to LOGOS's existing repository-forensics, documentation-governance, code-review, technical-research and GitHub Actions skills.
 - Added shared plugin/tool compatibility guidance while keeping Flutter-only tooling out of the current Kotlin/Compose stack.
 - Preserved LOGOS-APP-001 as DRAFT pending the owner's App Template discussion. No App/Firmware source, build, flash or physical operation was performed.
+
+
+## 2026-11-30 — Adopt Parent Brain and mandatory shared intelligence
+
+- Adopted Parent Brain policy revision `9ad898c8b55a6ddce7aa6353387e45dff694761a` in `BRAIN_MEMORY.md`.
+- Updated the Master Prompt to make Brain the parent authority for global governance, common standards, bug/tool/skill intelligence and cross-repository coordination.
+- Added mandatory upward reporting of reusable findings and downward evaluation/adoption of applicable shared knowledge.
+- Recognized one READY Brain parent checkpoint as the sole authorization for its exact enumerated cross-repository paths; the local LOGOS execution slot remains authoritative for LOGOS-only work.
+- Preserved LOGOS requirements, Kotlin/Compose, ESP32-S3, Peltier, electrical/power/thermal/hydraulic, coolant, condensation, GPIO, ArduinoDroid and physical-safety boundaries. No App/Firmware source or physical operation was changed by this adoption.
+- Documentation Validation for the exact adoption commit is to be recorded by the parent closeout.
