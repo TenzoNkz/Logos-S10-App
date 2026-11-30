@@ -38,7 +38,7 @@ Open the separate Eksekusi Build App! conversation and send the complete third s
 - Task: LOGOS-FLUTTER-001 — COMPLETE FLUTTER ANDROID APP + DEBUG APK
 - Status: READY_FOR_BUILD_COMMAND
 - App spec: app/README.md
-- Current source: Flutter project not yet created
+- Current source: no Flutter/Dart project yet; legacy Kotlin/Compose source exists at 7c2b050 but is superseded and will be replaced by Build App
 
 The executor must create the complete Flutter app, tests and Android runner, implement the pinned Flutter Android QC workflow, run format/analyze/tests/build, generate an Android debug APK, calculate its SHA-256 and verify the final exact-SHA Actions artifact. A scaffold or source without a successful APK build is not complete.
 
