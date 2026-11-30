@@ -213,7 +213,7 @@ An earlier interactive white liquid-glass UI simulation was presented in chat; t
 
 ## HISTORICAL / SUPERSEDED — Standalone Android UI simulator — LOGOS-APP-001 — 2026-11-30
 
-The owner originally requested a native Android/Kotlin UI simulator. This plan was superseded on 2026-11-30 by the owner's explicit Flutter framework decision and restored Build App workflow. The old packet is retained for history only; it is not active authorization.
+The owner originally requested a native Android/Kotlin UI simulator. A source candidate was committed at `7c2b0502314666354af15459085916096c5506b5`. The owner then explicitly superseded this framework and restored the separate Build App workflow on 2026-11-30. The old packet/source is historical only; it is not active authorization. The Build App task must port behavior and tests to Flutter before removing the legacy source.
 
 - **Architecture:** standalone native Android, Kotlin + Jetpack Compose; application ID `com.horizon.logoss10ultra`; built first as the interactive design/reference prototype for the later embedded TFT interface, while remaining independent from ESP32-S3 Firmware and not directly deployable to the TFTs.
 - **Template:** portrait UI, 360 dp fixed master canvas, one width-derived uniform scale, no breakpoint reflow, vertical scroll for height overflow; Control and Lighting destinations; compact Peltier/Pump/Fan controls; read-only 1.8-inch telemetry preview.
