@@ -234,3 +234,14 @@ References:
 - Recognized one READY Brain parent checkpoint as the sole authorization for its exact enumerated cross-repository paths; the local LOGOS execution slot remains authoritative for LOGOS-only work.
 - Preserved LOGOS requirements, Kotlin/Compose, ESP32-S3, Peltier, electrical/power/thermal/hydraulic, coolant, condensation, GPIO, ArduinoDroid and physical-safety boundaries. No App/Firmware source or physical operation was changed by this adoption.
 - Documentation Validation for the exact adoption commit is to be recorded by the parent closeout.
+
+
+## 2026-11-30 — Restore three independent LOGOS subchats
+
+- Replaced the incorrect single-chat/two-mode consolidation with three dedicated subchats: `Diskusi!`, `Eksekusi Code!` and `Eksekusi App!`.
+- Added three complete, copy-ready starters in `CHAT_TRANSFER_PROMPTS.md`, each for a separate conversation and a separate permission boundary.
+- Split local execution dispatch into `CODE_EXECUTION_TASK` (ESP32-S3 Firmware/repository Code) and `APP_EXECUTION_TASK` (Kotlin/Jetpack Compose App, App tests and explicitly authorized App build/QC).
+- Preserved `LOGOS-APP-001` as DRAFT / WAITING FOR APP TEMPLATE DISCUSSION in the App slot; the Code slot remains NONE. Neither is READY.
+- Updated the Master Prompt, Agent entry, Chat Rules, README, Memory Index, Project State, Handover and work status.
+- Brain-Memory's one-chat/two-mode topology remains Parent-local; it is not inherited by LOGOS. LOGOS hardware identity, Peltier, power, thermal, coolant, hydraulic, condensation, GPIO, ArduinoDroid and physical-safety constraints remain local.
+- Documentation/governance change only; no App/Firmware source, dependencies, CI workflow definitions, build, flashing or physical operation was changed or performed.
