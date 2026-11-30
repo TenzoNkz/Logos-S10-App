@@ -17,8 +17,8 @@ This is the ownership map for durable project information. Update it whenever a 
 | [HANDOVER.md](HANDOVER.md) | Immediate next owner action |
 | [CHANGELOG.md](CHANGELOG.md) | Dated notable history |
 | [SKILLS_INDEX.md](SKILLS_INDEX.md) | Canonical repeatable engineering workflows |
-| [BUILD_NOTES.md](BUILD_NOTES.md) | Conditional companion-app build/QC/release procedure |
-| [APP_BUILD_REPORT.md](APP_BUILD_REPORT.md) | Append-only app build and release evidence |
+| [BUILD_NOTES.md](BUILD_NOTES.md) | Android App source-task build/QC procedure for the Eksekusi App lane; no independent Build App task |
+| [APP_BUILD_REPORT.md](APP_BUILD_REPORT.md) | Append-only Android App source-validation, authorized build and release evidence |
 | [FIRMWARE_NOTES.md](FIRMWARE_NOTES.md) | Root firmware status and canonical link map |
 | [docs/PROJECT_CHARTER.md](docs/PROJECT_CHARTER.md) | Purpose, scope and success principles |
 | [docs/SYSTEM_REQUIREMENTS.md](docs/SYSTEM_REQUIREMENTS.md) | Traceable system requirements |
@@ -42,7 +42,7 @@ This is the ownership map for durable project information. Update it whenever a 
 | [firmware/FIRMWARE_TECHNICAL_REFERENCE.md](firmware/FIRMWARE_TECHNICAL_REFERENCE.md) | Firmware architecture, configuration and build contract |
 | [firmware/ARDUINODROID_FLASH_HANDOFF.md](firmware/ARDUINODROID_FLASH_HANDOFF.md) | Owner-operated manual flash handoff |
 | [firmware/RELEASE_MANIFEST_TEMPLATE.md](firmware/RELEASE_MANIFEST_TEMPLATE.md) | Firmware artifact provenance template |
-| [app/README.md](app/README.md) | Reserved companion-application workspace |
+| [app/README.md](app/README.md) | Canonical native Android UI prototype design, simulation, language, theme and toolchain specification |
 | [tests/README.md](tests/README.md) | Test placement and evidence guidance |
 | [archive/README.md](archive/README.md) | Historical snapshot retention policy |
 | [scripts/check_markdown_links.py](scripts/check_markdown_links.py) | Markdown local link and heading checker |
