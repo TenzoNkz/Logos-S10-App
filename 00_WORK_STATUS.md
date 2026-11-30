@@ -7,13 +7,16 @@ Last updated: 2026-11-30 (Asia/Jakarta)
 | Field | Value |
 |---|---|
 | Session status | COMPLETED — documentation/navigation tidy completed and verified |
-| Work status | COMPLETED — README, handover, master prompt and project state aligned to one continuing conversation |
+| Work status | COMPLETED — three dedicated subchats and separate Code/App task lanes aligned |
 | Workspace | DISKUSI |
+| Available subchats | DISKUSI, EKSEKUSI_CODE, EKSEKUSI_APP |
+| CODE_EXECUTION_TASK | NONE — no Code/Firmware task is READY |
+| APP_EXECUTION_TASK | DRAFT — LOGOS-APP-001 awaits App Template discussion; not READY |
 | Task | LOGOS-DOC-GROOM-001 — project documentation tidy |
 | Brain policy pin | a4a96884bec9964010686cbc16d87afaac218c7e via BRAIN_MEMORY.md |
 | Active requirements checkpoint | LOGOS-REQ-003 — requirements discovery remains open |
 | App candidate | LOGOS-APP-001 — DRAFT / WAITING FOR APP TEMPLATE DISCUSSION |
-| Active execution task | NONE — no task is READY_FOR_EXECUTION |
+| Active execution tasks | CODE_EXECUTION_TASK: NONE; APP_EXECUTION_TASK: DRAFT — LOGOS-APP-001 |
 | Documentation content validation commit | b501ea140d90ef805b3703ea9c8e9e048222838e |
 | Documentation Validation | SUCCESS — run 46312828458, job 141502891460, exact content commit above; Python 3.12.3; 12/12 checker tests; 70 Markdown files; 76 tracked files matched inventory |
 | Hardware evidence | ESP32-S3 DevKitC-1 N16R8 and Peltier 12708 [12 V / 8 A] remain OWNER-SELECTED; exact physical identity/datasheet checks are still pending |
