@@ -245,3 +245,13 @@ References:
 - Updated the Master Prompt, Agent entry, Chat Rules, README, Memory Index, Project State, Handover and work status.
 - Brain-Memory's one-chat/two-mode topology remains Parent-local; it is not inherited by LOGOS. LOGOS hardware identity, Peltier, power, thermal, coolant, hydraulic, condensation, GPIO, ArduinoDroid and physical-safety constraints remain local.
 - Documentation/governance change only; no App/Firmware source, dependencies, CI workflow definitions, build, flashing or physical operation was changed or performed.
+
+## 2026-11-30 — Diskusi live-load and shared-tool applicability review
+
+- Re-fetched LOGOS main at `19c90718262f563075a3e761d06787338da96cdb` and Brain-Memory main at `0fd34ff634d8089cc16a552a066676add1efe46a` before this review's documentation updates.
+- Compared Brain policy pin `a4c17ab523cb3b15b7bc85a6d0c4612a1e795479` with Parent main: 13 commits ahead. Changes were confined to work status, changelog, active checkpoint, decision log and adoption matrix; `MASTER_BRAIN.md`, `OPERATING_MODEL.md`, `SYNC_PROTOCOL.md`, shared engineering standards, shared bug register and tool/plugin registry were unchanged after the pin. Parent decision DEC-BRAIN-008 is already reflected in LOGOS's three independent subchats.
+- Corrected stale one-chat/two-mode and unified-task wording in `REPOSITORY_GUIDE.md` to match the current three-subchat model and independent Code/App slots.
+- Aligned the Brain registry link in `SKILLS_INDEX.md` to the adopted policy pin and recorded local applicability for shared tools TOOL-001 through TOOL-014. Dependabot configuration is absent; zizmor/actionlint remain applicable but NOT RUN; Secret Scanning/Push Protection is GLOBAL_REQUIRED for this public repository but its actual settings remain UNVERIFIED because the available connection did not expose them. No tools, plugins, scanners, bots or repository security settings were installed, enabled or changed.
+- Documentation Validation run `46403803622`, job `141796783195`, succeeded on exact content commit `c29bd1ddf3397f9c37eb242418d7ed70435404d7`: Python 3.12.3; 12/12 checker tests; Markdown validation for 70 files; tracked inventory validation for 76 files.
+- `00_WORK_STATUS.md` records workspace `DISKUSI`; `CODE_EXECUTION_TASK` remains NONE; `APP_EXECUTION_TASK` remains DRAFT for `LOGOS-APP-001` pending the App Template discussion.
+- No App/Firmware source, tests, dependencies, workflow definitions, builds, releases, signing, flashing, serial/device access, hardware loads or physical operations were changed or performed.
