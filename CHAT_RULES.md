@@ -6,4 +6,4 @@ Canonical authorities:
 - Current task authorization: active bounded checkpoint in [CHAT_TRANSFER.md](CHAT_TRANSFER.md).
 - Canonical local memory: [MEMORY_INDEX.md](MEMORY_INDEX.md).
 
-One conversation uses exactly two commands: `Diskusi!` and `Eksekusi!`. Diskusi may directly change files outside App source and Firmware source. Eksekusi consumes exactly one complete task marked READY_FOR_EXECUTION. No old Code/Build starter or this pointer may widen the live task's scope.
+LOGOS uses three independent subchats: `Diskusi!`, `Eksekusi Code!` and `Eksekusi App!`. Diskusi prepares two independent task lanes. Eksekusi Code consumes only `CODE_EXECUTION_TASK`; Eksekusi App consumes only `APP_EXECUTION_TASK`. Each slot permits at most one READY_FOR_EXECUTION task. This pointer or any starter may not widen the live task's scope.
