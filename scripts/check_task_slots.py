@@ -13,19 +13,26 @@ ACTIVE_END = "<!-- ACTIVE_CHECKPOINT_END -->"
 SLOT_CONFIG = {
     "CODE_WORK_PACKAGE": {
         "ready_status": "READY_FOR_EXECUTION_COMMAND",
-        "command": "@Thinking Eksekusi Code Full!",
+        "command": "Eksekusi Code Full!",
         "role": "Eksekusi Code Full!",
         "prompt_start": "## 2. Eksekusi Code Full!",
         "prompt_end": "## 3. Eksekusi Build App!",
     },
     "BUILD_APP_TASK": {
         "ready_status": "READY_FOR_BUILD_COMMAND",
-        "command": "@Thinking Eksekusi Build App!",
+        "command": "Eksekusi Build App!",
         "role": "Eksekusi Build App!",
         "prompt_start": "## 3. Eksekusi Build App!",
         "prompt_end": None,
     },
 }
+
+STARTER_COMMANDS = (
+    ("Diskusi!", "## 1. Diskusi!", "## 2. Eksekusi Code Full!"),
+    ("Eksekusi Code Full!", "## 2. Eksekusi Code Full!", "## 3. Eksekusi Build App!"),
+    ("Eksekusi Build App!", "## 3. Eksekusi Build App!", None),
+)
+
 
 VALID_STATES = {
     "NONE",
@@ -65,6 +72,22 @@ def extract_prompt_section(prompts: str, start_heading: str, end_heading: str | 
     if end < 0:
         return ""
     return prompts[start:end]
+
+
+def _first_nonempty_starter_line(section: str) -> str:
+    """Return the first non-empty line inside the first fenced starter payload."""
+    in_fence = False
+    for line in section.splitlines():
+        token = line.strip()
+        if not in_fence:
+            if token.startswith(("~~~", "```")):
+                in_fence = True
+            continue
+        if token in {"~~~", "```"}:
+            break
+        if token:
+            return token
+    return ""
 
 
 def _rows_for_slot(active: str, slot: str) -> list[list[str]]:
@@ -111,6 +134,23 @@ def validate_task_slots(
     errors.extend(marker_errors)
     if marker_errors:
         return errors
+
+    if "@Thinking" in active:
+        errors.append("Active checkpoint must not contain @Thinking-prefixed dispatch commands.")
+
+    for command, start_heading, end_heading in STARTER_COMMANDS:
+        section = extract_prompt_section(prompts, start_heading, end_heading)
+        if not section:
+            errors.append(f"Starter {command!r}: section {start_heading!r} is missing.")
+            continue
+        first_line = _first_nonempty_starter_line(section)
+        if first_line != command:
+            errors.append(
+                f"Starter {command!r}: first non-empty line inside the starter payload "
+                f"must be exactly {command!r}, not {first_line!r}."
+            )
+        if "@Thinking" in section:
+            errors.append(f"Starter {command!r}: @Thinking prefixes are not permitted.")
 
     for slot, config in SLOT_CONFIG.items():
         rows = _rows_for_slot(active, slot)
