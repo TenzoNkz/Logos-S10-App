@@ -64,5 +64,4 @@ Consult [Brain-Memory TOOL_PLUGIN_REGISTRY](https://github.com/TenzoNkz/Brain-Me
 | GitHub CodeQL (TOOL-013) | NOT_APPLICABLE at present | No Kotlin/Java App source or C/C++ Firmware source exists to analyze; reassess when those source trees are implemented. |
 | Secret Scanning + Push Protection (TOOL-014) | GLOBAL_REQUIRED — applicable because this repository is public | Repository visibility is SOURCE-INSPECTED as public. Actual feature settings/alert state could not be read through the available GitHub connection; status remains UNVERIFIED / BLOCKED, not enabled or NOT_APPLICABLE. Owner/admin verification is required. |
 
-No plugin, scanner, dependency bot or repository security feature was installed, connected, enabled, configured or run by this review. A registry recommendation does not establish installation, account connection, security approval or successful runtime operation.
-A registry entry does not establish installation, account connection, security approval or successful runtime operation.
+This review did not install, connect, enable, configure or run any plugin, scanner, dependency bot or repository security feature. A registry entry does not establish installation, account connection, security approval or successful runtime operation.
