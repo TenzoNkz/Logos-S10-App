@@ -1,6 +1,6 @@
 # Logos S10 — Active Chat Transfer Checkpoint
 
-Shared durable memory for one continuing conversation with Diskusi! and Eksekusi! modes. Only the section between the active markers authorizes current work; historical workspace/task records below remain archive context.
+Shared checkpoint for three independent LOGOS subchats: Diskusi!, Eksekusi Code! and Eksekusi App!. Each executor consumes only its matching local task slot. Only the section between the active markers authorizes current work; historical workspace/task records below remain archive context.
 
 <!-- ACTIVE_CHECKPOINT_START -->
 ## Active checkpoint — LOGOS-REQ-003 — HANDSET WTC + POWER PATH + OWNER BOM — REQUIREMENTS OPEN
@@ -20,7 +20,7 @@ Shared durable memory for one continuing conversation with Diskusi! and Eksekusi
 | Other unresolved evidence | 2.8-inch TFT/touch header map and logic/power levels; final decision shared SPI versus independent SPI2/SPI3 buses; ESP32 module suffix/PCB revision; boot strap, Octal-memory, USB/UART/JTAG and onboard LED reservations; complete GPIO count for MOSFET, ADC, temperature/flow sensing, fan tach/PWM and RGB; remaining power/fluid-loop and protection identities. microSD is not used. |
 | Power-path estimate | 28 V × 5 A = 140 W maximum input. At 86–95% assumed main-buck efficiency, calculated output is 120.4–133 W; at 13 V this is 9.26–10.23 A TOTAL shared by all branches. A fixed-resistance illustration from 12 V / 8 A would estimate 13 V / 8.67 A / 112.7 W for the TEC, leaving only 7.7–20.3 W for all other loads and losses; this is NOT a TEC operating-point prediction. 13 V is 8.3% above nominal 12 V for TEC/fans and is NOT APPROVED. Recommended design basis remains 12 V until exact datasheets justify otherwise. |
 | Component-level constraints | 1.8-inch 8-pin header has 6 signals (LED/SCK/SDA-MOSI/A0-D-C/RESET/CS) plus VCC/GND; no MISO on visible header. Its SD pads are unused. Shared bus plus touch/no SD: estimate 10–13 GPIO; separate SPI2/SPI3 per display: estimate 14–15 GPIO after 2.8-inch touch header arrives. ESP32-S3 has independent GP-SPI hosts SPI2 and SPI3; SPI0/1 are internal flash. Keep GPIO0/3/45/46 (straps), 33–37 (Octal memory), 19/20 USB, 43/44 UART0, onboard LED pin (GPIO48 initial / GPIO38 v1.1) reserved; 39–42 for JTAG as required. No GPIO map approved. |
-| Execution state | LOGOS-APP-001 is a draft candidate pending the App Template discussion; the unified EXECUTION_TASK slot is NONE and no App/Firmware source task is authorized |
+| Execution state | LOGOS-APP-001 is a DRAFT candidate in APP_EXECUTION_TASK pending the App Template discussion; CODE_EXECUTION_TASK is NONE; no Code or App task is READY |
 | Power-path / BOM documentation commits | Earlier power path: `d0de3661` POWER_TREE; `7666b431` COMPONENT_REGISTER; `5ef8e7a3` POWER_THERMAL_DESIGN; `fd58238d` architecture; `93096c81` safety. Owner BOM: `1f87d058` COMPONENT_REGISTER; `b2fadde5` POWER_TREE; `346b4592` POWER_THERMAL_DESIGN; `4f74c18c` safety; `fc5bef40` PROJECT_STATE; `bb0d50c9` HANDOVER; `b5c8d4d7` / `8eaa265e` ESP32-S3 input wording. Latest 13 V/pump/PWM review: `5683ded8` COMPONENT_REGISTER; `6effcd01` POWER_TREE; `06b3db0d` POWER_THERMAL_DESIGN; `c011b1b8` SYSTEM_ARCHITECTURE; `9aae9a46` safety; `ad8a1740` PROJECT_STATE; `d587f15d` HANDOVER; `4decd3c4` checkpoint; `3ad4995b` TEC/fan PWM references; `ef7e7ba1` PROJECT_STATE pump/13 V reconciliation; `939e5fbf` COMPONENT_REGISTER pump clarification; `43084d67` POWER_TREE parallel pump/9 V clarification; `d3bd75b6` POWER_THERMAL_DESIGN pump analysis; `0b27f134` architecture; `b970a91c` RISK-021/022; `08f47d0f` PROJECT_STATE; `0af64339` HANDOVER; pump-voltage/hydraulic-parallel clarification: `939e5fbf` COMPONENT_REGISTER; `43084d67` POWER_TREE; `d3bd75b6` POWER_THERMAL_DESIGN; `0b27f134` SYSTEM_ARCHITECTURE; `b970a91c` RISK-021/022 and exact CI evidence; `08f47d0f` PROJECT_STATE; `0af64339` prior HANDOVER; `e017e451` checkpoint; `eb6034af` CHANGELOG; `3a3fec5f` COMPONENT_REGISTER owner 5 V observation; `3d55eb28` POWER_TREE; `293465e8` POWER_THERMAL_DESIGN; `aa29958e` SYSTEM_ARCHITECTURE; `81171b60` RISK-021 refinement; `4c6ea270` PROJECT_STATE; `5758b853` HANDOVER. |
 | Documentation Validation | SUCCESS — run `46299189350`, job `141459947145`, exact SHA `3630d1858e2a08c529f1391af1a45a948b45657e`; logs confirm checkout of the exact revision, Python 3.12.3, 12/12 checker unit tests, Markdown validation for 69 files and tracked inventory validation for 75 files. This revision includes the 1.8-inch photo-inspected header, no microSD decision, revised 10–13 GPIO shared-bus / 14–15 GPIO separate-SPI estimate, and the final cleanup marking SD inactive. Later PROJECT_STATE/HANDOVER/checkpoint/CHANGELOG/00_WORK_STATUS-only updates are excluded by workflow path filters. |
 | External operation | COMPLETED — Documentation Validation terminal SUCCESS; no build/release/device operation was started |
@@ -41,16 +41,16 @@ Shared durable memory for one continuing conversation with Diskusi! and Eksekusi
 - `docs/HARDWARE_BASELINE.md`: records DevKitC-1 board revision dependence and provisional GPIO availability; N16R8 module suffix and PCB remain physically unverified.
 - `hardware/COMPONENT_REGISTER.md` and `docs/HARDWARE_BASELINE.md`: record owner no-SD decision and source-inspected 1.8-inch TFT header; voltage/logic/backlight details remain unverified.
 
-### CODE_WORK_PACKAGE — LOGOS-APP-001 — ANDROID UI SIMULATOR FOUNDATION
+### APP_EXECUTION_TASK — LOGOS-APP-001 — ANDROID UI SIMULATOR FOUNDATION
 
 - Status: `DRAFT — DISKUSI DECISION REQUIRED — WAITING FOR APP TEMPLATE DISCUSSION`
 - Owner authorization: 2026-11-30 request for a buildable UI-trial app before hardware integration; owner delegates design/technical choices with “lakukan apapun yang terbaik”.
-- Legacy task type: `CODE_FULL` (historical record only; not a current workspace)
+- Task lane: `APP_EXECUTION_TASK` — DRAFT only; the App executor must not consume it until it is marked READY
 - Target branch: `main`
 
 #### Objective
 
-Create a complete, locally runnable Android application project under `app/` that lets the owner test the LOGOS S10 ULTRA UI and control-state behavior without physical hardware. Deliver source and tests only; any APK build/package must be explicitly listed as a later phase in a separate unified EXECUTION_TASK.
+Create a complete, locally runnable Android application project under `app/` that lets the owner test the LOGOS S10 ULTRA UI and control-state behavior without physical hardware. Deliver source and tests only; any APK build/package must be explicitly listed as a later phase in `APP_EXECUTION_TASK` after the App source task is complete.
 
 #### Source selection and design decisions
 
@@ -105,7 +105,7 @@ Create a complete, locally runnable Android application project under `app/` tha
 
 - No ESP32 code, firmware protocol, BLE, Wi-Fi, Bluetooth, USB, serial, network, GPIO, sensor input, permission prompt, or actuator control.
 - No Peltier/pump/fan physical power or current-control code; no pin mapping; no hardware test.
-- No release signing, Play publication, GitHub release or APK build/packaging in this Code WP. the build/QC phase must be explicitly authorized in a later unified EXECUTION_TASK after the source commit exists.
+- No release signing, Play publication or GitHub release is included. This App source candidate does not include APK build/packaging; a later App build/QC task must be explicitly authorized in `APP_EXECUTION_TASK` after the source commit exists.
 - Do not change existing system requirements, power design, safety decisions or hardware assumptions. RISK-024 stays OPEN.
 - Do not import Flutter, ScreenUtil, JE application code/assets, or non-essential dependencies.
 - Any simulation values and watt calculations must be visibly identified as demo data. No “connected”, “measured”, “safe”, or “hardware active” states.
@@ -125,17 +125,20 @@ Create a complete, locally runnable Android application project under `app/` tha
 #### Required evidence and stop condition
 
 - Record exact base/resulting commit SHA, final tree, changed-path diff, tests/checks and terminal outcomes. Label unrun checks `NOT RUN` or `BLOCKED`; do not claim a build or visual device pass without evidence.
-- Stop if app-vs-firmware scope, the toolchain, wrapper generation, or an acceptance dependency cannot be satisfied without an unapproved assumption. Do not implement or build this candidate until the owner completes App Template discussion and a new complete EXECUTION_TASK is explicitly marked READY_FOR_EXECUTION.
+- Stop if app-vs-firmware scope, the toolchain, wrapper generation, or an acceptance dependency cannot be satisfied without an unapproved assumption. Do not implement or build this candidate until the owner completes the App Template discussion and this App task is explicitly marked READY_FOR_EXECUTION in APP_EXECUTION_TASK.
 
-### Unified execution task slot
+### Independent local execution task slots
 
 | Slot | State |
 |---|---|
-| EXECUTION_TASK | NONE — no task is READY_FOR_EXECUTION. LOGOS-APP-001 remains a draft candidate only. |
+| CODE_EXECUTION_TASK | NONE — no Code/Firmware task is READY_FOR_EXECUTION. |
+| APP_EXECUTION_TASK | DRAFT — LOGOS-APP-001 is waiting for the owner to complete App Template discussion; it is not READY and cannot be executed. |
+
+Each slot may hold at most one READY task. `Eksekusi Code!` consumes only CODE_EXECUTION_TASK. `Eksekusi App!` consumes only APP_EXECUTION_TASK. If a task spans both lanes, create linked packages with explicit dependencies and execute them in separate subchats.
 
 ### Next exact owner action
 
-Continue in the LOGOS S10 project conversation using `Diskusi!` to discuss and finalize the App Template. Reconcile LOGOS-APP-001 against those decisions before publishing one new bounded execution task. Do not dispatch App source implementation or build work from this checkpoint.
+Continue in the dedicated LOGOS `Diskusi!` subchat to discuss and finalize the App Template. Reconcile LOGOS-APP-001 against those decisions before publishing one new bounded execution task. Do not dispatch App source implementation or build work from this checkpoint.
 <!-- ACTIVE_CHECKPOINT_END -->
 
 ## Historical checkpoint — LOGOS-FLOW-002 — COMPLETED
