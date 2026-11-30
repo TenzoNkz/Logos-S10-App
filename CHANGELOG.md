@@ -1,3 +1,10 @@
+## 2026-11-30 — Automatic Diskusi-to-Code handoff persistence
+
+- Added a mandatory closeout rule: Diskusi must persist every resulting Firmware/repository-Code package in the active CODE_EXECUTION_TASK slot before closing the discussion.
+- Complete packages become READY_FOR_EXECUTION; incomplete packages remain DRAFT with explicit blockers. No executor may infer authorization from another chat's history or a verbal instruction alone.
+- Synchronized MASTER_PROMPT.md, CHAT_TRANSFER_PROMPTS.md, CHAT_TRANSFER.md, 00_WORK_STATUS.md and HANDOVER.md.
+- Current CODE_EXECUTION_TASK remains NONE because no separate Firmware/Code task is currently scoped and ready. LOGOS-APP-001 remains in APP_EXECUTION_TASK for Eksekusi App!.
+
 ## 2026-11-30 — LOGOS-APP-001 dark Frosted Liquid Glass refinement
 
 - Updated the Android simulator visual baseline from the earlier white direction to dark Frosted Liquid Glass: charcoal/black frosted surfaces, restrained gold accents and high-contrast light text.
