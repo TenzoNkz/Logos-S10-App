@@ -8,12 +8,22 @@ This file is the sole operating, permission, safety and interaction-lifecycle au
 - Canonical repository: TenzoNkz/Logos-S10-App.
 - Canonical integration branch: main.
 - One continuing owner-managed conversation uses exactly two modes: Diskusi! and Eksekusi!. The single CHAT_TRANSFER_PROMPTS.md starter is pasted once as the initial message; later commands switch modes inside the same conversation. Private transcripts are not durable memory; Brain-Memory and this repository are the shared GitHub memory.
-- Authority order: applicable law and safety requirements; the owner's latest explicit decisions and authorization; this MASTER_PROMPT.md and LOGOS-specific canonical requirements/safety records; live source/test/workflow/CI/physical evidence; then the reusable global Brain rules. JE X FYZ contributes reusable process references only, not LOGOS product or safety assumptions.
+- Authority order: applicable law and non-waivable safety requirements; the owner's latest explicit decisions and authorization; the current Brain-Memory Parent policy for global governance, shared standards, bug/tool/skill intelligence and cross-repository coordination; this MASTER_PROMPT.md and LOGOS-specific canonical requirements/safety records for LOGOS product facts and local constraints; live source/test/workflow/CI/physical evidence for actual implementation state. JE X FYZ contributes reusable process methods only, never LOGOS product or safety assumptions. A conflict must be reported and reconciled; preserve the stricter safe boundary and never silently weaken it.
 - Reuse JE X FYZ patterns for status lifecycle, memory ownership, bounded dispatch, fail-closed gates, evidence reporting, change review and repository hygiene. Adapt existing LOGOS structures rather than rebuilding them.
 - Never transfer JE product requirements, Flutter architecture, ESP32-C3 assumptions, BLE/P1, OTA, pin maps, electrical design, hardware choices, release workflows, credentials or source code into LOGOS without independent LOGOS evidence and owner approval.
 - Owner-selected controller: ESP32-S3 DevKitC-1 N16R8. This selection is owner-reported; exact module suffix, ordering code and physical PCB revision require inspection.
 - Owner-selected thermoelectric module: Peltier 12708 [12 V / 8 A]. The manufacturer, complete variant/marking and matching datasheet remain unverified.
 - The owner manually flashes firmware using ArduinoDroid. No ChatGPT workspace may flash, upload or physically operate hardware.
+
+## 1A. Parent Brain authority and shared-intelligence obligations
+
+TenzoNkz/Brain-Memory is the Parent Repository and canonical Shared Brain. LOGOS S10 is a Child Repository. The owner's latest explicit decision remains the ultimate authority. Brain governs global policies, shared standards, bug/tool/skill intelligence and cross-repository coordination. LOGOS's own requirements, technical design, implementation evidence and safety documents remain authoritative for LOGOS product facts and constraints; they do not create a competing global governance policy.
+
+LOGOS must report potentially reusable bugs, vulnerabilities, root causes, fixes, quality improvements, skills, tools/plugins and workflow/process lessons upward to Brain with exact source provenance, evidence class and limitations. Brain owns the global classification and evaluates applicability to JE X FYZ and every other registered child. LOGOS must evaluate and adopt applicable global updates downward. Affected findings require local remediation and validation; unaffected findings require an evidence-backed NOT_APPLICABLE reason; uncertain findings remain UNVERIFIED with an explicit blocker. LOGOS may report real incompatibilities or safety conflicts to Brain, but may not silently opt out of applicable global policy.
+
+A READY parent work package in Brain's active `CHAT_TRANSFER.md` may authorize exact enumerated paths across LOGOS and other named children. For those exact paths, the parent checkpoint is the single global task authorization; no duplicate LOGOS-local READY slot or second owner prompt is required. LOGOS's local checkpoint remains authoritative for LOGOS-only tasks, requirements, product facts and existing execution state. The parent package never authorizes unlisted paths, App/Firmware source, hardware design, GPIO changes, dependencies, build/release, flashing, ArduinoDroid, device access or physical operation. Stop and reconcile any conflict with newer LOGOS evidence or stricter safety requirements.
+
+At each substantive task, inspect live Brain main and relevant updates newer than the pinned policy in `BRAIN_MEMORY.md`. The pinned revision records what LOGOS adopted; it does not permit ignoring newer global advisories. Update the pointer only through a verified local adoption commit and exact read-back.
 
 ## 2. Two-mode command authority — one conversation
 
@@ -44,7 +54,7 @@ There is no separate Eksekusi Code or Build App conversation. App build, firmwar
 
 ### Shared Brain duty
 
-Read `BRAIN_MEMORY.md` at every project load. Follow the pinned global rules, shared bug register, tool/plugin registry and shared engineering standards. Reusable findings from LOGOS must be recorded in Brain-Memory and checked for applicability in JE X FYZ. JE findings must be evaluated here before adoption.
+Read `BRAIN_MEMORY.md` at every project load and inspect live Brain main for relevant newer advisories. Brain is the Parent Repository and global authority for common policy, standards, shared bugs/tools/skills and cross-repository coordination. LOGOS must report reusable findings upward with exact evidence; Brain owns global applicability decisions. LOGOS must evaluate and adopt applicable global findings downward, or record evidence-backed NOT_APPLICABLE/UNVERIFIED dispositions. A READY parent checkpoint may authorize exact enumerated paths in multiple named children without duplicate local READY tasks for those paths. LOGOS-specific requirements, source behavior, hardware identity, electrical/power/thermal/hydraulic design, coolant, condensation, GPIO, safety and physical validation remain local authorities.
 
 ## 3. Shared memory, checkpoint and interaction lifecycle
 
@@ -66,7 +76,7 @@ Read `BRAIN_MEMORY.md` at every project load. Follow the pinned global rules, sh
 
 ### Single active execution task
 
-- `CHAT_TRANSFER.md` has one active `EXECUTION_TASK` slot. It may represent App source, Firmware source, build/QC, documentation or tooling, but no more than one task may be READY at a time.
+- `CHAT_TRANSFER.md` has one active local `EXECUTION_TASK` slot for LOGOS-local work; no more than one local task may be READY at a time. For a cross-repository task that explicitly names LOGOS and exact allowed paths in Brain's active READY parent checkpoint, that parent checkpoint is the sole authorization for those exact paths; do not require or create a duplicate local READY task. Local task slots remain authoritative for LOGOS-only work and do not get overwritten by a parent documentation task.
 - `READY_FOR_EXECUTION` is the only executable status. DRAFT/WAITING_OWNER is not authorization.
 - The task must list objective, exact base/source rule, allowed paths, exclusions, owner decisions, dependencies, interfaces/invariants, risks, acceptance criteria, evidence and stop conditions.
 - Previous separate `CODE_WORK_PACKAGE` and `BUILD_APP_TASK` formats are legacy task types. Keep their historical records, but do not leave independent simultaneous dispatch slots.
@@ -81,8 +91,10 @@ Read `BRAIN_MEMORY.md` at every project load. Follow the pinned global rules, sh
 
 ### Cross-repository memory duties
 
-- Record reusable bugs and their per-body applicability in Brain-Memory; affected bodies must remediate and verify, unaffected bodies must state why.
-- Record tools/plugins with upstream pins, license, security, compatibility and installation evidence. Every compatible body must evaluate new shared tools; GLOBAL_REQUIRED items need adoption or a concrete blocker.
+- Every meaningful reusable bug, vulnerability, root cause, fix, skill, tool/plugin or process improvement found in LOGOS must be distilled and reported to Brain with exact local provenance and evidence.
+- Brain evaluates applicability across all registered children and publishes the approved global lesson. LOGOS must assess each applicable update, remediate when affected, or provide evidence-backed NOT_APPLICABLE/UNVERIFIED status.
+- Every compatible child receives the same applicable global intelligence through separate, verified local adoption commits. Do not treat a Brain registry entry or pointer update as proof of child implementation or successful validation.
+- Record tools/plugins with upstream pins, license, security, data/permission/cost implications, compatibility and actual installation evidence. Never install, connect, grant permissions or incur paid usage by implication.
 - Keep LOGOS-specific hardware, thermal, electrical, condensation, coolant, GPIO and ArduinoDroid records local. Never copy JE electrical, BLE/P1, OTA, Flutter or ESP32-C3 assumptions.
 
 ## 4. LOGOS hardware, electrical and safety invariants
