@@ -32,7 +32,7 @@ LOGOS uses three independent subchats: `Diskusi!`, `Eksekusi Code!` and `Eksekus
 1. [Repository Guide](REPOSITORY_GUIDE.md) — navigation, shared-memory rules and task flow.
 2. [Current Work Status](00_WORK_STATUS.md) — latest interaction, workspace and external-operation state.
 3. [Master Prompt](MASTER_PROMPT.md) — sole operating, permission and safety authority.
-4. [Active Checkpoint](CHAT_TRANSFER.md) — one bounded checkpoint and one unified execution-task authorization gate.
+4. [Active Checkpoint](CHAT_TRANSFER.md) — one bounded checkpoint with separate Code and App task slots.
 5. [Three Subchat Starters](CHAT_TRANSFER_PROMPTS.md) — separate copy-ready prompts for Diskusi!, Eksekusi Code! and Eksekusi App!.
 6. [Handover](HANDOVER.md) — immediate next owner action.
 7. [Memory Index](MEMORY_INDEX.md) — canonical document ownership.
@@ -100,7 +100,7 @@ A bug or useful tool discovered in one body is recorded in Brain-Memory and eval
 - No GPIO allocation or electrical sizing from generic product titles or unverified ratings.
 - The owner manually flashes firmware using ArduinoDroid. No ChatGPT workspace flashes, uploads, connects to serial/device or operates hardware.
 
-## Companion App and Build App boundary
+## Companion App and App execution boundary
 
 `LOGOS-APP-001` is retained as a DRAFT candidate for a standalone native Android UI simulator using Kotlin and Jetpack Compose. It is a proposed local-only preview of the embedded 2.8-inch control surface and 1.8-inch read-only status display; it is not firmware and must not connect to the ESP32-S3 or physical loads unless a later owner decision explicitly changes the architecture. The owner will discuss the App Template in the dedicated LOGOS `Diskusi!` subchat before `LOGOS-APP-001` can move from DRAFT into `APP_EXECUTION_TASK: READY`. No App implementation, build or hardware integration is authorized yet.
 
