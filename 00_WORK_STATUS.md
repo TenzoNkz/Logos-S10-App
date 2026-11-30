@@ -23,4 +23,4 @@ Last updated: 2026-11-30 (Asia/Jakarta)
 | App/Firmware source | NOT CHANGED |
 | External operation | NONE — no build, APK, firmware compilation, flashing, serial/device access, load actuation, release or physical operation |
 | Status-marker validation | NOT RUN — this status-only update is excluded by the Documentation Validation workflow path filters |
-| Next action | Continue LOGOS requirements discovery and the App Template discussion in Diskusi!; do not implement LOGOS-APP-001 until a new complete task is READY |
+| Next action | Continue LOGOS requirements discovery and App Template discussion in the Diskusi! subchat; do not implement LOGOS-APP-001 until APP_EXECUTION_TASK is complete and READY |
