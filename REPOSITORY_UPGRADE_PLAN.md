@@ -190,6 +190,8 @@ Apply the anti-slop quality standard in MASTER_PROMPT.md to source, documentatio
 | [REPOSITORY_UPGRADE_PLAN.md](REPOSITORY_UPGRADE_PLAN.md) | Exact tracked-file inventory and maintenance register | TRACKED |
 | [scripts/check_markdown_links.py](scripts/check_markdown_links.py) | Local Markdown link and heading checker | TRACKED |
 | [scripts/check_repository_inventory.py](scripts/check_repository_inventory.py) | Tracked-file inventory consistency checker | TRACKED |
+| [scripts/check_task_slots.py](scripts/check_task_slots.py) | Fail-closed validator for active Code/App slots, task packets, consumer names and single-message starter detection | TRACKED |
+| [scripts/test_check_task_slots.py](scripts/test_check_task_slots.py) | Unit tests for missing/mismatched task headers, states, IDs, aliases and starter prompts | TRACKED |
 | [scripts/test_check_markdown_links.py](scripts/test_check_markdown_links.py) | Unit tests for Markdown link checker | TRACKED |
 | [scripts/test_check_repository_inventory.py](scripts/test_check_repository_inventory.py) | Unit tests for inventory checker | TRACKED |
 | [settings.gradle.kts](settings.gradle.kts) | Legacy root Android project settings; obsolete after Flutter runner generation | TRACKED / LEGACY — delete during Flutter migration |
