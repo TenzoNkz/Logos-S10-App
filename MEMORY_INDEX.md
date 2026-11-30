@@ -7,8 +7,8 @@ This is the ownership map for durable project information. Update it whenever a 
 | [BRAIN_MEMORY.md](BRAIN_MEMORY.md) | Pinned global Shared Brain revision, bug/tool registries and cross-project rules |
 | [MASTER_PROMPT.md](MASTER_PROMPT.md) | Sole workspace, permission, safety and status authority |
 | [00_WORK_STATUS.md](00_WORK_STATUS.md) | Shared current interaction/workspace snapshot |
-| [CHAT_TRANSFER.md](CHAT_TRANSFER.md) | One bounded checkpoint with independent CODE_EXECUTION_TASK and APP_EXECUTION_TASK slots |
-| [CHAT_TRANSFER_PROMPTS.md](CHAT_TRANSFER_PROMPTS.md) | Three stable role-specific prompts that load current folders through the manifest |
+| [CHAT_TRANSFER.md](CHAT_TRANSFER.md) | One bounded checkpoint with independent CODE_WORK_PACKAGE and BUILD_APP_TASK slots |
+| [CHAT_TRANSFER_PROMPTS.md](CHAT_TRANSFER_PROMPTS.md) | Three stable Diskusi / Code Full / Build App prompts that load current folders through the manifest |
 | [REPOSITORY_LOAD_MANIFEST.md](REPOSITORY_LOAD_MANIFEST.md) | Canonical recursive folder/file map for every LOGOS subchat |
 | [CHAT_RULES.md](CHAT_RULES.md) | Compatibility pointer to the master policy |
 | [AGENTS.md](AGENTS.md) | Lightweight repository/agent startup entrypoint |
@@ -18,8 +18,8 @@ This is the ownership map for durable project information. Update it whenever a 
 | [HANDOVER.md](HANDOVER.md) | Immediate next owner action |
 | [CHANGELOG.md](CHANGELOG.md) | Dated notable history |
 | [SKILLS_INDEX.md](SKILLS_INDEX.md) | Canonical repeatable engineering workflows |
-| [BUILD_NOTES.md](BUILD_NOTES.md) | Android App source-task build/QC procedure for the Eksekusi App lane; no independent Build App task |
-| [APP_BUILD_REPORT.md](APP_BUILD_REPORT.md) | Append-only Android App source-validation, authorized build and release evidence |
+| [BUILD_NOTES.md](BUILD_NOTES.md) | Flutter Android source, build/QC and debug APK procedure for the Eksekusi Build App lane |
+| [APP_BUILD_REPORT.md](APP_BUILD_REPORT.md) | Append-only Flutter/Dart validation, Android debug APK and authorized release evidence |
 | [FIRMWARE_NOTES.md](FIRMWARE_NOTES.md) | Root firmware status and canonical link map |
 | [docs/PROJECT_CHARTER.md](docs/PROJECT_CHARTER.md) | Purpose, scope and success principles |
 | [docs/SYSTEM_REQUIREMENTS.md](docs/SYSTEM_REQUIREMENTS.md) | Traceable system requirements |
@@ -43,7 +43,7 @@ This is the ownership map for durable project information. Update it whenever a 
 | [firmware/FIRMWARE_TECHNICAL_REFERENCE.md](firmware/FIRMWARE_TECHNICAL_REFERENCE.md) | Firmware architecture, configuration and build contract |
 | [firmware/ARDUINODROID_FLASH_HANDOFF.md](firmware/ARDUINODROID_FLASH_HANDOFF.md) | Owner-operated manual flash handoff |
 | [firmware/RELEASE_MANIFEST_TEMPLATE.md](firmware/RELEASE_MANIFEST_TEMPLATE.md) | Firmware artifact provenance template |
-| [app/README.md](app/README.md) | Canonical native Android UI prototype design, simulation, language, theme and toolchain specification |
+| [app/README.md](app/README.md) | Canonical Flutter Android UI design, simulation, language, theme, dependency and SDK specification |
 | [tests/README.md](tests/README.md) | Test placement and evidence guidance |
 | [archive/README.md](archive/README.md) | Historical snapshot retention policy |
 | [scripts/check_markdown_links.py](scripts/check_markdown_links.py) | Markdown local link and heading checker |
