@@ -40,29 +40,17 @@ LOGOS uses three independent subchats: `Diskusi!`, `Eksekusi Code!` and `Eksekus
 9. [Engineering Skills](SKILLS_INDEX.md) — repeatable LOGOS workflows.
 10. [Project State](PROJECT_STATE.md) — current facts, unknowns and engineering maturity.
 
-## Copy-ready commands
+## Subchat startup
 
-Use each command's complete transfer prompt in its own dedicated LOGOS S10 subchat.
+Use the complete matching starter block from CHAT_TRANSFER_PROMPTS.md in its own dedicated conversation.
 
-| Command | Purpose |
+| Subchat | Startup rule |
 |---|---|
-| Diskusi! | Research, requirements, safety review and non-App/non-Firmware repository maintenance |
-| Eksekusi Code! | Execute only the READY task in `CODE_EXECUTION_TASK` (Firmware/repository Code) |
-| Eksekusi App! | Execute only the READY task in `APP_EXECUTION_TASK` (Kotlin/Compose App) |
+| Diskusi! | Start with its complete starter. Owner may add context, questions and extra instructions. |
+| Eksekusi Code! | Send only its complete starter block as one message. No separate command message and no appended words. Reads only CODE_EXECUTION_TASK. |
+| Eksekusi App! | Send only its complete starter block as one message. No separate command message and no appended words. Reads only APP_EXECUTION_TASK. |
 
-~~~text
-Diskusi!
-~~~
-
-~~~text
-Eksekusi Code!
-~~~
-
-~~~text
-Eksekusi App!
-~~~
-
-Each executor consumes only its own READY task slot. Neither can revive a DRAFT task or authorize ArduinoDroid, flashing, serial/device access, energizing loads, production, signing or publishing without separate explicit approval.
+The one-message rule does not bypass task authorization. Each executor must stop unless its own slot is READY_FOR_EXECUTION.
 
 ## Three-subchat operation — separate conversations
 
