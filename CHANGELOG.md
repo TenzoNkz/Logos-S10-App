@@ -6,6 +6,7 @@
 - Reconciled the active checkpoint and `PROJECT_STATE.md` / `HANDOVER.md` from the stale READY snapshot to the consumed `IN_PROGRESS` state. A second App executor must not be dispatched while the slot remains IN_PROGRESS.
 - Official Android references confirm the selected AGP 9.6.0 / Gradle 9.8.2 / JDK 17 / API 37 / KGP 2.4.20 baseline and Compose BOM 2026.09.00 stable entry; no speculative version change was made.
 - No Android build, Kotlin test, lint, APK, Firmware build, device connection, flashing or physical operation was performed by this Diskusi review. No source-code failure can be claimed or repaired without the missing execution error/output.
+- Repaired a malformed literal `\\n` separator in `MEMORY_INDEX.md`. Final Documentation Validation run `46448886006`, job `141953640453`, succeeded on exact SHA `654ea95900bf249c8d5cbbaa5bea95314b91255b`: 12/12 checker unit tests, 71 Markdown files and 77 tracked files.
 - Exact next evidence needed if the App executor has stopped: first causal error, command/task, JDK/Gradle/SDK versions, and complete relevant stack/log output. Then Diskusi can prepare a precise bounded retry if required.
 
 ## 2026-11-30 — Owner confirms Android-first TFT UI prototype and English-only theme
