@@ -10,7 +10,7 @@ Shared checkpoint for three independent LOGOS subchats: Diskusi!, Eksekusi Code!
 - Child Diskusi may directly change ordinary repository files and non-App/non-Firmware code, but must not modify App or Firmware implementation source.
 - Eksekusi Code and Eksekusi App remain separate subchats and consume only their respective task slots. The App executor must iteratively diagnose, repair and verify fixable in-scope failures until acceptance or a genuine blocker.
 - The three transfer starters now use REPOSITORY_LOAD_MANIFEST.md to recursively load live role folders. Mutable project facts and hardware specifications remain in canonical LOGOS records rather than prompts.
-- Existing task readiness is preserved. In particular, APP_EXECUTION_TASK remains READY_FOR_EXECUTION as recorded in the active task packet; this governance change does not consume or reset it.
+- HISTORICAL AT THIS ADDENDUM: APP_EXECUTION_TASK was READY_FOR_EXECUTION before dispatch. The owner later dispatched it; current execution state is IN_PROGRESS as recorded below and in the latest consumption commit.
 
 ## Workflow validation closeout — 2026-11-30
 
@@ -62,10 +62,10 @@ Shared checkpoint for three independent LOGOS subchats: Diskusi!, Eksekusi Code!
 
 ### APP_EXECUTION_TASK — LOGOS-APP-001 — ANDROID UI SIMULATOR FOUNDATION
 
-- Status: `READY_FOR_EXECUTION` — owner delegated App Template choices to Diskusi on 2026-11-30 with “lakukan apapun yang terbaik”; Diskusi selected and recorded the defaults below.
+- Status: `IN_PROGRESS` — consumed by the separate Eksekusi App! subchat from base `b1359fbf6ac48c7a238be7ec6e0191f4f319e5fd`; consumption/status commit `f9a23a4dfdc6b6735ec8ce5b851616ccdbc3d920`.
 - Owner authorization: 2026-11-30 request for a buildable UI-trial app before hardware integration, followed by explicit delegation to use best judgment for the App Template. This authorizes the bounded standalone simulator source task only; it does not authorize APK packaging/signing/release, hardware integration or Firmware work.
 - Owner confirmation: build the Android App first as a complete interactive UI prototype/reference for the later embedded displays, retaining all previously specified Control, Lighting, Peltier, Pump, Fan, Manual/Adaptive, telemetry-preview and RGB functions. The later ESP32-S3 TFT implementation remains a separate Firmware task.
-- Task lane: `APP_EXECUTION_TASK` — READY_FOR_EXECUTION; only the separate `Eksekusi App!` subchat may consume this slot.
+- Task lane: `APP_EXECUTION_TASK` — IN_PROGRESS; the consumed task remains owned by the same Eksekusi App! subchat. Do not dispatch a second executor while this slot remains IN_PROGRESS.
 - Target branch: `main`
 
 #### Objective
@@ -74,7 +74,7 @@ Create a complete, locally runnable Android application project under `app/` tha
 
 #### Source selection and design decisions
 
-- Source rule: use the live `main` HEAD containing this READY packet when the owner dispatches the task. The App executor must independently re-fetch the exact HEAD and recursive tree, record both before its first write, and stop/reconcile if the checkpoint, slot state, source or allowlist has changed.
+- Source selection record: the executor consumed this task from base `b1359fbf6ac48c7a238be7ec6e0191f4f319e5fd`. The consumption commit records task state only and does not contain App implementation. Any continuation must re-fetch current main/tree, compare the consumed base, preserve the exact allowlist and record the first implementation/check result; do not assume a build was run.
 - Owner-delegated App Template decision: Diskusi selects a portrait-oriented, standalone native Android UI simulator using Kotlin + Jetpack Compose; application ID `com.horizon.logoss10ultra`. This is a simulator template decision, not an electrical, thermal, hydraulic or physical-control approval.
 - UI prototype boundary: the Android App models the 2.8-inch primary touchscreen and 1.8-inch read-only telemetry display as a reference for later firmware UI work. Android source is not deployed to either TFT; no device link or physical-control path is included.
 - The app previews the 2.8-inch touchscreen role and 1.8-inch status-display role. It is not embedded firmware and not a hardware-connected controller.
@@ -170,7 +170,7 @@ Create a complete, locally runnable Android application project under `app/` tha
 #### Required evidence and stop condition
 
 - Record exact base/resulting commit SHA, final tree, changed-path diff, tests/checks and terminal outcomes. Label unrun checks `NOT RUN` or `BLOCKED`; do not claim a build or visual device pass without evidence.
-- Stop if app-vs-firmware scope, the pinned toolchain/SDK, wrapper generation, source paths or an acceptance dependency cannot be satisfied without an unapproved assumption; report the blocker rather than changing versions or broadening paths. This task is now READY and authorizes only the listed App source/documentation/tests and source-task checks. Do not package an APK or perform release/hardware operations.
+- Stop if app-vs-firmware scope, the pinned toolchain/SDK, wrapper generation, source paths or an acceptance dependency cannot be satisfied without an unapproved assumption; record exact command/output and distinguish source defects from environment blockers. This task is IN_PROGRESS and continues to authorize only the listed App source/documentation/tests and source-task checks. Do not package an APK or perform release/hardware operations.
 
 ### Independent local execution task slots
 
@@ -190,11 +190,11 @@ Current state: `CODE_EXECUTION_TASK = NONE`; there is no Firmware/Code package r
 
 ### Single-message execution dispatch
 
-For Eksekusi Code! and Eksekusi App!, send the entire corresponding starter block from CHAT_TRANSFER_PROMPTS.md exactly once as a single message. Do not send a separate command message or append extra words. Only Diskusi! accepts additional owner context and instructions. Each executor still reads only its own READY slot and SAFE STOPs otherwise.
+For a new Eksekusi Code! or Eksekusi App! task, send the entire corresponding starter block from CHAT_TRANSFER_PROMPTS.md exactly once as a single message. Do not resend a starter for an already IN_PROGRESS task. Only Diskusi! accepts additional owner context and instructions. An executor consumes only its own READY slot and SAFE STOPs otherwise.
 
 ### Next exact owner action
 
-Eksekusi App! is implementing the consumed LOGOS-APP-001 within its exact allowlist. CODE_EXECUTION_TASK remains NONE. Continue handset WTC, electrical/power/thermal/hydraulic and hardware-identity requirements in Diskusi independently; App work does not approve any physical design.
+LOGOS-APP-001 is IN_PROGRESS in the original Eksekusi App! subchat. Continue that same task there; do not paste a new starter or open a parallel App executor. The repository currently contains no committed App source/Gradle project and no Android build/test log, so the precise execution failure (if the subchat stopped) must be captured with its first error, command and environment before a retry can be authorized. If the executor has terminated, return to Diskusi with those logs for a closed-out, evidence-based retry task. CODE_EXECUTION_TASK remains NONE.
 <!-- ACTIVE_CHECKPOINT_END -->
 
 ## Historical checkpoint — LOGOS-FLOW-002 — COMPLETED
