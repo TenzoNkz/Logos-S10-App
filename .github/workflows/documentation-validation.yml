@@ -46,6 +46,8 @@ jobs:
         run: python3 --version
       - name: Run all repository checker unit tests
         run: python3 -m unittest discover -s scripts -p 'test_*.py' -v
+      - name: Validate task slots, packet IDs and executor starters
+        run: python3 scripts/check_task_slots.py
       - name: Validate tracked Markdown links and fragments
         run: python3 scripts/check_markdown_links.py
       - name: Validate tracked-file inventory
