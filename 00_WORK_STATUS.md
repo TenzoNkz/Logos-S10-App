@@ -12,8 +12,8 @@ Owner-confirmed App decision (2026-11-30): Flutter Android App is now the only a
 | Parent workflow pin | 66cf62baf7631a145cdad7d25ca9458f061e6678 |
 | Governance / transfer commit | 03ffd1a355c3b68ca140d0aadd61d67449587197 |
 | Inventory register repair commit | a882eeea4dd39ce6db6961d712b86acba0b97300 |
-| Session status | IN_PROGRESS — Diskusi restored Code Full / Build App workflows, published the Flutter App task, and is reconciling legacy native Android source records |
-| Work status | IN_PROGRESS — Flutter App task prepared for Eksekusi Build App!; LOGOS-REQ-003 handset WTC / electrical / thermal / hydraulic requirements remain open independently |
+| Session status | COMPLETED — restored Code Full / Flutter Build App workflow; LOGOS-FLUTTER-001 is READY and automated task-slot detection guard passed on exact SHA |
+| Work status | ACTIVE — LOGOS-FLUTTER-001 is READY_FOR_BUILD_COMMAND for Eksekusi Build App!; LOGOS-REQ-003 handset WTC / electrical / thermal / hydraulic requirements remain open independently |
 | Workspace | DISKUSI |
 | Available subchats | DISKUSI, EKSEKUSI_CODE_FULL, EKSEKUSI_BUILD_APP |
 | CODE_WORK_PACKAGE | NONE — no Firmware/repository-Code task is READY_FOR_EXECUTION_COMMAND; prepare only when Code-scope requirements are complete |
@@ -29,6 +29,7 @@ Owner-confirmed App decision (2026-11-30): Flutter Android App is now the only a
 | Current task packet | CHAT_TRANSFER.md — CODE_WORK_PACKAGE = NONE; BUILD_APP_TASK = READY_FOR_BUILD_COMMAND — LOGOS-FLUTTER-001; explicit source migration, build, APK and artifact acceptance is recorded |
 | Canonical state/handover | PROJECT_STATE.md, HANDOVER.md, BUILD_NOTES.md, APP_BUILD_REPORT.md, MEMORY_INDEX.md, REPOSITORY_UPGRADE_PLAN.md and CHAT_TRANSFER.md reconciled to the Flutter decision and legacy-source migration |
 | Diskusi recovery-documentation validation | SUCCESS — final run 46448886006, job 141953640453, exact SHA 654ea95900bf249c8d5cbbaa5bea95314b91255b; 12/12 checker tests, 71 Markdown files and 77 tracked files passed, including the memory-index separator repair. Documentation only; not Flutter build/test evidence. |
+| Task-slot detection Documentation Validation | SUCCESS — run 46455720494, job 141978087602, exact SHA f6af3f5e7b2112d83113cddf5870f215baa22754; 21/21 checker unit tests, live task-slot checker, 71 Markdown files and 100 tracked files passed. This guards prompt/slot mismatch; not an App build. |
 | Shared Brain security finding | TOOL-014 applies because the repository is public; Secret Scanning/Push Protection settings remain UNVERIFIED / BLOCKED pending owner/admin verification |
 | Other shared-tool disposition | Dependabot config absent; zizmor/actionlint recommended but NOT RUN; OSV Gradle and CodeQL not applicable until corresponding source/manifests exist; no plugin/service installed or enabled |
 | Hardware evidence | ESP32-S3 DevKitC-1 N16R8 and Peltier 12708 [12 V / 8 A] remain OWNER-SELECTED / OWNER-REPORTED; exact physical identities and matching datasheets remain pending |
