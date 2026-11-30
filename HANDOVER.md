@@ -24,9 +24,9 @@ Each executor starter is a complete one-message prompt. Use only the matching co
 
 | Command | Sole task slot | Required initial state |
 |---|---|---|
-| @Thinking Diskusi! | No execution slot; discussion/task preparation only | — |
-| @Thinking Eksekusi Code Full! | CODE_WORK_PACKAGE | READY_FOR_EXECUTION_COMMAND |
-| @Thinking Eksekusi Build App! | BUILD_APP_TASK | READY_FOR_BUILD_COMMAND |
+| Diskusi! | No execution slot; discussion/task preparation only | — |
+| Eksekusi Code Full! | CODE_WORK_PACKAGE | READY_FOR_EXECUTION_COMMAND |
+| Eksekusi Build App! | BUILD_APP_TASK | READY_FOR_BUILD_COMMAND |
 
 The exact task header, slot name, status value and executor starter are aligned. The Build App prompt explicitly reads BUILD_APP_TASK, never APP_EXECUTION_TASK. Do not send the App command to the Code Full conversation or vice versa.
 
