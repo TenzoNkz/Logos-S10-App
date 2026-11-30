@@ -6,6 +6,7 @@
 - Strengthened `scripts/check_task_slots.py` to require the exact bare first non-empty line for all three starters and reject `@Thinking` in the current starter payloads or active checkpoint. Added regression tests for each prefixed starter and active checkpoint; existing slot/status/task-ID/consumer checks remain.
 - Current task state remains `CODE_WORK_PACKAGE = NONE`; `BUILD_APP_TASK = READY_FOR_BUILD_COMMAND — LOGOS-FLUTTER-001`. This package did not consume or modify the content/allowlist/acceptance of the Flutter task beyond removing the stale dispatch prefix. No App/Firmware implementation source or product behavior test changed.
 - No dependency/plugin install, Flutter/Dart tooling run, App build, APK, firmware compile, flashing, ArduinoDroid, serial/device, GPIO, load energization, signing, release or physical operation was performed.
+- Initial hosted validation run `46470900447` on exact SHA `aef1446e4ac15489504286dbe038aedfb5109bd9` failed only at the task-slot checker after 25/25 unit tests passed. The checker correctly rejected the retired prefix still quoted in an active-checkpoint explanatory sentence; that sentence was corrected while historical records were preserved. Final exact-SHA validation is recorded in the current work-status snapshot and Parent adoption matrix after the subsequent run is observed.
 
 ---
 
