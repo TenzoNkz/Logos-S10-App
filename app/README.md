@@ -2,7 +2,7 @@
 
 ## Purpose and authority
 
-A standalone Android UI simulator for reviewing the LOGOS S10 ULTRA interface and exercising local control-state behavior before hardware integration. It is not ESP32 firmware and is not a hardware-connected controller.
+A standalone Android UI simulator and interactive design reference for the LOGOS S10 ULTRA interface intended for later embedded TFT implementation. It lets the owner review the complete interface and exercise local control-state behavior before hardware integration. The Android application is not ESP32 firmware, is not deployed directly to either TFT, and is not a hardware-connected controller.
 
 On 2026-11-30 the owner delegated the remaining App Template choices to Diskusi with “lakukan yang terbaik”. This document records the selected implementation baseline under that delegation. It does not approve any electrical, thermal, hydraulic, battery-temperature or physical operating limit.
 
@@ -12,7 +12,7 @@ On 2026-11-30 the owner delegated the remaining App Template choices to Diskusi 
 - Application ID: com.horizon.logoss10ultra.
 - Standalone, offline, local-state simulator; no BLE, Wi-Fi, USB, serial, network, GPIO, sensor, Peltier, pump or fan connection.
 - Portrait-oriented application with a fixed 360 dp master canvas.
-- English-first UI with a dark Frosted Liquid Glass visual system: charcoal, deep gray and black surfaces with restrained gold accents.
+- English-only UI: every visible label, value descriptor, status and accessibility string is in English. Indonesian or any second language is not included; no language selector or language switching is provided. Use a dark Frosted Liquid Glass visual system with charcoal, deep gray and black surfaces and restrained gold accents.
 - Brand lockup: LOGOS S10 ULTRA with the previously requested DEVELOPED BY HORIZON line in a compact treatment.
 - Simulator data remains local and resets on process relaunch; no account, cloud, telemetry upload or persistent device state.
 
@@ -20,7 +20,7 @@ On 2026-11-30 the owner delegated the remaining App Template choices to Diskusi 
 
 ### Control surface
 
-Use one compact, vertically scrollable control dashboard. Preserve the same component order and logical geometry across supported widths; do not reflow into new columns or reorder controls.
+This is the Android prototype of the later 2.8-inch primary touchscreen. Use one compact, vertically scrollable control dashboard. Preserve the same component order and logical geometry across supported widths; do not reflow into new columns or reorder controls.
 
 1. Compact brand header with one small SIM indicator.
 2. Manual / Adaptive mode selector.
@@ -93,7 +93,7 @@ Dependencies remain minimal: AndroidX Activity Compose, Compose UI/Foundation/Ma
 - No real battery-temperature input, current/voltage measurement, sensor calibration or physical output.
 - The simulator's Peltier/Pump/Fan interlock is a UI demonstration, not an approved physical safety sequence or cooldown policy.
 - RISK-024 remains OPEN. Do not implement real adaptive cooling or claim safe battery-temperature behavior.
-- Embedded 2.8-inch touchscreen and 1.8-inch telemetry display implementation remains a separate Firmware task.
+- The Android simulator is implemented first as the interaction/design reference for the later 2.8-inch primary touchscreen and 1.8-inch read-only telemetry TFT. Their ESP32-S3 drivers, layout adaptation and hardware behavior remain a separate Firmware task; Android source is not portable to or executed by the TFTs.
 
 ## Build and implementation status
 
