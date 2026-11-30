@@ -1,16 +1,16 @@
 # Brain-Memory Integration — LOGOS S10
 
 - Parent Brain: [TenzoNkz/Brain-Memory](https://github.com/TenzoNkz/Brain-Memory)
-- Adopted Parent policy commit: `ee115ead17d82d928a803ee32ff543fdce00ab13`
+- Adopted Parent policy commit: `506b79c6103b28f1f14631dcb5d94bce321fd02d`
 - Canonical branch: `main`
-- Parent authority: [MASTER_BRAIN.md](https://github.com/TenzoNkz/Brain-Memory/blob/ee115ead17d82d928a803ee32ff543fdce00ab13/MASTER_BRAIN.md)
-- Parent operating model: [OPERATING_MODEL.md](https://github.com/TenzoNkz/Brain-Memory/blob/ee115ead17d82d928a803ee32ff543fdce00ab13/OPERATING_MODEL.md)
-- Parent sync protocol: [SYNC_PROTOCOL.md](https://github.com/TenzoNkz/Brain-Memory/blob/ee115ead17d82d928a803ee32ff543fdce00ab13/SYNC_PROTOCOL.md)
-- Shared standards: [SHARED_ENGINEERING_STANDARDS.md](https://github.com/TenzoNkz/Brain-Memory/blob/ee115ead17d82d928a803ee32ff543fdce00ab13/CORE/SHARED_ENGINEERING_STANDARDS.md)
-- Shared bugs: [SHARED_BUG_REGISTER.md](https://github.com/TenzoNkz/Brain-Memory/blob/ee115ead17d82d928a803ee32ff543fdce00ab13/BUGS/SHARED_BUG_REGISTER.md)
-- Shared tools/plugins: [TOOL_PLUGIN_REGISTRY.md](https://github.com/TenzoNkz/Brain-Memory/blob/ee115ead17d82d928a803ee32ff543fdce00ab13/TOOLS/TOOL_PLUGIN_REGISTRY.md)
-- Adoption matrix: [ADOPTION_MATRIX.md](https://github.com/TenzoNkz/Brain-Memory/blob/ee115ead17d82d928a803ee32ff543fdce00ab13/PROJECTS/ADOPTION_MATRIX.md)
-- Last reconciled: 2026-11-30 (Asia/Jakarta)
+- Parent authority: [MASTER_BRAIN.md](https://github.com/TenzoNkz/Brain-Memory/blob/506b79c6103b28f1f14631dcb5d94bce321fd02d/MASTER_BRAIN.md)
+- Parent operating model: [OPERATING_MODEL.md](https://github.com/TenzoNkz/Brain-Memory/blob/506b79c6103b28f1f14631dcb5d94bce321fd02d/OPERATING_MODEL.md)
+- Parent sync protocol: [SYNC_PROTOCOL.md](https://github.com/TenzoNkz/Brain-Memory/blob/506b79c6103b28f1f14631dcb5d94bce321fd02d/SYNC_PROTOCOL.md)
+- Shared standards: [SHARED_ENGINEERING_STANDARDS.md](https://github.com/TenzoNkz/Brain-Memory/blob/506b79c6103b28f1f14631dcb5d94bce321fd02d/CORE/SHARED_ENGINEERING_STANDARDS.md)
+- Shared bugs: [SHARED_BUG_REGISTER.md](https://github.com/TenzoNkz/Brain-Memory/blob/506b79c6103b28f1f14631dcb5d94bce321fd02d/BUGS/SHARED_BUG_REGISTER.md)
+- Shared tools/plugins: [TOOL_PLUGIN_REGISTRY.md](https://github.com/TenzoNkz/Brain-Memory/blob/506b79c6103b28f1f14631dcb5d94bce321fd02d/TOOLS/TOOL_PLUGIN_REGISTRY.md)
+- Adoption matrix: [ADOPTION_MATRIX.md](https://github.com/TenzoNkz/Brain-Memory/blob/506b79c6103b28f1f14631dcb5d94bce321fd02d/PROJECTS/ADOPTION_MATRIX.md)
+- Last reconciled: 2026-12-01 (Asia/Jakarta)
 
 ## Parent–Child authority and shared intelligence
 
@@ -34,7 +34,7 @@ Git repositories remain separate. A Brain commit does not automatically modify L
 
 ## Parent Child-lane and Flutter default adoption — 2026-11-30
 
-- Adopted Parent policy revision: `ee115ead17d82d928a803ee32ff543fdce00ab13`.
+- Adopted Parent policy revision: `506b79c6103b28f1f14631dcb5d94bce321fd02d`.
 - LOGOS uses three separate conversations with bare starter tokens: `Diskusi!`, `Eksekusi Code Full!` and `Eksekusi Build App!`.
 - `Eksekusi Code Full!` owns ESP32-S3 Firmware and explicitly assigned repository Code through `CODE_WORK_PACKAGE`; `Eksekusi Build App!` owns the Flutter App through `BUILD_APP_TASK`. The slots are independent and the legacy `CODE_EXECUTION_TASK` / `APP_EXECUTION_TASK` identifiers are retired.
 - Flutter is the global default for Android/mobile companion Apps. LOGOS retains its local Flutter 3.50.1 / Dart 3.14.0 / `material_ui` 1.11.1 specification and all project-specific hardware and safety authorities.

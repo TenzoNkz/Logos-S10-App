@@ -248,3 +248,19 @@ The quality target is the smallest correct, evidence-backed result—not the lar
 - **Change quality.** Keep commits and work packages dependency-coherent and path-bounded. Do not bundle unrelated cleanup into safety or functional work. Comments must explain non-obvious intent, units, sequencing, state ownership, invariants or side effects; they must not paraphrase the code.
 - **Decision quality.** Challenge unsupported premises respectfully. Compare viable alternatives when the choice is consequential; state trade-offs, uncertainty and why the recommended option fits the verified requirement. Do not confuse "more files", "more tools", "more lines" or "more automation" with better engineering.
 - **Completion quality.** A polished explanation, green documentation workflow, generated mockup, source-level assertion or successful compile proves only its own scope. Close a task only against its explicit acceptance matrix and the correct evidence class; retain residual risks and NOT RUN items.
+
+
+## Conversation prompt budget — Parent decision adopted 2026-12-01
+
+This project follows Parent decision `DEC-BRAIN-012` from Brain-Memory policy commit `506b79c6103b28f1f14631dcb5d94bce321fd02d`. Every individual project conversation has a maximum operating budget of **10 owner/user messages**.
+
+- Count each separately submitted owner message once, even if it bundles multiple questions or actions. Assistant replies and tool operations do not count.
+- The counter belongs to this specific conversation. Diskusi!, Eksekusi Code Full! and Eksekusi Build App! each have independent counters. A Parent discussion about this project increments the Parent counter only.
+- The user message that pastes this conversation's complete starter is `1/10`.
+- Append `PROMPT n/10 — STATUS` at the end of every assistant response. Prompts 1–7 are NORMAL; 8 is WARNING; 9 is TRANSFER REQUIRED; 10 is LIMIT REACHED.
+- At 8/10 warn. At 9/10 prepare a complete ready-to-paste Transfer Prompt immediately, preserving task slot/state, exact repository pointers, finished work, blockers, evidence and next authorized action. At 10/10 close only the current bounded request, provide the final handoff and do not start another scope in this conversation.
+- A new conversation begins at 1/10. The transfer should record the source conversation's final count for traceability; never carry the old count into the new chat.
+- If the current count cannot be verified from the visible conversation or last marker, report UNVERIFIED rather than guessing.
+- This is a workflow limit intended to control context growth, not a platform-enforced quota or a guarantee against lag, stalls or force-close.
+
+This rule does not change the project's three-lane topology, task slots, source ownership or stricter product/safety requirements.

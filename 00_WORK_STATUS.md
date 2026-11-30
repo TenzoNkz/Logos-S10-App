@@ -16,6 +16,7 @@ Owner-confirmed App decision (2026-11-30): Flutter Android App is now the only a
 | Work status | ACTIVE — LOGOS-FLUTTER-001 is READY_FOR_BUILD_COMMAND for Eksekusi Build App!; LOGOS-REQ-003 handset WTC / electrical / thermal / hydraulic requirements remain open independently |
 | Workspace | DISKUSI |
 | Available subchats | DISKUSI, EKSEKUSI_CODE_FULL, EKSEKUSI_BUILD_APP |
+| Conversation prompt budget | 10 owner/user messages per individual subchat; starters begin at 1/10; marker on every assistant response; thresholds at 8/9/10 |
 | CODE_WORK_PACKAGE | NONE — no Firmware/repository-Code task is READY_FOR_EXECUTION_COMMAND; prepare only when Code-scope requirements are complete |
 | BUILD_APP_TASK | READY_FOR_BUILD_COMMAND — LOGOS-FLUTTER-001; sole active App task for Eksekusi Build App! |
 | Active App task | LOGOS-FLUTTER-001 — complete Flutter Android simulator, tests, Android runner, debug APK, SHA-256 and exact-SHA Actions artifact; no hardware integration |
@@ -48,3 +49,11 @@ Owner-confirmed App decision (2026-11-30): Flutter Android App is now the only a
 - The three first non-empty starter lines are exactly `Diskusi!`, `Eksekusi Code Full!` and `Eksekusi Build App!`; the active checkpoint and current handover/App specification command values are prefix-free. Historical checkpoint records outside active markers remain preserved.
 - Active task state remains `CODE_WORK_PACKAGE = NONE`; `BUILD_APP_TASK = READY_FOR_BUILD_COMMAND — LOGOS-FLUTTER-001`. The Flutter task was not consumed, re-titled or re-scoped; its existing objective, allowlist, exclusions, acceptance and safety controls remain authoritative.
 - No Flutter dependency resolution, formatter/analyzer/test, Android build/APK, Firmware compile, ArduinoDroid, flash, serial/device, GPIO, load energization, signing, release, emulator installation or physical validation occurred.
+
+
+## Parent prompt-budget adoption — 2026-12-01
+
+- Adopted Parent Brain `DEC-BRAIN-012` policy commit: `506b79c6103b28f1f14631dcb5d94bce321fd02d` (see BRAIN_MEMORY.md).
+- Maximum: 10 separately submitted owner/user messages per individual conversation; each project's three subchats count independently.
+- Starter message begins at 1/10. Assistant markers are required on every reply; prompt 8 warns, prompt 9 prepares transfer and prompt 10 closes/hands off.
+- No live Child-chat counter is asserted here because counter state belongs to each actual conversation and must not be inferred from repository status.

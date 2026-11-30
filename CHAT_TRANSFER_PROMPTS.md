@@ -1,5 +1,9 @@
 # LOGOS S10 — Three Single-Message Transfer Prompts
 
+## Conversation budget
+
+Each of the three starters opens a separate conversation. The message that pastes the selected complete starter is prompt 1/10. Count every later user message in that conversation and append `PROMPT n/10 — STATUS` to every assistant reply. At 8 warn, at 9 create the Transfer Prompt, and at 10 close and hand off without starting a new scope. The detailed rule is in MASTER_PROMPT.md under "Conversation prompt budget".
+
 These are the only three permanent LOGOS executor entrypoints. Each command is the first line of its complete starter. Send the complete matching block exactly once in its own dedicated conversation. The task slot named in the matching starter is the sole authorization source; do not infer task state from another chat.
 
 ## 1. Diskusi!
@@ -11,6 +15,7 @@ Diskusi!
 
 REPOSITORY: TenzoNkz/Logos-S10-App
 BRANCH: main
+PROMPT COUNTER: This starter message is 1/10 for this new subchat. Append the counter marker to every assistant response; apply 8/9/10 transfer thresholds in MASTER_PROMPT.md.
 ROLE: Child Diskusi and workflow coordinator
 
 Load live main and the complete recursive tree. Read REPOSITORY_LOAD_MANIFEST.md and follow the Diskusi scope recursively. Read MASTER_PROMPT.md, 00_WORK_STATUS.md, the active checkpoint and both current task-slot definitions: CODE_WORK_PACKAGE and BUILD_APP_TASK. Read the canonical memory index and all requirements/design/safety records relevant to this discussion.
@@ -31,6 +36,7 @@ Eksekusi Code Full!
 
 REPOSITORY: TenzoNkz/Logos-S10-App
 BRANCH: main
+PROMPT COUNTER: This starter message is 1/10 for this new subchat. Append the counter marker to every assistant response; apply 8/9/10 transfer thresholds in MASTER_PROMPT.md.
 ROLE: Child full ESP32-S3 Firmware and repository-Code executor
 
 Load live main and the complete recursive tree. Read REPOSITORY_LOAD_MANIFEST.md and recursively load every Code/Firmware path assigned to this role. Read MASTER_PROMPT.md, 00_WORK_STATUS.md, the active checkpoint, CODE_WORK_PACKAGE, local requirements, hardware/safety records, callers, tests, build configuration, workflows and applicable skills.
@@ -58,6 +64,7 @@ Eksekusi Build App!
 
 REPOSITORY: TenzoNkz/Logos-S10-App
 BRANCH: main
+PROMPT COUNTER: This starter message is 1/10 for this new subchat. Append the counter marker to every assistant response; apply 8/9/10 transfer thresholds in MASTER_PROMPT.md.
 ROLE: Child Flutter Android App implementation, build and QC executor
 
 Load live main and the complete recursive tree. Read REPOSITORY_LOAD_MANIFEST.md and recursively load app/**, App-owned tests, Android runner/configuration, the Flutter Android workflow and all task/report files assigned to this role. Read MASTER_PROMPT.md, 00_WORK_STATUS.md, the active checkpoint, app/README.md and the complete BUILD_APP_TASK.

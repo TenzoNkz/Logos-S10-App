@@ -1,3 +1,10 @@
+## 2026-12-01 — Adopted 10-prompt conversation lifecycle
+
+- Adopted Parent Brain decision DEC-BRAIN-012 at `506b79c6103b28f1f14631dcb5d94bce321fd02d` across project policy, chat rules and all three complete single-message starters.
+- Each Child subchat now has its own maximum of 10 user messages; every assistant response must carry a counter marker. Prompt 8 warns, prompt 9 prepares a complete transfer, and prompt 10 closes the current bounded scope and hands off.
+- Transfer handoffs preserve the source count and task/evidence state; a new conversation starts at 1/10. This is a workflow safeguard, not a platform-level performance guarantee.
+- No App/Firmware source, product tests, dependencies, assets, builds, release or physical operation changed.
+
 ## 2026-11-30 — Parent Child-lane, prefix-free starter and Flutter policy adoption
 
 - Adopted Parent Brain policy `ee115ead17d82d928a803ee32ff543fdce00ab13`. LOGOS retains its three separate conversations: Diskusi!, Eksekusi Code Full! and Eksekusi Build App!, with `CODE_WORK_PACKAGE` and `BUILD_APP_TASK` as the only active execution slots.

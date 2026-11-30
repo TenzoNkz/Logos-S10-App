@@ -135,3 +135,8 @@ The GitHub Actions **Documentation Validation** workflow checks repository check
 TenzoNkz/JEXFYZ-App is the primary reusable reference for repository governance, status lifecycle, document presentation, shared-memory ownership, bounded work-package dispatch, recovery, risk-adaptive review, validation and inventory discipline. Reuse existing LOGOS structures and adapt them to this project.
 
 The LOGOS S10 repository, owner-approved decisions and LOGOS-specific subject documents remain authoritative. Reuse JE's process discipline only; JE-specific App/source code, Flutter, ESP32-C3, BLE/P1, OTA, electrical design, GPIO maps, hardware selections, plugins and release workflows do not transfer automatically.
+
+
+## Conversation prompt budget
+
+Each of the three project subchats is limited operationally to 10 user messages. The first message pasting its starter is 1/10; assistant replies display the counter. At 8/10 the assistant warns, at 9/10 it prepares a Transfer Prompt, and at 10/10 it closes and hands off. The three lane counters are independent; see MASTER_PROMPT.md for the full protocol.
