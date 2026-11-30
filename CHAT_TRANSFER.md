@@ -162,9 +162,9 @@ Each slot may hold at most one READY task. `Eksekusi Code!` consumes only CODE_E
 
 ### Mandatory automatic Diskusi handoff persistence
 
-At the end of every Diskusi work thread, any resulting Firmware/repository-Code work must be saved as a complete package in \`CODE_EXECUTION_TASK\` before the discussion is closed. Diskusi must update this checkpoint and synchronize \`00_WORK_STATUS.md\`, \`HANDOVER.md\` and \`CHANGELOG.md\`. Use \`READY_FOR_EXECUTION\` only when objective, live base SHA, exact allowlist, exclusions, owner decisions, dependencies, invariants, acceptance evidence and stop conditions are complete; otherwise persist a \`DRAFT\` and its explicit blockers. Eksekusi Code! must never need to infer a task from another chat's history or a verbal dispatch. If the discussion creates no Code-scope work, keep the slot explicitly \`NONE\`. Kotlin/Compose App remains exclusively in \`APP_EXECUTION_TASK\`.
+At the end of every Diskusi work thread, any resulting Firmware/repository-Code work must be saved as a complete package in `CODE_EXECUTION_TASK` before the discussion is closed. Diskusi must update this checkpoint and synchronize `00_WORK_STATUS.md`, `HANDOVER.md` and `CHANGELOG.md`. Use `READY_FOR_EXECUTION` only when objective, live base SHA, exact allowlist, exclusions, owner decisions, dependencies, invariants, acceptance evidence and stop conditions are complete; otherwise persist a `DRAFT` and its explicit blockers. Eksekusi Code! must never need to infer a task from another chat's history or a verbal dispatch. If the discussion creates no Code-scope work, keep the slot explicitly `NONE`. Kotlin/Compose App remains exclusively in `APP_EXECUTION_TASK`.
 
-Current state: \`CODE_EXECUTION_TASK = NONE\`; there is no Firmware/Code package ready now. The existing \`LOGOS-APP-001\` is App-only and remains assigned to \`Eksekusi App!\`.
+Current state: `CODE_EXECUTION_TASK = NONE`; there is no Firmware/Code package ready now. The existing `LOGOS-APP-001` is App-only and remains assigned to `Eksekusi App!`.
 
 
 ### Next exact owner action
