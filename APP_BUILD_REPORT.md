@@ -1,38 +1,46 @@
-# Logos S10 — Android App Build and QC Report
+# LOGOS S10 — Flutter Android Build and QC Report
 
-Append-only evidence ledger for Android App source validation, tests, lint, authorized packaging and release. Documentation-only CI is not an Android build and must never be counted as App verification.
+Append-only evidence ledger for Flutter App source validation, Android builds and authorized artifacts. Documentation-only CI is never Android build evidence.
 
-## Current baseline — observed 2026-11-30
+## Current baseline — 2026-11-30
 
-- App framework: SELECTED — native Android / Kotlin / Jetpack Compose.
-- Application ID: `com.horizon.logoss10ultra`.
-- Active source task: `APP_EXECUTION_TASK — LOGOS-APP-001`, state `IN_PROGRESS`; consumed from base `b1359fbf6ac48c7a238be7ec6e0191f4f319e5fd` and recorded by consumption commit `f9a23a4dfdc6b6735ec8ce5b851616ccdbc3d920`.
-- Latest source inventory reviewed: no Kotlin/Compose source, App module Gradle build file, Android manifest, root Gradle project or wrapper files are committed yet. The App source task is not evidenced as complete.
-- Android formatter / unit tests / lint: no App execution evidence recorded in this repository at this snapshot.
-- Android build workflow: NOT CONFIGURED. The existing Documentation Validation workflow does not build or test App code.
-- APK build/package, signing, publication and release: NOT AUTHORIZED by LOGOS-APP-001.
-- Hardware connection, physical-device operation and Firmware validation: NOT AUTHORIZED and NOT RUN.
+- App framework: OWNER-APPROVED — Flutter stable 3.50.1.
+- Bundled Dart baseline: 3.14.0; exact flutter --version and dart --version output must be recorded by the Build App executor.
+- Material design library: official material_ui 1.11.1; legacy SDK-embedded Material/Cupertino imports are deprecated in Flutter 3.50.
+- Android application ID: com.horizon.logoss10ultra.
+- Active task: BUILD_APP_TASK — LOGOS-FLUTTER-001 — READY_FOR_BUILD_COMMAND.
+- Required deliverable: complete Flutter Android simulator, formatting/analyzer/tests, debug APK, APK SHA-256 and exact-SHA GitHub Actions artifact.
+- Source implementation: NOT STARTED.
+- Flutter Android workflow: NOT CONFIGURED; the Build App task must create and validate it.
+- Flutter analyze/tests/Android build: NOT RUN.
+- Emulator/device test: NOT RUN.
+- Production signing, Play release and hardware integration: NOT AUTHORIZED.
 
-The absence of source files is an implementation-state observation, not proof that an Android build was attempted and failed. No compiler or test failure is recorded here because no corresponding logs or terminal build result are available in the repository.
+The previous Android/Kotlin task LOGOS-APP-001 was superseded by the owner's Flutter decision before source implementation. No Kotlin source or Android build result was recorded. Its product functions and visual decisions are preserved in app/README.md as Flutter requirements, not as an active Android source task.
 
-## Recording policy
+## Required evidence for the active task
 
-For every actual App validation/build attempt, append a dated entry containing:
+For each actual attempt, append dated details:
 
-- Task ID, owner authorization and current `APP_EXECUTION_TASK` state.
-- Repository, branch, exact source commit SHA and recursive tree SHA.
-- JDK, Gradle Wrapper, Android Gradle Plugin, SDK platform / Build Tools and relevant dependency versions.
-- Exact commands and environment used.
-- Formatter/analyzer/lint/test results, test counts, first causal failure and relevant regression results.
-- Android emulator/instrumentation target and result, or explicit `NOT RUN` reason.
-- Workflow run/job IDs and exact logs when a real App workflow exists.
-- Artifact name/type/size/checksum only when the active task explicitly authorizes that artifact.
-- Unrun checks, environmental limitations, failures, residual risks and exact next action.
+- Task ID and state; owner authorization.
+- Repository, branch, exact base/source/result commit SHA and recursive tree SHA.
+- Flutter channel/version/ref; Dart version; Java/JDK and Android SDK versions; exact pub dependencies and lockfile hash.
+- Exact commands, environment and current working directory.
+- Formatter, analyzer and unit/widget test results, counts and terminal outcomes.
+- Android debug build result, generated APK path, byte size and SHA-256.
+- GitHub Actions run/job/step IDs, exact source SHA, terminal conclusion and relevant logs.
+- Emulator/device result or explicit NOT RUN reason.
+- Failure's first causal error, root-cause classification, applied fix and regression result.
+- Residual risks and exact next action.
 
-Use explicit terminal labels: `PASS`, `FAIL`, `BLOCKED / NOT RUN`, `NOT APPLICABLE`. Distinguish source/configuration defects from absent tools, missing SDKs, network/repository outages and unavailable emulator targets.
+Use PASS, FAIL, BLOCKED / NOT RUN and NOT APPLICABLE accurately. Do not invent test results, compiler errors, CI passes or artifacts. Do not record generated binary contents, credentials, keystores or private keys in Git.
 
-Do not create a synthetic failure entry without logs. Do not report Documentation Validation as Android build/test success. Keep Firmware compilation/flashing evidence out of this App ledger.
+## Artifact policy
 
-## Historical Build App flow
+The task's debug APK must be uploaded to the exact-SHA GitHub Actions run as an artifact. Record its exact filename, SHA-256, size and run URL. Do not commit APK binaries or generated build folders into the repository.
 
-Any previous `BUILD_APP_TASK`, `Build App!` or `READY_FOR_BUILD_COMMAND` references are historical/superseded. The current LOGOS topology assigns App source, tests, Android configuration and source-task build/QC to `Eksekusi App!` through `APP_EXECUTION_TASK`. A later APK/release phase requires separate explicit authorization in that same App lane.
+Production release signing, Play publication, production credentials, Firebase/services and physical device/hardware integration require separate owner authorization and separate tasks.
+
+## Historical superseded Android task
+
+LOGOS-APP-001 was a native Kotlin/Jetpack Compose simulator proposal. It was superseded by the explicit owner-selected Flutter direction on 2026-11-30 before source implementation. It has no active dispatch slot and must not be revived.
