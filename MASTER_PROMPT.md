@@ -226,8 +226,9 @@ Done:
 
 ## 9. Communication and prompt maintenance
 
-- Use clear standard Bahasa Indonesia for owner-facing communication.
-- Use concise technical English for repository documentation, engineering records and commit messages, unless exact Indonesian wording is required.
+- Write every ChatGPT response to the owner in clear standard Bahasa Indonesia, including discussion, explanations, progress updates, decisions, handoffs and status summaries. Keep code symbols, commands, quoted source text and technical identifiers in their original form.
+- Write all committed GitHub/repository content in concise technical English, including Markdown documentation, engineering records, requirements, task packets, prompts, indexes, reports, workflow/configuration comments and commit messages. Do not translate repository prose into Indonesian.
+- Keep every visible Flutter App string in English only, including labels, statuses, tooltips, semantics/accessibility descriptions, validation/errors and settings. The App must not expose Indonesian copy, a second locale, a language selector or runtime language switching.
 - Prefer compact Markdown tables for status, decisions, scope, acceptance, evidence, risks and next action. Use copy-ready code fences for commands/prompts.
 - Keep each workspace prompt aligned with this file. MASTER_PROMPT.md remains authoritative if a starter is stale or inconsistent.
 - CHAT_TRANSFER_PROMPTS.md contains three complete, role-specific starters for Diskusi!, Eksekusi Code Full! and Eksekusi Build App!. Use each starter in its own conversation; do not switch workspaces inside one chat. Code Full consumes only CODE_WORK_PACKAGE; Build App consumes only BUILD_APP_TASK. Parent Brain's one-chat/two-mode topology is Parent-local and does not apply to LOGOS. Recovery remains within the selected subchat and may not create authorization.
