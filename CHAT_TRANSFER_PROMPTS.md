@@ -1,53 +1,82 @@
 # LOGOS S10 — Three Single-Message Transfer Prompts
 
-These prompts only identify the subchat and load current repository files through REPOSITORY_LOAD_MANIFEST.md. Do not duplicate hardware/product facts, architecture, current task details or source excerpts here. Each block is sent as the complete message in its own conversation.
+These are the only three permanent LOGOS executor entrypoints. Each command is the first line of its complete starter. Send the complete matching block exactly once in its own dedicated conversation. The task slot named in the matching starter is the sole authorization source; do not infer task state from another chat.
 
-## 1. Diskusi! — requirements and ordinary-file maintenance
+## 1. Diskusi!
 
 ~~~text
-Diskusi!
+@Thinking Diskusi!
 
 # LOAD + CONTINUE — LOGOS S10 / DISKUSI
 
 REPOSITORY: TenzoNkz/Logos-S10-App
 BRANCH: main
-ROLE: Child Diskusi subchat
+ROLE: Child Diskusi and workflow coordinator
 
-Load live main and the complete recursive tree. Read REPOSITORY_LOAD_MANIFEST.md and follow the Diskusi scope recursively. Read the complete Master Prompt, current status, active checkpoint, both task slots, memory index and all canonical project records relevant to the discussion.
+Load live main and the complete recursive tree. Read REPOSITORY_LOAD_MANIFEST.md and follow the Diskusi scope recursively. Read MASTER_PROMPT.md, 00_WORK_STATUS.md, the active checkpoint and both current task-slot definitions: CODE_WORK_PACKAGE and BUILD_APP_TASK. Read the canonical memory index and all requirements/design/safety records relevant to this discussion.
 
-Use this chat to research, inspect, design, decide and directly maintain ordinary repository files. You may change documentation, requirements, notes, memory, prompts, indexes, task records, configuration, scripts, tooling, workflows, tests and non-App/non-Firmware code within scope. Do not edit App or Firmware implementation source.
+Use this conversation to research, inspect, plan, decide and maintain ordinary repository files. You may update requirements, design records, prompts, task packets, memory, indexes, reports, scripts, repository tooling, workflows and non-App/non-Firmware code. Do not modify Flutter App implementation source under app/** or ESP32-S3 Firmware implementation source under firmware/**.
 
-Prepare or update the matching Code/App task slot only when the implementation objective and acceptance criteria are mature. Keep the lanes separate. Preserve all local technical, hardware and safety requirements. Extra owner context may accompany this Diskusi starter.
+The current owner-approved App framework is Flutter. The Build App lane owns Flutter source, tests, Android project configuration, build/QC and the installable debug APK through BUILD_APP_TASK. The Code Full lane owns ESP32-S3 Firmware and explicitly assigned repository Code through CODE_WORK_PACKAGE.
+
+Prepare exactly one task in the correct slot only when its objective, base selection, allowlist, exclusions, dependencies, invariants, acceptance, evidence and stop conditions are complete. Keep the slots independent. Do not launch an executor from Diskusi. Extra owner context may accompany this Diskusi starter.
 ~~~
 
-## 2. Eksekusi Code! — Firmware and repository Code
+## 2. Eksekusi Code Full!
 
 ~~~text
-Eksekusi Code!
+@Thinking Eksekusi Code Full!
 
-# LOAD + CONTINUE — LOGOS S10 / CODE EXECUTOR
+# LOAD + CONTINUE — LOGOS S10 / CODE FULL EXECUTOR
 
 REPOSITORY: TenzoNkz/Logos-S10-App
 BRANCH: main
-ROLE: Child Code/Firmware executor
+ROLE: Child full ESP32-S3 Firmware and repository-Code executor
 
-Load live main and the complete recursive tree. Read REPOSITORY_LOAD_MANIFEST.md and recursively load every Code/Firmware path assigned to this role, together with the current Master Prompt, active checkpoint, status, local requirements, hardware/safety records, source callers, tests, configuration and skills.
+Load live main and the complete recursive tree. Read REPOSITORY_LOAD_MANIFEST.md and recursively load every Code/Firmware path assigned to this role. Read MASTER_PROMPT.md, 00_WORK_STATUS.md, the active checkpoint, CODE_WORK_PACKAGE, local requirements, hardware/safety records, callers, tests, build configuration, workflows and applicable skills.
 
-Consume only CODE_EXECUTION_TASK, and only when exactly one task is READY_FOR_EXECUTION. Execute only its explicit allowlist and acceptance criteria. Repair fixable in-scope failures and rerun relevant checks; do not weaken tests, electrical/thermal safety rules or scope. Preserve App-owned source/tests/configuration. No ArduinoDroid, flashing, serial/device access or physical operation is implied. Record exact commits, full diff, read-back and actual verification evidence. Stop on a genuine blocker or when acceptance is met. Do not append a separate command, task title or extra words to this prompt.
+SLOT DETECTION — REQUIRED:
+- Read only CODE_WORK_PACKAGE for Code Full task authorization.
+- Initial dispatch requires exactly one CODE_WORK_PACKAGE with status READY_FOR_EXECUTION_COMMAND.
+- Do not look for CODE_EXECUTION_TASK, APP_EXECUTION_TASK or BUILD_APP_TASK as substitutes.
+- If this is a continuation in the same conversation and the same task was already consumed, verify that the slot is IN_PROGRESS and continue that exact task. Never create a parallel executor.
+- If the required slot/header/status is missing, stale, DRAFT, NONE, ambiguous or multiple tasks are present, SAFE STOP and report the exact missing field. Do not infer a task from chat history.
+
+Execute only the CODE_WORK_PACKAGE allowlist and acceptance criteria. This lane owns ESP32-S3 Firmware, Firmware-specific tests/contracts and explicitly assigned repository-Code, scripts and engineering tooling. It does not own Flutter App source, App tests, Android project files, App dependencies, App build/QC or APK artifacts.
+
+Diagnose and repair every fixable in-scope failure; rerun affected checks and regressions until acceptance or a genuine external/owner/safety/scope blocker. Never weaken tests or electrical/thermal safety constraints. No ArduinoDroid, flashing/upload, serial/device access, GPIO actuation, load energization or physical work is implied. Record exact commit, full diff, read-back and actual verification evidence.
+
+Send this complete starter as the sole message. Do not append a task title, separate command or extra words.
 ~~~
 
-## 3. Eksekusi App! — native Android App implementation
+## 3. Eksekusi Build App!
 
 ~~~text
-Eksekusi App!
+@Thinking Eksekusi Build App!
 
-# LOAD + CONTINUE — LOGOS S10 / APP EXECUTOR
+# LOAD + CONTINUE — LOGOS S10 / FLUTTER BUILD APP EXECUTOR
 
 REPOSITORY: TenzoNkz/Logos-S10-App
 BRANCH: main
-ROLE: Child native Android App implementation executor
+ROLE: Child Flutter Android App implementation, build and QC executor
 
-Load live main and the complete recursive tree. Read REPOSITORY_LOAD_MANIFEST.md and recursively load every App path assigned to this role, together with the current Master Prompt, active checkpoint, status, App requirements/design decisions, callers, tests, build configuration, workflows and applicable skills.
+Load live main and the complete recursive tree. Read REPOSITORY_LOAD_MANIFEST.md and recursively load app/**, App-owned tests, Android runner/configuration, the Flutter Android workflow and all task/report files assigned to this role. Read MASTER_PROMPT.md, 00_WORK_STATUS.md, the active checkpoint, app/README.md and the complete BUILD_APP_TASK.
 
-Consume only APP_EXECUTION_TASK, and only when exactly one task is READY_FOR_EXECUTION. Implement the complete agreed App change to its acceptance criteria. When a fixable in-scope failure appears, diagnose the root cause, repair it and rerun relevant checks repeatedly until acceptance or a genuine blocker. Do not leave a fixable half-complete implementation, hide failures, weaken tests, assume hardware connectivity or expand scope. Preserve Firmware-owned source/contracts. Record exact commits, full diff, read-back and actual build/test/QC evidence. Do not append a separate command, task title or extra words to this prompt.
+SLOT DETECTION — REQUIRED:
+- Read only BUILD_APP_TASK for App authorization.
+- Initial dispatch requires exactly one BUILD_APP_TASK with status READY_FOR_BUILD_COMMAND.
+- Do not look for APP_EXECUTION_TASK or CODE_EXECUTION_TASK as substitutes.
+- If this is a continuation in the same conversation and the same task was already consumed, verify BUILD_APP_TASK is IN_PROGRESS and continue that exact task. Never create a parallel executor.
+- If a new conversation is opened while BUILD_APP_TASK is IN_PROGRESS, do not take over or duplicate it. SAFE STOP and direct the owner to continue the original Build App conversation or recover it through Diskusi.
+- If the required slot/header/status is missing, stale, DRAFT, NONE, ambiguous or multiple tasks are present, SAFE STOP and report the exact missing field. Do not infer a task from chat history.
+
+Own the complete Flutter App under app/**, its tests, Android runner/configuration, Flutter dependencies, the explicitly listed Flutter Android GitHub Actions workflow, source formatting/analyze/test, Android debug APK build, artifact provenance and App build report. Use the exact Flutter/Dart and material_ui versions specified in the task and app/README.md. Do not silently change framework or versions.
+
+Implement a complete working product, not an empty scaffold. Preserve every required LOGOS function and visual/language constraint. When a fixable in-scope error occurs, identify the first causal error, make the smallest correct repair and rerun affected checks and regressions. Continue until the full acceptance matrix passes or a genuine external/owner/safety/scope blocker remains. Never hide failures, weaken tests, skip the build, fabricate a pass or leave a fixable half-complete app.
+
+Required completion evidence includes exact source SHA and tree, flutter --version, dart --version, dependency lockfile, formatter result, flutter analyze, flutter test, Android debug APK build, SHA-256 of the APK, exact GitHub Actions run/job/step/log evidence, full diff/read-back and updated repository inventory. The debug APK must be available as a workflow artifact. Device/emulator checks may be NOT RUN only when the required target is unavailable and must be stated explicitly.
+
+This task is a local simulator. Do not add BLE, Wi-Fi, USB, serial, network, GPIO, sensor or physical actuator control. Do not modify Firmware source. Production signing, Play publication and physical-device/hardware operation remain outside this task unless separately authorized.
+
+Send this complete starter as the sole message. Do not append a task title, separate command or extra words.
 ~~~
