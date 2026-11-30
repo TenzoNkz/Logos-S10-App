@@ -25,7 +25,7 @@ An owner-selected part is not yet a physically verified identity, datasheet rati
 
 This repository is integrated with [Tenzo Brain-Memory](BRAIN_MEMORY.md), the global source for reusable engineering standards, bug intelligence, tools/plugins and cross-project lessons. LOGOS remains authoritative for its own hardware, power, thermal, safety, App and Firmware truth.
 
-The project now uses one continuing conversation with exactly two modes: `Diskusi!` and `Eksekusi!`. See [CHAT_TRANSFER_PROMPTS.md](CHAT_TRANSFER_PROMPTS.md) for the single starter.
+LOGOS uses three independent subchats: `Diskusi!`, `Eksekusi Code!` and `Eksekusi App!`. Each has a separate starter in [CHAT_TRANSFER_PROMPTS.md](CHAT_TRANSFER_PROMPTS.md). Brain-Memory's two-mode Parent workflow applies only to Brain and is not inherited by LOGOS.
 
 ## Start here
 
@@ -33,7 +33,7 @@ The project now uses one continuing conversation with exactly two modes: `Diskus
 2. [Current Work Status](00_WORK_STATUS.md) — latest interaction, workspace and external-operation state.
 3. [Master Prompt](MASTER_PROMPT.md) — sole operating, permission and safety authority.
 4. [Active Checkpoint](CHAT_TRANSFER.md) — one bounded checkpoint and one unified execution-task authorization gate.
-5. [Single Conversation Starter](CHAT_TRANSFER_PROMPTS.md) — one copy-ready prompt for Diskusi! and Eksekusi! modes.
+5. [Three Subchat Starters](CHAT_TRANSFER_PROMPTS.md) — separate copy-ready prompts for Diskusi!, Eksekusi Code! and Eksekusi App!.
 6. [Handover](HANDOVER.md) — immediate next owner action.
 7. [Memory Index](MEMORY_INDEX.md) — canonical document ownership.
 8. [Repository Inventory](REPOSITORY_UPGRADE_PLAN.md) — tracked-file inventory and maturity register.
@@ -42,35 +42,39 @@ The project now uses one continuing conversation with exactly two modes: `Diskus
 
 ## Copy-ready commands
 
-Use these commands in the same continuing LOGOS S10 conversation.
+Use each command's complete transfer prompt in its own dedicated LOGOS S10 subchat.
 
 | Command | Purpose |
 |---|---|
 | Diskusi! | Research, requirements, safety review and non-App/non-Firmware repository maintenance |
-| Eksekusi! | Execute exactly one complete task marked READY_FOR_EXECUTION in the active checkpoint |
+| Eksekusi Code! | Execute only the READY task in `CODE_EXECUTION_TASK` (Firmware/repository Code) |
+| Eksekusi App! | Execute only the READY task in `APP_EXECUTION_TASK` (Kotlin/Compose App) |
 
 ~~~text
 Diskusi!
 ~~~
 
 ~~~text
-Eksekusi!
+Eksekusi Code!
 ~~~
 
-An Eksekusi! command cannot revive a DRAFT task or authorize flashing, serial/device access, energizing loads, production, signing or publishing without separate explicit approval.
+~~~text
+Eksekusi App!
+~~~
 
-## Two-mode operation — one continuing conversation
+Each executor consumes only its own READY task slot. Neither can revive a DRAFT task or authorize ArduinoDroid, flashing, serial/device access, energizing loads, production, signing or publishing without separate explicit approval.
 
-The project uses one continuing ChatGPT conversation with exactly two modes:
+## Three-subchat operation — separate conversations
 
-| Mode | Responsibility |
+| Dedicated subchat | Responsibility |
 |---|---|
-| `Diskusi!` | Requirements, research, architecture, safety, bug/tool evaluation, owner decisions, memory and direct changes to files outside App source and Firmware source. |
-| `Eksekusi!` | Execute exactly one complete task marked `READY_FOR_EXECUTION`, including App/Firmware implementation, tests, build/QC or tooling only when included in that task's exact scope. |
+| `Diskusi!` | Requirements, research, datasheets, architecture, safety review, owner decisions and non-App/non-Firmware repository maintenance. Prepares the Code and App task slots. |
+| `Eksekusi Code!` | Executes only `CODE_EXECUTION_TASK`: ESP32-S3 Firmware, Firmware tests/contracts and explicitly scoped repository-level Code/tooling. |
+| `Eksekusi App!` | Executes only `APP_EXECUTION_TASK`: Kotlin/Jetpack Compose App source, App tests, Android configuration and explicitly authorized App build/QC. |
 
-Paste the single starter in [CHAT_TRANSFER_PROMPTS.md](CHAT_TRANSFER_PROMPTS.md) once as the initial message. Switch modes later by sending `Diskusi!` or `Eksekusi!` in the same conversation. Build, QC, packaging and release are task phases within Eksekusi!, not separate modes or chats.
+These are three independent subchats, not mode switches in one conversation. Use a different starter block for each subchat in [CHAT_TRANSFER_PROMPTS.md](CHAT_TRANSFER_PROMPTS.md). A task crossing Code and App must be split into linked packages with explicit dependencies.
 
-Physical flashing, serial/device access, energizing hardware, production changes, signing and publication require separate explicit authorization and safety gates.
+No subchat authorizes ArduinoDroid, firmware flashing, serial/device access, energizing loads, physical hardware operation, signing or publication without separate explicit owner authorization and safety gates.
 
 ## Shared Brain, local authority and one-task dispatch
 
@@ -78,10 +82,11 @@ Physical flashing, serial/device access, energizing hardware, production changes
 
 Every project interaction reloads live Brain-Memory and LOGOS `main`, then reads `00_WORK_STATUS.md`, `MASTER_PROMPT.md`, the bounded active section in `CHAT_TRANSFER.md`, `MEMORY_INDEX.md`, `PROJECT_STATE.md` and `HANDOVER.md`, plus relevant skills and subject references.
 
-The active checkpoint has one unified slot:
-- `EXECUTION_TASK` — one complete App, Firmware, build/QC, documentation or tooling task. Only `READY_FOR_EXECUTION` authorizes execution.
+The active checkpoint has two independent slots:
+- `CODE_EXECUTION_TASK` — Firmware/repository Code; consumed only by Eksekusi Code!
+- `APP_EXECUTION_TASK` — native Android App; consumed only by Eksekusi App!
 
-Diskusi publishes a task only after objective, verified base/source rule, exact allowed paths, exclusions, dependencies, owner decisions, invariants, acceptance criteria, required evidence and stop conditions are complete. If no unique complete READY task exists, Eksekusi! stops. Completion closes only that task and execution then stops.
+Each slot permits at most one READY_FOR_EXECUTION task. Diskusi publishes a task only after objective, verified base/source rule, exact allowed paths, exclusions, dependencies, owner decisions, invariants, acceptance criteria, required evidence and stop conditions are complete. A READY task in one lane never authorizes the other lane.
 
 A bug or useful tool discovered in one body is recorded in Brain-Memory and evaluated in every potentially affected/compatible body. Global updates do not automatically alter separate repositories; each adoption is explicitly committed and verified.
 
@@ -97,7 +102,7 @@ A bug or useful tool discovered in one body is recorded in Brain-Memory and eval
 
 ## Companion App and Build App boundary
 
-`LOGOS-APP-001` is retained as a DRAFT candidate for a standalone native Android UI simulator using Kotlin and Jetpack Compose. It is a proposed local-only preview of the embedded 2.8-inch control surface and 1.8-inch read-only status display; it is not firmware and must not connect to the ESP32-S3 or physical loads unless a later owner decision explicitly changes the architecture. The owner will discuss the App Template in the LOGOS project conversation before a new task is prepared. The active checkpoint currently has `EXECUTION_TASK: NONE`; no App implementation, build or hardware integration is authorized by this migration.
+`LOGOS-APP-001` is retained as a DRAFT candidate for a standalone native Android UI simulator using Kotlin and Jetpack Compose. It is a proposed local-only preview of the embedded 2.8-inch control surface and 1.8-inch read-only status display; it is not firmware and must not connect to the ESP32-S3 or physical loads unless a later owner decision explicitly changes the architecture. The owner will discuss the App Template in the dedicated LOGOS `Diskusi!` subchat before `LOGOS-APP-001` can move from DRAFT into `APP_EXECUTION_TASK: READY`. No App implementation, build or hardware integration is authorized yet.
 
 ## Documentation validation scope
 
