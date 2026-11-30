@@ -12,10 +12,11 @@ Owner-confirmed App decision (2026-11-30): Flutter Android App is now the only a
 | Parent workflow pin | 506b79c6103b28f1f14631dcb5d94bce321fd02d |
 | Governance / transfer commit | 03ffd1a355c3b68ca140d0aadd61d67449587197 |
 | Inventory register repair commit | a882eeea4dd39ce6db6961d712b86acba0b97300 |
-| Session status | COMPLETED — live load/review finished; corrected current Flutter App wording in the requirements and architecture records; exact-SHA Documentation Validation passed |
+| Session status | COMPLETED — owner language preference is explicit in policy, Chat Rules and all three starters; Bahasa Indonesia for ChatGPT conversation, technical English for GitHub/repository content, English-only Flutter UI |
 | Work status | ACTIVE — LOGOS-FLUTTER-001 is READY_FOR_BUILD_COMMAND for Eksekusi Build App!; LOGOS-REQ-003 handset WTC / electrical / thermal / hydraulic requirements remain open independently |
 | Workspace | DISKUSI |
-| Current conversation prompt counter | PROMPT 1/10 — NORMAL; starter message counts as 1; assistant/tool messages do not increment |
+| Current conversation prompt counter | PROMPT 2/10 — NORMAL; starter was 1/10; this owner clarification is message 2; assistant/tool messages do not increment |
+| Language boundary | ChatGPT owner-facing conversation: standard Bahasa Indonesia. GitHub/repository artefacts: technical English. Flutter App visible/accessibility/validation/status strings: English only. Canonical policy: MASTER_PROMPT.md §9; summary: CHAT_RULES.md; starters: CHAT_TRANSFER_PROMPTS.md. |
 | Available subchats | DISKUSI, EKSEKUSI_CODE_FULL, EKSEKUSI_BUILD_APP |
 | Conversation prompt budget | 10 owner/user messages per individual subchat; starters begin at 1/10; marker on every assistant response; thresholds at 8/9/10 |
 | CODE_WORK_PACKAGE | NONE — no Firmware/repository-Code task is READY_FOR_EXECUTION_COMMAND; prepare only when Code-scope requirements are complete |
