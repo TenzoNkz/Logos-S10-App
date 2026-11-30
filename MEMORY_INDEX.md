@@ -48,6 +48,8 @@ This is the ownership map for durable project information. Update it whenever a 
 | [archive/README.md](archive/README.md) | Historical snapshot retention policy |
 | [scripts/check_markdown_links.py](scripts/check_markdown_links.py) | Markdown local link and heading checker |
 | [scripts/check_repository_inventory.py](scripts/check_repository_inventory.py) | Git tracked-file inventory checker |
+| [scripts/check_task_slots.py](scripts/check_task_slots.py) | Fail-closed checker for active task-slot, packet, status and starter alignment |
+| [scripts/test_check_task_slots.py](scripts/test_check_task_slots.py) | Unit tests for task-slot detection and mismatch handling |
 | [scripts/test_check_markdown_links.py](scripts/test_check_markdown_links.py) | Markdown link checker unit tests |
 | [scripts/test_check_repository_inventory.py](scripts/test_check_repository_inventory.py) | Inventory checker unit tests |
 | [.github/workflows/documentation-validation.yml](.github/workflows/documentation-validation.yml) | Read-only documentation validation workflow |
