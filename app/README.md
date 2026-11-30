@@ -13,6 +13,7 @@ On 2026-11-30 the owner delegated the remaining App Template choices to Diskusi 
 - Standalone, offline, local-state simulator; no BLE, Wi-Fi, USB, serial, network, GPIO, sensor, Peltier, pump or fan connection.
 - Portrait-oriented application with a fixed 360 dp master canvas.
 - English-only UI: every visible label, value descriptor, status and accessibility string is in English. Indonesian or any second language is not included; no language selector or language switching is provided. Use a dark Frosted Liquid Glass visual system with charcoal, deep gray and black surfaces and restrained gold accents.
+- The selected visual and copy baseline matches embedded requirement SYS-018 for the later TFT implementation.
 - Brand lockup: LOGOS S10 ULTRA with the previously requested DEVELOPED BY HORIZON line in a compact treatment.
 - Simulator data remains local and resets on process relaunch; no account, cloud, telemetry upload or persistent device state.
 
