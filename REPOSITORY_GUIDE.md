@@ -26,15 +26,15 @@ This guide explains where project information belongs and how LOGOS consumes the
 
 ## 2. Three independent subchats
 
-LOGOS uses three distinct conversations. Create one subchat per workspace and paste only its matching starter from `CHAT_TRANSFER_PROMPTS.md`. Eksekusi Code! and Eksekusi App! each require the complete matching starter to be sent once as a single message, with no separate command message and no appended words. Diskusi! alone allows owner-added context, questions and extra instructions. Do not switch among workspaces inside one conversation.
+LOGOS uses three distinct conversations. Create one subchat per workspace and paste only its complete matching starter from `CHAT_TRANSFER_PROMPTS.md`. Eksekusi Code Full! and Eksekusi Build App! require one complete message with no extra command/task message. Diskusi! alone accepts additional owner context/instructions. Do not switch workspaces inside one conversation.
 
 | Subchat | Sole task authority | Responsibility and boundary |
 |---|---|---|
-| `Diskusi!` | Prepares/reviews both local lanes | Requirements, research, architecture, electrical/power/thermal/hydraulic analysis, safety, decisions and task preparation. May directly maintain documentation, memory, indexes, prompts, scripts, non-App/non-Firmware tooling, configuration and CI workflows within owner scope. Must not edit Android App source or ESP32-S3 Firmware source. |
-| `Eksekusi Code!` | `CODE_EXECUTION_TASK` | ESP32-S3 Firmware, Firmware-specific tests/contracts and explicitly allowlisted repository-Code, scripts, tooling and non-App checks. Must not consume the App slot or modify App source, App tests, Android configuration or App build/QC deliverables. |
-| `Eksekusi App!` | `APP_EXECUTION_TASK` | Kotlin/Jetpack Compose App source, App-specific tests, UI/assets, Android/native configuration, App dependencies and explicitly authorized App build/QC. Must not consume the Code slot or modify Firmware source/contracts or repository-Code work. |
+| `Diskusi!` | Prepares/reviews both local lanes | Requirements, research, architecture, electrical/power/thermal/hydraulic analysis, safety, decisions and task preparation. May directly maintain documentation, memory, indexes, prompts, scripts, non-App/non-Firmware tooling, configuration and CI workflows. Must not edit Flutter App or ESP32-S3 Firmware implementation source. |
+| `Eksekusi Code Full!` | `CODE_WORK_PACKAGE` | Full ESP32-S3 Firmware, Firmware tests/contracts and explicitly allowlisted repository Code, scripts and engineering tooling. Must not modify Flutter App source/tests/build/QC. |
+| `Eksekusi Build App!` | `BUILD_APP_TASK` | Complete Flutter Android App source/tests, Android runner/configuration, Flutter dependencies, App CI, debug APK build/QC and artifact/report. Must not modify Firmware source/contracts. |
 
-Each local slot may contain at most one `READY_FOR_EXECUTION` task. A READY Code task authorizes only the Code subchat; a READY App task authorizes only the App subchat. If work crosses both lanes, Diskusi prepares two linked packages with separate paths, exclusions, dependencies, acceptance criteria and evidence. No executor may consume both slots.
+Each active slot may contain at most one READY task. Code Full requires READY_FOR_EXECUTION_COMMAND in CODE_WORK_PACKAGE; Build App requires READY_FOR_BUILD_COMMAND in BUILD_APP_TASK. IN_PROGRESS belongs only to its original executor chat. Cross-lane work must be split into linked packages with disjoint paths/dependencies. Legacy APP_EXECUTION_TASK and CODE_EXECUTION_TASK are retired.
 
 Brain-Memory is the Parent Repository and uses its own one-chat/two-mode model (`Diskusi!` and `Eksekusi!`). That Parent-only topology does not apply to LOGOS. A Parent checkpoint may authorize exact enumerated cross-repository paths, but does not absorb LOGOS-local App/Firmware implementation into the Parent chat or replace local product/safety evidence.
 
@@ -44,7 +44,7 @@ Brain-Memory is the Parent Repository and uses its own one-chat/two-mode model (
 |---|---|
 | `CHAT_TRANSFER_PROMPTS.md` | Three complete starters. Paste each matching block into its own dedicated LOGOS subchat. |
 | `docs/templates/CODE_WORK_PACKAGE_TEMPLATE.md` | Scope one Firmware/repository-Code task for `CODE_EXECUTION_TASK`. |
-| `docs/templates/BUILD_APP_TASK_TEMPLATE.md` | Legacy App build/release template retained for historical reference; current App source/build authorization is recorded in `APP_EXECUTION_TASK`. |
+| `docs/templates/BUILD_APP_TASK_TEMPLATE.md` | Template for the active Flutter Android implementation/build/QC package in BUILD_APP_TASK. |
 | `docs/templates/ADR_TEMPLATE.md` | Preserve an owner-approved architecture decision and its rationale. |
 | `docs/templates/HARDWARE_COMPONENT_TEMPLATE.md` | Record exact part identity, ratings and datasheet evidence. |
 | `docs/templates/REQUIREMENT_TEMPLATE.md` | Define a testable system requirement. |
@@ -59,14 +59,14 @@ Copy the full applicable template and replace every placeholder. A template neve
 |---|---|
 | `MASTER_PROMPT.md` | Workspace permissions, lane boundaries, safety invariants and interaction lifecycle |
 | `00_WORK_STATUS.md` | Latest event-driven session/workspace/external-operation snapshot |
-| `CHAT_TRANSFER.md` | One bounded active checkpoint with independent `CODE_EXECUTION_TASK` and `APP_EXECUTION_TASK` slots |
+| `CHAT_TRANSFER.md` | One bounded active checkpoint with independent CODE_WORK_PACKAGE and BUILD_APP_TASK slots |
 | `CHAT_TRANSFER_PROMPTS.md` | Three role-specific starters for the three separate LOGOS subchats |
 | `PROJECT_STATE.md` | Concise current verified LOGOS truth and unresolved questions |
 | `HANDOVER.md` | Immediate next owner action |
 | `MEMORY_INDEX.md` | Canonical document ownership and navigation |
 | Subject documents | Detailed requirements, decisions, architecture, hardware, firmware, risks and validation contracts |
 | `CHANGELOG.md` | Dated notable changes and project chronology |
-| `APP_BUILD_REPORT.md` | Append-only evidence of actual companion-App build attempts/releases |
+| `APP_BUILD_REPORT.md` | Append-only evidence of Flutter formatting/analyze/tests, Android debug APK builds, artifacts and authorized releases |
 | `REPOSITORY_UPGRADE_PLAN.md` | Exact tracked-file inventory, retention and repository maturity |
 
 Save a fact in its canonical owner document, then update only affected summaries/checkpoints. Do not create competing sources of truth or paste raw chat transcripts into project memory.
