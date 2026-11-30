@@ -33,7 +33,7 @@ Do not silently change an approved requirement. Record the owner decision and ra
 
 ## Owner UI feature requirements — LOGOS S10 ULTRA — 2026-11-30
 
-These requirements define the intended embedded two-display interface. They do not establish a separate mobile companion application or authorize firmware/source implementation.
+These requirements define the intended embedded two-display interface. The Android simulator is a separate UI-prototyping reference and does not replace the embedded interface or authorize Firmware/source implementation.
 
 | ID | Requirement | Initial status | Acceptance evidence / unresolved design |
 |---|---|---|---|
@@ -43,7 +43,7 @@ These requirements define the intended embedded two-display interface. They do n
 | SYS-015 | The 1.8-inch display shall be a read-only telemetry panel showing total power in watts, Peltier output, pump speed, fan speed and RGB state. | OWNER-DEFINED | Verify watt measurement source, calibration/measurement location, refresh behavior and agreement with the primary control state; confirm display readability and update rate |
 | SYS-016 | Adaptive mode shall allow the owner to set a target battery temperature and shall automatically regulate cooling output toward that target. | OWNER-DEFINED — feature intent; control specification OPEN | Identify battery-temperature sensor/source and placement, exact handset and manufacturer limits, allowed setpoint envelope, control law, hysteresis/rate limits, sensor-fault behavior, condensation limit and safety overrides |
 | SYS-017 | The primary touchscreen shall expose RGB LED control. | OWNER-DEFINED — control feature requested; detailed behavior OPEN | Confirm LED type, channel topology, driver, supported colors/effects/brightness and power budget; prototype color presets/brightness are design suggestions, not approved hardware behavior |
-| SYS-018 | The embedded UI shall use English-first wording, white liquid-glass styling, fluid animation, and the header “LOGOS S10 ULTRA” with “DEVELOPED BY HORIZON” beneath it. | OWNER-DEFINED — visual direction | Review final layout on the actual 2.8-inch and 1.8-inch panel resolutions; check contrast, touch-target size, animation frame rate and reduced-motion/low-power behavior |
+| SYS-018 | The embedded UI shall use English-only wording (one language only), dark Liquid Glass styling with gray/charcoal/black surfaces and restrained gold accents, fluid animation, and the header “LOGOS S10 ULTRA” with “DEVELOPED BY HORIZON” beneath it. | OWNER-DEFINED — visual direction | Review final layout on the actual 2.8-inch and 1.8-inch panel resolutions; check contrast, touch-target size, animation frame rate and reduced-motion/low-power behavior |
 
 ### UI semantics and safety constraints
 
@@ -53,4 +53,4 @@ These requirements define the intended embedded two-display interface. They do n
 - Adaptive mode's battery target is a user setpoint request only. Its permitted range cannot be approved until exact handset/battery limits, sensor source/placement, thermal interface and dew-point conditions are known. Loss, stale data or implausible battery-temperature readings must inhibit or safely override cooling.
 - The prototype uses sample values and a demonstration response only. It is not a controller algorithm, operating-temperature recommendation, sensor calibration, telemetry source or hardware validation.
 - The 1.8-inch watt figure must ultimately be derived from a defined and calibrated voltage/current measurement path. Do not present a calculated placeholder as measured watts.
-- The visual prototype is an embedded-display UI concept. app/README.md continues to describe the separate companion application, which remains undecided and has no framework/source/build task.
+- The native Android App in app/README.md is the first interactive UI prototype/reference for the embedded display design. It remains local-only and separate from the later ESP32-S3 TFT Firmware implementation; it does not control physical hardware.
