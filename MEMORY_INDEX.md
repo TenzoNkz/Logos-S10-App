@@ -59,7 +59,7 @@ Canonical skill files live under .agents/skills/; byte-identical GitHub compatib
 
 - `MASTER_PROMPT.md` is the sole permission, lifecycle, safety and stop-condition authority.
 - `CHAT_TRANSFER_PROMPTS.md` contains three independent copy-ready starters. Use each in its own subchat; every starter must remain aligned with the Master Prompt and cannot override it.
-- `CHAT_TRANSFER.md` holds one bounded active checkpoint with two independent dispatch slots: `CODE_EXECUTION_TASK` for ESP32-S3 Firmware/repository Code and `APP_EXECUTION_TASK` for Kotlin/Compose App work. Each slot may contain at most one READY_FOR_EXECUTION task; work spanning both lanes must be split into linked packages.
+- `CHAT_TRANSFER.md` holds one bounded active checkpoint with two independent dispatch slots: `CODE_WORK_PACKAGE` for ESP32-S3 Firmware/repository Code and `BUILD_APP_TASK` for the complete Flutter Android App/build/QC. Code Full requires READY_FOR_EXECUTION_COMMAND; Build App requires READY_FOR_BUILD_COMMAND. APP_EXECUTION_TASK and CODE_EXECUTION_TASK are retired aliases. Work spanning both lanes must be split into linked packages.
 - `00_WORK_STATUS.md` tracks each new interaction separately from the current work item and external CI/build operation.
 - `CHAT_RULES.md` and `AGENTS.md` are lightweight compatibility/startup pointers, not alternate permission sources.
 - `PROJECT_STATE.md` owns current verified facts and unresolved questions; `HANDOVER.md` owns the exact next owner action; `CHANGELOG.md` owns dated notable history.
