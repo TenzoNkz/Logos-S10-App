@@ -1,7 +1,7 @@
 # LOGOS S10 — Immediate Handover
 
-> **Current phase:** REQUIREMENTS DISCOVERY  
-> **Execution state:** CODE_EXECUTION_TASK = NONE; APP_EXECUTION_TASK = READY_FOR_EXECUTION
+> **Current phase:** APP IMPLEMENTATION IN PROGRESS + REQUIREMENTS DISCOVERY  
+> **Execution state:** CODE_EXECUTION_TASK = NONE; APP_EXECUTION_TASK = IN_PROGRESS
 
 ## Current status
 
@@ -10,9 +10,9 @@
 | Global Brain | Integrated; adopted policy revision: a4c17ab523cb3b15b7bc85a6d0c4612a1e795479 ([BRAIN_MEMORY.md](BRAIN_MEMORY.md)) |
 | Conversation model | Three independent subchats: Diskusi!, Eksekusi Code! and Eksekusi App! |
 | Active checkpoint | LOGOS-REQ-003 — handset WTC requirements and system design evidence remain open |
-| App candidate | LOGOS-APP-001 — READY_FOR_EXECUTION; English-only dark Frosted Liquid Glass (gray/charcoal/black/gold), complete previously specified simulator functions, Android-first prototype/reference for later TFT Firmware; canonical details in app/README.md and CHAT_TRANSFER.md |
+| App candidate | LOGOS-APP-001 — IN_PROGRESS in Eksekusi App!; English-only dark Frosted Liquid Glass (gray/charcoal/black/gold), complete previously specified simulator functions, Android-first prototype/reference for later TFT Firmware; canonical details in app/README.md and CHAT_TRANSFER.md |
 | Code authorization | NONE — CODE_EXECUTION_TASK has no READY task |
-| App authorization | READY_FOR_EXECUTION — only the separate Eksekusi App! subchat may consume APP_EXECUTION_TASK |
+| App authorization | IN_PROGRESS — consumed by the existing Eksekusi App! subchat; no parallel App task may be dispatched |
 | Selected controller | ESP32-S3 DevKitC-1 N16R8 — OWNER-SELECTED; exact module suffix and PCB revision pending physical inspection |
 | Selected Peltier | 12708 [12 V / 8 A] — OWNER-SELECTED; exact manufacturer, full variant and matching datasheet pending |
 | Latest validated Brain-governance content | Commit a6067125a9495eef0bf5e426d8bb19146bfecd5a |
@@ -24,7 +24,7 @@
 
 For every future Firmware or repository-Code workstream, Diskusi must save the complete handoff in `CODE_EXECUTION_TASK` before closing its discussion. The active slot in `CHAT_TRANSFER.md` is the executor's source of truth. A task that is not ready remains DRAFT with explicit blockers; a task becomes READY only after its allowlist, dependencies, evidence and acceptance conditions are complete. Do not rely on chat-history visibility or verbal instructions to Eksekusi Code!. App work remains separate in `APP_EXECUTION_TASK`.
 
-Current `CODE_EXECUTION_TASK` is still `NONE`; no Code/Firmware package is ready now. `LOGOS-APP-001` remains App-only and must be consumed by `Eksekusi App!`.
+Current `CODE_EXECUTION_TASK` is still `NONE`; no Code/Firmware package is ready now. `LOGOS-APP-001` is already consumed and remains App-only in the original `Eksekusi App!` subchat.
 
 ## Subchat prompt dispatch
 
@@ -32,7 +32,7 @@ Eksekusi Code! and Eksekusi App! must each be started with exactly one message: 
 
 ## Immediate next owner action
 
-For App implementation, open the separate Eksekusi App! subchat and paste its matching starter from CHAT_TRANSFER_PROMPTS.md. It must consume only the READY APP_EXECUTION_TASK — LOGOS-APP-001. Build the complete local Android UI prototype first; it is the design/reference for the later 2.8-inch primary touchscreen and 1.8-inch read-only telemetry TFT. The embedded displays will be implemented separately in Firmware and are not controlled by the Android App. Continue handset WTC, electrical/power/thermal/hydraulic requirements and owner hardware verification separately in Diskusi!; App readiness does not approve any physical design.
+Continue the existing Eksekusi App! conversation for the already-consumed LOGOS-APP-001; do not resend its starter or create a parallel executor while the slot is IN_PROGRESS. Build the complete local Android UI prototype as the design/reference for the later 2.8-inch primary touchscreen and 1.8-inch read-only telemetry TFT. The embedded displays will be implemented separately in Firmware and are not controlled by the Android App. At the latest repository audit, App source/Gradle files and Android build/test logs were not committed. Any failure must include the first causal error, exact command, toolchain/environment and relevant output. If the executor has stopped, bring that evidence to Diskusi for an evidence-based bounded retry task. Continue handset WTC, electrical/power/thermal/hydraulic requirements separately; App work does not approve any physical design.
 
 | Required input | Current state |
 |---|---|
@@ -48,13 +48,13 @@ The active checkpoint records the no-microSD decision and the current SPI/displa
 **Copy-ready next command:**
 
 ~~~text
-Eksekusi App!
+No new App dispatch while APP_EXECUTION_TASK is IN_PROGRESS.
 ~~~
 
 ## Work and safety boundaries
 
 - Do not modify App source or Firmware source in Diskusi!.
-- LOGOS-APP-001 is READY only for the exact App source/documentation/tests paths in APP_EXECUTION_TASK. UI copy is English-only and the theme is dark gray/black/gold Liquid Glass. No APK packaging, signing, release, Firmware work, device operation or hardware integration is authorized by this task.
+- LOGOS-APP-001 is IN_PROGRESS and remains limited to the exact App source/documentation/tests paths in APP_EXECUTION_TASK. UI copy is English-only and the theme is dark gray/black/gold Liquid Glass. No APK packaging, signing, release, Firmware work, device operation or hardware integration is authorized by this task.
 - Never drive Peltier, pump or fan loads directly from ESP32 GPIO.
 - Do not approve or energize the proposed power path from generic product labels or unverified ratings.
 - Preserve hot-side heat rejection, coolant-flow interlocks, condensation/leak controls, sensor validity, safe output defaults and independent protection.
