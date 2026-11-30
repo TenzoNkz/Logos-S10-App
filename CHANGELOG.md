@@ -1,3 +1,13 @@
+## 2026-11-30 — Eksekusi App task consumption and failure-review alignment
+
+- Recorded `LOGOS-APP-001` as `IN_PROGRESS` after its consumption commit `f9a23a4dfdc6b6735ec8ce5b851616ccdbc3d920`, using base `b1359fbf6ac48c7a238be7ec6e0191f4f319e5fd`. The commit changes only status/checkpoint metadata; it contains no App source implementation.
+- Audited the live recursive tree: the repository still contains only `app/README.md` under `app/`, with no Kotlin/Compose source, Android manifest, App Gradle module, root Gradle project or wrapper. No App build/test/lint workflow, failed Android Actions run, issue, PR or App execution log is recorded in GitHub.
+- Found and corrected stale `Build App` / `BUILD_APP_TASK` guidance in `BUILD_NOTES.md`, `APP_BUILD_REPORT.md` and `MEMORY_INDEX.md`. App source, tests, Android configuration and source-task build/QC remain owned by the same `Eksekusi App!` task; source defects must be repaired there, not transferred to Diskusi or Eksekusi Code.
+- Reconciled the active checkpoint and `PROJECT_STATE.md` / `HANDOVER.md` from the stale READY snapshot to the consumed `IN_PROGRESS` state. A second App executor must not be dispatched while the slot remains IN_PROGRESS.
+- Official Android references confirm the selected AGP 9.6.0 / Gradle 9.8.2 / JDK 17 / API 37 / KGP 2.4.20 baseline and Compose BOM 2026.09.00 stable entry; no speculative version change was made.
+- No Android build, Kotlin test, lint, APK, Firmware build, device connection, flashing or physical operation was performed by this Diskusi review. No source-code failure can be claimed or repaired without the missing execution error/output.
+- Exact next evidence needed if the App executor has stopped: first causal error, command/task, JDK/Gradle/SDK versions, and complete relevant stack/log output. Then Diskusi can prepare a precise bounded retry if required.
+
 ## 2026-11-30 — Owner confirms Android-first TFT UI prototype and English-only theme
 
 - Confirmed that the native Android Kotlin/Jetpack Compose App is to be implemented first as the complete interactive design/reference prototype for the later embedded 2.8-inch primary touchscreen and 1.8-inch read-only telemetry TFT.
