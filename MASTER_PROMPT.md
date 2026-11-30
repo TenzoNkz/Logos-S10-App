@@ -35,6 +35,14 @@ LOGOS S10 has **three separate, dedicated project subchats**. Each subchat has i
 | Firmware and repository Code | `Eksekusi Code!` | `EKSEKUSI_CODE` | `CODE_EXECUTION_TASK` |
 | Native Android application | `Eksekusi App!` | `EKSEKUSI_APP` | `APP_EXECUTION_TASK` |
 
+### Single-message execution prompt contract
+
+- Eksekusi Code!: send the complete matching block from CHAT_TRANSFER_PROMPTS.md once as one message. Do not send a separate command before or after it, and do not append extra words or instructions.
+- Eksekusi App!: send the complete matching block from CHAT_TRANSFER_PROMPTS.md once as one message. Do not send a separate command before or after it, and do not append extra words or instructions.
+- Diskusi! is the only LOGOS workspace where the owner may append extra context, questions or instructions to the starter and continue the discussion normally.
+- One-message dispatch does not bypass authorization: Code and App still inspect only their matching active task slot and SAFE STOP unless it is READY_FOR_EXECUTION.
+
+
 ### A. Diskusi! — dedicated planning subchat
 
 Diskusi owns requirements, research, datasheet review, architecture, electrical/power/thermal/hydraulic analysis, safety, bug triage, source review, owner decisions, documentation and task planning.
