@@ -13,7 +13,7 @@ Last updated: 2026-11-30 (Asia/Jakarta)
 | CODE_EXECUTION_TASK | NONE — no Code/Firmware task is READY |
 | APP_EXECUTION_TASK | DRAFT — LOGOS-APP-001 awaits App Template discussion; not READY |
 | Task | LOGOS-DOC-GROOM-001 — project documentation tidy |
-| Brain policy pin | a4a96884bec9964010686cbc16d87afaac218c7e via BRAIN_MEMORY.md |
+| Brain policy pin | a4c17ab523cb3b15b7bc85a6d0c4612a1e795479 via BRAIN_MEMORY.md |
 | Active requirements checkpoint | LOGOS-REQ-003 — requirements discovery remains open |
 | App candidate | LOGOS-APP-001 — DRAFT / WAITING FOR APP TEMPLATE DISCUSSION |
 | Active execution tasks | CODE_EXECUTION_TASK: NONE; APP_EXECUTION_TASK: DRAFT — LOGOS-APP-001 |
