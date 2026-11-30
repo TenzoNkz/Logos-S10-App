@@ -1,3 +1,13 @@
+## 2026-11-30 — Restore Code Full / Build App workflow and migrate LOGOS App to Flutter
+
+- Owner explicitly restored the separate executors and commands: Diskusi!, Eksekusi Code Full! and Eksekusi Build App!. The exact dispatch slots are CODE_WORK_PACKAGE (READY_FOR_EXECUTION_COMMAND) and BUILD_APP_TASK (READY_FOR_BUILD_COMMAND). The old CODE_EXECUTION_TASK / APP_EXECUTION_TASK aliases are retired.
+- Owner selected Flutter for the complete LOGOS Android App. The only active App task is LOGOS-FLUTTER-001 in BUILD_APP_TASK, READY_FOR_BUILD_COMMAND. The prompt reads only BUILD_APP_TASK and SAFE STOPs when the exact slot/status is absent, stale, ambiguous or already IN_PROGRESS in another chat.
+- Repository audit found a committed native Kotlin/Jetpack Compose simulator at source commit 7c2b0502314666354af15459085916096c5506b, including Control/Lighting UI, simulator reducer/state, read-only telemetry preview and Compose/JUnit tests. No successful Android build/test acceptance evidence was found. It is now explicitly SUPERSEDED, not incorrectly described as nonexistent.
+- Updated LOGOS-FLUTTER-001 to port the complete existing behavior to Flutter, pass equivalent unit/widget tests, replace the legacy Compose implementation with a Flutter-generated Android runner, and retire the old native app and obsolete root Gradle files only after the Flutter equivalents pass.
+- Active Flutter baseline: stable Flutter 3.50.1, bundled Dart 3.14.0 and official material_ui 1.11.1. Required deliverables: committed dependency lock, formatter/analyzer/tests PASS, Android debug APK PASS, APK SHA-256 and exact-SHA GitHub Actions artifact. Production signing/Play release and hardware integration remain separately authorized.
+- Restored copy-ready one-message starters, role-scoped recursive loading, exact slot/status detection, task continuation rules, Build App failure-repair procedure, and current handover/status/navigation. Updated the inventory to mark currently tracked Kotlin/Compose and root Gradle files as LEGACY until removed by the Build App task.
+- Diskusi did not modify App or Firmware implementation source. No Flutter source, Flutter dependency resolution, Flutter tests/analyze, Android debug APK or Flutter CI artifact has yet been produced. LOGOS-REQ-003 hardware/WTC requirements remain open independently.
+
 ## 2026-11-30 — Eksekusi App task consumption and failure-review alignment
 
 - Recorded `LOGOS-APP-001` as `IN_PROGRESS` after its consumption commit `f9a23a4dfdc6b6735ec8ce5b851616ccdbc3d920`, using base `b1359fbf6ac48c7a238be7ec6e0191f4f319e5fd`. The commit changes only status/checkpoint metadata; it contains no App source implementation.
