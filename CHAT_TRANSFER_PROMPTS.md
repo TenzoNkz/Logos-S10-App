@@ -5,7 +5,7 @@ These are the only three permanent LOGOS executor entrypoints. Each command is t
 ## 1. Diskusi!
 
 ~~~text
-@Thinking Diskusi!
+Diskusi!
 
 # LOAD + CONTINUE — LOGOS S10 / DISKUSI
 
@@ -25,7 +25,7 @@ Prepare exactly one task in the correct slot only when its objective, base selec
 ## 2. Eksekusi Code Full!
 
 ~~~text
-@Thinking Eksekusi Code Full!
+Eksekusi Code Full!
 
 # LOAD + CONTINUE — LOGOS S10 / CODE FULL EXECUTOR
 
@@ -52,7 +52,7 @@ Send this complete starter as the sole message. Do not append a task title, sepa
 ## 3. Eksekusi Build App!
 
 ~~~text
-@Thinking Eksekusi Build App!
+Eksekusi Build App!
 
 # LOAD + CONTINUE — LOGOS S10 / FLUTTER BUILD APP EXECUTOR
 
