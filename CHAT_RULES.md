@@ -4,6 +4,13 @@ Canonical workflow and permission authority: MASTER_PROMPT.md.
 Canonical recursive loading map: REPOSITORY_LOAD_MANIFEST.md.
 Current interaction and task authorization: 00_WORK_STATUS.md and the active checkpoint in CHAT_TRANSFER.md.
 
+## Language boundary
+
+- All ChatGPT replies to the owner are in clear standard Bahasa Indonesia, including discussion, explanations, progress, decisions and handoffs.
+- All committed GitHub/repository content is in concise technical English, including documentation, engineering records, task packets, prompts, indexes, reports, workflow/configuration comments and commit messages.
+- All visible Flutter App text remains English only, including labels, statuses, tooltips, accessibility/semantics, validation/errors and settings. Do not add Indonesian UI, another locale or language switching.
+
+
 LOGOS uses three separate conversations:
 - Diskusi! may directly edit ordinary repository files and non-App/non-Firmware code, but not App or Firmware implementation source.
 - Eksekusi Code Full! consumes only CODE_WORK_PACKAGE and owns ESP32-S3 Firmware plus explicitly assigned repository Code/tooling.
