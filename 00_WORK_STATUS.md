@@ -7,7 +7,9 @@ Last updated: 2026-11-30 (Asia/Jakarta)
 | Field | Value |
 |---|---|
 | Transfer load manifest | REPOSITORY_LOAD_MANIFEST.md — recursive role-based path map adopted |
-| Parent workflow pin | 66cf62baf7631a145cdad7d25ca9458f061e6678 |\n| Governance / transfer commit | 03ffd1a355c3b68ca140d0aadd61d67449587197 |\n| Inventory register repair commit | a882eeea4dd39ce6db6961d712b86acba0b97300 |
+| Parent workflow pin | 66cf62baf7631a145cdad7d25ca9458f061e6678 |
+| Governance / transfer commit | 03ffd1a355c3b68ca140d0aadd61d67449587197 |
+| Inventory register repair commit | a882eeea4dd39ce6db6961d712b86acba0b97300 |
 | Session status | COMPLETED — repository workflow and recursive transfer loading aligned; exact-SHA Documentation Validation passed |
 | Work status | ACTIVE — LOGOS-REQ-003 handset WTC / electrical / thermal / hydraulic requirements remain open; App source task is ready for its dedicated executor |
 | Workspace | DISKUSI |
@@ -19,7 +21,8 @@ Last updated: 2026-11-30 (Asia/Jakarta)
 | App toolchain | AGP 9.6.0; Gradle 9.8.2; JDK 17; AGP built-in Kotlin / default KGP 2.4.20; Compose compiler plugin 2.4.20; Compose BOM 2026.09.00; Build Tools 37.0.0; compileSdk 37 / targetSdk 36 / minSdk 26 |
 | Brain policy pin | 66cf62baf7631a145cdad7d25ca9458f061e6678 via BRAIN_MEMORY.md |
 | Brain main reviewed | 0fd34ff634d8089cc16a552a066676add1efe46a — 13 commits ahead of the policy pin; no newer change to core policy, shared engineering standards, shared bug register or tool registry |
-| Workflow alignment Documentation Validation | SUCCESS — run 46431439220, job 141891975587; exact SHA a882eeea4dd39ce6db6961d712b86acba0b97300; Python 3.12.3; 12/12 tests; 71 Markdown files; 77 tracked files |\n| App Template documentation validation | SUCCESS — run 46419095667, job 141849309699, exact content commit 05e3a77a3e297faa0922419f7541d08c0c3bcc6c; 12/12 checker tests; 70 Markdown files; 76 tracked files |
+| Workflow alignment Documentation Validation | SUCCESS — run 46431439220, job 141891975587; exact SHA a882eeea4dd39ce6db6961d712b86acba0b97300; Python 3.12.3; 12/12 tests; 71 Markdown files; 77 tracked files |
+| App Template documentation validation | SUCCESS — run 46419095667, job 141849309699, exact content commit 05e3a77a3e297faa0922419f7541d08c0c3bcc6c; 12/12 checker tests; 70 Markdown files; 76 tracked files |
 | Current task packet | CHAT_TRANSFER.md — APP_EXECUTION_TASK is READY_FOR_EXECUTION; exact paths, exclusions, dependencies, invariants, acceptance, evidence and stop conditions recorded |
 | Canonical state/handover | PROJECT_STATE.md, HANDOVER.md and CHANGELOG.md updated/read-back verified for App readiness |
 | LOGOS main before this status closeout | a882eeea4dd39ce6db6961d712b86acba0b97300 |
