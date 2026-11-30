@@ -131,6 +131,13 @@ A debug APK is an installable test artifact, not a production release. Productio
 - RISK-024 remains OPEN. No real adaptive cooling or battery-temperature safety claim is authorized.
 - This App decision does not approve electrical rails, GPIO assignments, Peltier drivers, pump operating voltage, thermal limits, coolant flow or physical test procedures.
 
+## Official framework references
+
+- [Flutter 3.50 release announcement](https://flutter.dev/blog/whats-new-in-flutter-3-50) — Flutter 3.50 with Dart 3.14.
+- [Flutter 3.50.1 changelog](https://github.com/flutter/flutter/blob/master/CHANGELOG.md#350-changes) — official hotfix entries for the 3.50 series.
+- [Material/Cupertino standalone package migration guide](https://docs.flutter.dev/release/breaking-changes/material-ui-and-cupertino-ui) — formal deprecation of the SDK-bundled design libraries in Flutter 3.50 and migration to standalone packages.
+- [material_ui 1.11.1](https://pub.dev/packages/material_ui/versions/1.11.1) — official Flutter-published Material UI package version selected for this task.
+
 ## Completion rule
 
 The App is complete only when the Flutter project is committed, formatting/analyze/tests pass, Android debug APK build succeeds, the APK artifact and SHA-256 are recorded, exact-SHA CI evidence is read back, the repository inventory is updated, and the active `BUILD_APP_TASK` is closed with a truthful result. A generated template, source files without tests, or documentation-only green workflow is not completion.
