@@ -1,3 +1,10 @@
+## 2026-11-30 — One-message Code/App prompt dispatch
+
+- Changed the execution startup contract: Eksekusi Code! and Eksekusi App! each receive their complete matching starter as one single message, with no separate command message and no appended words.
+- Diskusi! remains the only workspace where owner-added context, questions and extra instructions are allowed alongside/after its starter.
+- Reconciled CHAT_TRANSFER_PROMPTS.md, MASTER_PROMPT.md, README.md, REPOSITORY_GUIDE.md, CHAT_RULES.md, CHAT_TRANSFER.md and HANDOVER.md.
+- Single-message startup does not bypass the task-slot gate: Code reads only CODE_EXECUTION_TASK; App reads only APP_EXECUTION_TASK; each SAFE STOPs unless its own slot is READY_FOR_EXECUTION.
+
 ## 2026-11-30 — Automatic Diskusi-to-Code handoff persistence
 
 - Added a mandatory closeout rule: Diskusi must persist every resulting Firmware/repository-Code package in the active CODE_EXECUTION_TASK slot before closing the discussion.
