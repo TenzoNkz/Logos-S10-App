@@ -26,6 +26,10 @@ For every future Firmware or repository-Code workstream, Diskusi must save the c
 
 Current `CODE_EXECUTION_TASK` is still `NONE`; no Code/Firmware package is ready now. `LOGOS-APP-001` remains App-only and must be consumed by `Eksekusi App!`.
 
+## Subchat prompt dispatch
+
+Eksekusi Code! and Eksekusi App! must each be started with exactly one message: paste the entire matching starter block from CHAT_TRANSFER_PROMPTS.md and send it once. Do not send the command separately or append extra words. Diskusi! remains the only workspace where added owner context/instructions are allowed.
+
 ## Immediate next owner action
 
 For App implementation, open the separate Eksekusi App! subchat and paste its matching starter from CHAT_TRANSFER_PROMPTS.md. It must consume only the READY APP_EXECUTION_TASK — LOGOS-APP-001. Continue handset WTC, electrical/power/thermal/hydraulic requirements and owner hardware verification separately in Diskusi!; App readiness does not approve any physical design.
