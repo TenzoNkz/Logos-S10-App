@@ -6,7 +6,7 @@ Shared checkpoint for three independent LOGOS subchats: Diskusi!, Eksekusi Code 
 
 ## Workflow alignment addendum — 2026-11-30
 
-- **Prefix-free command adoption — 2026-11-30:** active dispatch values are now the bare exact tokens `Diskusi!`, `Eksekusi Code Full!` and `Eksekusi Build App!`. `@Thinking` is not part of any active command or starter. Historical checkpoint records below the active markers remain unchanged.
+- **Prefix-free command adoption — 2026-11-30:** active dispatch values are now the bare exact tokens `Diskusi!`, `Eksekusi Code Full!` and `Eksekusi Build App!`. No command prefix is used in any active command or starter. Historical checkpoint records below the active markers remain unchanged.
 
 - Parent Brain workflow policy adopted: 66cf62baf7631a145cdad7d25ca9458f061e6678.
 - Child Diskusi may directly change ordinary repository files and non-App/non-Firmware code, but must not modify App or Firmware implementation source.
