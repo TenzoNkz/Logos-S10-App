@@ -45,23 +45,30 @@ The following common capabilities are aligned with mature JE X FYZ references. L
 | Documentation/memory governance | `documentation-memory-governance` | `documentation-memory-governance` | Shared canonical ownership, checkpoint, inventory and retention. |
 | GitHub Actions triage | `github-actions-triage` | `github-actions-triage` | Shared run/job/log/security and exact-SHA evidence. |
 | Technical research | `technical-research-and-second-opinion` | `technical-research-and-datasheet-review` | Shared primary-source and version/suffix verification. |
-| Visual anti-slop / design QA | `product-design-and-visual-quality`, `flutter-design-polish` | Apply generic principles to native Kotlin/Compose only | Do not import Flutter-specific scripts, dependencies or UI code. |
+| Visual anti-slop / design QA | `product-design-and-visual-quality`, `flutter-design-polish` | Apply generic audit/review/evidence principles to the Flutter App; LOGOS app/README.md and local skills remain canonical | Do not import JE BLE/P1, ESP32-C3, product UI, localization, OTA or hardware contracts. |
 
 ## Global tool/plugin registry — local applicability review
 
-Consult [Brain-Memory TOOL_PLUGIN_REGISTRY](https://github.com/TenzoNkz/Brain-Memory/blob/a4c17ab523cb3b15b7bc85a6d0c4612a1e795479/TOOLS/TOOL_PLUGIN_REGISTRY.md) before adopting a new tool. This table records LOGOS applicability and evidence, not installation or enablement.
+Consult [Brain-Memory TOOL_PLUGIN_REGISTRY](https://github.com/TenzoNkz/Brain-Memory/blob/ee115ead17d82d928a803ee32ff543fdce00ab13/TOOLS/TOOL_PLUGIN_REGISTRY.md) before adopting a new tool. This table records LOGOS applicability and evidence, not installation or enablement.
 
 | Brain registry entry | LOGOS applicability | Current evidence / disposition |
 |---|---|---|
 | Ponytail 5.3.3 (TOOL-001) | RECOMMENDED, conditional on a compatible Codex CLI environment | Not installed or runtime-verified here; evaluate only when that environment and a bounded task exist. |
 | Elephant-Goldfish Model 0.1.1 (TOOL-002) | OPTIONAL | No isolated local executor is established; not installed or runtime-verified. |
-| Dart/Flutter Agent Plugins 1.0.8 (TOOL-003), Patrol (TOOL-006), Alchemist (TOOL-007), Flutter Skills (TOOL-005) | NOT_APPLICABLE to current native Kotlin/Compose + ESP32-S3 architecture | Framework-specific; retain only generic QA principles where independently useful. |
+| Dart/Flutter Agent Plugins 1.0.8 (TOOL-003), Patrol (TOOL-006), Alchemist (TOOL-007), Flutter Skills (TOOL-005) | FRAMEWORK-APPLICABLE to the owner-approved Flutter App | Existing LOGOS skills and app/README.md remain canonical; evaluate agent plugins only against the pinned SDK/task; Patrol and Alchemist remain conditional and uninstalled; no third-party Flutter skill copied or plugin installed. |
 | Unslop principles (TOOL-004) | RECOMMENDED — principles only | Generic audit-first / evidence-led design review is already reflected in LOGOS documentation and review skills; no plugin/scripts installed. |
 | Codex Security (TOOL-008) | RECOMMENDED | Read-only repository/diff review is relevant; no compatible scan runtime or scan evidence established in this session. Not installed or run. |
 | zizmor 1.33.1 (TOOL-009) and actionlint 1.7.12 (TOOL-010) | RECOMMENDED; applicable because .github/workflows/documentation-validation.yml exists | Workflow reviewed: contents: read, immutable checkout action SHA, documentation-only checks. Neither audit tool is installed or run; security lint remains NOT RUN. |
-| OSV-Scanner 2.7.1 (TOOL-011) | NOT_APPLICABLE for Gradle scanning at present | App source/build manifests are not implemented; Firmware build stack and dependency lockfiles are not established. Reassess when real dependency manifests/lockfiles exist. |
-| GitHub Dependabot (TOOL-012) | RECOMMENDED for Actions dependency updates | .github/dependabot.yml is absent (GitHub contents API returned 404). No configuration was added. Evaluate github-actions updates when owner authorizes; retain human PR review and no auto-merge by default. |
-| GitHub CodeQL (TOOL-013) | NOT_APPLICABLE at present | No Kotlin/Java App source or C/C++ Firmware source exists to analyze; reassess when those source trees are implemented. |
+| OSV-Scanner 2.7.1 (TOOL-011) | CONDITIONAL — Dart Pub scanning once Flutter manifests exist | Flutter `pubspec.yaml` / `pubspec.lock` are not present at this governance baseline; `LOGOS-FLUTTER-001` owns their creation. Preserve the pinned registry version; not installed/run. |
+| GitHub Dependabot (TOOL-012) | CONDITIONAL — evaluate Pub and GitHub Actions ecosystems | `.github/dependabot.yml` is absent; after Flutter manifests exist, evaluate `pub` and `github-actions` update PRs. No configuration was added; retain human PR review and no auto-merge by default. |
+| GitHub CodeQL (TOOL-013) | No Dart App coverage; consider Firmware C/C++ and Actions only | CodeQL does not support Dart and cannot be claimed as Flutter source coverage. Reassess only for supported Firmware/Actions languages when implementation exists. |
 | Secret Scanning + Push Protection (TOOL-014) | GLOBAL_REQUIRED — applicable because this repository is public | Repository visibility is SOURCE-INSPECTED as public. Actual feature settings/alert state could not be read through the available GitHub connection; status remains UNVERIFIED / BLOCKED, not enabled or NOT_APPLICABLE. Owner/admin verification is required. |
 
 This review did not install, connect, enable, configure or run any plugin, scanner, dependency bot or repository security feature. A registry entry does not establish installation, account connection, security approval or successful runtime operation.
+
+## Parent framework / executor adoption — 2026-11-30
+
+- Adopted Parent policy revision: `ee115ead17d82d928a803ee32ff543fdce00ab13`.
+- `Eksekusi Code Full!` consumes `CODE_WORK_PACKAGE` for ESP32-S3 Firmware and scoped repository Code. `Eksekusi Build App!` consumes `BUILD_APP_TASK` for the complete Flutter App, App tests/configuration and authorized build/QC. The slots are independent.
+- Prefix-free starter first lines are exactly `Diskusi!`, `Eksekusi Code Full!` and `Eksekusi Build App!`. The legacy `CODE_EXECUTION_TASK` / `APP_EXECUTION_TASK` identifiers are retired.
+- The existing LOGOS-local engineering skills remain authoritative for LOGOS hardware, power, thermal, hydraulic, condensation, GPIO and ArduinoDroid safety. No JE product-specific Flutter skill was copied and no plugin/dependency was installed.
