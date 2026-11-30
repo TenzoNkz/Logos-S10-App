@@ -21,7 +21,7 @@ The matrix links owner intent to design records and future verification. A blank
 | SYS-015 | SYSTEM_REQUIREMENTS.md | SYSTEM_ARCHITECTURE.md / POWER_THERMAL_DESIGN.md | Verify 1.8-inch read-only telemetry values against calibrated voltage/current measurement and primary control state | docs/records/ | OWNER-DEFINED — sensor/power measurement path open |
 | SYS-016 | SYSTEM_REQUIREMENTS.md | POWER_THERMAL_DESIGN.md / FIRMWARE_PLAN.md / SAFETY_AND_RISK_REGISTER.md | Identify valid battery-temperature sensor source, allowed setpoint envelope and control law; test target tracking, sensor failure, limits and condensation overrides | docs/records/ | OWNER-DEFINED — safety/control algorithm not approved |
 | SYS-017 | SYSTEM_REQUIREMENTS.md | SYSTEM_ARCHITECTURE.md / hardware/COMPONENT_REGISTER.md | Confirm RGB part/driver and test on/off, color/brightness/effect interface after owner approval | docs/records/ | OWNER-DEFINED — detailed controls proposed, part unselected |
-| SYS-018 | SYSTEM_REQUIREMENTS.md | SYSTEM_ARCHITECTURE.md / UI acceptance record | Review English text, brand header, liquid-glass appearance, animation, touch-target legibility and reduced-motion behavior on both physical displays | docs/records/ | OWNER-DEFINED — visual direction, physical validation pending |
+| SYS-018 | SYSTEM_REQUIREMENTS.md | SYSTEM_ARCHITECTURE.md / UI acceptance record | Review English-only text, brand header, dark gray/black/gold Liquid Glass appearance, animation, touch-target legibility and reduced-motion behavior on both physical displays | docs/records/ | OWNER-DEFINED — visual direction, physical validation pending |
 
 ## Update rules
 
