@@ -259,3 +259,16 @@ The global Brain owns reusable bugs, tools/plugins and common engineering rules.
 LOGOS adopts common repository-forensics, code-review, documentation/memory-governance, technical-research, Actions-triage, evidence, anti-slop and checkpoint discipline from JE X FYZ while retaining its nine LOGOS-specific skills and local hardware/safety constraints. Flutter-specific plugins remain NOT_APPLICABLE to the current Kotlin/Jetpack Compose + ESP32-S3 architecture; no plugin installation is claimed.
 
 Fetch live `main` before every new task. The validated content commit above is validation provenance, not a permanent write target.
+
+
+## App visual refinement — dark Frosted Liquid Glass — 2026-11-30
+
+The owner refined the LOGOS-APP-001 Android simulator direction on 2026-11-30. This is the current App visual baseline and supersedes the earlier white/off-white App mock direction; it does not change the physical embedded-screen requirement record or approve any hardware behavior.
+
+- Theme: dark Frosted Liquid Glass with deep charcoal / near-black canvas, translucent charcoal and dark-gray surfaces, controlled frosted separation, fine borders and soft inner highlights.
+- Accent: restrained gold for active selections and key values only; primary text remains white/cool light-gray with readable contrast.
+- Content: functional labels only (Peltier, Pump, Fan, Output, Mode, Manual, Adaptive, Lighting, RGB, Brightness, Temperature, Power). No marketing copy, generic slogans, fake claims, ornamental copy, redundant helper text or explanatory paragraphs.
+- Branding: retain LOGOS S10 ULTRA and the previously requested DEVELOPED BY HORIZON line in a compact lockup.
+- Simulation clarity: keep compact SIM / SIM °C / SIM W markers on generated data; do not add a long disclaimer block or imply measured/connected hardware.
+- Frosted effects must remain restrained and lightweight; never blur text or controls, and do not rely on color alone to communicate state.
+- This refinement is included in the existing READY APP_EXECUTION_TASK — LOGOS-APP-001. No new Code/Firmware task is created; CODE_EXECUTION_TASK remains NONE. App source is still NOT STARTED.
