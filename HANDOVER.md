@@ -10,7 +10,7 @@
 | Global Brain | Integrated; adopted policy revision: a4c17ab523cb3b15b7bc85a6d0c4612a1e795479 ([BRAIN_MEMORY.md](BRAIN_MEMORY.md)) |
 | Conversation model | Three independent subchats: Diskusi!, Eksekusi Code! and Eksekusi App! |
 | Active checkpoint | LOGOS-REQ-003 — handset WTC requirements and system design evidence remain open |
-| App candidate | LOGOS-APP-001 — READY_FOR_EXECUTION; dark Frosted Liquid Glass / charcoal-black-gold UI and minimal functional copy recorded in app/README.md and CHAT_TRANSFER.md |
+| App candidate | LOGOS-APP-001 — READY_FOR_EXECUTION; English-only dark Frosted Liquid Glass (gray/charcoal/black/gold), complete previously specified simulator functions, Android-first prototype/reference for later TFT Firmware; canonical details in app/README.md and CHAT_TRANSFER.md |
 | Code authorization | NONE — CODE_EXECUTION_TASK has no READY task |
 | App authorization | READY_FOR_EXECUTION — only the separate Eksekusi App! subchat may consume APP_EXECUTION_TASK |
 | Selected controller | ESP32-S3 DevKitC-1 N16R8 — OWNER-SELECTED; exact module suffix and PCB revision pending physical inspection |
@@ -32,7 +32,7 @@ Eksekusi Code! and Eksekusi App! must each be started with exactly one message: 
 
 ## Immediate next owner action
 
-For App implementation, open the separate Eksekusi App! subchat and paste its matching starter from CHAT_TRANSFER_PROMPTS.md. It must consume only the READY APP_EXECUTION_TASK — LOGOS-APP-001. Continue handset WTC, electrical/power/thermal/hydraulic requirements and owner hardware verification separately in Diskusi!; App readiness does not approve any physical design.
+For App implementation, open the separate Eksekusi App! subchat and paste its matching starter from CHAT_TRANSFER_PROMPTS.md. It must consume only the READY APP_EXECUTION_TASK — LOGOS-APP-001. Build the complete local Android UI prototype first; it is the design/reference for the later 2.8-inch primary touchscreen and 1.8-inch read-only telemetry TFT. The embedded displays will be implemented separately in Firmware and are not controlled by the Android App. Continue handset WTC, electrical/power/thermal/hydraulic requirements and owner hardware verification separately in Diskusi!; App readiness does not approve any physical design.
 
 | Required input | Current state |
 |---|---|
@@ -54,7 +54,7 @@ Eksekusi App!
 ## Work and safety boundaries
 
 - Do not modify App source or Firmware source in Diskusi!.
-- LOGOS-APP-001 is READY only for the exact App source/documentation/tests paths in APP_EXECUTION_TASK. No APK packaging, signing, release, Firmware work, device operation or hardware integration is authorized by this task.
+- LOGOS-APP-001 is READY only for the exact App source/documentation/tests paths in APP_EXECUTION_TASK. UI copy is English-only and the theme is dark gray/black/gold Liquid Glass. No APK packaging, signing, release, Firmware work, device operation or hardware integration is authorized by this task.
 - Never drive Peltier, pump or fan loads directly from ESP32 GPIO.
 - Do not approve or energize the proposed power path from generic product labels or unverified ratings.
 - Preserve hot-side heat rejection, coolant-flow interlocks, condensation/leak controls, sensor validity, safe output defaults and independent protection.
