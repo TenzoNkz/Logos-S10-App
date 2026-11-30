@@ -1,6 +1,6 @@
 # Repository Upgrade Plan and Tracked-File Inventory
 
-Last reconciled: 2026-11-29 (Asia/Jakarta)  
+Last reconciled: 2026-11-30 (Asia/Jakarta)  
 Canonical repository: TenzoNkz/Logos-S10-App  
 Canonical branch: main
 
@@ -133,6 +133,7 @@ Apply the anti-slop quality standard in MASTER_PROMPT.md to source, documentatio
 | [PROJECT_STATE.md](PROJECT_STATE.md) | Current-only project truth | TRACKED |
 | [README.md](README.md) | Repository landing page and navigation | TRACKED |
 | [REPOSITORY_GUIDE.md](REPOSITORY_GUIDE.md) | How to navigate, copy and maintain the repository | TRACKED |
+| [REPOSITORY_LOAD_MANIFEST.md](REPOSITORY_LOAD_MANIFEST.md) | Recursive role-based source/document loading map for Diskusi, Code and App subchats | TRACKED |
 | [REPOSITORY_UPGRADE_PLAN.md](REPOSITORY_UPGRADE_PLAN.md) | Exact tracked-file inventory and maintenance register | TRACKED |
 | [SKILLS_INDEX.md](SKILLS_INDEX.md) | Canonical engineering skill catalogue | TRACKED |
 | [app/README.md](app/README.md) | Native Android simulator scope, build boundary and implementation status | TRACKED |
@@ -185,7 +186,7 @@ Apply the anti-slop quality standard in MASTER_PROMPT.md to source, documentatio
 | Cooling requirements | OPEN | Cooling target, heat load, temperature and ambient envelope approved |
 | Peltier/power/thermal design | OPEN | Exact module and datasheets, power tree, heat rejection and protection reviewed |
 | Firmware framework and GPIO | NOT STARTED | Board verified, framework selected, pins and safe states approved |
-| Companion application | NOT DECIDED | Owner approves app scope and platform |
+| Companion application | TEMPLATE SELECTED / APP SOURCE TASK READY | Complete LOGOS-APP-001 source implementation and its required acceptance checks; packaging/release remains separate |
 | Physical validation | NOT STARTED | Owner-approved safe test procedures and actual measurements recorded |
 
 No future roadmap row is standing authorization. Every implementation and build still requires a task selected in the active checkpoint.
@@ -194,6 +195,6 @@ No future roadmap row is standing authorization. Every implementation and build 
 ## Shared Brain adoption
 
 - `BRAIN_MEMORY.md` pins the global Brain revision and links global standards, bug and tool/plugin registries.
-- `CHAT_TRANSFER_PROMPTS.md` now contains one starter for one continuing conversation using Diskusi!/Eksekusi!.
-- The previous separate Code and Build App dispatch slots are replaced by one unified `EXECUTION_TASK` slot in the active checkpoint.
+- `CHAT_TRANSFER_PROMPTS.md` contains three separate stable starters for Diskusi!, Eksekusi Code! and Eksekusi App!; each loads current role-specific files through `REPOSITORY_LOAD_MANIFEST.md`.
+- `CHAT_TRANSFER.md` contains independent `CODE_EXECUTION_TASK` and `APP_EXECUTION_TASK` slots. Each executor may consume only its matching READY task.
 - LOGOS-specific engineering skills and safety contracts remain local. JE generic workflow patterns are mapped in `SKILLS_INDEX.md`.
