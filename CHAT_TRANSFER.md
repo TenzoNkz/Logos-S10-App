@@ -160,6 +160,13 @@ Create a complete, locally runnable Android application project under `app/` tha
 
 Each slot may hold at most one READY task. `Eksekusi Code!` consumes only CODE_EXECUTION_TASK. `Eksekusi App!` consumes only APP_EXECUTION_TASK. If a task spans both lanes, create linked packages with explicit dependencies and execute them in separate subchats.
 
+### Mandatory automatic Diskusi handoff persistence
+
+At the end of every Diskusi work thread, any resulting Firmware/repository-Code work must be saved as a complete package in \`CODE_EXECUTION_TASK\` before the discussion is closed. Diskusi must update this checkpoint and synchronize \`00_WORK_STATUS.md\`, \`HANDOVER.md\` and \`CHANGELOG.md\`. Use \`READY_FOR_EXECUTION\` only when objective, live base SHA, exact allowlist, exclusions, owner decisions, dependencies, invariants, acceptance evidence and stop conditions are complete; otherwise persist a \`DRAFT\` and its explicit blockers. Eksekusi Code! must never need to infer a task from another chat's history or a verbal dispatch. If the discussion creates no Code-scope work, keep the slot explicitly \`NONE\`. Kotlin/Compose App remains exclusively in \`APP_EXECUTION_TASK\`.
+
+Current state: \`CODE_EXECUTION_TASK = NONE\`; there is no Firmware/Code package ready now. The existing \`LOGOS-APP-001\` is App-only and remains assigned to \`Eksekusi App!\`.
+
+
 ### Next exact owner action
 
 Use the separate LOGOS `Eksekusi App!` subchat and its matching starter to consume exactly APP_EXECUTION_TASK — LOGOS-APP-001. Do not switch this Diskusi conversation into an execution chat. CODE_EXECUTION_TASK remains NONE. Continue handset WTC, electrical/power/thermal/hydraulic and hardware-identity requirements in Diskusi independently; App readiness does not approve any physical design.
