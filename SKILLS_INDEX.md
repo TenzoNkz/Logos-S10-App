@@ -49,7 +49,7 @@ The following common capabilities are aligned with mature JE X FYZ references. L
 
 ## Global tool/plugin registry
 
-Consult [Brain-Memory TOOL_PLUGIN_REGISTRY](https://github.com/TenzoNkz/Brain-Memory/blob/a4a96884bec9964010686cbc16d87afaac218c7e/TOOLS/TOOL_PLUGIN_REGISTRY.md) before adopting a new tool.
+Consult [Brain-Memory TOOL_PLUGIN_REGISTRY](https://github.com/TenzoNkz/Brain-Memory/blob/a4c17ab523cb3b15b7bc85a6d0c4612a1e795479/TOOLS/TOOL_PLUGIN_REGISTRY.md) before adopting a new tool.
 
 - Ponytail 5.3.3: RECOMMENDED to evaluate in a compatible Codex CLI environment; installation remains NOT VERIFIED.
 - Elephant-Goldfish Model 0.1.1: OPTIONAL; requires an available local executor; not installed or runtime-verified.
