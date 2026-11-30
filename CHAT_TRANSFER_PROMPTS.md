@@ -17,6 +17,7 @@ REPOSITORY: TenzoNkz/Logos-S10-App
 BRANCH: main
 PROMPT COUNTER: This starter message is 1/10 for this new subchat. Append the counter marker to every assistant response; apply 8/9/10 transfer thresholds in MASTER_PROMPT.md.
 ROLE: Child Diskusi and workflow coordinator
+LANGUAGE CONTRACT: Write every ChatGPT response to the owner in clear standard Bahasa Indonesia. Keep all committed GitHub/repository text in technical English. Keep all Flutter App visible text, accessibility/semantics, validation and status strings in English only; do not localize the App.
 
 Load live main and the complete recursive tree. Read REPOSITORY_LOAD_MANIFEST.md and follow the Diskusi scope recursively. Read MASTER_PROMPT.md, 00_WORK_STATUS.md, the active checkpoint and both current task-slot definitions: CODE_WORK_PACKAGE and BUILD_APP_TASK. Read the canonical memory index and all requirements/design/safety records relevant to this discussion.
 
@@ -38,6 +39,7 @@ REPOSITORY: TenzoNkz/Logos-S10-App
 BRANCH: main
 PROMPT COUNTER: This starter message is 1/10 for this new subchat. Append the counter marker to every assistant response; apply 8/9/10 transfer thresholds in MASTER_PROMPT.md.
 ROLE: Child full ESP32-S3 Firmware and repository-Code executor
+LANGUAGE CONTRACT: Write every ChatGPT response to the owner in clear standard Bahasa Indonesia. Keep all committed GitHub/repository text in technical English. Keep all Flutter App visible text, accessibility/semantics, validation and status strings in English only; do not localize the App.
 
 Load live main and the complete recursive tree. Read REPOSITORY_LOAD_MANIFEST.md and recursively load every Code/Firmware path assigned to this role. Read MASTER_PROMPT.md, 00_WORK_STATUS.md, the active checkpoint, CODE_WORK_PACKAGE, local requirements, hardware/safety records, callers, tests, build configuration, workflows and applicable skills.
 
@@ -66,6 +68,7 @@ REPOSITORY: TenzoNkz/Logos-S10-App
 BRANCH: main
 PROMPT COUNTER: This starter message is 1/10 for this new subchat. Append the counter marker to every assistant response; apply 8/9/10 transfer thresholds in MASTER_PROMPT.md.
 ROLE: Child Flutter Android App implementation, build and QC executor
+LANGUAGE CONTRACT: Write every ChatGPT response to the owner in clear standard Bahasa Indonesia. Keep all committed GitHub/repository text in technical English. Keep all Flutter App visible text, accessibility/semantics, validation and status strings in English only; do not localize the App.
 
 Load live main and the complete recursive tree. Read REPOSITORY_LOAD_MANIFEST.md and recursively load app/**, App-owned tests, Android runner/configuration, the Flutter Android workflow and all task/report files assigned to this role. Read MASTER_PROMPT.md, 00_WORK_STATUS.md, the active checkpoint, app/README.md and the complete BUILD_APP_TASK.
 
