@@ -12,12 +12,12 @@ Owner-confirmed App/UI direction (2026-11-30): build the complete Android protot
 | Parent workflow pin | 66cf62baf7631a145cdad7d25ca9458f061e6678 |
 | Governance / transfer commit | 03ffd1a355c3b68ca140d0aadd61d67449587197 |
 | Inventory register repair commit | a882eeea4dd39ce6db6961d712b86acba0b97300 |
-| Session status | COMPLETED — owner-confirmed Android-first English-only dark Liquid Glass UI prototype baseline recorded; exact-SHA Documentation Validation passed |
-| Work status | ACTIVE — LOGOS-REQ-003 handset WTC / electrical / thermal / hydraulic requirements remain open; App source task is ready for its dedicated executor |
-| Workspace | DISKUSI |
+| Session status | IN_PROGRESS — LOGOS-APP-001 source implementation and acceptance verification in the dedicated App executor |
+| Work status | IN_PROGRESS — LOGOS-APP-001 source implementation; LOGOS-REQ-003 handset WTC / electrical / thermal / hydraulic requirements remain open independently |
+| Workspace | EKSEKUSI_APP |
 | Available subchats | DISKUSI, EKSEKUSI_CODE, EKSEKUSI_APP |
 | CODE_EXECUTION_TASK | NONE — no Code/Firmware task is currently prepared; future Code-scope Diskusi closeouts must persist a DRAFT or READY package in CHAT_TRANSFER.md automatically |
-| APP_EXECUTION_TASK | READY_FOR_EXECUTION — LOGOS-APP-001; only Eksekusi App! may consume it |
+| APP_EXECUTION_TASK | IN_PROGRESS — LOGOS-APP-001; consumed from base `b1359fbf6ac48c7a238be7ec6e0191f4f319e5fd` |
 | Active App task | LOGOS-APP-001 — complete local Kotlin/Jetpack Compose UI prototype and tests for later TFT reference; no APK packaging or hardware integration |
 | App Template decision | OWNER-CONFIRMED: English-only dark Frosted Liquid Glass (gray/charcoal/black/gold); full previously specified Control/Lighting/Peltier/Pump/Fan/Manual/Adaptive/telemetry/RGB functions; Android prototype first, TFT Firmware later; canonical design/toolchain: app/README.md and CHAT_TRANSFER.md |
 | App toolchain | AGP 9.6.0; Gradle 9.8.2; JDK 17; AGP built-in Kotlin / default KGP 2.4.20; Compose compiler plugin 2.4.20; Compose BOM 2026.09.00; Build Tools 37.0.0; compileSdk 37 / targetSdk 36 / minSdk 26 |
@@ -32,7 +32,7 @@ Owner-confirmed App/UI direction (2026-11-30): build the complete Android protot
 | Shared Brain security finding | TOOL-014 applies because the repository is public; Secret Scanning/Push Protection settings remain UNVERIFIED / BLOCKED pending owner/admin verification |
 | Other shared-tool disposition | Dependabot config absent; zizmor/actionlint recommended but NOT RUN; OSV Gradle and CodeQL not applicable until corresponding source/manifests exist; no plugin/service installed or enabled |
 | Hardware evidence | ESP32-S3 DevKitC-1 N16R8 and Peltier 12708 [12 V / 8 A] remain OWNER-SELECTED / OWNER-REPORTED; exact physical identities and matching datasheets remain pending |
-| App/Firmware source and tests | NOT CHANGED — App task is prepared only; implementation has not started |
+| App/Firmware source and tests | IN PROGRESS — App source and tests are being implemented; Firmware remains untouched |
 | External operation | NONE — no Android build/APK, firmware compilation, ArduinoDroid, flashing, serial/device access, GPIO actuation, load energization, signing, release or physical validation |
 | Status-marker validation | NOT RUN — this status-only file is excluded by Documentation Validation workflow path filters |
-| Next owner actions | Open the separate Eksekusi App! subchat and paste its matching starter to consume LOGOS-APP-001. Continue LOGOS-REQ-003 hardware/WTC requirements in Diskusi. Separately verify Secret Scanning and Push Protection in repository security settings. |
+| Next owner actions | Await the LOGOS-APP-001 source/verification closeout; any blocked Android build/test must be rerun in an environment with the exact pinned JDK/SDK/toolchain. Continue LOGOS-REQ-003 hardware/WTC requirements separately in Diskusi. Verify Secret Scanning and Push Protection in repository security settings. |
