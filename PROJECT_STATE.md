@@ -4,7 +4,7 @@ Last reconciled: 2026-11-30 (Asia/Jakarta) — owner-supplied DIY BOM and electr
 
 ## Current phase
 
-**REQUIREMENTS DISCOVERY — HANDSET WTC TARGET OWNER-DEFINED; THERMAL/PERFORMANCE REQUIREMENTS OPEN**
+**REQUIREMENTS DISCOVERY — HANDSET WTC OPEN; FLUTTER APP IMPLEMENTATION READY FOR BUILD APP**
 
 The repository governance and documentation baseline is established and now follows reusable quality patterns inspected from the live JE X FYZ repository. Product requirements, electrical/thermal design, firmware architecture and physical test procedures remain open.
 
@@ -36,13 +36,13 @@ JE-specific product, application, Flutter, ESP32-C3, BLE/P1, OTA, electrical, GP
 | Area | Verified state |
 |---|---|
 | Canonical repository | TenzoNkz/Logos-S10-App, branch main |
-| Workspace topology | Three independent subchats: Diskusi!, Eksekusi Code! and Eksekusi App! |
-| Code ownership | Eksekusi Code! owns ESP32-S3 Firmware and repository-Code work through CODE_EXECUTION_TASK |
-| App ownership | Eksekusi App! owns Kotlin/Compose App source, App tests/configuration and explicitly authorized App build/QC through APP_EXECUTION_TASK |
-| Build/QC ownership | App build/QC belongs to Eksekusi App! when explicitly included in APP_EXECUTION_TASK; Firmware compilation belongs to Eksekusi Code! when explicitly included in CODE_EXECUTION_TASK |
+| Workspace topology | Three independent subchats: Diskusi!, Eksekusi Code Full! and Eksekusi Build App! |
+| Code ownership | Eksekusi Code Full! owns ESP32-S3 Firmware and repository-Code work through CODE_WORK_PACKAGE |
+| App ownership | Eksekusi Build App! owns the complete Flutter Android App, Dart tests, Android runner/configuration, dependencies, App CI, debug APK and QC through BUILD_APP_TASK |
+| Build/QC ownership | Flutter source/analyze/test/Android debug APK/QC belongs to Eksekusi Build App! through BUILD_APP_TASK; Firmware build/verification belongs to Eksekusi Code Full! through CODE_WORK_PACKAGE |
 | Physical operations | Firmware flashing and hardware operation remain owner-operated |
 | Skills | Nine canonical engineering skills and nine byte-identical compatibility mirrors |
-| Reusable templates | Three subchat starters; separate Code/App task slots; ADR, requirement, component, research and test templates |
+| Reusable templates | Three subchat starters; CODE_WORK_PACKAGE and BUILD_APP_TASK slots; ADR, requirement, component, research and test templates |
 | Inventory | 76 tracked files matched the inventory in the latest verified adoption validation |
 | Documentation CI | Latest governance/content validation: run 46310288786, job 141494908126, exact commit a6067125a9495eef0bf5e426d8bb19146bfecd5a; 12/12 checker tests, 70 Markdown files and 76 tracked-file inventory entries passed |
 
@@ -65,7 +65,7 @@ The historical documentation CI result records 12/12 unit tests, 69 Markdown fil
 | Power | Supply, current capacity, driver, wiring, fuse and protection |
 | Watercooling | External handset contact interface/cold plate, pump, reservoir, radiator/heat exchanger, fans, coolant, flow sensing and plumbing |
 | Instrumentation | Sensor models, placement, calibration and independent cut-outs |
-| Control/software | GPIO map, embedded firmware framework, hardware control algorithm and sensor/actuator interfaces remain open; English-only dark Liquid Glass Android UI prototype LOGOS-APP-001 is IN_PROGRESS in the App lane; embedded TFT implementation remains separate Firmware work |
+| Control/software | GPIO map, embedded firmware framework, hardware control algorithm and sensor/actuator interfaces remain open; English-only dark Liquid Glass Flutter App LOGOS-FLUTTER-001 is READY in the Build App lane; embedded TFT implementation remains separate Firmware work |
 | Validation | Physical thermal performance, electrical safety, condensation performance and any certification |
 
 ## Next requirements inputs
@@ -86,12 +86,12 @@ The active checkpoint also records the owner decision that microSD is not used a
 
 ## Governance and workspace prompt alignment — LOGOS-GOV-001 COMPLETED
 
-- `MASTER_PROMPT.md` remains the sole operating, permission, safety and lifecycle authority. The repository maintains three separate copy-ready starters for three independent subchats: Diskusi!, Eksekusi Code! and Eksekusi App!.
+- `MASTER_PROMPT.md` remains the sole operating, permission, safety and lifecycle authority. The repository maintains three copy-ready starters for Diskusi!, Eksekusi Code Full! and Eksekusi Build App!, each in its own permanent conversation.
 - LOGOS engineering and owner decisions remain authoritative. No JE application framework, ESP32-C3 assumptions, BLE/P1 protocol, OTA behavior, electrical design, GPIO map, hardware choice or release process was imported.
 - `LOGOS-GOV-001 — Governance & Prompt System Alignment` completed as a Tier 3 documentation/governance task. Its scope was documentation/governance; App/Firmware source, physical hardware and release operations were excluded.
 - The later shared-Brain adoption validation supersedes the earlier governance-only baseline: run `46310288786`, job `141494908126`, exact validated content commit `a6067125a9495eef0bf5e426d8bb19146bfecd5a`; 12/12 checker tests, 70 Markdown files and 76 tracked-file inventory entries passed.
 - Hosted Documentation Validation is the recorded execution evidence. Do not treat it as App/Firmware compilation or physical validation.
-- The App is a standalone portrait-oriented native Android simulator using Kotlin and Jetpack Compose, built first as an interactive design reference for the later ESP32-S3 two-TFT UI. It models the 2.8-inch primary controls and 1.8-inch read-only telemetry preview but is not deployed to the TFTs or connected to hardware. Owner-confirmed visual/language baseline: English-only dark Liquid Glass in gray/charcoal/black with restrained gold accents. `LOGOS-APP-001` remains READY_FOR_EXECUTION in `APP_EXECUTION_TASK`; `CODE_EXECUTION_TASK` remains NONE. App source implementation has not started.
+- The current owner-approved App stack is Flutter stable 3.50.1 / Dart 3.14.0, with official material_ui 1.11.1. The Android App is a local UI simulator/reference for the later ESP32-S3 two-TFT interface, not firmware or a hardware-connected controller. Owner-confirmed baseline: English-only dark Liquid Glass in gray/charcoal/black with restrained gold accents. `LOGOS-FLUTTER-001` is READY_FOR_BUILD_COMMAND in `BUILD_APP_TASK`; `CODE_WORK_PACKAGE` is NONE. Flutter source implementation has not started.
 
 ## Owner-defined cooling target — handset WTC
 
@@ -211,17 +211,17 @@ Adaptive mode is a feature intent only. Battery sensor source/position/accuracy,
 An earlier interactive white liquid-glass UI simulation was presented in chat; that visual treatment is historical and is superseded by the latest dark gray/black/gold direction. Its temperature, watts, power outputs and adaptive response are demo data; no app/firmware source or hardware connection was created. Requirements SYS-012–SYS-018 remain the embedded two-display feature basis; SYS-018 now records English-only dark Liquid Glass styling. RISK-024 covers unvalidated adaptive battery-temperature measurement/limits.
 
 
-## Standalone Android UI simulator — LOGOS-APP-001 — 2026-11-30
+## HISTORICAL / SUPERSEDED — Standalone Android UI simulator — LOGOS-APP-001 — 2026-11-30
 
-The owner requests a buildable App for UI trials before hardware integration and delegates the remaining App Template choices to Diskusi with “lakukan yang terbaik” on 2026-11-30. Diskusi selected and recorded the App Template under that delegation in `app/README.md`. This authorization covers only the bounded native simulator source task; it does not approve physical operation, real thermal control, APK packaging/signing or release.
+The owner originally requested a native Android/Kotlin UI simulator. This plan was superseded on 2026-11-30 by the owner's explicit Flutter framework decision and restored Build App workflow. The old packet is retained for history only; it is not active authorization.
 
 - **Architecture:** standalone native Android, Kotlin + Jetpack Compose; application ID `com.horizon.logoss10ultra`; built first as the interactive design/reference prototype for the later embedded TFT interface, while remaining independent from ESP32-S3 Firmware and not directly deployable to the TFTs.
 - **Template:** portrait UI, 360 dp fixed master canvas, one width-derived uniform scale, no breakpoint reflow, vertical scroll for height overflow; Control and Lighting destinations; compact Peltier/Pump/Fan controls; read-only 1.8-inch telemetry preview.
 - **Visual baseline:** English-only dark Frosted Liquid Glass; deep gray/charcoal/black surfaces, restrained gold accents, light readable text, compact LOGOS S10 ULTRA / DEVELOPED BY HORIZON branding and approximately 200 ms motion respecting Android reduced-motion settings. No Indonesian copy or second-language option. Minimum 50 dp logical hit area to retain at least 48 dp effective touch area at a 350 dp viewport.
 - **Simulation-only:** local in-memory state and pure reducer; generated temperature and power data labelled SIM °C / SIM W; no sensor, network, BLE, Wi-Fi, serial, GPIO or actuator interface. Adaptive mode is an illustrative simulation, not a real control law or approved battery-temperature range. RISK-024 remains OPEN.
 - **Toolchain:** AGP 9.6.0, Gradle Wrapper 9.8.2, JDK 17, AGP built-in Kotlin / default KGP 2.4.20, Compose Compiler Gradle plugin 2.4.20, stable Compose BOM 2026.09.00, Build Tools 37.0.0, compileSdk 37 / targetSdk 36 / minSdk 26. The earlier AGP 9.5.0 + KGP 2.4.21 draft combination was replaced with the official AGP 9.6 baseline.
-- **Dispatch:** `APP_EXECUTION_TASK — LOGOS-APP-001` is `IN_PROGRESS`, consumed by the separate `Eksekusi App!` subchat from base commit `b1359fbf6ac48c7a238be7ec6e0191f4f319e5fd`; consumption/status commit `f9a23a4dfdc6b6735ec8ce5b851616ccdbc3d920`. `CODE_EXECUTION_TASK` remains NONE.
-- **Implementation evidence (live tree audit at consumption commit):** no Kotlin/Compose source, Android manifest, App Gradle module, root Gradle project or wrapper paths are committed. No Android build/test/lint attempt or failure log is recorded in the repository. The task is IN_PROGRESS, but its source implementation and verification are not evidenced as complete. No APK assembly, signing, release, device operation or hardware integration is authorized.
+- **Dispatch:** `LOGOS-APP-001` / `APP_EXECUTION_TASK` is SUPERSEDED and retired. No Kotlin/Compose source was committed. Active Flutter authorization now resides only in `BUILD_APP_TASK — LOGOS-FLUTTER-001`, READY_FOR_BUILD_COMMAND; `CODE_WORK_PACKAGE` remains NONE.
+- **Implementation evidence:** no Kotlin/Compose source or Android build was committed or run before the owner's framework change. This Android packet must not be resumed. Flutter source, debug APK and verification are the active Build App deliverables.
 - **Physical system:** this App decision does not close handset WTC requirements, identify hardware, approve a GPIO map/power rail/thermal target, or change any electrical/hydraulic safety risk.
 
 
@@ -229,10 +229,10 @@ The owner requests a buildable App for UI trials before hardware integration and
 
 - Global repository: `TenzoNkz/Brain-Memory`.
 - Pinned revision: `a4c17ab523cb3b15b7bc85a6d0c4612a1e795479` (see `BRAIN_MEMORY.md`).
-- Operating model: three independent subchats — `Diskusi!`, `Eksekusi Code!` and `Eksekusi App!` — each with a separate transfer prompt and matching task lane.
+- Operating model at adoption time: three independent subchats — `Diskusi!`, `Eksekusi Code!` and `Eksekusi App!`. **Superseded on 2026-11-30** by the owner's restoration of `Diskusi!`, `Eksekusi Code Full!` and `Eksekusi Build App!`.
 - Global shared intelligence includes engineering standards, anti-AI-slop/minimal-correct rules, bug impact assessment and tool/plugin compatibility/adoption.
 - Mature JE X FYZ process references are mapped to LOGOS local skills in `SKILLS_INDEX.md`.
-- Flutter/Dart plugins and Flutter-only tools are classified as not applicable to the current Kotlin/Jetpack Compose and ESP32-S3 project unless architecture changes by owner decision.
+- Flutter/Dart tooling was previously classified NOT_APPLICABLE while Kotlin/Compose was the selected stack. The owner has now explicitly changed the LOGOS App to Flutter; Flutter tools are in-scope for BUILD_APP_TASK. Do not import unrelated JE app source or dependencies.
 - LOGOS hardware, power, thermal, coolant, GPIO, condensation, safety and ArduinoDroid contracts remain project-local and authoritative.
 - Shared Brain migration changed documentation/governance only. App/Firmware source, App Template, builds, flashing and physical operation were not changed or run.
 
@@ -252,11 +252,11 @@ The global Brain owns reusable bugs, tools/plugins and common engineering rules.
 | Pinned global policy revision | `a4c17ab523cb3b15b7bc85a6d0c4612a1e795479` via `BRAIN_MEMORY.md` |
 | Validated governance/content commit | `a6067125a9495eef0bf5e426d8bb19146bfecd5a` |
 | Documentation Validation | SUCCESS — run `46310288786`, job `141494908126`; 12/12 checker tests, 70 Markdown files and 76 tracked-file inventory entries passed |
-| Operating model | Three independent subchats: Diskusi!, Eksekusi Code! and Eksekusi App! |
-| Active execution checkpoint | `CODE_EXECUTION_TASK: NONE`; `APP_EXECUTION_TASK: IN_PROGRESS` — `LOGOS-APP-001` has been consumed by Eksekusi App; no second App task is READY |
+| Operating model | Historical at adoption time: Diskusi!, Eksekusi Code! and Eksekusi App!; superseded by Diskusi!, Eksekusi Code Full! and Eksekusi Build App! |
+| Active execution checkpoint | `CODE_WORK_PACKAGE: NONE`; `BUILD_APP_TASK: READY_FOR_BUILD_COMMAND` — `LOGOS-FLUTTER-001` is the sole READY task |
 | Physical / production operations | NONE — no App/Firmware source, build, firmware compilation, flashing or physical operation was performed by the migration |
 
-LOGOS adopts common repository-forensics, code-review, documentation/memory-governance, technical-research, Actions-triage, evidence, anti-slop and checkpoint discipline from JE X FYZ while retaining its nine LOGOS-specific skills and local hardware/safety constraints. Flutter-specific plugins remain NOT_APPLICABLE to the current Kotlin/Jetpack Compose + ESP32-S3 architecture; no plugin installation is claimed.
+LOGOS adopts common repository-forensics, code-review, documentation/memory-governance, technical-research, Actions-triage, evidence, anti-slop and checkpoint discipline from JE X FYZ while retaining its nine LOGOS-specific skills and local hardware/safety constraints. Flutter implementation follows the owner-approved local Flutter 3.50.1 task; no plugin or additional tool installation is claimed.
 
 Fetch live `main` before every new task. The validated content commit above is validation provenance, not a permanent write target.
 
@@ -271,4 +271,21 @@ The owner refined the LOGOS-APP-001 Android simulator direction on 2026-11-30. T
 - Branding: retain LOGOS S10 ULTRA and the previously requested DEVELOPED BY HORIZON line in a compact lockup.
 - Simulation clarity: keep compact SIM / SIM °C / SIM W markers on generated data; do not add a long disclaimer block or imply measured/connected hardware.
 - Frosted effects must remain restrained and lightweight; never blur text or controls, and do not rely on color alone to communicate state.
-- This refinement and the owner-confirmed English-only requirement are included in the existing IN_PROGRESS APP_EXECUTION_TASK — LOGOS-APP-001. The Android App is the first interactive design reference; the 2.8-inch touchscreen and 1.8-inch telemetry TFT will be implemented separately in Firmware. No new Code/Firmware task is created; CODE_EXECUTION_TASK remains NONE. App source files are not yet committed in the audited tree.
+- This visual direction remains current and is carried forward to Flutter. The App is the first interactive design reference; the 2.8-inch touchscreen and 1.8-inch telemetry TFT will be implemented separately in Firmware. Active task: BUILD_APP_TASK — LOGOS-FLUTTER-001, READY_FOR_BUILD_COMMAND. CODE_WORK_PACKAGE remains NONE.
+
+
+## Owner framework and workflow decision — Flutter Build App — 2026-11-30
+
+The owner explicitly changed the LOGOS S10 Android App framework to Flutter and restored two independent execution workflows:
+
+- Diskusi! — plans, researches and maintains ordinary repository records/task packets.
+- Eksekusi Code Full! — ESP32-S3 Firmware and explicitly assigned repository Code through CODE_WORK_PACKAGE.
+- Eksekusi Build App! — complete Flutter Android App implementation, tests, Android runner/configuration, App CI, debug APK build/QC and artifact through BUILD_APP_TASK.
+
+Exact command tokens are @Thinking Diskusi!, @Thinking Eksekusi Code Full! and @Thinking Eksekusi Build App!. Each executor receives only its complete matching one-message starter. The task header, task slot, READY status and prompt slot must match exactly.
+
+The previous Android/Kotlin LOGOS-APP-001 / APP_EXECUTION_TASK was SUPERSEDED by the owner's framework change before source implementation. It is not an active task. The new sole READY App task is LOGOS-FLUTTER-001 in BUILD_APP_TASK with status READY_FOR_BUILD_COMMAND. CODE_WORK_PACKAGE is NONE.
+
+Flutter baseline: stable 3.50.1, bundled Dart 3.14.0, official material_ui 1.11.1. The complete product/UI behavior is preserved from the previous approved specification: English-only labels/accessibility copy; dark Liquid Glass using gray/charcoal/black with restrained gold accents; Control and Lighting destinations; Manual/Adaptive simulation; Peltier Output; Pump/Fan interlock; read-only 1.8-inch telemetry preview; RGB presets/brightness/effects. The App remains a local-only simulator with no hardware/network integration.
+
+Acceptance requires complete Flutter source and tests, formatting/analyzer/test PASS, Android debug APK build PASS, APK size/SHA-256, an exact-SHA GitHub Actions build/QC workflow PASS and an uploaded APK artifact. Production signing and physical validation remain separately authorized work.
