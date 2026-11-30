@@ -47,14 +47,22 @@ The following common capabilities are aligned with mature JE X FYZ references. L
 | Technical research | `technical-research-and-second-opinion` | `technical-research-and-datasheet-review` | Shared primary-source and version/suffix verification. |
 | Visual anti-slop / design QA | `product-design-and-visual-quality`, `flutter-design-polish` | Apply generic principles to native Kotlin/Compose only | Do not import Flutter-specific scripts, dependencies or UI code. |
 
-## Global tool/plugin registry
+## Global tool/plugin registry — local applicability review
 
-Consult [Brain-Memory TOOL_PLUGIN_REGISTRY](https://github.com/TenzoNkz/Brain-Memory/blob/a4c17ab523cb3b15b7bc85a6d0c4612a1e795479/TOOLS/TOOL_PLUGIN_REGISTRY.md) before adopting a new tool.
+Consult [Brain-Memory TOOL_PLUGIN_REGISTRY](https://github.com/TenzoNkz/Brain-Memory/blob/a4c17ab523cb3b15b7bc85a6d0c4612a1e795479/TOOLS/TOOL_PLUGIN_REGISTRY.md) before adopting a new tool. This table records LOGOS applicability and evidence, not installation or enablement.
 
-- Ponytail 5.3.3: RECOMMENDED to evaluate in a compatible Codex CLI environment; installation remains NOT VERIFIED.
-- Elephant-Goldfish Model 0.1.1: OPTIONAL; requires an available local executor; not installed or runtime-verified.
-- Dart/Flutter Agent Plugin 1.0.8: NOT_APPLICABLE to the current native Kotlin/Compose + ESP32-S3 stack.
-- Patrol and Alchemist: Flutter-specific and NOT_APPLICABLE to the current LOGOS app architecture.
-- Generic audit-first and anti-slop design principles may be reused without importing Flutter implementation.
+| Brain registry entry | LOGOS applicability | Current evidence / disposition |
+|---|---|---|
+| Ponytail 5.3.3 (TOOL-001) | RECOMMENDED, conditional on a compatible Codex CLI environment | Not installed or runtime-verified here; evaluate only when that environment and a bounded task exist. |
+| Elephant-Goldfish Model 0.1.1 (TOOL-002) | OPTIONAL | No isolated local executor is established; not installed or runtime-verified. |
+| Dart/Flutter Agent Plugins 1.0.8 (TOOL-003), Patrol (TOOL-006), Alchemist (TOOL-007), Flutter Skills (TOOL-005) | NOT_APPLICABLE to current native Kotlin/Compose + ESP32-S3 architecture | Framework-specific; retain only generic QA principles where independently useful. |
+| Unslop principles (TOOL-004) | RECOMMENDED — principles only | Generic audit-first / evidence-led design review is already reflected in LOGOS documentation and review skills; no plugin/scripts installed. |
+| Codex Security (TOOL-008) | RECOMMENDED | Read-only repository/diff review is relevant; no compatible scan runtime or scan evidence established in this session. Not installed or run. |
+| zizmor 1.33.1 (TOOL-009) and actionlint 1.7.12 (TOOL-010) | RECOMMENDED; applicable because .github/workflows/documentation-validation.yml exists | Workflow reviewed: contents: read, immutable checkout action SHA, documentation-only checks. Neither audit tool is installed or run; security lint remains NOT RUN. |
+| OSV-Scanner 2.7.1 (TOOL-011) | NOT_APPLICABLE for Gradle scanning at present | App source/build manifests are not implemented; Firmware build stack and dependency lockfiles are not established. Reassess when real dependency manifests/lockfiles exist. |
+| GitHub Dependabot (TOOL-012) | RECOMMENDED for Actions dependency updates | .github/dependabot.yml is absent (GitHub contents API returned 404). No configuration was added. Evaluate github-actions updates when owner authorizes; retain human PR review and no auto-merge by default. |
+| GitHub CodeQL (TOOL-013) | NOT_APPLICABLE at present | No Kotlin/Java App source or C/C++ Firmware source exists to analyze; reassess when those source trees are implemented. |
+| Secret Scanning + Push Protection (TOOL-014) | GLOBAL_REQUIRED — applicable because this repository is public | Repository visibility is SOURCE-INSPECTED as public. Actual feature settings/alert state could not be read through the available GitHub connection; status remains UNVERIFIED / BLOCKED, not enabled or NOT_APPLICABLE. Owner/admin verification is required. |
 
+No plugin, scanner, dependency bot or repository security feature was installed, connected, enabled, configured or run by this review. A registry recommendation does not establish installation, account connection, security approval or successful runtime operation.
 A registry entry does not establish installation, account connection, security approval or successful runtime operation.
