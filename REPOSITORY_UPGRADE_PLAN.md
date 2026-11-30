@@ -18,7 +18,7 @@ The inventory is checked against Git's tracked file list by scripts/check_reposi
 | docs/ | Requirements, system architecture, ADRs, research, safety, validation and templates | English technical narrative; link to canonical memory |
 | hardware/ | Exact component records, power distribution and GPIO allocation | Never fill unverified ratings or pins |
 | firmware/ | Firmware contracts, source, build provenance and owner flash handoff | Framework and source remain unselected until design gates pass |
-| app/ | Future companion application | No framework or source scaffold until owner approval |
+| app/ | Native Kotlin/Jetpack Compose Android UI simulator, source and tests | Offline simulator only; embedded TFT drivers and physical control remain Firmware-owned and excluded |
 | tests/ | Automated host and integration test plans | Separate source tests from physical evidence |
 | scripts/ | Repository consistency checkers and tests | Standard-library-only where practicable |
 | .agents/skills/ | Canonical repeatable engineering skills | Edit canonical first |
@@ -118,41 +118,44 @@ Apply the anti-slop quality standard in MASTER_PROMPT.md to source, documentatio
 | [.github/workflows/documentation-validation.yml](.github/workflows/documentation-validation.yml) | Read-only documentation and inventory CI | TRACKED |
 | [.gitignore](.gitignore) | Local secrets, generated output and build-file ignore policy | TRACKED |
 | [00_WORK_STATUS.md](00_WORK_STATUS.md) | Shared current interaction status | TRACKED |
-| [BRAIN_MEMORY.md](BRAIN_MEMORY.md) | Pinned global Shared Brain, bug/tool registries and cross-project rules | NEW / INTEGRATED |
 | [AGENTS.md](AGENTS.md) | Agent startup and workspace entrypoint | TRACKED |
 | [APP_BUILD_REPORT.md](APP_BUILD_REPORT.md) | Append-only application build evidence ledger | TRACKED |
+| [app/build.gradle.kts](app/build.gradle.kts) | Android application module, pinned SDK/toolchain and test dependencies | NEW / TRACKED |
+| [app/README.md](app/README.md) | Native Android simulator scope, build boundary and implementation status | TRACKED |
+| [app/src/androidTest/java/com/horizon/logoss10ultra/ui/ControlFlowTest.kt](app/src/androidTest/java/com/horizon/logoss10ultra/ui/ControlFlowTest.kt) | Compose tests for control interlocks, navigation, telemetry and lighting flows | NEW / TRACKED |
+| [app/src/androidTest/java/com/horizon/logoss10ultra/ui/FixedCanvasTest.kt](app/src/androidTest/java/com/horizon/logoss10ultra/ui/FixedCanvasTest.kt) | Compose tests for canvas composition and width/density hit geometry | NEW / TRACKED |
+| [app/src/main/AndroidManifest.xml](app/src/main/AndroidManifest.xml) | Standalone portrait launcher manifest without hardware/network permissions | NEW / TRACKED |
+| [app/src/main/java/com/horizon/logoss10ultra/MainActivity.kt](app/src/main/java/com/horizon/logoss10ultra/MainActivity.kt) | Native Android launcher Activity for the local Compose simulator | NEW / TRACKED |
+| [app/src/main/java/com/horizon/logoss10ultra/simulation/SimulatorReducer.kt](app/src/main/java/com/horizon/logoss10ultra/simulation/SimulatorReducer.kt) | Pure reducer enforcing simulated output, pump/fan and adaptive state invariants | NEW / TRACKED |
+| [app/src/main/java/com/horizon/logoss10ultra/simulation/SimulatorState.kt](app/src/main/java/com/horizon/logoss10ultra/simulation/SimulatorState.kt) | Immutable simulator state and pure telemetry projection | NEW / TRACKED |
+| [app/src/main/java/com/horizon/logoss10ultra/ui/ControlScreen.kt](app/src/main/java/com/horizon/logoss10ultra/ui/ControlScreen.kt) | Manual/Adaptive, Peltier, Pump and Fan simulator controls | NEW / TRACKED |
+| [app/src/main/java/com/horizon/logoss10ultra/ui/FixedCanvas.kt](app/src/main/java/com/horizon/logoss10ultra/ui/FixedCanvas.kt) | 360 dp master canvas, width-derived uniform scaling, safe insets and scroll layout | NEW / TRACKED |
+| [app/src/main/java/com/horizon/logoss10ultra/ui/LightingScreen.kt](app/src/main/java/com/horizon/logoss10ultra/ui/LightingScreen.kt) | Local RGB presets, brightness, effects and visual preview | NEW / TRACKED |
+| [app/src/main/java/com/horizon/logoss10ultra/ui/LogosS10App.kt](app/src/main/java/com/horizon/logoss10ultra/ui/LogosS10App.kt) | Application shell, dark Liquid Glass theme, navigation, branding and reduced-motion transition | NEW / TRACKED |
+| [app/src/main/java/com/horizon/logoss10ultra/ui/StatusDisplay.kt](app/src/main/java/com/horizon/logoss10ultra/ui/StatusDisplay.kt) | Read-only 1.8-inch SIM telemetry projection | NEW / TRACKED |
+| [app/src/test/java/com/horizon/logoss10ultra/simulation/SimulatorReducerTest.kt](app/src/test/java/com/horizon/logoss10ultra/simulation/SimulatorReducerTest.kt) | JUnit tests for simulator bounds, interlocks, adaptive input and telemetry | NEW / TRACKED |
+| [archive/README.md](archive/README.md) | Immutable historical snapshot policy | TRACKED |
+| [BRAIN_MEMORY.md](BRAIN_MEMORY.md) | Pinned global Shared Brain, bug/tool registries and cross-project rules | NEW / INTEGRATED |
 | [BUILD_NOTES.md](BUILD_NOTES.md) | Conditional companion-app build procedure | TRACKED |
+| [build.gradle.kts](build.gradle.kts) | Root Gradle plugin aliases for Android and Compose compiler | NEW / TRACKED |
 | [CHANGELOG.md](CHANGELOG.md) | Dated repository history | TRACKED |
 | [CHAT_RULES.md](CHAT_RULES.md) | Compatibility pointer to master policy | TRACKED |
-| [CHAT_TRANSFER.md](CHAT_TRANSFER.md) | Bounded shared checkpoint and task dispatch | TRACKED |
 | [CHAT_TRANSFER_PROMPTS.md](CHAT_TRANSFER_PROMPTS.md) | Three copy-ready dedicated chat starters | TRACKED |
-| [FIRMWARE_NOTES.md](FIRMWARE_NOTES.md) | Root firmware status and navigation | TRACKED |
-| [HANDOVER.md](HANDOVER.md) | Immediate owner action | TRACKED |
-| [MASTER_PROMPT.md](MASTER_PROMPT.md) | Sole operating, authorization and safety policy | TRACKED |
-| [MEMORY_INDEX.md](MEMORY_INDEX.md) | Canonical document ownership index | TRACKED |
-| [PROJECT_STATE.md](PROJECT_STATE.md) | Current-only project truth | TRACKED |
-| [README.md](README.md) | Repository landing page and navigation | TRACKED |
-| [REPOSITORY_GUIDE.md](REPOSITORY_GUIDE.md) | How to navigate, copy and maintain the repository | TRACKED |
-| [REPOSITORY_LOAD_MANIFEST.md](REPOSITORY_LOAD_MANIFEST.md) | Recursive role-based source/document loading map for Diskusi, Code and App subchats | TRACKED |
-| [REPOSITORY_UPGRADE_PLAN.md](REPOSITORY_UPGRADE_PLAN.md) | Exact tracked-file inventory and maintenance register | TRACKED |
-| [SKILLS_INDEX.md](SKILLS_INDEX.md) | Canonical engineering skill catalogue | TRACKED |
-| [app/README.md](app/README.md) | Native Android simulator scope, build boundary and implementation status | TRACKED |
-| [archive/README.md](archive/README.md) | Immutable historical snapshot policy | TRACKED |
+| [CHAT_TRANSFER.md](CHAT_TRANSFER.md) | Bounded shared checkpoint and task dispatch | TRACKED |
+| [docs/decisions/ADR-0001-controller-platform.md](docs/decisions/ADR-0001-controller-platform.md) | Initial controller decision record | TRACKED |
+| [docs/decisions/README.md](docs/decisions/README.md) | ADR lifecycle and governance | TRACKED |
 | [docs/ENGINEERING_GLOSSARY.md](docs/ENGINEERING_GLOSSARY.md) | Project engineering terminology | TRACKED |
 | [docs/FIRMWARE_PLAN.md](docs/FIRMWARE_PLAN.md) | Firmware platform and architecture plan | TRACKED |
 | [docs/HARDWARE_BASELINE.md](docs/HARDWARE_BASELINE.md) | Controller identity and hardware evidence | TRACKED |
 | [docs/POWER_THERMAL_DESIGN.md](docs/POWER_THERMAL_DESIGN.md) | Electrical budget, Peltier and heat rejection | TRACKED |
 | [docs/PROJECT_CHARTER.md](docs/PROJECT_CHARTER.md) | Project purpose, boundaries and success criteria | TRACKED |
 | [docs/README.md](docs/README.md) | Engineering document index | TRACKED |
+| [docs/records/README.md](docs/records/README.md) | Measurement and validation evidence record policy | TRACKED |
 | [docs/REQUIREMENTS_TRACEABILITY.md](docs/REQUIREMENTS_TRACEABILITY.md) | Requirement-to-design-to-test traceability | TRACKED |
+| [docs/research/README.md](docs/research/README.md) | Research record policy | TRACKED |
 | [docs/SAFETY_AND_RISK_REGISTER.md](docs/SAFETY_AND_RISK_REGISTER.md) | Hazards, mitigations and safety design constraints | TRACKED |
 | [docs/SYSTEM_ARCHITECTURE.md](docs/SYSTEM_ARCHITECTURE.md) | System decomposition and interfaces | TRACKED |
 | [docs/SYSTEM_REQUIREMENTS.md](docs/SYSTEM_REQUIREMENTS.md) | Traceable system requirements | TRACKED |
-| [docs/VALIDATION_PLAN.md](docs/VALIDATION_PLAN.md) | Verification stages and acceptance gates | TRACKED |
-| [docs/decisions/ADR-0001-controller-platform.md](docs/decisions/ADR-0001-controller-platform.md) | Initial controller decision record | TRACKED |
-| [docs/decisions/README.md](docs/decisions/README.md) | ADR lifecycle and governance | TRACKED |
-| [docs/records/README.md](docs/records/README.md) | Measurement and validation evidence record policy | TRACKED |
-| [docs/research/README.md](docs/research/README.md) | Research record policy | TRACKED |
 | [docs/templates/ADR_TEMPLATE.md](docs/templates/ADR_TEMPLATE.md) | Copy-ready architecture decision record | TRACKED |
 | [docs/templates/BUILD_APP_TASK_TEMPLATE.md](docs/templates/BUILD_APP_TASK_TEMPLATE.md) | Copy-ready application build task | TRACKED |
 | [docs/templates/CODE_WORK_PACKAGE_TEMPLATE.md](docs/templates/CODE_WORK_PACKAGE_TEMPLATE.md) | Copy-ready source implementation work package | TRACKED |
@@ -161,18 +164,36 @@ Apply the anti-slop quality standard in MASTER_PROMPT.md to source, documentatio
 | [docs/templates/REQUIREMENT_TEMPLATE.md](docs/templates/REQUIREMENT_TEMPLATE.md) | Copy-ready requirement definition | TRACKED |
 | [docs/templates/RESEARCH_NOTE_TEMPLATE.md](docs/templates/RESEARCH_NOTE_TEMPLATE.md) | Copy-ready technical research note | TRACKED |
 | [docs/templates/TEST_RECORD_TEMPLATE.md](docs/templates/TEST_RECORD_TEMPLATE.md) | Copy-ready verification and bench record | TRACKED |
+| [docs/VALIDATION_PLAN.md](docs/VALIDATION_PLAN.md) | Verification stages and acceptance gates | TRACKED |
+| [FIRMWARE_NOTES.md](FIRMWARE_NOTES.md) | Root firmware status and navigation | TRACKED |
 | [firmware/ARDUINODROID_FLASH_HANDOFF.md](firmware/ARDUINODROID_FLASH_HANDOFF.md) | Owner-operated firmware artifact handoff | TRACKED |
 | [firmware/FIRMWARE_TECHNICAL_REFERENCE.md](firmware/FIRMWARE_TECHNICAL_REFERENCE.md) | Canonical firmware architecture and build contract | TRACKED |
 | [firmware/README.md](firmware/README.md) | Firmware source workspace entrypoint | TRACKED |
 | [firmware/RELEASE_MANIFEST_TEMPLATE.md](firmware/RELEASE_MANIFEST_TEMPLATE.md) | Firmware binary provenance template | TRACKED |
+| [gradle.properties](gradle.properties) | Gradle runtime and AndroidX project settings | NEW / TRACKED |
+| [gradle/libs.versions.toml](gradle/libs.versions.toml) | Pinned Android, Kotlin, Compose and test dependency versions | NEW / TRACKED |
+| [gradle/wrapper/gradle-wrapper.jar](gradle/wrapper/gradle-wrapper.jar) | Official Gradle 9.8.2 wrapper JAR; checksum independently verified | NEW / TRACKED |
+| [gradle/wrapper/gradle-wrapper.properties](gradle/wrapper/gradle-wrapper.properties) | Gradle 9.8.2 distribution URL and checksum | NEW / TRACKED |
+| [gradlew](gradlew) | Official Gradle 9.8.2 POSIX wrapper launcher | NEW / TRACKED |
+| [gradlew.bat](gradlew.bat) | Official Gradle 9.8.2 Windows wrapper launcher | NEW / TRACKED |
+| [HANDOVER.md](HANDOVER.md) | Immediate owner action | TRACKED |
 | [hardware/COMPONENT_REGISTER.md](hardware/COMPONENT_REGISTER.md) | Exact component, rating and datasheet register | TRACKED |
 | [hardware/PINOUT_REGISTER.md](hardware/PINOUT_REGISTER.md) | GPIO and peripheral allocation register | TRACKED |
 | [hardware/POWER_TREE.md](hardware/POWER_TREE.md) | Source-to-load distribution design record | TRACKED |
 | [hardware/README.md](hardware/README.md) | Hardware evidence workspace index | TRACKED |
+| [MASTER_PROMPT.md](MASTER_PROMPT.md) | Sole operating, authorization and safety policy | TRACKED |
+| [MEMORY_INDEX.md](MEMORY_INDEX.md) | Canonical document ownership index | TRACKED |
+| [PROJECT_STATE.md](PROJECT_STATE.md) | Current-only project truth | TRACKED |
+| [README.md](README.md) | Repository landing page and navigation | TRACKED |
+| [REPOSITORY_GUIDE.md](REPOSITORY_GUIDE.md) | How to navigate, copy and maintain the repository | TRACKED |
+| [REPOSITORY_LOAD_MANIFEST.md](REPOSITORY_LOAD_MANIFEST.md) | Recursive role-based source/document loading map for Diskusi, Code and App subchats | TRACKED |
+| [REPOSITORY_UPGRADE_PLAN.md](REPOSITORY_UPGRADE_PLAN.md) | Exact tracked-file inventory and maintenance register | TRACKED |
 | [scripts/check_markdown_links.py](scripts/check_markdown_links.py) | Local Markdown link and heading checker | TRACKED |
 | [scripts/check_repository_inventory.py](scripts/check_repository_inventory.py) | Tracked-file inventory consistency checker | TRACKED |
 | [scripts/test_check_markdown_links.py](scripts/test_check_markdown_links.py) | Unit tests for Markdown link checker | TRACKED |
 | [scripts/test_check_repository_inventory.py](scripts/test_check_repository_inventory.py) | Unit tests for inventory checker | TRACKED |
+| [settings.gradle.kts](settings.gradle.kts) | Gradle plugin/dependency repositories and Android project inclusion | NEW / TRACKED |
+| [SKILLS_INDEX.md](SKILLS_INDEX.md) | Canonical engineering skill catalogue | TRACKED |
 | [tests/README.md](tests/README.md) | Automated test placement and evidence rules | TRACKED |
 
 ## Current maturity and upgrade roadmap
@@ -186,7 +207,7 @@ Apply the anti-slop quality standard in MASTER_PROMPT.md to source, documentatio
 | Cooling requirements | OPEN | Cooling target, heat load, temperature and ambient envelope approved |
 | Peltier/power/thermal design | OPEN | Exact module and datasheets, power tree, heat rejection and protection reviewed |
 | Firmware framework and GPIO | NOT STARTED | Board verified, framework selected, pins and safe states approved |
-| Companion application | TEMPLATE SELECTED / APP SOURCE TASK READY | Complete LOGOS-APP-001 source implementation and its required acceptance checks; packaging/release remains separate |
+| Companion application | SOURCE IMPLEMENTED / PINNED-TOOLCHAIN VERIFICATION BLOCKED | Run exact JDK 17, Gradle 9.8.2, Android API 37 and Build Tools 37.0.0 tests/lint; close LOGOS-APP-001 only after required checks pass; packaging/release remains separate |
 | Physical validation | NOT STARTED | Owner-approved safe test procedures and actual measurements recorded |
 
 No future roadmap row is standing authorization. Every implementation and build still requires a task selected in the active checkpoint.

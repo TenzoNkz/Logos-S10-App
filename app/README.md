@@ -99,7 +99,8 @@ Dependencies remain minimal: AndroidX Activity Compose, Compose UI/Foundation/Ma
 ## Build and implementation status
 
 - Framework and App Template: SELECTED under owner delegation.
-- Source implementation: IN_PROGRESS — LOGOS-APP-001 was consumed by Eksekusi App!; no Kotlin/Compose source is committed in the latest audited main tree yet.
-- Required source-task verification: PENDING — run an available Kotlin formatter, ./gradlew testDebugUnitTest, and available Android lint/static checks; record exact tool versions and commands. No Android build/test/lint result is currently evidenced.
-- Instrumentation tests must be authored for fixed-canvas geometry and key UI flows. Execute them only if an Android emulator/test target is available; otherwise report NOT RUN.
+- Source implementation: COMMITTED — native Activity/Compose application, fixed canvas, Control/Lighting screens, single-state simulator/reducer, read-only telemetry preview, version catalog and official Gradle 9.8.2 wrapper are committed on main.
+- Unit and instrumentation test source: AUTHORED — reducer boundaries/interlocks/adaptive handling/telemetry projection, fixed-canvas width/density calculations and key UI flows are covered by test sources.
+- Required source-task verification: BLOCKED / NOT RUN in the current executor environment. Only JDK 21.0.12.1 is available (required JDK 17 absent); Gradle is not preinstalled; Android SDK/API 37 and Build Tools 37.0.0, sdkmanager, emulator and adb are absent; DNS cannot resolve services.gradle.org. No Kotlin formatter (ktfmt/ktlint) is installed. This is an environment limitation, not an observed source compile failure. Do not downgrade the pinned toolchain.
+- Required commands remain ./gradlew testDebugUnitTest and ./gradlew lintDebug; instrumentation tests need a compatible Android test target and are NOT RUN. Retry with the exact pinned JDK/SDK/toolchain and dependency network access.
 - APK packaging, signing, release and hardware integration are not included in LOGOS-APP-001. A later APK/package/release phase requires separate explicit owner authorization in APP_EXECUTION_TASK after source completion; there is no separate current BUILD_APP_TASK.

@@ -34,11 +34,12 @@ LOGOS uses three independent subchats: `Diskusi!`, `Eksekusi Code!` and `Eksekus
 3. [Master Prompt](MASTER_PROMPT.md) — sole operating, permission and safety authority.
 4. [Active Checkpoint](CHAT_TRANSFER.md) — one bounded checkpoint with separate Code and App task slots.
 5. [Three Subchat Starters](CHAT_TRANSFER_PROMPTS.md) — separate copy-ready prompts for Diskusi!, Eksekusi Code! and Eksekusi App!.
-6. [Repository Load Manifest](REPOSITORY_LOAD_MANIFEST.md) — recursive role-based file/folder map.\n7. [Handover](HANDOVER.md) — immediate next owner action.
-7. [Memory Index](MEMORY_INDEX.md) — canonical document ownership.
-8. [Repository Inventory](REPOSITORY_UPGRADE_PLAN.md) — tracked-file inventory and maturity register.
-9. [Engineering Skills](SKILLS_INDEX.md) — repeatable LOGOS workflows.
-10. [Project State](PROJECT_STATE.md) — current facts, unknowns and engineering maturity.
+6. [Repository Load Manifest](REPOSITORY_LOAD_MANIFEST.md) — recursive role-based file/folder map.
+7. [Handover](HANDOVER.md) — immediate next owner action.
+8. [Memory Index](MEMORY_INDEX.md) — canonical document ownership.
+9. [Repository Inventory](REPOSITORY_UPGRADE_PLAN.md) — tracked-file inventory and maturity register.
+10. [Engineering Skills](SKILLS_INDEX.md) — repeatable LOGOS workflows.
+11. [Project State](PROJECT_STATE.md) — current facts, unknowns and engineering maturity.
 
 ## Subchat startup
 
@@ -90,7 +91,7 @@ A bug or useful tool discovered in one body is recorded in Brain-Memory and eval
 
 ## Companion App and App execution boundary
 
-LOGOS-APP-001 is READY_FOR_EXECUTION in APP_EXECUTION_TASK for the separate Eksekusi App! subchat. It is a standalone native Android UI simulator using Kotlin and Jetpack Compose, with no connection to ESP32-S3 or physical loads. Its current visual contract is dark Frosted Liquid Glass: charcoal/black frosted surfaces, restrained gold accents, high-contrast light text, and concise functional labels only. No marketing copy, generic slogans, filler text or redundant explanations. SIM markers remain compact and visible on generated temperature/power values. See app/README.md and the active packet in CHAT_TRANSFER.md. Source implementation has not started; APK packaging, signing, release and hardware integration are not authorized by this source task.
+LOGOS-APP-001 is IN_PROGRESS in APP_EXECUTION_TASK in the separate Eksekusi App! subchat. Native Kotlin/Jetpack Compose source, local simulation reducer, Control/Lighting UI, read-only telemetry preview, tests and pinned Gradle project are committed. Exact-toolchain build/test/lint verification remains blocked by the current executor environment; see app/README.md and CHAT_TRANSFER.md. No ESP32-S3 or physical-load connection exists. APK packaging, signing, release and hardware integration are not authorized by this source task.
 ## Documentation validation scope
 
 | Check | What it covers | What it does not prove |
@@ -119,7 +120,7 @@ A status/checkpoint-only change may be excluded by workflow path filters. Such a
 
 ## Current maturity
 
-Repository governance, documentation and inventory validation are established. The workflow now distinguishes path-complete inventory from per-file content-review dispositions, uses evidence-backed minimal-correct / anti-slop checks, and loads context progressively without skipping risk-driven validation. The active task, current engineering decisions, evidence and next owner action are always defined by the live checkpoint and current-state documents. Embedded firmware framework, physical component identification, electrical design, GPIO assignment and bench validation remain open. The Android UI simulator stack is selected, but source and build evidence are still pending as detailed in [PROJECT_STATE.md](PROJECT_STATE.md) and [HANDOVER.md](HANDOVER.md).
+Repository governance, documentation and inventory validation are established. The workflow now distinguishes path-complete inventory from per-file content-review dispositions, uses evidence-backed minimal-correct / anti-slop checks, and loads context progressively without skipping risk-driven validation. The active task, current engineering decisions, evidence and next owner action are always defined by the live checkpoint and current-state documents. Embedded firmware framework, physical component identification, electrical design, GPIO assignment and bench validation remain open. The Android UI simulator source is implemented; pinned-toolchain build/test evidence remains pending because the executor environment lacks JDK 17 and Android SDK API 37 / Build Tools 37.0.0. See [PROJECT_STATE.md](PROJECT_STATE.md) and [HANDOVER.md](HANDOVER.md).
 
 ## Documentation validation and evidence
 
