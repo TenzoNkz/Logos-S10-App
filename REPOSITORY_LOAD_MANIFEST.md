@@ -15,18 +15,22 @@ This is the canonical dynamic path map for loading current LOGOS files. Transfer
 - Load relevant scripts/**, tests/**, .agents/skills/**, mirrored skills and workflow/configuration files for repository-quality or tooling changes.
 - Diskusi may directly edit ordinary repository files and non-App/non-Firmware code, but not App or Firmware implementation source.
 
-## Eksekusi Code! — Firmware and repository Code implementation
+## Eksekusi Code Full! — Firmware and repository Code implementation
 - Load firmware/** recursively, including source, headers, board/build contracts and Firmware-specific tests/contracts.
-- Load hardware/** plus the relevant docs/** requirements, architecture, safety, power/thermal, hydraulic, condensation and validation files connected to the Code task.
-- Load scripts/**, the relevant tests/** paths, repository-level configuration and connected source callers/interfaces.
-- Load relevant .agents/skills/** definitions for Firmware engineering, power/thermal safety, ArduinoDroid handoff and code verification.
+- Load hardware/** plus the relevant docs/** requirements, architecture, safety, power/thermal, hydraulic, condensation and validation records connected to the active CODE_WORK_PACKAGE.
+- Load scripts/**, relevant tests/** paths, repository-level configuration and connected source callers/interfaces.
+- Load applicable .agents/skills/** definitions for Firmware engineering, power/thermal safety, ArduinoDroid handoff, code review and verification.
+- Read only CODE_WORK_PACKAGE for Code Full task authorization; current initial ready status is READY_FOR_EXECUTION_COMMAND.
 
-## Eksekusi App! — native Android App implementation
-- Load app/** recursively, including all current Kotlin/Compose source, resources and module-level build files.
-- Load App-owned tests under tests/** and all relevant root/module Gradle, version catalog, manifest, resource and configuration files discovered in the live tree.
-- Load docs/** product requirements, UI/template decisions, architecture and simulator/hardware-boundary records relevant to the requested App behavior.
-- Load relevant .github/workflows/** and App engineering/design/quality skills. Read every caller, test, fixture and configuration connected to the changed behavior.
-- Preserve the local simulator boundary unless a later owner-approved architecture decision explicitly changes it.
+## Eksekusi Build App! — Flutter Android App implementation/build/QC
+- Load app/** recursively, including Dart source, tests, assets, pubspec.yaml/pubspec.lock, analysis options, Android runner, Gradle wrapper/configuration and all generated platform files.
+- Load the active BUILD_APP_TASK in CHAT_TRANSFER.md, app/README.md, BUILD_NOTES.md and APP_BUILD_REPORT.md.
+- Load .github/workflows/flutter-android.yml and inspect exact triggers/path filters, action pins, toolchain and build/test/upload steps.
+- Load root README, repository inventory and required status/handover/checkpoint records named in BUILD_APP_TASK.
+- Load docs/** product/UI/safety requirements needed by the App; preserve the local simulation-only boundary.
+- Load relevant Flutter/Dart design, testing, Android build and App quality skills. Read every caller/test/configuration connected to changed behavior.
+- Read only BUILD_APP_TASK for Build App task authorization; current initial ready status is READY_FOR_BUILD_COMMAND.
+- Do not load or consume legacy APP_EXECUTION_TASK as an authorization source.
 
 ## Shared rules
 - Folder scopes are recursive and include new files under the mapped folders automatically. They are not frozen file lists.
