@@ -1,3 +1,14 @@
+## 2026-11-30 — Parent Child-lane, prefix-free starter and Flutter policy adoption
+
+- Adopted Parent Brain policy `ee115ead17d82d928a803ee32ff543fdce00ab13`. LOGOS retains its three separate conversations: Diskusi!, Eksekusi Code Full! and Eksekusi Build App!, with `CODE_WORK_PACKAGE` and `BUILD_APP_TASK` as the only active execution slots.
+- Removed the `@Thinking` prefix from all three current starter payloads, active checkpoint dispatch values, handover command strings and `app/README.md`'s current Build App command declaration. Historical checkpoint records outside the active markers are retained verbatim.
+- Updated AGENTS.md, CHAT_RULES.md, BRAIN_MEMORY.md, 00_WORK_STATUS.md and SKILLS_INDEX.md to the standardized lanes, new Parent pin and current Flutter/tool applicability. Existing LOGOS safety, hardware and product authorities remain local.
+- Strengthened `scripts/check_task_slots.py` to require the exact bare first non-empty line for all three starters and reject `@Thinking` in the current starter payloads or active checkpoint. Added regression tests for each prefixed starter and active checkpoint; existing slot/status/task-ID/consumer checks remain.
+- Current task state remains `CODE_WORK_PACKAGE = NONE`; `BUILD_APP_TASK = READY_FOR_BUILD_COMMAND — LOGOS-FLUTTER-001`. This package did not consume or modify the content/allowlist/acceptance of the Flutter task beyond removing the stale dispatch prefix. No App/Firmware implementation source or product behavior test changed.
+- No dependency/plugin install, Flutter/Dart tooling run, App build, APK, firmware compile, flashing, ArduinoDroid, serial/device, GPIO, load energization, signing, release or physical operation was performed.
+
+---
+
 ## 2026-11-30 — Task-slot and executor-prompt detection guard passed
 
 - Added `scripts/check_task_slots.py` and unit tests that fail closed when active checkpoint markers, CODE_WORK_PACKAGE / BUILD_APP_TASK headings, slot rows, task IDs, READY statuses, consumers or one-message starter prompts are missing or inconsistent.
