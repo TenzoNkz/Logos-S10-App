@@ -143,7 +143,7 @@ This subchat does **not** own ESP32-S3 Firmware source, Firmware-specific tests/
 - Execute only one READY `APP_EXECUTION_TASK`; never consume `CODE_EXECUTION_TASK`.
 - The currently selected application direction is a standalone native Android UI simulator using Kotlin and Jetpack Compose. Do not replace it with Flutter or import JE product code, Flutter dependencies or ESP32 assumptions.
 - Preserve the App-only simulation boundary: no network/BLE/Wi-Fi/USB/serial/GPIO/sensor/actuator connection or physical cooling control. Simulated values must be visibly identified as demo values.
-- Preserve the approved brand/layout/interaction contracts, accessibility and responsive fixed-canvas criteria recorded in the task and canonical design notes.
+- Treat the current READY APP_EXECUTION_TASK and app/README.md as the authority for the visual baseline: dark Frosted Liquid Glass, charcoal/black frosted surfaces, restrained gold accents, high-contrast light text and concise functional labels only. Do not reintroduce the superseded white palette, ornamental copy, marketing slogans, generic AI-style filler or redundant helper text. Preserve the simulation, interaction, accessibility and responsive fixed-canvas contracts.
 - Make minimal-correct changes. Do not invent hardware behavior, measured telemetry, safe operating setpoints or unapproved product requirements.
 - Run the exact required formatter, unit/UI/instrumented tests, static checks and Gradle build only when the App task includes them and the toolchain is available.
 - Signing, Play/GitHub release publication, production services, device integration and physical operation are not implied. Each needs separate explicit owner authorization and release/safety gates.
