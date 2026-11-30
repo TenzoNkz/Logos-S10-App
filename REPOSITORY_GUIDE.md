@@ -26,7 +26,7 @@ This guide explains where project information belongs and how LOGOS consumes the
 
 ## 2. Three independent subchats
 
-LOGOS uses three distinct conversations. Create one subchat per workspace and paste only its matching starter from `CHAT_TRANSFER_PROMPTS.md`. Do not switch among workspaces inside one conversation.
+LOGOS uses three distinct conversations. Create one subchat per workspace and paste only its matching starter from `CHAT_TRANSFER_PROMPTS.md`. Eksekusi Code! and Eksekusi App! each require the complete matching starter to be sent once as a single message, with no separate command message and no appended words. Diskusi! alone allows owner-added context, questions and extra instructions. Do not switch among workspaces inside one conversation.
 
 | Subchat | Sole task authority | Responsibility and boundary |
 |---|---|---|
