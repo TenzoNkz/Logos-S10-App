@@ -65,7 +65,7 @@ The historical documentation CI result records 12/12 unit tests, 69 Markdown fil
 | Power | Supply, current capacity, driver, wiring, fuse and protection |
 | Watercooling | External handset contact interface/cold plate, pump, reservoir, radiator/heat exchanger, fans, coolant, flow sensing and plumbing |
 | Instrumentation | Sensor models, placement, calibration and independent cut-outs |
-| Control/software | GPIO map, embedded firmware framework, hardware control algorithm and sensor/actuator interfaces remain open; standalone Android UI simulator under LOGOS-APP-001 has a READY source task; App source/build not started |
+| Control/software | GPIO map, embedded firmware framework, hardware control algorithm and sensor/actuator interfaces remain open; English-only dark Liquid Glass Android UI prototype under LOGOS-APP-001 is READY for the App lane; embedded TFT implementation remains separate Firmware work |
 | Validation | Physical thermal performance, electrical safety, condensation performance and any certification |
 
 ## Next requirements inputs
@@ -91,7 +91,7 @@ The active checkpoint also records the owner decision that microSD is not used a
 - `LOGOS-GOV-001 — Governance & Prompt System Alignment` completed as a Tier 3 documentation/governance task. Its scope was documentation/governance; App/Firmware source, physical hardware and release operations were excluded.
 - The later shared-Brain adoption validation supersedes the earlier governance-only baseline: run `46310288786`, job `141494908126`, exact validated content commit `a6067125a9495eef0bf5e426d8bb19146bfecd5a`; 12/12 checker tests, 70 Markdown files and 76 tracked-file inventory entries passed.
 - Hosted Documentation Validation is the recorded execution evidence. Do not treat it as App/Firmware compilation or physical validation.
-- The App direction is a standalone portrait-oriented native Android simulator using Kotlin and Jetpack Compose. On 2026-11-30 the owner delegated App Template choices to Diskusi with “lakukan yang terbaik”; Diskusi recorded the selected design/toolchain in `app/README.md` and marked `LOGOS-APP-001` READY_FOR_EXECUTION in `APP_EXECUTION_TASK`. `CODE_EXECUTION_TASK` remains NONE. Source implementation has not started.
+- The App is a standalone portrait-oriented native Android simulator using Kotlin and Jetpack Compose, built first as an interactive design reference for the later ESP32-S3 two-TFT UI. It models the 2.8-inch primary controls and 1.8-inch read-only telemetry preview but is not deployed to the TFTs or connected to hardware. Owner-confirmed visual/language baseline: English-only dark Liquid Glass in gray/charcoal/black with restrained gold accents. `LOGOS-APP-001` remains READY_FOR_EXECUTION in `APP_EXECUTION_TASK`; `CODE_EXECUTION_TASK` remains NONE. App source implementation has not started.
 
 ## Owner-defined cooling target — handset WTC
 
@@ -198,7 +198,7 @@ The owner has not yet selected a final bus topology. No GPIO numbers are assigne
 
 ## Owner feature direction — LOGOS S10 ULTRA embedded UI — 2026-11-30
 
-Owner requests an English-first embedded interface branded “LOGOS S10 ULTRA” with “DEVELOPED BY HORIZON” below, white liquid-glass styling and fluid animation.
+Owner initially requested an English-first embedded interface branded “LOGOS S10 ULTRA” with “DEVELOPED BY HORIZON” below, white liquid-glass styling and fluid animation. **Superseded by the latest owner direction (2026-11-30): English-only copy, dark Liquid Glass, gray/charcoal/black surfaces and restrained gold accents.**
 
 Two-screen role split:
 - 2.8-inch touchscreen: primary control for Peltier master ON/OFF and 10%-step output command; pump/fan 10%-step speed commands, forced ON with no individual OFF while Peltier is active; Manual/Adaptive mode; battery-temperature target; RGB control.
@@ -208,16 +208,16 @@ UI semantic constraints: label the Peltier percentage “Output”, not “Speed
 
 Adaptive mode is a feature intent only. Battery sensor source/position/accuracy, handset/cell limits, approved target range, control law, dew-point guard and fault override remain unresolved. Fan/pump minimum safe output, interlock details and post-run cooldown sequence remain unresolved. The 1.8-inch watts display requires a defined calibrated measurement path.
 
-An interactive white liquid-glass UI simulation was presented in chat. Its temperature, watts, power outputs and adaptive response are demo data; no app/firmware source or hardware connection was created. Requirements SYS-012–SYS-018 were added; RISK-024 covers unvalidated adaptive battery-temperature measurement/limits. No Code WP or Build App task is READY.
+An earlier interactive white liquid-glass UI simulation was presented in chat; that visual treatment is historical and is superseded by the latest dark gray/black/gold direction. Its temperature, watts, power outputs and adaptive response are demo data; no app/firmware source or hardware connection was created. Requirements SYS-012–SYS-018 remain the embedded two-display feature basis; SYS-018 now records English-only dark Liquid Glass styling. RISK-024 covers unvalidated adaptive battery-temperature measurement/limits.
 
 
 ## Standalone Android UI simulator — LOGOS-APP-001 — 2026-11-30
 
 The owner requests a buildable App for UI trials before hardware integration and delegates the remaining App Template choices to Diskusi with “lakukan yang terbaik” on 2026-11-30. Diskusi selected and recorded the App Template under that delegation in `app/README.md`. This authorization covers only the bounded native simulator source task; it does not approve physical operation, real thermal control, APK packaging/signing or release.
 
-- **Architecture:** standalone native Android, Kotlin + Jetpack Compose; application ID `com.horizon.logoss10ultra`; independent from ESP32-S3 Firmware and embedded TFT implementation.
+- **Architecture:** standalone native Android, Kotlin + Jetpack Compose; application ID `com.horizon.logoss10ultra`; built first as the interactive design/reference prototype for the later embedded TFT interface, while remaining independent from ESP32-S3 Firmware and not directly deployable to the TFTs.
 - **Template:** portrait UI, 360 dp fixed master canvas, one width-derived uniform scale, no breakpoint reflow, vertical scroll for height overflow; Control and Lighting destinations; compact Peltier/Pump/Fan controls; read-only 1.8-inch telemetry preview.
-- **Visual baseline:** English-first white liquid-glass direction, accessible contrast, restrained cyan/blue accent, lightweight Compose surfaces and approximately 200 ms motion that respects Android reduced-motion settings. Minimum 50 dp logical hit area to retain at least 48 dp effective touch area at a 350 dp viewport.
+- **Visual baseline:** English-only dark Frosted Liquid Glass; deep gray/charcoal/black surfaces, restrained gold accents, light readable text, compact LOGOS S10 ULTRA / DEVELOPED BY HORIZON branding and approximately 200 ms motion respecting Android reduced-motion settings. No Indonesian copy or second-language option. Minimum 50 dp logical hit area to retain at least 48 dp effective touch area at a 350 dp viewport.
 - **Simulation-only:** local in-memory state and pure reducer; generated temperature and power data labelled SIM °C / SIM W; no sensor, network, BLE, Wi-Fi, serial, GPIO or actuator interface. Adaptive mode is an illustrative simulation, not a real control law or approved battery-temperature range. RISK-024 remains OPEN.
 - **Toolchain:** AGP 9.6.0, Gradle Wrapper 9.8.2, JDK 17, AGP built-in Kotlin / default KGP 2.4.20, Compose Compiler Gradle plugin 2.4.20, stable Compose BOM 2026.09.00, Build Tools 37.0.0, compileSdk 37 / targetSdk 36 / minSdk 26. The earlier AGP 9.5.0 + KGP 2.4.21 draft combination was replaced with the official AGP 9.6 baseline.
 - **Dispatch:** `APP_EXECUTION_TASK — LOGOS-APP-001` is `READY_FOR_EXECUTION` and may be consumed only by the separate `Eksekusi App!` subchat. `CODE_EXECUTION_TASK` remains NONE.
@@ -265,10 +265,10 @@ Fetch live `main` before every new task. The validated content commit above is v
 
 The owner refined the LOGOS-APP-001 Android simulator direction on 2026-11-30. This is the current App visual baseline and supersedes the earlier white/off-white App mock direction; it does not change the physical embedded-screen requirement record or approve any hardware behavior.
 
-- Theme: dark Frosted Liquid Glass with deep charcoal / near-black canvas, translucent charcoal and dark-gray surfaces, controlled frosted separation, fine borders and soft inner highlights.
+- Theme: dark Frosted Liquid Glass with deep charcoal / near-black canvas, translucent gray/charcoal surfaces, controlled frosted separation, fine borders and soft inner highlights; English-only UI.
 - Accent: restrained gold for active selections and key values only; primary text remains white/cool light-gray with readable contrast.
 - Content: functional labels only (Peltier, Pump, Fan, Output, Mode, Manual, Adaptive, Lighting, RGB, Brightness, Temperature, Power). No marketing copy, generic slogans, fake claims, ornamental copy, redundant helper text or explanatory paragraphs.
 - Branding: retain LOGOS S10 ULTRA and the previously requested DEVELOPED BY HORIZON line in a compact lockup.
 - Simulation clarity: keep compact SIM / SIM °C / SIM W markers on generated data; do not add a long disclaimer block or imply measured/connected hardware.
 - Frosted effects must remain restrained and lightweight; never blur text or controls, and do not rely on color alone to communicate state.
-- This refinement is included in the existing READY APP_EXECUTION_TASK — LOGOS-APP-001. No new Code/Firmware task is created; CODE_EXECUTION_TASK remains NONE. App source is still NOT STARTED.
+- This refinement and the owner-confirmed English-only requirement are included in the existing READY APP_EXECUTION_TASK — LOGOS-APP-001. The Android App is the first interactive design reference; the 2.8-inch touchscreen and 1.8-inch telemetry TFT will be implemented separately in Firmware. No new Code/Firmware task is created; CODE_EXECUTION_TASK remains NONE. App source is still NOT STARTED.
