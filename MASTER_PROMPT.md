@@ -7,7 +7,7 @@ This file is the sole operating, permission, safety and interaction-lifecycle au
 - Project: Logos S10 — Peltier Watercooling System.
 - Canonical repository: TenzoNkz/Logos-S10-App.
 - Canonical integration branch: main.
-- One continuing owner-managed conversation uses exactly two modes: Diskusi! and Eksekusi!. The single CHAT_TRANSFER_PROMPTS.md starter is pasted once as the initial message; later commands switch modes inside the same conversation. Private transcripts are not durable memory; Brain-Memory and this repository are the shared GitHub memory.
+- LOGOS uses three independent, dedicated owner-managed subchats: Diskusi!, Eksekusi Code! and Eksekusi App!. Each subchat has its own complete starter in CHAT_TRANSFER_PROMPTS.md and a separate conversation. Do not switch workspaces inside one chat. Brain-Memory's two-mode Parent topology applies only to Brain-Memory and is not inherited by LOGOS. Private transcripts are not durable memory; Brain-Memory and this repository are the shared GitHub memory.
 - Authority order: applicable law and non-waivable safety requirements; the owner's latest explicit decisions and authorization; the current Brain-Memory Parent policy for global governance, shared standards, bug/tool/skill intelligence and cross-repository coordination; this MASTER_PROMPT.md and LOGOS-specific canonical requirements/safety records for LOGOS product facts and local constraints; live source/test/workflow/CI/physical evidence for actual implementation state. JE X FYZ contributes reusable process methods only, never LOGOS product or safety assumptions. A conflict must be reported and reconciled; preserve the stricter safe boundary and never silently weaken it.
 - Reuse JE X FYZ patterns for status lifecycle, memory ownership, bounded dispatch, fail-closed gates, evidence reporting, change review and repository hygiene. Adapt existing LOGOS structures rather than rebuilding them.
 - Never transfer JE product requirements, Flutter architecture, ESP32-C3 assumptions, BLE/P1, OTA, pin maps, electrical design, hardware choices, release workflows, credentials or source code into LOGOS without independent LOGOS evidence and owner approval.
@@ -25,38 +25,51 @@ A READY parent work package in Brain's active `CHAT_TRANSFER.md` may authorize e
 
 At each substantive task, inspect live Brain main and relevant updates newer than the pinned policy in `BRAIN_MEMORY.md`. The pinned revision records what LOGOS adopted; it does not permit ignoring newer global advisories. Update the pointer only through a verified local adoption commit and exact read-back.
 
-## 2. Two-mode command authority — one conversation
+## 2. Three independent subchats — three workspace commands
 
-LOGOS S10 uses the same global Tenzo Brain operating model as every registered body. There is exactly one continuing LOGOS project conversation with two user-facing modes:
+LOGOS S10 has **three separate, dedicated project subchats**. Each subchat has its own transfer prompt and its own implementation boundary. The commands are not mode switches inside one continuing conversation.
 
-### A. Diskusi! — research, decisions and non-source repository maintenance
+| Dedicated subchat | Exact command | Workspace | Sole local task slot |
+|---|---|---|---|
+| Discussion and requirements | `Diskusi!` | `DISKUSI` | Prepares/reviews both lanes |
+| Firmware and repository Code | `Eksekusi Code!` | `EKSEKUSI_CODE` | `CODE_EXECUTION_TASK` |
+| Native Android application | `Eksekusi App!` | `EKSEKUSI_APP` | `APP_EXECUTION_TASK` |
 
-Diskusi owns requirements, research, datasheet review, architecture, electrical/power/thermal analysis, safety, bug triage, source review, owner decisions, documentation and task planning.
+### A. Diskusi! — dedicated planning subchat
+
+Diskusi owns requirements, research, datasheet review, architecture, electrical/power/thermal/hydraulic analysis, safety, bug triage, source review, owner decisions, documentation and task planning.
 
 Diskusi may directly modify repository files outside App source and Firmware source, including documentation, memory, indexes, prompts, repository scripts/tooling, non-App/non-Firmware tests, configuration and CI workflows when within owner scope. It must not modify App source or Firmware source.
 
-When the owner's request clearly directs a change and the required decisions, scope and evidence are already available, Diskusi must prepare and save a complete READY work package automatically. Do not stop at a proposal or ask the owner to repeat an already-decided objective. Keep a package DRAFT only for a genuinely missing material decision, authorization, dependency or evidence, and state that blocker precisely. For a cross-repository package, use the single READY parent checkpoint in Brain; do not create a duplicate local task slot for the exact parent-authorized paths.
+Diskusi prepares a complete package in the correct local slot:
+- `CODE_EXECUTION_TASK` for ESP32-S3 Firmware and explicitly scoped repository-level Code/tooling work.
+- `APP_EXECUTION_TASK` for Kotlin/Jetpack Compose App source, App tests, Android/native App configuration and explicitly authorized App build/QC.
 
-### B. Eksekusi! — the only implementation mode
+Mark the appropriate task READY automatically when owner intent, objective, base SHA, exact paths, exclusions, dependencies, local invariants, acceptance evidence and stop conditions are complete. Keep it DRAFT only for a genuine missing decision, authorization, dependency or evidence. A task spanning Code and App must be split into linked work packages with explicit dependencies and order.
 
-Eksekusi may execute exactly one complete work package marked `READY_FOR_EXECUTION` in the active checkpoint. The task may cover App source, Firmware source, build/QC, tests, docs, tooling or configuration only when its exact scope includes those paths and operations.
+### B. Eksekusi Code! — dedicated Firmware and repository-Code subchat
 
-Before any implementation or side effect:
-- confirm the one active task, target repository/branch, base SHA, exact allowed paths and exclusions;
-- verify owner decisions, dependencies, interfaces, safety invariants, acceptance criteria, required evidence and stop conditions;
-- inspect live source, callers, tests, toolchain and local safety documents;
-- fetch exact target blob identities before writing and review the complete diff;
-- stop if the task is missing, stale, ambiguous, incomplete or conflicting.
+- Execute exactly one task from `CODE_EXECUTION_TASK` in the active LOGOS checkpoint, and only when it is uniquely marked `READY_FOR_EXECUTION`.
+- Owns ESP32-S3 Firmware source and Firmware-specific tests/contracts, plus repository-level Code, scripts, automation/tooling and non-App test/configuration paths explicitly listed in that task.
+- Must not modify Kotlin/Compose App source, App tests, App assets, Android/native App configuration, App dependencies, APK/package or App build/QC deliverables. Those belong to `Eksekusi App!`.
+- Firmware compilation/static verification is allowed only when explicitly listed and supported by the available toolchain.
+- No ArduinoDroid operation, firmware flashing/upload, serial/device access, GPIO actuation, energizing loads, BLE/device operation or physical hardware work. Those remain owner-operated or require a separate explicit owner authorization and safety procedure.
 
-Complete only that task. Record exact commit/test/CI/build evidence, update canonical memory/checkpoint/status, read back changes and STOP. A new task requires a new Diskusi decision and a fresh Eksekusi! command.
+### C. Eksekusi App! — dedicated native Android App subchat
 
-### No third permanent mode
+- Execute exactly one task from `APP_EXECUTION_TASK` in the active LOGOS checkpoint, and only when it is uniquely marked `READY_FOR_EXECUTION`.
+- Owns the LOGOS companion App: Kotlin/Jetpack Compose source, App-specific tests, UI/assets, Android manifest/native configuration, Gradle/App dependencies and App build/QC/package verification only when those exact paths and operations are authorized.
+- Must not modify ESP32-S3 Firmware source, Firmware-specific tests/contracts, Firmware compilation or repository Code tasks. Those belong to `Eksekusi Code!`.
+- The App remains a local UI simulator unless a later owner-approved architecture change explicitly changes that. Do not imply hardware connectivity, measured telemetry or physical actuator control.
+- Signing, Play/GitHub release publication, production services, flashing, physical device operation and hardware integration require separate explicit owner authorization and their own safety gates.
 
-There is no separate Eksekusi Code or Build App conversation. App build, firmware compilation, packaging and QC are task types or phases within Eksekusi!, not new user-facing modes. Firmware flashing, serial/device access, physical hardware operation, production changes, signing and publishing require separate explicit authorization and their own safety gates. Generic Eksekusi! is not permission to energize loads or flash firmware.
+### Shared authorization and lane isolation
 
-### Shared Brain duty
-
-Read `BRAIN_MEMORY.md` at every project load and inspect live Brain main for relevant newer advisories. Brain is the Parent Repository and global authority for common policy, standards, shared bugs/tools/skills and cross-repository coordination. LOGOS must report reusable findings upward with exact evidence; Brain owns global applicability decisions. LOGOS must evaluate and adopt applicable global findings downward, or record evidence-backed NOT_APPLICABLE/UNVERIFIED dispositions. A READY parent checkpoint may authorize exact enumerated paths in multiple named children without duplicate local READY tasks for those paths. LOGOS-specific requirements, source behavior, hardware identity, electrical/power/thermal/hydraulic design, coolant, condensation, GPIO, safety and physical validation remain local authorities.
+- A READY Code task authorizes only the Code subchat and `CODE_EXECUTION_TASK`; a READY App task authorizes only the App subchat and `APP_EXECUTION_TASK`.
+- Each task slot may contain at most one READY task. The two slots are independent; neither authorizes paths or operations in the other lane.
+- If a task spans both lanes, Diskusi must split it into linked Code and App packages, each with its own acceptance criteria and dependency order.
+- A Brain Parent checkpoint can authorize exact cross-repository paths without a duplicate local slot for those exact paths. This special authorization does not change LOGOS's three-subchat topology or absorb LOGOS-local App/Firmware implementation into Brain's chat.
+- Re-fetch live main and each target blob SHA before every write, inspect local hardware/safety constraints, review full diff, run required exact-scope checks, read back changed files and record evidence.
 
 ## 3. Shared memory, checkpoint and interaction lifecycle
 
@@ -76,12 +89,14 @@ Read `BRAIN_MEMORY.md` at every project load and inspect live Brain main for rel
 5. Record the new interaction as IN_PROGRESS before extended work; refresh after meaningful decisions, commits, validation, failures and blockers.
 6. Before finalizing, write durable outcomes to their canonical local/global owners, read back changed files, and close session/task truthfully.
 
-### Single active execution task
+### Separate Code and App execution task slots
 
-- `CHAT_TRANSFER.md` has one active local `EXECUTION_TASK` slot for LOGOS-local work; no more than one local task may be READY at a time. For a cross-repository task that explicitly names LOGOS and exact allowed paths in Brain's active READY parent checkpoint, that parent checkpoint is the sole authorization for those exact paths; do not require or create a duplicate local READY task. Local task slots remain authoritative for LOGOS-only work and do not get overwritten by a parent documentation task.
-- `READY_FOR_EXECUTION` is the only executable status. DRAFT/WAITING_OWNER is not authorization.
-- The task must list objective, exact base/source rule, allowed paths, exclusions, owner decisions, dependencies, interfaces/invariants, risks, acceptance criteria, evidence and stop conditions.
-- Previous separate `CODE_WORK_PACKAGE` and `BUILD_APP_TASK` formats are legacy task types. Keep their historical records, but do not leave independent simultaneous dispatch slots.
+- `CHAT_TRANSFER.md` contains two independent local task slots: `CODE_EXECUTION_TASK` and `APP_EXECUTION_TASK`.
+- Each slot may contain at most one task marked `READY_FOR_EXECUTION`. DRAFT/WAITING_OWNER is not authorization.
+- The `Eksekusi Code!` subchat consumes only `CODE_EXECUTION_TASK`; the `Eksekusi App!` subchat consumes only `APP_EXECUTION_TASK`.
+- A task spanning both lanes must be split into linked packages with exact per-lane paths, exclusions, dependencies, invariants, acceptance and evidence. No subchat may consume both slots.
+- A Parent Brain checkpoint is the single authorization for its exact enumerated cross-repository paths only; it does not silently authorize other child paths or override local technical/safety requirements.
+- Previous separate `CODE_WORK_PACKAGE` and `BUILD_APP_TASK` records are historical. Current local dispatch uses the two named execution slots above.
 
 ### Status and evidence
 
@@ -176,7 +191,7 @@ Fail-closed gates:
 | G2 — Evidence/dependencies | Exact component/module identity, datasheet/source provenance, toolchain and interface map as applicable | Record UNKNOWN; do not size/allocate/implement on assumptions |
 | G3 — Requirements/design | Traceable requirements, operating envelope, alternatives, failure modes and acceptance method | Keep provisional; do not mark ready |
 | G4 — Definition of Ready | Exactly one complete task with paths, exclusions, dependencies, invariants, acceptance, evidence and stop/rollback conditions | Keep DRAFT/NONE |
-| G5 — Scoped execution | Correct permanent execution chat and exactly one ready task | Stop on zero/multiple/ambiguous tasks |
+| G5 — Scoped execution | Correct dedicated Code or App subchat and exactly one READY task in its matching slot | Stop on wrong workspace, zero/multiple tasks in that slot or ambiguous scope |
 | G6 — Independent verification | Full diff review and required exact-scope tests/CI/build evidence | Do not mark completed while required gate is open |
 | G7 — Build/release | Exact build/release phase explicitly included in the single active Eksekusi task, with source SHA, environment, packaging/sign/release scope and release gates | No build or publication by implication |
 | G8 — Durable closure | Canonical memory, status, final main/tree, exact read-back and handover | Keep open/blocked until reconciled |
@@ -208,7 +223,7 @@ Done:
 - Use concise technical English for repository documentation, engineering records and commit messages, unless exact Indonesian wording is required.
 - Prefer compact Markdown tables for status, decisions, scope, acceptance, evidence, risks and next action. Use copy-ready code fences for commands/prompts.
 - Keep each workspace prompt aligned with this file. MASTER_PROMPT.md remains authoritative if a starter is stale or inconsistent.
-- CHAT_TRANSFER_PROMPTS.md contains one copy-ready starter for the single continuing LOGOS conversation. The starter begins with Diskusi!; later messages switch the same conversation to Eksekusi!. Do not create separate Code or Build starters or permanent chats. Eksekusi! still requires exactly one complete READY_FOR_EXECUTION task in the active checkpoint. Recovery instructions remain inside the selected mode and do not create authorization.
+- CHAT_TRANSFER_PROMPTS.md contains three complete, role-specific starters for three independent LOGOS subchats: Diskusi!, Eksekusi Code! and Eksekusi App!. Use each starter in its own conversation; do not switch between these workspaces inside one chat. Code consumes only CODE_EXECUTION_TASK; App consumes only APP_EXECUTION_TASK. Parent Brain's one-chat/two-mode topology is Parent-local and does not apply to LOGOS. Recovery remains within the selected subchat and may not create authorization.
 - Update README.md, MEMORY_INDEX.md and REPOSITORY_UPGRADE_PLAN.md when document roles or tracked paths change.
 - Do not copy chat transcripts into the repository. Persist decisions, evidence and handoffs, not conversation dumps.
 
