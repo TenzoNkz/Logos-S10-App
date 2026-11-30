@@ -221,14 +221,14 @@ The owner requests a buildable app for UI trials before hardware-command integra
 - Toolchain baseline: Android Gradle Plugin 9.5.0; Gradle 9.6.0; JDK 17; Kotlin Compose Compiler plugin 2.4.21 with AGP built-in Kotlin support; Compose BOM 2026.09.00; compileSdk 37 / targetSdk 36 / minSdk 26. Use no `org.jetbrains.kotlin.android` plugin with AGP 9.x built-in Kotlin.
 - Simulation only: battery temperature, Peltier/Pump/Fan values, output response, RGB state and watts are generated demo values; label watts `SIM W`. No network, BLE, Wi-Fi, serial, sensor, GPIO, firmware protocol, or physical output permission is part of the app.
 - Safety boundary: adaptive behavior must not be treated as real battery control. RISK-024 remains OPEN; handset sensor location/accuracy, cell/phone limits, dew-point guard and fault handling are unresolved.
-- Dispatch: `LOGOS-APP-001` is DRAFT / WAITING FOR APP TEMPLATE DISCUSSION. The active checkpoint has `EXECUTION_TASK: NONE`; no App/Firmware source task is READY. No application source or APK exists. A new complete execution task may be prepared only after the owner completes the App Template discussion.
+- Dispatch: `LOGOS-APP-001` is DRAFT / WAITING FOR APP TEMPLATE DISCUSSION. The active checkpoint has `CODE_EXECUTION_TASK: NONE`; `APP_EXECUTION_TASK: DRAFT`; no App/Firmware source task is READY. No application source or APK exists. A new complete execution task may be prepared only after the owner completes the App Template discussion.
 
 
 ## Global Shared Brain integration — 2026-11-30
 
 - Global repository: `TenzoNkz/Brain-Memory`.
 - Pinned revision: `a4c17ab523cb3b15b7bc85a6d0c4612a1e795479` (see `BRAIN_MEMORY.md`).
-- Operating model: one continuing conversation with `Diskusi!` and `Eksekusi!` only.
+- Operating model: three independent subchats — `Diskusi!`, `Eksekusi Code!` and `Eksekusi App!` — each with a separate transfer prompt and matching task lane.
 - Global shared intelligence includes engineering standards, anti-AI-slop/minimal-correct rules, bug impact assessment and tool/plugin compatibility/adoption.
 - Mature JE X FYZ process references are mapped to LOGOS local skills in `SKILLS_INDEX.md`.
 - Flutter/Dart plugins and Flutter-only tools are classified as not applicable to the current Kotlin/Jetpack Compose and ESP32-S3 project unless architecture changes by owner decision.
@@ -248,7 +248,7 @@ The global Brain owns reusable bugs, tools/plugins and common engineering rules.
 | Field | Current record |
 |---|---|
 | Global Brain | `TenzoNkz/Brain-Memory` |
-| Pinned global policy revision | `a4a96884bec9964010686cbc16d87afaac218c7e` via `BRAIN_MEMORY.md` |
+| Pinned global policy revision | `a4c17ab523cb3b15b7bc85a6d0c4612a1e795479` via `BRAIN_MEMORY.md` |
 | Validated governance/content commit | `a6067125a9495eef0bf5e426d8bb19146bfecd5a` |
 | Documentation Validation | SUCCESS — run `46310288786`, job `141494908126`; 12/12 checker tests, 70 Markdown files and 76 tracked-file inventory entries passed |
 | Operating model | Three independent subchats: Diskusi!, Eksekusi Code! and Eksekusi App! |
