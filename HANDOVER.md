@@ -22,9 +22,9 @@
 
 ## Automatic Code handoff
 
-For every future Firmware or repository-Code workstream, Diskusi must save the complete handoff in \`CODE_EXECUTION_TASK\` before closing its discussion. The active slot in \`CHAT_TRANSFER.md\` is the executor's source of truth. A task that is not ready remains DRAFT with explicit blockers; a task becomes READY only after its allowlist, dependencies, evidence and acceptance conditions are complete. Do not rely on chat-history visibility or verbal instructions to Eksekusi Code!. App work remains separate in \`APP_EXECUTION_TASK\`.
+For every future Firmware or repository-Code workstream, Diskusi must save the complete handoff in `CODE_EXECUTION_TASK` before closing its discussion. The active slot in `CHAT_TRANSFER.md` is the executor's source of truth. A task that is not ready remains DRAFT with explicit blockers; a task becomes READY only after its allowlist, dependencies, evidence and acceptance conditions are complete. Do not rely on chat-history visibility or verbal instructions to Eksekusi Code!. App work remains separate in `APP_EXECUTION_TASK`.
 
-Current \`CODE_EXECUTION_TASK\` is still \`NONE\`; no Code/Firmware package is ready now. \`LOGOS-APP-001\` remains App-only and must be consumed by \`Eksekusi App!\`.
+Current `CODE_EXECUTION_TASK` is still `NONE`; no Code/Firmware package is ready now. `LOGOS-APP-001` remains App-only and must be consumed by `Eksekusi App!`.
 
 ## Immediate next owner action
 
