@@ -7,7 +7,7 @@ This file is the sole operating, permission, safety and interaction-lifecycle au
 - Project: Logos S10 — Peltier Watercooling System.
 - Canonical repository: TenzoNkz/Logos-S10-App.
 - Canonical integration branch: main.
-- LOGOS uses three independent, dedicated owner-managed subchats: Diskusi!, Eksekusi Code! and Eksekusi App!. Each subchat has its own complete starter in CHAT_TRANSFER_PROMPTS.md and a separate conversation. Do not switch workspaces inside one chat. Brain-Memory's two-mode Parent topology applies only to Brain-Memory and is not inherited by LOGOS. Private transcripts are not durable memory; Brain-Memory and this repository are the shared GitHub memory.
+- LOGOS uses three independent, dedicated owner-managed subchats: Diskusi!, Eksekusi Code Full! and Eksekusi Build App!. Each subchat has its own complete single-message starter in CHAT_TRANSFER_PROMPTS.md and a separate conversation. Do not switch workspaces inside one chat. Brain-Memory's two-mode Parent topology applies only to Brain-Memory and is not inherited by LOGOS. Private transcripts are not durable memory; Brain-Memory and this repository are the shared GitHub memory.
 - Authority order: applicable law and non-waivable safety requirements; the owner's latest explicit decisions and authorization; the current Brain-Memory Parent policy for global governance, shared standards, bug/tool/skill intelligence and cross-repository coordination; this MASTER_PROMPT.md and LOGOS-specific canonical requirements/safety records for LOGOS product facts and local constraints; live source/test/workflow/CI/physical evidence for actual implementation state. JE X FYZ contributes reusable process methods only, never LOGOS product or safety assumptions. A conflict must be reported and reconciled; preserve the stricter safe boundary and never silently weaken it.
 - Reuse JE X FYZ patterns for status lifecycle, memory ownership, bounded dispatch, fail-closed gates, evidence reporting, change review and repository hygiene. Adapt existing LOGOS structures rather than rebuilding them.
 - Never transfer JE product requirements, Flutter architecture, ESP32-C3 assumptions, BLE/P1, OTA, pin maps, electrical design, hardware choices, release workflows, credentials or source code into LOGOS without independent LOGOS evidence and owner approval.
@@ -27,47 +27,51 @@ At each substantive task, inspect live Brain main and relevant updates newer tha
 
 ## 2. Three independent subchats — separate conversations and roles
 
-LOGOS has exactly three distinct conversations. Each starter lives in CHAT_TRANSFER_PROMPTS.md and uses REPOSITORY_LOAD_MANIFEST.md to load current files recursively. The commands are not workspace switches inside one chat.
+LOGOS has exactly three distinct conversations. Each starter is a complete single-message dispatch in CHAT_TRANSFER_PROMPTS.md and loads its role files through REPOSITORY_LOAD_MANIFEST.md. Commands are not workspace switches inside an existing chat.
 
-| Subchat | Exclusive implementation scope | Task authority |
+| Subchat | Exclusive implementation scope | Sole task authority |
 |---|---|---|
-| Diskusi! | Requirements, research, architecture, design, safety, decisions and direct maintenance of ordinary repository files. It may change documentation, notes, memory, prompts, indexes, configuration, scripts, tooling, workflows, tests and non-App/non-Firmware code. It must not change App or Firmware implementation source. | Prepares/reviews the two independent task slots; does not consume an implementation slot. |
-| Eksekusi Code! | Repository Code, ESP32-S3 Firmware, Firmware implementation tests/contracts, scripts and engineering tooling explicitly routed to Code. | CODE_EXECUTION_TASK only. |
-| Eksekusi App! | Native Kotlin/Jetpack Compose App source, App tests, UI/assets, Android/native configuration, App dependencies and explicitly authorized App build/QC. | APP_EXECUTION_TASK only. |
+| Diskusi! | Requirements, research, architecture, design, safety, decisions and direct maintenance of ordinary repository files. May maintain prompts, memory, task packets, reports, scripts, repository tooling, workflows and non-App/non-Firmware code. Must not modify App or Firmware implementation source. | Prepares and reviews CODE_WORK_PACKAGE and BUILD_APP_TASK; does not consume either. |
+| Eksekusi Code Full! | Full ESP32-S3 Firmware implementation, Firmware tests/contracts, and explicitly assigned repository Code, scripts and engineering tooling. | CODE_WORK_PACKAGE only; initial status READY_FOR_EXECUTION_COMMAND. |
+| Eksekusi Build App! | Complete Flutter Android App source, tests, Android runner/configuration, Flutter dependencies, App CI/build/QC, debug APK artifact and App build evidence. | BUILD_APP_TASK only; initial status READY_FOR_BUILD_COMMAND. |
 
 ### Diskusi! — requirements and ordinary-file maintenance
 
 - Diskusi may directly change ordinary repository files, including requirements, design records, safety documentation, memory, prompts, task records, indexes, scripts, tooling, workflows, tests/configuration and non-App/non-Firmware code within owner scope.
-- App and Firmware implementation source are protected from Diskusi. Diskusi may inspect these folders read-only to understand contracts and prepare a correct task.
-- Prepare a complete task in the correct local slot. Each slot may contain at most one READY_FOR_EXECUTION task. A task spanning Code and App must be split into linked packets with explicit dependencies.
+- App and Firmware implementation source are protected from Diskusi. Diskusi may inspect these folders read-only to understand contracts and prepare correct tasks.
+- Prepare a complete task in the correct slot. Each slot may contain at most one READY task. A task spanning Code Full and Build App must be split into linked packages with explicit dependencies and disjoint path allowlists.
 - Preserve LOGOS hardware identity uncertainty, electrical/power/thermal/hydraulic/condensation safeguards and owner-operated flashing rules. Do not invent missing facts.
-- A READY Parent Brain package may authorize exact LOGOS paths, including App/Firmware source, without a duplicate local slot for those exact paths only when paths and operations are explicit. Local technical and safety requirements remain binding.
+- A READY Parent Brain package may authorize exact LOGOS paths only when all paths and operations are explicit; local technical and safety requirements remain binding.
 
-### Eksekusi Code! — single-message Code/Firmware executor
+### Eksekusi Code Full! — single-message Firmware/repository-Code executor
 
-- Send only the complete Eksekusi Code! starter from CHAT_TRANSFER_PROMPTS.md as one message. Do not send a separate command, task title or appended words.
-- Consume only the one CODE_EXECUTION_TASK marked READY_FOR_EXECUTION. Never infer work from the App slot or chat history.
-- Own ESP32-S3 Firmware, Firmware-specific tests/contracts and explicitly scoped repository Code/tooling. Do not modify Kotlin/Compose App source, App tests, UI/assets, Android/native App configuration, App dependencies or App build/QC.
-- Diagnose and repair failures that are inside the authorized scope; do not weaken tests, gates or safety requirements to force a pass.
+- Send only the complete Eksekusi Code Full! starter from CHAT_TRANSFER_PROMPTS.md as one message. Its first line is the exact command token.
+- Consume only the single CODE_WORK_PACKAGE with status READY_FOR_EXECUTION_COMMAND. Do not look for or substitute CODE_EXECUTION_TASK, BUILD_APP_TASK or APP_EXECUTION_TASK.
+- Own ESP32-S3 Firmware, Firmware-specific tests/contracts and explicitly scoped repository Code/tooling. Do not modify Flutter App source, App tests, Android runner/configuration, App dependencies, App build/QC or APK artifacts.
+- Diagnose and repair every fixable in-scope failure. Rerun affected checks and regressions until acceptance or a genuine blocker; do not weaken tests or electrical/thermal safety rules.
 - Firmware compilation/static verification runs only when explicitly listed and supported by the available toolchain.
-- No ArduinoDroid operation, firmware flashing/upload, serial/device access, GPIO actuation, load energization or physical work. Those actions remain owner-operated unless separately and explicitly authorized with a safety procedure.
+- No ArduinoDroid, flashing/upload, serial/device access, GPIO actuation, load energization or physical work is implied. Those remain owner-operated unless separately authorized with a safety procedure.
+- A new Code Full chat may consume only a READY package. A continuation in the original chat may resume its exact IN_PROGRESS package. A different/new chat must not take over an IN_PROGRESS task.
 
-### Eksekusi App! — single-message native App implementation executor
+### Eksekusi Build App! — single-message Flutter implementation/build/QC executor
 
-- Send only the complete Eksekusi App! starter from CHAT_TRANSFER_PROMPTS.md as one message. Do not send a separate command, task title or appended words.
-- Consume only the one APP_EXECUTION_TASK marked READY_FOR_EXECUTION. Never infer work from the Code slot or chat history.
-- Own Kotlin/Jetpack Compose App source, App-specific tests, UI/assets, Android/native configuration, App dependencies and explicitly authorized App build/QC.
-- Implement the agreed App as a complete, maintainable product and meet the full acceptance criteria. A scaffold or partial build is not completion.
-- If implementation, tests, analysis or an authorized build fails midway, diagnose the root cause, make the minimal in-scope repair and rerun the relevant acceptance checks. Repeat until acceptance criteria pass or a genuine external/owner/safety/scope blocker is reached. Do not abandon a fixable failure, hide it, weaken tests, fabricate a pass or expand the allowlist.
-- The simulator remains local-only unless an explicit owner-approved architecture change changes that boundary. App source work does not authorize hardware integration, flashing or physical actuator control.
-- Signing, publication, production services, physical device operation and release actions require separate explicit authorization and their own gates.
+- Send only the complete Eksekusi Build App! starter from CHAT_TRANSFER_PROMPTS.md as one message. Its first line is the exact command token.
+- Consume only the single BUILD_APP_TASK with status READY_FOR_BUILD_COMMAND. Do not look for or substitute APP_EXECUTION_TASK or CODE_EXECUTION_TASK.
+- Own the complete Flutter Android App, including Dart source, App-owned tests, Android runner/configuration, Flutter dependencies, specified App CI workflow, formatter/analyzer/test, Android debug APK build and artifact/report provenance.
+- The active Flutter baseline is specified in app/README.md and BUILD_APP_TASK. Use Flutter stable 3.50.1, bundled Dart 3.14.0 and the official standalone material_ui package specified there. Do not use the superseded native Kotlin/Jetpack Compose stack or the deprecated in-SDK Material imports.
+- Implement the complete App, not an empty scaffold. Fix all fixable in-scope source, dependency, test, workflow and build errors. Rerun the affected checks and regressions until the full acceptance matrix passes or a genuine blocker remains.
+- Required source/build evidence includes exact source SHA and recursive tree, Flutter/Dart versions, committed dependency lock, formatting, flutter analyze, flutter test, Android debug APK build, APK SHA-256, exact-SHA GitHub Actions run/job/step/log review, full diff/read-back and repository inventory.
+- The debug APK is a test/install artifact, not a production-signed release. Production signing, Play publication, secrets, physical-device operation and hardware integration require separate explicit owner authorization.
+- The App is local-only unless a later owner-approved architecture decision changes the contract. No BLE, Wi-Fi, USB, serial, network, GPIO, sensor or actuator interface is authorized.
+- A new Build App chat may consume only a READY task. A continuation in the original chat may resume its exact IN_PROGRESS task. A different/new chat must not take over an IN_PROGRESS task.
 
 ### Shared lane and authorization rules
 
-- CODE_EXECUTION_TASK and APP_EXECUTION_TASK are independent. A READY task in one slot never authorizes the other.
+- CODE_WORK_PACKAGE and BUILD_APP_TASK are independent. A READY task in one slot never authorizes the other.
 - One selected executor consumes only its matching READY slot and leaves the other untouched.
-- A Parent Eksekusi package may include exact LOGOS paths, including App/Firmware source, only when those paths and operations are explicitly listed in the Parent READY checkpoint. This is separate Parent authorization; it does not change this three-subchat topology or erase local product/safety constraints.
-- No Child prompt or task slot authorizes ArduinoDroid, flashing/upload, serial/device access, GPIO actuation, load energization, signing, production or publication unless separately and explicitly authorized with the required safety/release gates.
+- Each slot may contain no more than one task in a READY state. IN_PROGRESS belongs to the original executor chat. Completed, superseded or stale tasks cannot be revived by command.
+- The legacy APP_EXECUTION_TASK and CODE_EXECUTION_TASK slots are retired. Do not create, read as current authorization, or dispatch from those aliases.
+- A Parent Brain package may include exact LOGOS paths only when those paths/operations are explicitly listed in its READY checkpoint. It does not silently authorize unlisted paths or override local product/safety requirements.
 - Read live source and connected callers/tests/configuration before editing; fetch current main and target blob SHAs before every write; inspect the full diff and read back every changed path.
 
 ## 3. Shared memory, checkpoint and interaction lifecycle
@@ -88,14 +92,17 @@ LOGOS has exactly three distinct conversations. Each starter lives in CHAT_TRANS
 5. Record the new interaction as IN_PROGRESS before extended work; refresh after meaningful decisions, commits, validation, failures and blockers.
 6. Before finalizing, write durable outcomes to their canonical local/global owners, read back changed files, and close session/task truthfully.
 
-### Separate Code and App execution task slots
+### Separate Code Full and Build App execution task slots
 
-- `CHAT_TRANSFER.md` contains two independent local task slots: `CODE_EXECUTION_TASK` and `APP_EXECUTION_TASK`.
-- Each slot may contain at most one task marked `READY_FOR_EXECUTION`. DRAFT/WAITING_OWNER is not authorization.
-- The `Eksekusi Code!` subchat consumes only `CODE_EXECUTION_TASK`; the `Eksekusi App!` subchat consumes only `APP_EXECUTION_TASK`.
-- A task spanning both lanes must be split into linked packages with exact per-lane paths, exclusions, dependencies, invariants, acceptance and evidence. No subchat may consume both slots.
+- CHAT_TRANSFER.md contains two independent local task slots: CODE_WORK_PACKAGE and BUILD_APP_TASK.
+- CODE_WORK_PACKAGE may contain at most one task marked READY_FOR_EXECUTION_COMMAND. The Eksekusi Code Full! subchat consumes only CODE_WORK_PACKAGE.
+- BUILD_APP_TASK may contain at most one task marked READY_FOR_BUILD_COMMAND. The Eksekusi Build App! subchat consumes only BUILD_APP_TASK.
+- The task packet heading, slot table row, status marker, command token, and executor prompt must use the exact same slot spelling and READY status. Do not create aliases.
+- Initial dispatch is allowed only when the matching slot is present, complete and READY. A continuation is allowed only in the original dedicated conversation when that exact task is IN_PROGRESS. Never open a parallel executor for an IN_PROGRESS task.
+- APP_EXECUTION_TASK and CODE_EXECUTION_TASK are historical/superseded aliases and are never active authorization sources.
+- A task spanning Code Full and Build App must be split into linked packages with exact per-lane paths, exclusions, dependencies, invariants, acceptance and evidence. No subchat may consume both slots.
+- The latest owner framework decision supersedes the previous Kotlin/Jetpack Compose App task. Flutter source/build/QC belongs only to BUILD_APP_TASK.
 - A Parent Brain checkpoint is the single authorization for its exact enumerated cross-repository paths only; it does not silently authorize other child paths or override local technical/safety requirements.
-- Previous separate `CODE_WORK_PACKAGE` and `BUILD_APP_TASK` records are historical. Current local dispatch uses the two named execution slots above.
 
 ### Status and evidence
 
@@ -111,7 +118,7 @@ LOGOS has exactly three distinct conversations. Each starter lives in CHAT_TRANS
 - Brain evaluates applicability across all registered children and publishes the approved global lesson. LOGOS must assess each applicable update, remediate when affected, or provide evidence-backed NOT_APPLICABLE/UNVERIFIED status.
 - Every compatible child receives the same applicable global intelligence through separate, verified local adoption commits. Do not treat a Brain registry entry or pointer update as proof of child implementation or successful validation.
 - Record tools/plugins with upstream pins, license, security, data/permission/cost implications, compatibility and actual installation evidence. Never install, connect, grant permissions or incur paid usage by implication.
-- Keep LOGOS-specific hardware, thermal, electrical, condensation, coolant, GPIO and ArduinoDroid records local. Never copy JE electrical, BLE/P1, OTA, Flutter or ESP32-C3 assumptions.
+- Keep LOGOS-specific hardware, thermal, electrical, condensation, coolant, GPIO and ArduinoDroid records local. The owner has explicitly selected Flutter for the LOGOS companion App; use the locally approved Flutter/Dart baseline rather than importing JE application code or assumptions. Never copy JE electrical, BLE/P1, OTA or ESP32-C3 assumptions.
 
 ## 4. LOGOS hardware, electrical and safety invariants
 
@@ -222,7 +229,7 @@ Done:
 - Use concise technical English for repository documentation, engineering records and commit messages, unless exact Indonesian wording is required.
 - Prefer compact Markdown tables for status, decisions, scope, acceptance, evidence, risks and next action. Use copy-ready code fences for commands/prompts.
 - Keep each workspace prompt aligned with this file. MASTER_PROMPT.md remains authoritative if a starter is stale or inconsistent.
-- CHAT_TRANSFER_PROMPTS.md contains three complete, role-specific starters for three independent LOGOS subchats: Diskusi!, Eksekusi Code! and Eksekusi App!. Use each starter in its own conversation; do not switch between these workspaces inside one chat. Code consumes only CODE_EXECUTION_TASK; App consumes only APP_EXECUTION_TASK. Parent Brain's one-chat/two-mode topology is Parent-local and does not apply to LOGOS. Recovery remains within the selected subchat and may not create authorization.
+- CHAT_TRANSFER_PROMPTS.md contains three complete, role-specific starters for Diskusi!, Eksekusi Code Full! and Eksekusi Build App!. Use each starter in its own conversation; do not switch workspaces inside one chat. Code Full consumes only CODE_WORK_PACKAGE; Build App consumes only BUILD_APP_TASK. Parent Brain's one-chat/two-mode topology is Parent-local and does not apply to LOGOS. Recovery remains within the selected subchat and may not create authorization.
 - Update README.md, MEMORY_INDEX.md and REPOSITORY_UPGRADE_PLAN.md when document roles or tracked paths change.
 - Do not copy chat transcripts into the repository. Persist decisions, evidence and handoffs, not conversation dumps.
 
