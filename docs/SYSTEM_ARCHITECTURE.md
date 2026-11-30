@@ -117,7 +117,7 @@ The owner has not selected either bus topology. Recommendation for the current d
 
 ## Owner UI direction — LOGOS S10 ULTRA — 2026-11-30
 
-The owner requests an English-only embedded UI branded “LOGOS S10 ULTRA” with “DEVELOPED BY HORIZON” immediately below, dark Liquid Glass styling using gray/charcoal/black surfaces with restrained gold accents, and fluid animation. The Android Kotlin/Compose simulator is to be built first as the interactive design reference; its code is not deployed to the TFTs. ESP32-S3 Firmware will later implement the two display roles independently. The visual hierarchy has two independent display roles:
+The owner requests an English-only embedded UI branded “LOGOS S10 ULTRA” with “DEVELOPED BY HORIZON” immediately below, dark Liquid Glass styling using gray/charcoal/black surfaces with restrained gold accents, and fluid animation. The owner-approved Flutter Android simulator is the first interactive design/reference prototype; it remains local-only and is not deployed to the TFTs. ESP32-S3 Firmware will later implement the two display roles independently. The visual hierarchy has two independent display roles:
 
 - **2.8-inch touchscreen — Primary Control:** system overview; Peltier master ON/OFF and output command in 10% steps; pump and fan speed commands in 10% steps with forced ON/no independent OFF whenever the Peltier is active; Manual/Adaptive mode; battery-temperature target; RGB control.
 - **1.8-inch TFT — Read-only Telemetry:** watts, Peltier output, pump speed, fan speed and RGB state. It has no control inputs.
@@ -130,4 +130,4 @@ Adaptive mode is intended to target handset battery temperature. The sample UI m
 
 The telemetry watts figure must ultimately be sourced from a defined, calibrated voltage/current measurement path; the 1.8-inch display must not present a simulated estimate as measured power. RGB controls are included in the visual concept; color presets/brightness/effects are illustrative until exact LED type and driver are selected.
 
-The embedded two-TFT interface remains the Firmware-owned implementation. The Android App prototype is a separate local simulator/reference for the same intended interaction model, with no hardware connection or actuator control. See SYS-012 through SYS-018 in SYSTEM_REQUIREMENTS.md and the separate App source task in CHAT_TRANSFER.md.
+The embedded two-TFT interface remains the Firmware-owned implementation. The Flutter Android App is a separate local-only simulator/reference for the same intended interaction model, with no hardware connection or actuator control. Its source, tests, Android runner, build/QC and debug APK belong exclusively to BUILD_APP_TASK in CHAT_TRANSFER.md. See SYS-012 through SYS-018 in SYSTEM_REQUIREMENTS.md.
