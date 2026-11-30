@@ -65,7 +65,7 @@ The historical documentation CI result records 12/12 unit tests, 69 Markdown fil
 | Power | Supply, current capacity, driver, wiring, fuse and protection |
 | Watercooling | External handset contact interface/cold plate, pump, reservoir, radiator/heat exchanger, fans, coolant, flow sensing and plumbing |
 | Instrumentation | Sensor models, placement, calibration and independent cut-outs |
-| Control/software | GPIO map, embedded firmware framework, hardware control algorithm and sensor/actuator interfaces; standalone Android UI simulator selected under LOGOS-APP-001, source/build pending |
+| Control/software | GPIO map, embedded firmware framework, hardware control algorithm and sensor/actuator interfaces remain open; standalone Android UI simulator under LOGOS-APP-001 has a READY source task; App source/build not started |
 | Validation | Physical thermal performance, electrical safety, condensation performance and any certification |
 
 ## Next requirements inputs
@@ -91,7 +91,7 @@ The active checkpoint also records the owner decision that microSD is not used a
 - `LOGOS-GOV-001 — Governance & Prompt System Alignment` completed as a Tier 3 documentation/governance task. Its scope was documentation/governance; App/Firmware source, physical hardware and release operations were excluded.
 - The later shared-Brain adoption validation supersedes the earlier governance-only baseline: run `46310288786`, job `141494908126`, exact validated content commit `a6067125a9495eef0bf5e426d8bb19146bfecd5a`; 12/12 checker tests, 70 Markdown files and 76 tracked-file inventory entries passed.
 - Hosted Documentation Validation is the recorded execution evidence. Do not treat it as App/Firmware compilation or physical validation.
-- The App direction is a standalone native Android simulator using Kotlin and Jetpack Compose. `LOGOS-APP-001` remains DRAFT / WAITING FOR APP TEMPLATE DISCUSSION; `CODE_EXECUTION_TASK` is NONE and `APP_EXECUTION_TASK` remains DRAFT until the owner completes App Template discussion.
+- The App direction is a standalone portrait-oriented native Android simulator using Kotlin and Jetpack Compose. On 2026-11-30 the owner delegated App Template choices to Diskusi with “lakukan yang terbaik”; Diskusi recorded the selected design/toolchain in `app/README.md` and marked `LOGOS-APP-001` READY_FOR_EXECUTION in `APP_EXECUTION_TASK`. `CODE_EXECUTION_TASK` remains NONE. Source implementation has not started.
 
 ## Owner-defined cooling target — handset WTC
 
@@ -213,15 +213,16 @@ An interactive white liquid-glass UI simulation was presented in chat. Its tempe
 
 ## Standalone Android UI simulator — LOGOS-APP-001 — 2026-11-30
 
-The owner requests a buildable app for UI trials before hardware-command integration and delegates implementation choices to Diskusi. Diskusi selects a **standalone native Android simulator** using Kotlin and Jetpack Compose. This app is separate from the embedded ESP32-S3 / dual-TFT firmware.
+The owner requests a buildable App for UI trials before hardware integration and delegates the remaining App Template choices to Diskusi with “lakukan yang terbaik” on 2026-11-30. Diskusi selected and recorded the App Template under that delegation in `app/README.md`. This authorization covers only the bounded native simulator source task; it does not approve physical operation, real thermal control, APK packaging/signing or release.
 
-- Purpose: exercise the LOGOS S10 ULTRA control and status-display interaction model locally while hardware is in transit.
-- UI: English; white liquid-glass; “LOGOS S10 ULTRA” / “DEVELOPED BY HORIZON”; Peltier Output in 10-point increments; fixed-voltage indicator; pump/fan 10-point controls with forced-ON lockout while the Peltier master is ON; Adaptive target demo; RGB; read-only 1.8-inch status preview.
-- Layout: 360 dp master canvas, one width-derived uniform scale transform, no breakpoint reflow, fixed text scaling, safe-area compensation, and regression checks across 350/420 dp widths and multiple density factors. This reuses the fixed-canvas design principle inspected in JE X FYZ at commit `c50cf772b2a1d3ad077c849f07bda8dde0e858fc`; no Flutter source or dependency is transferred.
-- Toolchain baseline: Android Gradle Plugin 9.5.0; Gradle 9.6.0; JDK 17; Kotlin Compose Compiler plugin 2.4.21 with AGP built-in Kotlin support; Compose BOM 2026.09.00; compileSdk 37 / targetSdk 36 / minSdk 26. Use no `org.jetbrains.kotlin.android` plugin with AGP 9.x built-in Kotlin.
-- Simulation only: battery temperature, Peltier/Pump/Fan values, output response, RGB state and watts are generated demo values; label watts `SIM W`. No network, BLE, Wi-Fi, serial, sensor, GPIO, firmware protocol, or physical output permission is part of the app.
-- Safety boundary: adaptive behavior must not be treated as real battery control. RISK-024 remains OPEN; handset sensor location/accuracy, cell/phone limits, dew-point guard and fault handling are unresolved.
-- Dispatch: `LOGOS-APP-001` is DRAFT / WAITING FOR APP TEMPLATE DISCUSSION. The active checkpoint has `CODE_EXECUTION_TASK: NONE`; `APP_EXECUTION_TASK: DRAFT`; no App/Firmware source task is READY. No application source or APK exists. A new complete execution task may be prepared only after the owner completes the App Template discussion.
+- **Architecture:** standalone native Android, Kotlin + Jetpack Compose; application ID `com.horizon.logoss10ultra`; independent from ESP32-S3 Firmware and embedded TFT implementation.
+- **Template:** portrait UI, 360 dp fixed master canvas, one width-derived uniform scale, no breakpoint reflow, vertical scroll for height overflow; Control and Lighting destinations; compact Peltier/Pump/Fan controls; read-only 1.8-inch telemetry preview.
+- **Visual baseline:** English-first white liquid-glass direction, accessible contrast, restrained cyan/blue accent, lightweight Compose surfaces and approximately 200 ms motion that respects Android reduced-motion settings. Minimum 50 dp logical hit area to retain at least 48 dp effective touch area at a 350 dp viewport.
+- **Simulation-only:** local in-memory state and pure reducer; generated temperature and power data labelled SIM °C / SIM W; no sensor, network, BLE, Wi-Fi, serial, GPIO or actuator interface. Adaptive mode is an illustrative simulation, not a real control law or approved battery-temperature range. RISK-024 remains OPEN.
+- **Toolchain:** AGP 9.6.0, Gradle Wrapper 9.8.2, JDK 17, AGP built-in Kotlin / default KGP 2.4.20, Compose Compiler Gradle plugin 2.4.20, stable Compose BOM 2026.09.00, Build Tools 37.0.0, compileSdk 37 / targetSdk 36 / minSdk 26. The earlier AGP 9.5.0 + KGP 2.4.21 draft combination was replaced with the official AGP 9.6 baseline.
+- **Dispatch:** `APP_EXECUTION_TASK — LOGOS-APP-001` is `READY_FOR_EXECUTION` and may be consumed only by the separate `Eksekusi App!` subchat. `CODE_EXECUTION_TASK` remains NONE.
+- **Implementation evidence:** App source, Gradle project and wrapper are not yet present; no source test, APK or App build has run. The task allows only the enumerated App/root Gradle/documentation/test paths. It does not include APK assembly, signing, release, device operation or hardware integration.
+- **Physical system:** this App decision does not close handset WTC requirements, identify hardware, approve a GPIO map/power rail/thermal target, or change any electrical/hydraulic safety risk.
 
 
 ## Global Shared Brain integration — 2026-11-30
@@ -252,7 +253,7 @@ The global Brain owns reusable bugs, tools/plugins and common engineering rules.
 | Validated governance/content commit | `a6067125a9495eef0bf5e426d8bb19146bfecd5a` |
 | Documentation Validation | SUCCESS — run `46310288786`, job `141494908126`; 12/12 checker tests, 70 Markdown files and 76 tracked-file inventory entries passed |
 | Operating model | Three independent subchats: Diskusi!, Eksekusi Code! and Eksekusi App! |
-| Active execution checkpoint | `CODE_EXECUTION_TASK: NONE`; `APP_EXECUTION_TASK: DRAFT` — `LOGOS-APP-001` waits for App Template discussion |
+| Active execution checkpoint | `CODE_EXECUTION_TASK: NONE`; `APP_EXECUTION_TASK: READY_FOR_EXECUTION` — `LOGOS-APP-001` is the only READY task |
 | Physical / production operations | NONE — no App/Firmware source, build, firmware compilation, flashing or physical operation was performed by the migration |
 
 LOGOS adopts common repository-forensics, code-review, documentation/memory-governance, technical-research, Actions-triage, evidence, anti-slop and checkpoint discipline from JE X FYZ while retaining its nine LOGOS-specific skills and local hardware/safety constraints. Flutter-specific plugins remain NOT_APPLICABLE to the current Kotlin/Jetpack Compose + ESP32-S3 architecture; no plugin installation is claimed.
