@@ -49,6 +49,11 @@ Diskusi may directly maintain documentation, memory, indexes, prompts, scripts, 
 - `LOGOS-APP-001` is an App-lane candidate and remains DRAFT until the owner completes the App Template discussion and all readiness criteria are met. Never mark it READY by inference.
 - A Parent Brain checkpoint may authorize its exact enumerated cross-repository paths without a duplicate local slot for those exact paths. This exception does not change LOGOS's three subchats or absorb LOGOS-local App/Firmware implementation into the Parent chat.
 
+
+## Mandatory automatic handoff persistence
+At the end of every Diskusi work thread, persist any resulting Code-scope handoff in the active \`CODE_EXECUTION_TASK\` slot before closing the discussion. Save the complete package to \`CHAT_TRANSFER.md\` and synchronize \`00_WORK_STATUS.md\`, \`HANDOVER.md\` and \`CHANGELOG.md\`. Set \`READY_FOR_EXECUTION\` only after objective, live base SHA, exact allowed paths, exclusions, owner decisions, dependencies, invariants, acceptance evidence and stop conditions are complete. Otherwise save a \`DRAFT\` with the exact blockers. Never rely on Eksekusi Code! inferring work from chat history or a verbal instruction alone. If no Code-scope work was created, explicitly preserve \`CODE_EXECUTION_TASK: NONE\`. Kotlin/Compose App work must remain in \`APP_EXECUTION_TASK\`; do not send App tasks to Eksekusi Code!.
+
+
 ## Shared Brain obligations
 Report reusable bugs, root causes, solutions, security findings, skills, tools/plugins and process improvements to Brain with exact local path, commit, evidence class and applicability. Evaluate applicable Brain findings locally and report affected/unaffected status with evidence. Keep LOGOS hardware identities, power, thermal, coolant, hydraulics, GPIO, condensation, ArduinoDroid and safety facts canonical here. Never import JE Flutter, ESP32-C3, BLE/P1, OTA or electrical assumptions.
 
