@@ -12,9 +12,9 @@ Owner-confirmed App/UI direction (2026-11-30): build the complete Android protot
 | Parent workflow pin | 66cf62baf7631a145cdad7d25ca9458f061e6678 |
 | Governance / transfer commit | 03ffd1a355c3b68ca140d0aadd61d67449587197 |
 | Inventory register repair commit | a882eeea4dd39ce6db6961d712b86acba0b97300 |
-| Session status | IN_PROGRESS — LOGOS-APP-001 source implementation and acceptance verification in the dedicated App executor |
+| Session status | IN_PROGRESS — Diskusi is auditing the consumed LOGOS-APP-001 execution, removing conflicting legacy build instructions and requesting exact failure evidence |
 | Work status | IN_PROGRESS — LOGOS-APP-001 source implementation; LOGOS-REQ-003 handset WTC / electrical / thermal / hydraulic requirements remain open independently |
-| Workspace | EKSEKUSI_APP |
+| Workspace | DISKUSI |
 | Available subchats | DISKUSI, EKSEKUSI_CODE, EKSEKUSI_APP |
 | CODE_EXECUTION_TASK | NONE — no Code/Firmware task is currently prepared; future Code-scope Diskusi closeouts must persist a DRAFT or READY package in CHAT_TRANSFER.md automatically |
 | APP_EXECUTION_TASK | IN_PROGRESS — LOGOS-APP-001; consumed from base `b1359fbf6ac48c7a238be7ec6e0191f4f319e5fd` |
@@ -26,13 +26,13 @@ Owner-confirmed App/UI direction (2026-11-30): build the complete Android protot
 | Workflow alignment Documentation Validation | SUCCESS — run 46431439220, job 141891975587; exact SHA a882eeea4dd39ce6db6961d712b86acba0b97300; Python 3.12.3; 12/12 tests; 71 Markdown files; 77 tracked files |
 | Owner UI decision Documentation Validation | SUCCESS — run 46442666593, job 141931593838; exact head SHA ef7f4bc8a0b84c9fa2d27c60be3929fd2650e180; all checker unit-test, Markdown-link/fragment and tracked-file-inventory steps passed |
 | App Template documentation validation | SUCCESS — run 46419095667, job 141849309699, exact content commit 05e3a77a3e297faa0922419f7541d08c0c3bcc6c; 12/12 checker tests; 70 Markdown files; 76 tracked files |
-| Current task packet | CHAT_TRANSFER.md — APP_EXECUTION_TASK is READY_FOR_EXECUTION; exact paths, exclusions, dependencies, invariants, acceptance, evidence and stop conditions recorded |
-| Canonical state/handover | PROJECT_STATE.md, HANDOVER.md and CHANGELOG.md updated/read-back verified for App readiness |
-| Documentation content/validation commit | ef7f4bc8a0b84c9fa2d27c60be3929fd2650e180 — Documentation Validation SUCCESS, run 46442666593 / job 141931593838 |
+| Current task packet | CHAT_TRANSFER.md — APP_EXECUTION_TASK is IN_PROGRESS; consumed from base b1359fb; exact allowlist and acceptance preserved; no parallel dispatch allowed |
+| Canonical state/handover | PROJECT_STATE.md, HANDOVER.md, BUILD_NOTES.md, APP_BUILD_REPORT.md, MEMORY_INDEX.md and CHAT_TRANSFER.md reconciled to the consumed App task; source code untouched in Diskusi |
+| Documentation content/validation commit | Prior UI decision validation: ef7f4bc8a0b84c9fa2d27c60be3929fd2650e180 — SUCCESS, run 46442666593 / job 141931593838. Current operational reconciliation validation is pending. |
 | Shared Brain security finding | TOOL-014 applies because the repository is public; Secret Scanning/Push Protection settings remain UNVERIFIED / BLOCKED pending owner/admin verification |
 | Other shared-tool disposition | Dependabot config absent; zizmor/actionlint recommended but NOT RUN; OSV Gradle and CodeQL not applicable until corresponding source/manifests exist; no plugin/service installed or enabled |
 | Hardware evidence | ESP32-S3 DevKitC-1 N16R8 and Peltier 12708 [12 V / 8 A] remain OWNER-SELECTED / OWNER-REPORTED; exact physical identities and matching datasheets remain pending |
-| App/Firmware source and tests | IN PROGRESS — App source and tests are being implemented; Firmware remains untouched |
+| App/Firmware source and tests | APP TASK IN_PROGRESS but no App source/Gradle/test files are committed in the audited tree; no Android execution logs are recorded. Diskusi did not alter App or Firmware source; Firmware untouched. |
 | External operation | NONE — no Android build/APK, firmware compilation, ArduinoDroid, flashing, serial/device access, GPIO actuation, load energization, signing, release or physical validation |
 | Status-marker validation | NOT RUN — this status-only file is excluded by Documentation Validation workflow path filters |
-| Next owner actions | Await the LOGOS-APP-001 source/verification closeout; any blocked Android build/test must be rerun in an environment with the exact pinned JDK/SDK/toolchain. Continue LOGOS-REQ-003 hardware/WTC requirements separately in Diskusi. Verify Secret Scanning and Push Protection in repository security settings. |
+| Next owner actions | Continue the already-consumed LOGOS-APP-001 in the same Eksekusi App! conversation. Do not resend the starter while the slot is IN_PROGRESS. If it halted, capture the first error, exact command, JDK/Gradle/SDK versions and relevant logs; bring them to Diskusi for a bounded retry. Continue LOGOS-REQ-003 separately. Verify Secret Scanning and Push Protection. |
