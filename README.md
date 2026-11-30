@@ -25,15 +25,15 @@ An owner-selected part is not yet a physically verified identity, datasheet rati
 
 This repository is integrated with [Tenzo Brain-Memory](BRAIN_MEMORY.md), the global source for reusable engineering standards, bug intelligence, tools/plugins and cross-project lessons. LOGOS remains authoritative for its own hardware, power, thermal, safety, App and Firmware truth.
 
-LOGOS uses three independent subchats: `Diskusi!`, `Eksekusi Code!` and `Eksekusi App!`. Each has a separate starter in [CHAT_TRANSFER_PROMPTS.md](CHAT_TRANSFER_PROMPTS.md). All starters load live repository files through [REPOSITORY_LOAD_MANIFEST.md](REPOSITORY_LOAD_MANIFEST.md); they do not repeat mutable technical facts or source excerpts. Brain-Memory's two-mode Parent workflow applies only to Brain and is not inherited by LOGOS.
+LOGOS uses three independent subchats: `Diskusi!`, `Eksekusi Code Full!` and `Eksekusi Build App!`. Each has a complete one-message starter in [CHAT_TRANSFER_PROMPTS.md](CHAT_TRANSFER_PROMPTS.md). All starters load live repository files through [REPOSITORY_LOAD_MANIFEST.md](REPOSITORY_LOAD_MANIFEST.md). Brain-Memory's Parent workflow applies only to Brain and is not inherited by LOGOS.
 
 ## Start here
 
 1. [Repository Guide](REPOSITORY_GUIDE.md) — navigation, shared-memory rules and task flow.
 2. [Current Work Status](00_WORK_STATUS.md) — latest interaction, workspace and external-operation state.
 3. [Master Prompt](MASTER_PROMPT.md) — sole operating, permission and safety authority.
-4. [Active Checkpoint](CHAT_TRANSFER.md) — one bounded checkpoint with separate Code and App task slots.
-5. [Three Subchat Starters](CHAT_TRANSFER_PROMPTS.md) — separate copy-ready prompts for Diskusi!, Eksekusi Code! and Eksekusi App!.
+4. [Active Checkpoint](CHAT_TRANSFER.md) — one bounded checkpoint with separate CODE_WORK_PACKAGE and BUILD_APP_TASK slots.
+5. [Three Subchat Starters](CHAT_TRANSFER_PROMPTS.md) — separate copy-ready prompts for Diskusi!, Eksekusi Code Full! and Eksekusi Build App!.
 6. [Repository Load Manifest](REPOSITORY_LOAD_MANIFEST.md) — recursive role-based file/folder map.
 7. [Handover](HANDOVER.md) — immediate next owner action.
 8. [Memory Index](MEMORY_INDEX.md) — canonical document ownership.
@@ -48,20 +48,20 @@ Use the complete matching starter block from CHAT_TRANSFER_PROMPTS.md in its own
 | Subchat | Startup rule |
 |---|---|
 | Diskusi! | Start with its complete starter. Owner may add context, questions and extra instructions. |
-| Eksekusi Code! | Send only its complete starter block as one message. No separate command message and no appended words. Reads only CODE_EXECUTION_TASK. |
-| Eksekusi App! | Send only its complete starter block as one message. No separate command message and no appended words. Reads only APP_EXECUTION_TASK. |
+| Eksekusi Code Full! | Send only its complete starter block as one message. Reads only CODE_WORK_PACKAGE; initial state must be READY_FOR_EXECUTION_COMMAND. |
+| Eksekusi Build App! | Send only its complete starter block as one message. Reads only BUILD_APP_TASK; initial state must be READY_FOR_BUILD_COMMAND. |
 
-The one-message rule does not bypass task authorization. Each executor must stop unless its own slot is READY_FOR_EXECUTION. Eksekusi App must repair fixable in-scope failures iteratively until acceptance or a genuine blocker.
+The one-message rule does not bypass task authorization. Each executor must stop unless its own exact slot is READY. A continuation is allowed only in the original chat for that task while IN_PROGRESS. Build App must repair fixable in-scope failures iteratively until acceptance or a genuine blocker.
 
 ## Three-subchat operation — separate conversations
 
 | Dedicated subchat | Responsibility |
 |---|---|
 | `Diskusi!` | Requirements, research, datasheets, architecture, safety review, owner decisions and direct maintenance of ordinary files/non-App/non-Firmware code. Prepares both task slots. |
-| `Eksekusi Code!` | Executes only `CODE_EXECUTION_TASK`: ESP32-S3 Firmware, Firmware tests/contracts and explicitly scoped repository-level Code/tooling. |
-| `Eksekusi App!` | Executes only `APP_EXECUTION_TASK`: Kotlin/Jetpack Compose App source, App tests, Android configuration and explicitly authorized App build/QC. |
+| `Eksekusi Code Full!` | Executes only `CODE_WORK_PACKAGE`: ESP32-S3 Firmware, Firmware tests/contracts and explicitly scoped repository-level Code/tooling. |
+| `Eksekusi Build App!` | Executes only `BUILD_APP_TASK`: complete Flutter Android App, tests, Android runner/configuration, App CI, Android debug build/QC and APK artifact. |
 
-These are three distinct conversations: create one new subchat per workspace and paste only its matching starter. Never switch among these three workspaces inside one conversation. See [CHAT_TRANSFER_PROMPTS.md](CHAT_TRANSFER_PROMPTS.md). A task crossing Code and App must be split into linked packages with explicit dependencies.
+These are three distinct conversations: create one new subchat per workspace and paste only its matching starter. Never switch among them inside one conversation. See [CHAT_TRANSFER_PROMPTS.md](CHAT_TRANSFER_PROMPTS.md). A task crossing Code Full and Build App must be split into linked packages with explicit dependencies and disjoint allowlists.
 
 No subchat authorizes ArduinoDroid, firmware flashing, serial/device access, energizing loads, physical hardware operation, signing or publication without separate explicit owner authorization and safety gates.
 
@@ -72,10 +72,10 @@ No subchat authorizes ArduinoDroid, firmware flashing, serial/device access, ene
 Every project interaction reloads live Brain-Memory and LOGOS `main`, then reads `00_WORK_STATUS.md`, `MASTER_PROMPT.md`, the bounded active section in `CHAT_TRANSFER.md`, `MEMORY_INDEX.md`, `PROJECT_STATE.md` and `HANDOVER.md`, plus relevant skills and subject references.
 
 The active checkpoint has two independent slots:
-- `CODE_EXECUTION_TASK` — Firmware/repository Code; consumed only by Eksekusi Code!
-- `APP_EXECUTION_TASK` — native Android App; consumed only by Eksekusi App!
+- `CODE_WORK_PACKAGE` — Firmware/repository Code; consumed only by Eksekusi Code Full! with READY_FOR_EXECUTION_COMMAND.
+- `BUILD_APP_TASK` — complete Flutter Android App/build/QC; consumed only by Eksekusi Build App! with READY_FOR_BUILD_COMMAND.
 
-Each slot permits at most one READY_FOR_EXECUTION task. Diskusi publishes a task only after objective, verified base/source rule, exact allowed paths, exclusions, dependencies, owner decisions, invariants, acceptance criteria, required evidence and stop conditions are complete. A READY task in one lane never authorizes the other lane.
+Each slot permits at most one READY task. Diskusi publishes a task only after objective, verified base/source rule, exact allowed paths, exclusions, dependencies, owner decisions, invariants, acceptance criteria, required evidence and stop conditions are complete. A READY task in one lane never authorizes the other. APP_EXECUTION_TASK and CODE_EXECUTION_TASK are retired aliases.
 
 A bug or useful tool discovered in one body is recorded in Brain-Memory and evaluated in every potentially affected/compatible body. Global updates do not automatically alter separate repositories; each adoption is explicitly committed and verified.
 
@@ -91,7 +91,7 @@ A bug or useful tool discovered in one body is recorded in Brain-Memory and eval
 
 ## Companion App and App execution boundary
 
-LOGOS-APP-001 is IN_PROGRESS in APP_EXECUTION_TASK in the separate Eksekusi App! subchat. Native Kotlin/Jetpack Compose source, local simulation reducer, Control/Lighting UI, read-only telemetry preview, tests and pinned Gradle project are committed. Exact-toolchain build/test/lint verification remains blocked by the current executor environment; see app/README.md and CHAT_TRANSFER.md. No ESP32-S3 or physical-load connection exists. APK packaging, signing, release and hardware integration are not authorized by this source task.
+LOGOS-FLUTTER-001 is READY_FOR_BUILD_COMMAND in BUILD_APP_TASK for the separate Eksekusi Build App! subchat. The owner-selected stack is Flutter 3.50.1 / Dart 3.14.0 with official material_ui 1.11.1. Required deliverables are a complete English-only dark Liquid Glass simulator, tests, Android debug APK, SHA-256 and exact-SHA Actions artifact. No App source or APK has yet been created. The Android App has no ESP32-S3 or physical-load connection. See app/README.md and the active packet in CHAT_TRANSFER.md.
 ## Documentation validation scope
 
 | Check | What it covers | What it does not prove |
@@ -110,7 +110,7 @@ A status/checkpoint-only change may be excluded by workflow path filters. Such a
 | docs/ | Requirements, architecture, decisions, risks, templates, research and validation |
 | hardware/ | Component register, power tree, pinout register and hardware evidence |
 | firmware/ | Firmware contracts, source and owner-flash handoff |
-| app/ | Native Android UI simulator; hardware bridge explicitly deferred |
+| app/ | Flutter Android UI simulator, tests and Android runner; hardware bridge explicitly deferred |
 | tests/ | Host-side and automated test strategy |
 | scripts/ | Repository validators and their unit tests |
 | .agents/skills/ | Canonical LOGOS engineering skills |
