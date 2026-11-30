@@ -255,3 +255,12 @@ References:
 - Documentation Validation run `46403803622`, job `141796783195`, succeeded on exact content commit `c29bd1ddf3397f9c37eb242418d7ed70435404d7`: Python 3.12.3; 12/12 checker tests; Markdown validation for 70 files; tracked inventory validation for 76 files.
 - `00_WORK_STATUS.md` records workspace `DISKUSI`; `CODE_EXECUTION_TASK` remains NONE; `APP_EXECUTION_TASK` remains DRAFT for `LOGOS-APP-001` pending the App Template discussion.
 - No App/Firmware source, tests, dependencies, workflow definitions, builds, releases, signing, flashing, serial/device access, hardware loads or physical operations were changed or performed.
+
+## 2026-11-30 — Owner-delegated App Template finalized; LOGOS-APP-001 READY
+
+- Owner delegated the remaining App Template choices to Diskusi with “lakukan yang terbaik”. Diskusi selected a portrait-oriented, standalone native Android Kotlin/Jetpack Compose simulator and recorded the design baseline, navigation, fixed-canvas/accessibility geometry, single-state simulation contract, reduced-motion behavior and safety exclusions in `app/README.md`.
+- Replaced the draft AGP 9.5.0 / Gradle 9.6.0 / KGP 2.4.21 pairing with AGP 9.6.0 / Gradle 9.8.2 / JDK 17 / built-in Kotlin default KGP 2.4.20 / Compose Compiler plugin 2.4.20; retained stable Compose BOM 2026.09.00 and compileSdk 37 / targetSdk 36 / minSdk 26. The packet links official Android and Kotlin compatibility guidance.
+- Updated the active `CHAT_TRANSFER.md` App package with exact paths, owner authorization, toolchain rationale, dependencies, simulation/physical-safety invariants, acceptance, evidence and stop conditions. `APP_EXECUTION_TASK` is now `READY_FOR_EXECUTION`; `CODE_EXECUTION_TASK` remains NONE.
+- Updated `PROJECT_STATE.md`, `HANDOVER.md` and `00_WORK_STATUS.md`. The next implementation step belongs only to the separate `Eksekusi App!` subchat. LOGOS handset WTC/power/thermal/hydraulic requirements remain open in Diskusi.
+- Documentation Validation run `46419095667`, job `141849309699`, succeeded on exact App Template content commit `05e3a77a3e297faa0922419f7541d08c0c3bcc6c`: Python 3.12.3; 12/12 checker tests; Markdown link validation for 70 files; tracked inventory validation for 76 files.
+- App source, App tests, Gradle project/wrapper and APK are not yet implemented/generated. No Android build/APK, Firmware source, firmware compilation, signing, release, hardware integration, ArduinoDroid, flashing, serial/device access, GPIO actuation or physical operation was performed.
