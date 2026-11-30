@@ -28,7 +28,7 @@ Owner-confirmed App/UI direction (2026-11-30): build the complete Android protot
 | App Template documentation validation | SUCCESS — run 46419095667, job 141849309699, exact content commit 05e3a77a3e297faa0922419f7541d08c0c3bcc6c; 12/12 checker tests; 70 Markdown files; 76 tracked files |
 | Current task packet | CHAT_TRANSFER.md — APP_EXECUTION_TASK is IN_PROGRESS; consumed from base b1359fb; exact allowlist and acceptance preserved; no parallel dispatch allowed |
 | Canonical state/handover | PROJECT_STATE.md, HANDOVER.md, BUILD_NOTES.md, APP_BUILD_REPORT.md, MEMORY_INDEX.md and CHAT_TRANSFER.md reconciled to the consumed App task; source code untouched in Diskusi |
-| Documentation content/validation commit | Prior UI decision validation: ef7f4bc8a0b84c9fa2d27c60be3929fd2650e180 — SUCCESS, run 46442666593 / job 141931593838. Current operational reconciliation validation is pending. |
+| Diskusi recovery-documentation validation | SUCCESS — run 46448442822, job 141952045843, exact SHA 7e66776b556e212c857b1852bbcad8afb918f890; 12/12 checker tests, 71 Markdown files and 77 tracked files passed. Documentation only; not Android build/test evidence. |
 | Shared Brain security finding | TOOL-014 applies because the repository is public; Secret Scanning/Push Protection settings remain UNVERIFIED / BLOCKED pending owner/admin verification |
 | Other shared-tool disposition | Dependabot config absent; zizmor/actionlint recommended but NOT RUN; OSV Gradle and CodeQL not applicable until corresponding source/manifests exist; no plugin/service installed or enabled |
 | Hardware evidence | ESP32-S3 DevKitC-1 N16R8 and Peltier 12708 [12 V / 8 A] remain OWNER-SELECTED / OWNER-REPORTED; exact physical identities and matching datasheets remain pending |
