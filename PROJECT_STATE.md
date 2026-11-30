@@ -65,7 +65,7 @@ The historical documentation CI result records 12/12 unit tests, 69 Markdown fil
 | Power | Supply, current capacity, driver, wiring, fuse and protection |
 | Watercooling | External handset contact interface/cold plate, pump, reservoir, radiator/heat exchanger, fans, coolant, flow sensing and plumbing |
 | Instrumentation | Sensor models, placement, calibration and independent cut-outs |
-| Control/software | GPIO map, embedded firmware framework, hardware control algorithm and sensor/actuator interfaces remain open; English-only dark Liquid Glass Android UI prototype under LOGOS-APP-001 is READY for the App lane; embedded TFT implementation remains separate Firmware work |
+| Control/software | GPIO map, embedded firmware framework, hardware control algorithm and sensor/actuator interfaces remain open; English-only dark Liquid Glass Android UI prototype LOGOS-APP-001 is IN_PROGRESS in the App lane; embedded TFT implementation remains separate Firmware work |
 | Validation | Physical thermal performance, electrical safety, condensation performance and any certification |
 
 ## Next requirements inputs
@@ -220,8 +220,8 @@ The owner requests a buildable App for UI trials before hardware integration and
 - **Visual baseline:** English-only dark Frosted Liquid Glass; deep gray/charcoal/black surfaces, restrained gold accents, light readable text, compact LOGOS S10 ULTRA / DEVELOPED BY HORIZON branding and approximately 200 ms motion respecting Android reduced-motion settings. No Indonesian copy or second-language option. Minimum 50 dp logical hit area to retain at least 48 dp effective touch area at a 350 dp viewport.
 - **Simulation-only:** local in-memory state and pure reducer; generated temperature and power data labelled SIM °C / SIM W; no sensor, network, BLE, Wi-Fi, serial, GPIO or actuator interface. Adaptive mode is an illustrative simulation, not a real control law or approved battery-temperature range. RISK-024 remains OPEN.
 - **Toolchain:** AGP 9.6.0, Gradle Wrapper 9.8.2, JDK 17, AGP built-in Kotlin / default KGP 2.4.20, Compose Compiler Gradle plugin 2.4.20, stable Compose BOM 2026.09.00, Build Tools 37.0.0, compileSdk 37 / targetSdk 36 / minSdk 26. The earlier AGP 9.5.0 + KGP 2.4.21 draft combination was replaced with the official AGP 9.6 baseline.
-- **Dispatch:** `APP_EXECUTION_TASK — LOGOS-APP-001` is `READY_FOR_EXECUTION` and may be consumed only by the separate `Eksekusi App!` subchat. `CODE_EXECUTION_TASK` remains NONE.
-- **Implementation evidence:** App source, Gradle project and wrapper are not yet present; no source test, APK or App build has run. The task allows only the enumerated App/root Gradle/documentation/test paths. It does not include APK assembly, signing, release, device operation or hardware integration.
+- **Dispatch:** `APP_EXECUTION_TASK — LOGOS-APP-001` is `IN_PROGRESS`, consumed by the separate `Eksekusi App!` subchat from base commit `b1359fbf6ac48c7a238be7ec6e0191f4f319e5fd`; consumption/status commit `f9a23a4dfdc6b6735ec8ce5b851616ccdbc3d920`. `CODE_EXECUTION_TASK` remains NONE.
+- **Implementation evidence (live tree audit at consumption commit):** no Kotlin/Compose source, Android manifest, App Gradle module, root Gradle project or wrapper paths are committed. No Android build/test/lint attempt or failure log is recorded in the repository. The task is IN_PROGRESS, but its source implementation and verification are not evidenced as complete. No APK assembly, signing, release, device operation or hardware integration is authorized.
 - **Physical system:** this App decision does not close handset WTC requirements, identify hardware, approve a GPIO map/power rail/thermal target, or change any electrical/hydraulic safety risk.
 
 
@@ -253,7 +253,7 @@ The global Brain owns reusable bugs, tools/plugins and common engineering rules.
 | Validated governance/content commit | `a6067125a9495eef0bf5e426d8bb19146bfecd5a` |
 | Documentation Validation | SUCCESS — run `46310288786`, job `141494908126`; 12/12 checker tests, 70 Markdown files and 76 tracked-file inventory entries passed |
 | Operating model | Three independent subchats: Diskusi!, Eksekusi Code! and Eksekusi App! |
-| Active execution checkpoint | `CODE_EXECUTION_TASK: NONE`; `APP_EXECUTION_TASK: READY_FOR_EXECUTION` — `LOGOS-APP-001` is the only READY task |
+| Active execution checkpoint | `CODE_EXECUTION_TASK: NONE`; `APP_EXECUTION_TASK: IN_PROGRESS` — `LOGOS-APP-001` has been consumed by Eksekusi App; no second App task is READY |
 | Physical / production operations | NONE — no App/Firmware source, build, firmware compilation, flashing or physical operation was performed by the migration |
 
 LOGOS adopts common repository-forensics, code-review, documentation/memory-governance, technical-research, Actions-triage, evidence, anti-slop and checkpoint discipline from JE X FYZ while retaining its nine LOGOS-specific skills and local hardware/safety constraints. Flutter-specific plugins remain NOT_APPLICABLE to the current Kotlin/Jetpack Compose + ESP32-S3 architecture; no plugin installation is claimed.
@@ -271,4 +271,4 @@ The owner refined the LOGOS-APP-001 Android simulator direction on 2026-11-30. T
 - Branding: retain LOGOS S10 ULTRA and the previously requested DEVELOPED BY HORIZON line in a compact lockup.
 - Simulation clarity: keep compact SIM / SIM °C / SIM W markers on generated data; do not add a long disclaimer block or imply measured/connected hardware.
 - Frosted effects must remain restrained and lightweight; never blur text or controls, and do not rely on color alone to communicate state.
-- This refinement and the owner-confirmed English-only requirement are included in the existing READY APP_EXECUTION_TASK — LOGOS-APP-001. The Android App is the first interactive design reference; the 2.8-inch touchscreen and 1.8-inch telemetry TFT will be implemented separately in Firmware. No new Code/Firmware task is created; CODE_EXECUTION_TASK remains NONE. App source is still NOT STARTED.
+- This refinement and the owner-confirmed English-only requirement are included in the existing IN_PROGRESS APP_EXECUTION_TASK — LOGOS-APP-001. The Android App is the first interactive design reference; the 2.8-inch touchscreen and 1.8-inch telemetry TFT will be implemented separately in Firmware. No new Code/Firmware task is created; CODE_EXECUTION_TASK remains NONE. App source files are not yet committed in the audited tree.
