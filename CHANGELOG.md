@@ -1,3 +1,12 @@
+## 2026-11-30 — Task-slot and executor-prompt detection guard passed
+
+- Added `scripts/check_task_slots.py` and unit tests that fail closed when active checkpoint markers, CODE_WORK_PACKAGE / BUILD_APP_TASK headings, slot rows, task IDs, READY statuses, consumers or one-message starter prompts are missing or inconsistent.
+- Added the task-slot validator to Documentation Validation CI and registered the checker/tests in the tracked-file inventory and canonical memory index.
+- Initial validation run `46455525261` / exact SHA `18e3dc1177e1c362142b8fd34df5317678543db4` correctly failed the inventory gate because the two new checker files had not yet been registered. All 21 unit tests already passed in that attempt. The inventory was corrected before the final validation.
+- Final validation SUCCESS — run `46455720494`, job `141978087602`, exact SHA `f6af3f5e7b2112d83113cddf5870f215baa22754`: 21/21 unit tests, task-slot detection step, Markdown validation for 71 files, and inventory validation for 100 tracked files all passed.
+- The live checkpoint detects exactly one Build App task (`LOGOS-FLUTTER-001`, `READY_FOR_BUILD_COMMAND`) and Code Full remains explicitly NONE. The checker does not create authorization; it verifies that the task packet, table row, slot, consumer and starter agree.
+- Flutter source, Flutter tests, Android runner, Android debug APK and Flutter build artifact remain NOT STARTED. `CODE_WORK_PACKAGE` remains NONE. The next owner action is to send the complete Eksekusi Build App! starter in a separate dedicated conversation.
+
 ## 2026-11-30 — Restore Code Full / Build App workflow and migrate LOGOS App to Flutter
 
 - Owner explicitly restored the separate executors and commands: Diskusi!, Eksekusi Code Full! and Eksekusi Build App!. The exact dispatch slots are CODE_WORK_PACKAGE (READY_FOR_EXECUTION_COMMAND) and BUILD_APP_TASK (READY_FOR_BUILD_COMMAND). The old CODE_EXECUTION_TASK / APP_EXECUTION_TASK aliases are retired.
