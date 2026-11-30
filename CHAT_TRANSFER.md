@@ -167,6 +167,10 @@ At the end of every Diskusi work thread, any resulting Firmware/repository-Code 
 Current state: `CODE_EXECUTION_TASK = NONE`; there is no Firmware/Code package ready now. The existing `LOGOS-APP-001` is App-only and remains assigned to `Eksekusi App!`.
 
 
+### Single-message execution dispatch
+
+For Eksekusi Code! and Eksekusi App!, send the entire corresponding starter block from CHAT_TRANSFER_PROMPTS.md exactly once as a single message. Do not send a separate command message or append extra words. Only Diskusi! accepts additional owner context and instructions. Each executor still reads only its own READY slot and SAFE STOPs otherwise.
+
 ### Next exact owner action
 
 Use the separate LOGOS `Eksekusi App!` subchat and its matching starter to consume exactly APP_EXECUTION_TASK — LOGOS-APP-001. Do not switch this Diskusi conversation into an execution chat. CODE_EXECUTION_TASK remains NONE. Continue handset WTC, electrical/power/thermal/hydraulic and hardware-identity requirements in Diskusi independently; App readiness does not approve any physical design.
