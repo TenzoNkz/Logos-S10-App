@@ -1,3 +1,9 @@
+## 2026-11-30 — Clarified executor SAFE STOP feedback
+
+- Updated the Code starter to state explicitly that `CODE_EXECUTION_TASK = NONE` or DRAFT means no Firmware/Code implementation can begin; the executor must point back to Diskusi! for a complete saved Code Work Package.
+- Clarified that this is an authorization/task-slot stop, not a failure of the one-message prompt.
+- Corrected the stale statement in the Diskusi starter that still described LOGOS-APP-001 as DRAFT; it is currently READY_FOR_EXECUTION in APP_EXECUTION_TASK and remains App-only.
+
 ## 2026-11-30 — One-message Code/App prompt dispatch
 
 - Changed the execution startup contract: Eksekusi Code! and Eksekusi App! each receive their complete matching starter as one single message, with no separate command message and no appended words.
