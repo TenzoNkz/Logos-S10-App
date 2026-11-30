@@ -25,7 +25,7 @@ An owner-selected part is not yet a physically verified identity, datasheet rati
 
 This repository is integrated with [Tenzo Brain-Memory](BRAIN_MEMORY.md), the global source for reusable engineering standards, bug intelligence, tools/plugins and cross-project lessons. LOGOS remains authoritative for its own hardware, power, thermal, safety, App and Firmware truth.
 
-LOGOS uses three independent subchats: `Diskusi!`, `Eksekusi Code!` and `Eksekusi App!`. Each has a separate starter in [CHAT_TRANSFER_PROMPTS.md](CHAT_TRANSFER_PROMPTS.md). Brain-Memory's two-mode Parent workflow applies only to Brain and is not inherited by LOGOS.
+LOGOS uses three independent subchats: `Diskusi!`, `Eksekusi Code!` and `Eksekusi App!`. Each has a separate starter in [CHAT_TRANSFER_PROMPTS.md](CHAT_TRANSFER_PROMPTS.md). All starters load live repository files through [REPOSITORY_LOAD_MANIFEST.md](REPOSITORY_LOAD_MANIFEST.md); they do not repeat mutable technical facts or source excerpts. Brain-Memory's two-mode Parent workflow applies only to Brain and is not inherited by LOGOS.
 
 ## Start here
 
@@ -34,7 +34,7 @@ LOGOS uses three independent subchats: `Diskusi!`, `Eksekusi Code!` and `Eksekus
 3. [Master Prompt](MASTER_PROMPT.md) — sole operating, permission and safety authority.
 4. [Active Checkpoint](CHAT_TRANSFER.md) — one bounded checkpoint with separate Code and App task slots.
 5. [Three Subchat Starters](CHAT_TRANSFER_PROMPTS.md) — separate copy-ready prompts for Diskusi!, Eksekusi Code! and Eksekusi App!.
-6. [Handover](HANDOVER.md) — immediate next owner action.
+6. [Repository Load Manifest](REPOSITORY_LOAD_MANIFEST.md) — recursive role-based file/folder map.\n7. [Handover](HANDOVER.md) — immediate next owner action.
 7. [Memory Index](MEMORY_INDEX.md) — canonical document ownership.
 8. [Repository Inventory](REPOSITORY_UPGRADE_PLAN.md) — tracked-file inventory and maturity register.
 9. [Engineering Skills](SKILLS_INDEX.md) — repeatable LOGOS workflows.
@@ -50,13 +50,13 @@ Use the complete matching starter block from CHAT_TRANSFER_PROMPTS.md in its own
 | Eksekusi Code! | Send only its complete starter block as one message. No separate command message and no appended words. Reads only CODE_EXECUTION_TASK. |
 | Eksekusi App! | Send only its complete starter block as one message. No separate command message and no appended words. Reads only APP_EXECUTION_TASK. |
 
-The one-message rule does not bypass task authorization. Each executor must stop unless its own slot is READY_FOR_EXECUTION.
+The one-message rule does not bypass task authorization. Each executor must stop unless its own slot is READY_FOR_EXECUTION. Eksekusi App must repair fixable in-scope failures iteratively until acceptance or a genuine blocker.
 
 ## Three-subchat operation — separate conversations
 
 | Dedicated subchat | Responsibility |
 |---|---|
-| `Diskusi!` | Requirements, research, datasheets, architecture, safety review, owner decisions and non-App/non-Firmware repository maintenance. Prepares the Code and App task slots. |
+| `Diskusi!` | Requirements, research, datasheets, architecture, safety review, owner decisions and direct maintenance of ordinary files/non-App/non-Firmware code. Prepares both task slots. |
 | `Eksekusi Code!` | Executes only `CODE_EXECUTION_TASK`: ESP32-S3 Firmware, Firmware tests/contracts and explicitly scoped repository-level Code/tooling. |
 | `Eksekusi App!` | Executes only `APP_EXECUTION_TASK`: Kotlin/Jetpack Compose App source, App tests, Android configuration and explicitly authorized App build/QC. |
 

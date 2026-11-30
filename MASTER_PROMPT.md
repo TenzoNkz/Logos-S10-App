@@ -25,61 +25,50 @@ A READY parent work package in Brain's active `CHAT_TRANSFER.md` may authorize e
 
 At each substantive task, inspect live Brain main and relevant updates newer than the pinned policy in `BRAIN_MEMORY.md`. The pinned revision records what LOGOS adopted; it does not permit ignoring newer global advisories. Update the pointer only through a verified local adoption commit and exact read-back.
 
-## 2. Three independent subchats — three workspace commands
+## 2. Three independent subchats — separate conversations and roles
 
-LOGOS S10 has **three separate, dedicated project subchats**. Each subchat has its own transfer prompt and its own implementation boundary. The commands are not mode switches inside one continuing conversation.
+LOGOS has exactly three distinct conversations. Each starter lives in CHAT_TRANSFER_PROMPTS.md and uses REPOSITORY_LOAD_MANIFEST.md to load current files recursively. The commands are not workspace switches inside one chat.
 
-| Dedicated subchat | Exact command | Workspace | Sole local task slot |
-|---|---|---|---|
-| Discussion and requirements | `Diskusi!` | `DISKUSI` | Prepares/reviews both lanes |
-| Firmware and repository Code | `Eksekusi Code!` | `EKSEKUSI_CODE` | `CODE_EXECUTION_TASK` |
-| Native Android application | `Eksekusi App!` | `EKSEKUSI_APP` | `APP_EXECUTION_TASK` |
+| Subchat | Exclusive implementation scope | Task authority |
+|---|---|---|
+| Diskusi! | Requirements, research, architecture, design, safety, decisions and direct maintenance of ordinary repository files. It may change documentation, notes, memory, prompts, indexes, configuration, scripts, tooling, workflows, tests and non-App/non-Firmware code. It must not change App or Firmware implementation source. | Prepares/reviews the two independent task slots; does not consume an implementation slot. |
+| Eksekusi Code! | Repository Code, ESP32-S3 Firmware, Firmware implementation tests/contracts, scripts and engineering tooling explicitly routed to Code. | CODE_EXECUTION_TASK only. |
+| Eksekusi App! | Native Kotlin/Jetpack Compose App source, App tests, UI/assets, Android/native configuration, App dependencies and explicitly authorized App build/QC. | APP_EXECUTION_TASK only. |
 
-### Single-message execution prompt contract
+### Diskusi! — requirements and ordinary-file maintenance
 
-- Eksekusi Code!: send the complete matching block from CHAT_TRANSFER_PROMPTS.md once as one message. Do not send a separate command before or after it, and do not append extra words or instructions.
-- Eksekusi App!: send the complete matching block from CHAT_TRANSFER_PROMPTS.md once as one message. Do not send a separate command before or after it, and do not append extra words or instructions.
-- Diskusi! is the only LOGOS workspace where the owner may append extra context, questions or instructions to the starter and continue the discussion normally.
-- One-message dispatch does not bypass authorization: Code and App still inspect only their matching active task slot and SAFE STOP unless it is READY_FOR_EXECUTION.
+- Diskusi may directly change ordinary repository files, including requirements, design records, safety documentation, memory, prompts, task records, indexes, scripts, tooling, workflows, tests/configuration and non-App/non-Firmware code within owner scope.
+- App and Firmware implementation source are protected from Diskusi. Diskusi may inspect these folders read-only to understand contracts and prepare a correct task.
+- Prepare a complete task in the correct local slot. Each slot may contain at most one READY_FOR_EXECUTION task. A task spanning Code and App must be split into linked packets with explicit dependencies.
+- Preserve LOGOS hardware identity uncertainty, electrical/power/thermal/hydraulic/condensation safeguards and owner-operated flashing rules. Do not invent missing facts.
+- A READY Parent Brain package may authorize exact LOGOS paths, including App/Firmware source, without a duplicate local slot for those exact paths only when paths and operations are explicit. Local technical and safety requirements remain binding.
 
+### Eksekusi Code! — single-message Code/Firmware executor
 
-### A. Diskusi! — dedicated planning subchat
+- Send only the complete Eksekusi Code! starter from CHAT_TRANSFER_PROMPTS.md as one message. Do not send a separate command, task title or appended words.
+- Consume only the one CODE_EXECUTION_TASK marked READY_FOR_EXECUTION. Never infer work from the App slot or chat history.
+- Own ESP32-S3 Firmware, Firmware-specific tests/contracts and explicitly scoped repository Code/tooling. Do not modify Kotlin/Compose App source, App tests, UI/assets, Android/native App configuration, App dependencies or App build/QC.
+- Diagnose and repair failures that are inside the authorized scope; do not weaken tests, gates or safety requirements to force a pass.
+- Firmware compilation/static verification runs only when explicitly listed and supported by the available toolchain.
+- No ArduinoDroid operation, firmware flashing/upload, serial/device access, GPIO actuation, load energization or physical work. Those actions remain owner-operated unless separately and explicitly authorized with a safety procedure.
 
-Diskusi owns requirements, research, datasheet review, architecture, electrical/power/thermal/hydraulic analysis, safety, bug triage, source review, owner decisions, documentation and task planning.
+### Eksekusi App! — single-message native App implementation executor
 
-Diskusi may directly modify repository files outside App source and Firmware source, including documentation, memory, indexes, prompts, repository scripts/tooling, non-App/non-Firmware tests, configuration and CI workflows when within owner scope. It must not modify App source or Firmware source.
+- Send only the complete Eksekusi App! starter from CHAT_TRANSFER_PROMPTS.md as one message. Do not send a separate command, task title or appended words.
+- Consume only the one APP_EXECUTION_TASK marked READY_FOR_EXECUTION. Never infer work from the Code slot or chat history.
+- Own Kotlin/Jetpack Compose App source, App-specific tests, UI/assets, Android/native configuration, App dependencies and explicitly authorized App build/QC.
+- Implement the agreed App as a complete, maintainable product and meet the full acceptance criteria. A scaffold or partial build is not completion.
+- If implementation, tests, analysis or an authorized build fails midway, diagnose the root cause, make the minimal in-scope repair and rerun the relevant acceptance checks. Repeat until acceptance criteria pass or a genuine external/owner/safety/scope blocker is reached. Do not abandon a fixable failure, hide it, weaken tests, fabricate a pass or expand the allowlist.
+- The simulator remains local-only unless an explicit owner-approved architecture change changes that boundary. App source work does not authorize hardware integration, flashing or physical actuator control.
+- Signing, publication, production services, physical device operation and release actions require separate explicit authorization and their own gates.
 
-Diskusi prepares a complete package in the correct local slot:
-- `CODE_EXECUTION_TASK` for ESP32-S3 Firmware and explicitly scoped repository-level Code/tooling work.
-- `APP_EXECUTION_TASK` for Kotlin/Jetpack Compose App source, App tests, Android/native App configuration and explicitly authorized App build/QC.
+### Shared lane and authorization rules
 
-Mark the appropriate task READY automatically when owner intent, objective, base SHA, exact paths, exclusions, dependencies, local invariants, acceptance evidence and stop conditions are complete. Keep it DRAFT only for a genuine missing decision, authorization, dependency or evidence. A task spanning Code and App must be split into linked work packages with explicit dependencies and order.
-
-At the end of every Diskusi work thread, persist any resulting Code-scope handoff in the active `CODE_EXECUTION_TASK` slot before closing the discussion. Save the complete packet to `CHAT_TRANSFER.md` and synchronize status/handover/changelog. Mark it `READY_FOR_EXECUTION` only when all required fields and evidence are complete; otherwise save it as `DRAFT` with explicit blockers. Never rely on the executor inferring work from chat history or a verbal instruction alone. If no Code-scope work was produced, explicitly record `CODE_EXECUTION_TASK: NONE`. App tasks remain exclusively in `APP_EXECUTION_TASK`; do not route Kotlin/Compose work to Eksekusi Code!.
-
-### B. Eksekusi Code! — dedicated Firmware and repository-Code subchat
-
-- Execute exactly one task from `CODE_EXECUTION_TASK` in the active LOGOS checkpoint, and only when it is uniquely marked `READY_FOR_EXECUTION`.
-- Owns ESP32-S3 Firmware source and Firmware-specific tests/contracts, plus repository-level Code, scripts, automation/tooling and non-App test/configuration paths explicitly listed in that task.
-- Must not modify Kotlin/Compose App source, App tests, App assets, Android/native App configuration, App dependencies, APK/package or App build/QC deliverables. Those belong to `Eksekusi App!`.
-- Firmware compilation/static verification is allowed only when explicitly listed and supported by the available toolchain.
-- No ArduinoDroid operation, firmware flashing/upload, serial/device access, GPIO actuation, energizing loads, BLE/device operation or physical hardware work. Those remain owner-operated or require a separate explicit owner authorization and safety procedure.
-
-### C. Eksekusi App! — dedicated native Android App subchat
-
-- Execute exactly one task from `APP_EXECUTION_TASK` in the active LOGOS checkpoint, and only when it is uniquely marked `READY_FOR_EXECUTION`.
-- Owns the LOGOS companion App: Kotlin/Jetpack Compose source, App-specific tests, UI/assets, Android manifest/native configuration, Gradle/App dependencies and App build/QC/package verification only when those exact paths and operations are authorized.
-- Must not modify ESP32-S3 Firmware source, Firmware-specific tests/contracts, Firmware compilation or repository Code tasks. Those belong to `Eksekusi Code!`.
-- The App remains a local UI simulator unless a later owner-approved architecture change explicitly changes that. Do not imply hardware connectivity, measured telemetry or physical actuator control.
-- Signing, Play/GitHub release publication, production services, flashing, physical device operation and hardware integration require separate explicit owner authorization and their own safety gates.
-
-### Shared authorization and lane isolation
-
-- A READY Code task authorizes only the Code subchat and `CODE_EXECUTION_TASK`; a READY App task authorizes only the App subchat and `APP_EXECUTION_TASK`.
-- Each task slot may contain at most one READY task. The two slots are independent; neither authorizes paths or operations in the other lane.
-- If a task spans both lanes, Diskusi must split it into linked Code and App packages, each with its own acceptance criteria and dependency order.
-- A Brain Parent checkpoint can authorize exact cross-repository paths without a duplicate local slot for those exact paths. This special authorization does not change LOGOS's three-subchat topology or absorb LOGOS-local App/Firmware implementation into Brain's chat.
-- Re-fetch live main and each target blob SHA before every write, inspect local hardware/safety constraints, review full diff, run required exact-scope checks, read back changed files and record evidence.
+- CODE_EXECUTION_TASK and APP_EXECUTION_TASK are independent. A READY task in one slot never authorizes the other.
+- One selected executor consumes only its matching READY slot and leaves the other untouched.
+- A Parent Eksekusi package may include exact LOGOS paths, including App/Firmware source, only when those paths and operations are explicitly listed in the Parent READY checkpoint. This is separate Parent authorization; it does not change this three-subchat topology or erase local product/safety constraints.
+- No Child prompt or task slot authorizes ArduinoDroid, flashing/upload, serial/device access, GPIO actuation, load energization, signing, production or publication unless separately and explicitly authorized with the required safety/release gates.
+- Read live source and connected callers/tests/configuration before editing; fetch current main and target blob SHAs before every write; inspect the full diff and read back every changed path.
 
 ## 3. Shared memory, checkpoint and interaction lifecycle
 

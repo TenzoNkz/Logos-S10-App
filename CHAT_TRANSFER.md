@@ -3,6 +3,15 @@
 Shared checkpoint for three independent LOGOS subchats: Diskusi!, Eksekusi Code! and Eksekusi App!. Each executor consumes only its matching local task slot. Only the section between the active markers authorizes current work; historical workspace/task records below remain archive context.
 
 <!-- ACTIVE_CHECKPOINT_START -->
+
+## Workflow alignment addendum — 2026-11-30
+
+- Parent Brain workflow policy adopted: 66cf62baf7631a145cdad7d25ca9458f061e6678.
+- Child Diskusi may directly change ordinary repository files and non-App/non-Firmware code, but must not modify App or Firmware implementation source.
+- Eksekusi Code and Eksekusi App remain separate subchats and consume only their respective task slots. The App executor must iteratively diagnose, repair and verify fixable in-scope failures until acceptance or a genuine blocker.
+- The three transfer starters now use REPOSITORY_LOAD_MANIFEST.md to recursively load live role folders. Mutable project facts and hardware specifications remain in canonical LOGOS records rather than prompts.
+- Existing task readiness is preserved. In particular, APP_EXECUTION_TASK remains READY_FOR_EXECUTION as recorded in the active task packet; this governance change does not consume or reset it.
+
 ## Active checkpoint — LOGOS-REQ-003 — HANDSET WTC + POWER PATH + OWNER BOM — REQUIREMENTS OPEN
 
 | Field | Current value |

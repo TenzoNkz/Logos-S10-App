@@ -8,7 +8,7 @@ This is the ownership map for durable project information. Update it whenever a 
 | [MASTER_PROMPT.md](MASTER_PROMPT.md) | Sole workspace, permission, safety and status authority |
 | [00_WORK_STATUS.md](00_WORK_STATUS.md) | Shared current interaction/workspace snapshot |
 | [CHAT_TRANSFER.md](CHAT_TRANSFER.md) | One bounded checkpoint with independent CODE_EXECUTION_TASK and APP_EXECUTION_TASK slots |
-| [CHAT_TRANSFER_PROMPTS.md](CHAT_TRANSFER_PROMPTS.md) | Three separate copy-ready starters for Diskusi!, Eksekusi Code! and Eksekusi App! subchats |
+| [CHAT_TRANSFER_PROMPTS.md](CHAT_TRANSFER_PROMPTS.md) | Three stable role-specific prompts that load current folders through the manifest |\n| [REPOSITORY_LOAD_MANIFEST.md](REPOSITORY_LOAD_MANIFEST.md) | Canonical recursive folder/file map for every LOGOS subchat |
 | [CHAT_RULES.md](CHAT_RULES.md) | Compatibility pointer to the master policy |
 | [AGENTS.md](AGENTS.md) | Lightweight repository/agent startup entrypoint |
 | [REPOSITORY_GUIDE.md](REPOSITORY_GUIDE.md) | Navigation, task flow, copy instructions and maintenance rules |

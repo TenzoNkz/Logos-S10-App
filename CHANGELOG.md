@@ -292,3 +292,12 @@ References:
 - Updated `PROJECT_STATE.md`, `HANDOVER.md` and `00_WORK_STATUS.md`. The next implementation step belongs only to the separate `Eksekusi App!` subchat. LOGOS handset WTC/power/thermal/hydraulic requirements remain open in Diskusi.
 - Documentation Validation run `46419095667`, job `141849309699`, succeeded on exact App Template content commit `05e3a77a3e297faa0922419f7541d08c0c3bcc6c`: Python 3.12.3; 12/12 checker tests; Markdown link validation for 70 files; tracked inventory validation for 76 files.
 - App source, App tests, Gradle project/wrapper and APK are not yet implemented/generated. No Android build/APK, Firmware source, firmware compilation, signing, release, hardware integration, ArduinoDroid, flashing, serial/device access, GPIO actuation or physical operation was performed.
+
+
+## 2026-11-30 — Parent/Child workflow and recursive loading alignment
+
+- Adopted Parent Brain workflow revision 66cf62baf7631a145cdad7d25ca9458f061e6678.
+- Updated LOGOS Master Prompt so Diskusi can maintain ordinary repository files but not App/Firmware implementation source; Code and App remain separate executors with independent task slots.
+- App execution now requires iterative diagnosis, repair and verification for fixable in-scope failures until acceptance or a genuine blocker.
+- Added REPOSITORY_LOAD_MANIFEST.md and replaced verbose transfer starters with stable role-based loaders that recursively load current folder contents.
+- Preserved the existing APP_EXECUTION_TASK readiness and all LOGOS hardware, electrical, thermal, hydraulic and physical-operation safety boundaries.

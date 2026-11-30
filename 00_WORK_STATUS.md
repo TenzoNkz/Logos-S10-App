@@ -6,6 +6,8 @@ Last updated: 2026-11-30 (Asia/Jakarta)
 
 | Field | Value |
 |---|---|
+| Transfer load manifest | REPOSITORY_LOAD_MANIFEST.md — recursive role-based path map adopted |
+| Parent workflow pin | 66cf62baf7631a145cdad7d25ca9458f061e6678 |
 | Session status | COMPLETED — owner-delegated App Template selected; LOGOS-APP-001 packet completed, marked READY, and canonical records read-back verified |
 | Work status | ACTIVE — LOGOS-REQ-003 handset WTC / electrical / thermal / hydraulic requirements remain open; App source task is ready for its dedicated executor |
 | Workspace | DISKUSI |
