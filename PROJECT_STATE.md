@@ -36,12 +36,13 @@ JE-specific product, application, Flutter, ESP32-C3, BLE/P1, OTA, electrical, GP
 | Area | Verified state |
 |---|---|
 | Canonical repository | TenzoNkz/Logos-S10-App, branch main |
-| Operating modes | One continuing conversation with Diskusi! and Eksekusi! only |
-| Source ownership | Eksekusi! owns App and Firmware source changes only within one unified READY execution task |
-| Build/QC ownership | Build/QC/packaging/release are task phases within Eksekusi! when explicitly included in the active task |
+| Workspace topology | Three independent subchats: Diskusi!, Eksekusi Code! and Eksekusi App! |
+| Code ownership | Eksekusi Code! owns ESP32-S3 Firmware and repository-Code work through CODE_EXECUTION_TASK |
+| App ownership | Eksekusi App! owns Kotlin/Compose App source, App tests/configuration and explicitly authorized App build/QC through APP_EXECUTION_TASK |
+| Build/QC ownership | App build/QC belongs to Eksekusi App! when explicitly included in APP_EXECUTION_TASK; Firmware compilation belongs to Eksekusi Code! when explicitly included in CODE_EXECUTION_TASK |
 | Physical operations | Firmware flashing and hardware operation remain owner-operated |
 | Skills | Nine canonical engineering skills and nine byte-identical compatibility mirrors |
-| Reusable templates | Unified execution task, legacy Code/Build templates for reference, ADR, requirement, component, research and test templates |
+| Reusable templates | Three subchat starters; separate Code/App task slots; ADR, requirement, component, research and test templates |
 | Inventory | 76 tracked files matched the inventory in the latest verified adoption validation |
 | Documentation CI | Latest governance/content validation: run 46310288786, job 141494908126, exact commit a6067125a9495eef0bf5e426d8bb19146bfecd5a; 12/12 checker tests, 70 Markdown files and 76 tracked-file inventory entries passed |
 
@@ -85,12 +86,12 @@ The active checkpoint also records the owner decision that microSD is not used a
 
 ## Governance and workspace prompt alignment — LOGOS-GOV-001 COMPLETED
 
-- `MASTER_PROMPT.md` remains the sole operating, permission, safety and lifecycle authority. The repository maintains one copy-ready starter for one continuing conversation with Diskusi! and Eksekusi! modes.
+- `MASTER_PROMPT.md` remains the sole operating, permission, safety and lifecycle authority. The repository maintains three separate copy-ready starters for three independent subchats: Diskusi!, Eksekusi Code! and Eksekusi App!.
 - LOGOS engineering and owner decisions remain authoritative. No JE application framework, ESP32-C3 assumptions, BLE/P1 protocol, OTA behavior, electrical design, GPIO map, hardware choice or release process was imported.
 - `LOGOS-GOV-001 — Governance & Prompt System Alignment` completed as a Tier 3 documentation/governance task. Its scope was documentation/governance; App/Firmware source, physical hardware and release operations were excluded.
 - The later shared-Brain adoption validation supersedes the earlier governance-only baseline: run `46310288786`, job `141494908126`, exact validated content commit `a6067125a9495eef0bf5e426d8bb19146bfecd5a`; 12/12 checker tests, 70 Markdown files and 76 tracked-file inventory entries passed.
 - Hosted Documentation Validation is the recorded execution evidence. Do not treat it as App/Firmware compilation or physical validation.
-- The App direction is a standalone native Android simulator using Kotlin and Jetpack Compose. `LOGOS-APP-001` remains DRAFT / WAITING FOR APP TEMPLATE DISCUSSION; the unified `EXECUTION_TASK` slot is NONE.
+- The App direction is a standalone native Android simulator using Kotlin and Jetpack Compose. `LOGOS-APP-001` remains DRAFT / WAITING FOR APP TEMPLATE DISCUSSION; `CODE_EXECUTION_TASK` is NONE and `APP_EXECUTION_TASK` remains DRAFT until the owner completes App Template discussion.
 
 ## Owner-defined cooling target — handset WTC
 
@@ -101,7 +102,7 @@ The owner has defined the cooled object as a handphone and the intended cooling 
 - Reconciled LOGOS workflow governance against the live JE X FYZ process reference without transferring JE application/firmware source, product requirements, frameworks, dependencies, plugins, hardware assumptions or release behavior.
 - Added a formal per-file review/disposition/closure model to the existing repository upgrade register; the 75-path inventory remains path-completeness evidence and does not falsely imply all content has been individually audited.
 - Added minimal-correct / anti-AI-slop controls: evidence traceability, YAGNI, no fabricated claims/results, no generic filler or duplicate authority, and findings only when substantiated.
-- The three starter payloads no longer include dispatch/recovery command tokens. MASTER_PROMPT.md remains the sole authority for the exact owner commands and workspace permissions.
+- Historical prompt review removed dispatch tokens from three starters at that time. The owner has since restored three explicit, role-specific starters with exact commands; MASTER_PROMPT.md remains the sole authority for their workspace permissions.
 - No application/firmware source, tests, executable configuration, workflow, dependency, release, build or physical operation was changed or run.
 
 ## Current owner-selected hardware — evidence unchanged
@@ -226,7 +227,7 @@ The owner requests a buildable app for UI trials before hardware-command integra
 ## Global Shared Brain integration — 2026-11-30
 
 - Global repository: `TenzoNkz/Brain-Memory`.
-- Pinned revision: `a4a96884bec9964010686cbc16d87afaac218c7e` (see `BRAIN_MEMORY.md`).
+- Pinned revision: `a4c17ab523cb3b15b7bc85a6d0c4612a1e795479` (see `BRAIN_MEMORY.md`).
 - Operating model: one continuing conversation with `Diskusi!` and `Eksekusi!` only.
 - Global shared intelligence includes engineering standards, anti-AI-slop/minimal-correct rules, bug impact assessment and tool/plugin compatibility/adoption.
 - Mature JE X FYZ process references are mapped to LOGOS local skills in `SKILLS_INDEX.md`.
@@ -237,9 +238,9 @@ The owner requests a buildable app for UI trials before hardware-command integra
 
 ## Shared Brain governance update — 2026-11-30
 
-The local three-workspace model has been retired for current operations. LOGOS now uses one conversation with Diskusi! and Eksekusi!, one unified execution task slot, and a pinned global Brain at `a4a96884bec9964010686cbc16d87afaac218c7e`. See `BRAIN_MEMORY.md`, `SKILLS_INDEX.md` and `CHAT_TRANSFER.md` for adoption and task status.
+**HISTORICAL / SUPERSEDED — owner correction 2026-11-30:** the prior note incorrectly retired the three-workspace model and consolidated LOGOS into one two-mode conversation. The owner has corrected this: current LOGOS operation uses three independent subchats — `Diskusi!`, `Eksekusi Code!` and `Eksekusi App!` — with `CODE_EXECUTION_TASK` and `APP_EXECUTION_TASK` as separate local slots. Brain-Memory's one-chat/two-mode topology applies only to the Parent repository.
 
-The global Brain owns reusable bugs, tools/plugins and common engineering rules. LOGOS remains the authority for all LOGOS-specific requirements and hardware/safety evidence. The prior separate Code/Build task records remain historical; they do not create separate active authorization slots.
+The global Brain owns reusable bugs, tools/plugins and common engineering rules. LOGOS remains the authority for all LOGOS-specific requirements and hardware/safety evidence. Older Code/Build records remain historical. Current child-local authorization is split into the two task slots above.
 
 
 ## Tenzo Shared Brain adoption — verified 2026-11-30
@@ -250,8 +251,8 @@ The global Brain owns reusable bugs, tools/plugins and common engineering rules.
 | Pinned global policy revision | `a4a96884bec9964010686cbc16d87afaac218c7e` via `BRAIN_MEMORY.md` |
 | Validated governance/content commit | `a6067125a9495eef0bf5e426d8bb19146bfecd5a` |
 | Documentation Validation | SUCCESS — run `46310288786`, job `141494908126`; 12/12 checker tests, 70 Markdown files and 76 tracked-file inventory entries passed |
-| Operating model | One continuing conversation with Diskusi! and Eksekusi! only |
-| Active execution checkpoint | `EXECUTION_TASK: NONE`; `LOGOS-APP-001` remains DRAFT / WAITING FOR APP TEMPLATE DISCUSSION |
+| Operating model | Three independent subchats: Diskusi!, Eksekusi Code! and Eksekusi App! |
+| Active execution checkpoint | `CODE_EXECUTION_TASK: NONE`; `APP_EXECUTION_TASK: DRAFT` — `LOGOS-APP-001` waits for App Template discussion |
 | Physical / production operations | NONE — no App/Firmware source, build, firmware compilation, flashing or physical operation was performed by the migration |
 
 LOGOS adopts common repository-forensics, code-review, documentation/memory-governance, technical-research, Actions-triage, evidence, anti-slop and checkpoint discipline from JE X FYZ while retaining its nine LOGOS-specific skills and local hardware/safety constraints. Flutter-specific plugins remain NOT_APPLICABLE to the current Kotlin/Jetpack Compose + ESP32-S3 architecture; no plugin installation is claimed.
