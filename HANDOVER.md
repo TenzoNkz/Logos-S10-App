@@ -19,6 +19,13 @@
 | Documentation Validation | SUCCESS — [run 46310288786](https://github.com/TenzoNkz/Logos-S10-App/actions/runs/46310288786), job 141494908126; exact validated content commit above; 12/12 checker tests, 70 Markdown files and 76 tracked-file inventory entries passed |
 | Current main revision | Fetch live main at the start of the next interaction; do not use an old handover SHA as a write target |
 
+
+## Automatic Code handoff
+
+For every future Firmware or repository-Code workstream, Diskusi must save the complete handoff in \`CODE_EXECUTION_TASK\` before closing its discussion. The active slot in \`CHAT_TRANSFER.md\` is the executor's source of truth. A task that is not ready remains DRAFT with explicit blockers; a task becomes READY only after its allowlist, dependencies, evidence and acceptance conditions are complete. Do not rely on chat-history visibility or verbal instructions to Eksekusi Code!. App work remains separate in \`APP_EXECUTION_TASK\`.
+
+Current \`CODE_EXECUTION_TASK\` is still \`NONE\`; no Code/Firmware package is ready now. \`LOGOS-APP-001\` remains App-only and must be consumed by \`Eksekusi App!\`.
+
 ## Immediate next owner action
 
 For App implementation, open the separate Eksekusi App! subchat and paste its matching starter from CHAT_TRANSFER_PROMPTS.md. It must consume only the READY APP_EXECUTION_TASK — LOGOS-APP-001. Continue handset WTC, electrical/power/thermal/hydraulic requirements and owner hardware verification separately in Diskusi!; App readiness does not approve any physical design.
