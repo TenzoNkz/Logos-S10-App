@@ -9,7 +9,7 @@ The sole execution authority is BUILD_APP_TASK in the active section of CHAT_TRA
 - Current App framework: Flutter stable 3.50.1 / bundled Dart 3.14.0.
 - Official Material package: material_ui 1.11.1; do not use deprecated package:flutter/material.dart imports.
 - Current output: complete local simulator source, formatter/analyzer/unit/widget tests, Android debug APK, SHA-256, and exact-SHA GitHub Actions artifact.
-- No Flutter source, Android runner or debug APK has yet been committed. This is a task readiness record, not a build result.
+- No Flutter/Dart source, Flutter-generated Android runner or debug APK has yet been committed. Legacy Kotlin/Compose source and tests are present from commit `7c2b0502314666354af15459085916096c5506b5`, but are superseded and have no verified Android build/test acceptance result. The active Build App task must migrate the behavior and retire the old native project configuration.
 
 ## One-command / one-slot dispatch contract
 
