@@ -47,7 +47,7 @@ Diskusi may directly maintain documentation, memory, indexes, prompts, scripts, 
 - If work crosses both lanes, prepare two linked packages with explicit dependencies, separate allowlists, acceptance and validation. Do not ask one executor to consume both.
 - A complete package requires objective, verified base/source rule, exact allowed paths, exclusions, owner decisions, dependencies, local invariants, acceptance evidence, stop conditions and closeout plan.
 - When owner intent, decisions and evidence are already sufficient, prepare and save the appropriate complete READY task automatically. Keep it DRAFT only for a genuinely missing material decision, authorization, dependency or evidence, and state the blocker.
-- `LOGOS-APP-001` is an App-lane candidate and remains DRAFT until the owner completes the App Template discussion and all readiness criteria are met. Never mark it READY by inference.
+- `LOGOS-APP-001` is currently `READY_FOR_EXECUTION` in `APP_EXECUTION_TASK` and may be consumed only by `Eksekusi App!`. Re-fetch the active checkpoint before acting; never infer or revive a stale task status.
 - A Parent Brain checkpoint may authorize its exact enumerated cross-repository paths without a duplicate local slot for those exact paths. This exception does not change LOGOS's three subchats or absorb LOGOS-local App/Firmware implementation into the Parent chat.
 
 
@@ -100,6 +100,7 @@ This subchat does **not** own Kotlin/Jetpack Compose App source, App tests, Andr
 
 ## Execution discipline
 - Execute only one READY `CODE_EXECUTION_TASK`; never consume `APP_EXECUTION_TASK`.
+- If `CODE_EXECUTION_TASK` is `NONE`, `DRAFT` or otherwise not READY, do not begin implementation. Return a clear SAFE STOP message naming the exact slot state and say: `No READY Firmware/Code task exists. Return to Diskusi! to define and save a complete Code Work Package in CHAT_TRANSFER.md.` This is a task-slot authorization stop, not a failure of the one-message prompt.
 - Preserve ESP32-S3 boot/memory/pin constraints, Peltier/power/thermal limits, pump/coolant-flow interlocks, fan behavior, temperature sensing, fail-safe outputs, condensation/leak protection and all owner-approved LOGOS safety requirements.
 - Do not invent GPIO mapping, component ratings, control limits, thermal setpoints or datasheet facts.
 - Make minimal-correct changes. Inspect relevant callers/interfaces/tests; do not weaken any test or safety gate to force a pass.
@@ -149,6 +150,7 @@ This subchat does **not** own ESP32-S3 Firmware source, Firmware-specific tests/
 
 ## App implementation and verification
 - Execute only one READY `APP_EXECUTION_TASK`; never consume `CODE_EXECUTION_TASK`.
+- If `APP_EXECUTION_TASK` is `NONE`, `DRAFT` or otherwise not READY, do not begin implementation. Return a clear SAFE STOP message naming the exact slot state and direct the owner to Diskusi! for task preparation. This is a task-slot authorization stop, not a failure of the one-message prompt.
 - The currently selected application direction is a standalone native Android UI simulator using Kotlin and Jetpack Compose. Do not replace it with Flutter or import JE product code, Flutter dependencies or ESP32 assumptions.
 - Preserve the App-only simulation boundary: no network/BLE/Wi-Fi/USB/serial/GPIO/sensor/actuator connection or physical cooling control. Simulated values must be visibly identified as demo values.
 - Treat the current READY APP_EXECUTION_TASK and app/README.md as the authority for the visual baseline: dark Frosted Liquid Glass, charcoal/black frosted surfaces, restrained gold accents, high-contrast light text and concise functional labels only. Do not reintroduce the superseded white palette, ornamental copy, marketing slogans, generic AI-style filler or redundant helper text. Preserve the simulation, interaction, accessibility and responsive fixed-canvas contracts.
