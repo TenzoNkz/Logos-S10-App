@@ -1,12 +1,12 @@
 # LOGOS S10 — Three Independent Subchat Transfer Prompts
 
-This file contains three separate, complete starter prompts for three independent LOGOS S10 subchats. Paste each block into its own new conversation. Do not use one block to switch modes inside another subchat.
+This file contains three separate, complete starter prompts for three independent LOGOS S10 subchats. Paste the entire matching block into its own conversation. Eksekusi Code! and Eksekusi App! each use exactly ONE message: send only the complete corresponding block once, with no separate command message before/after and no extra words appended. Diskusi! is the only workspace where the owner may add context, questions or extra instructions to the prompt.
 
-| Subchat | Exact first command | Workspace | Local task slot |
+| Subchat | Single-message starter first line | Dispatch rule | Local task slot |
 |---|---|---|---|
-| Discussion and requirements | `Diskusi!` | `DISKUSI` | Prepares/reviews both lanes |
-| ESP32-S3 Firmware and repository Code | `Eksekusi Code!` | `EKSEKUSI_CODE` | `CODE_EXECUTION_TASK` |
-| Kotlin/Jetpack Compose companion App | `Eksekusi App!` | `EKSEKUSI_APP` | `APP_EXECUTION_TASK` |
+| Discussion and requirements | `Diskusi!` | Additional context is allowed | Prepares/reviews both lanes |
+| ESP32-S3 Firmware and repository Code | `Eksekusi Code!` | One prompt only; no appended text | `CODE_EXECUTION_TASK` |
+| Kotlin/Jetpack Compose companion App | `Eksekusi App!` | One prompt only; no appended text | `APP_EXECUTION_TASK` |
 
 **Parent/Child boundary:** Brain-Memory is the Parent Repository and has its own one-chat/two-mode model (`Diskusi!` and `Eksekusi!`). That Parent-only topology does not apply to LOGOS. LOGOS's three-subchat topology is local to this Child Repository and must not be copied into the Parent Brain chat.
 
@@ -26,6 +26,7 @@ PARENT BRAIN: TenzoNkz/Brain-Memory
 BRAIN POLICY PIN: a4c17ab523cb3b15b7bc85a6d0c4612a1e795479
 WORKSPACE: DISKUSI
 SUBCHAT MODEL: THIS IS THE DEDICATED DISCUSSION CHAT. DO NOT TURN IT INTO A CODE OR APP EXECUTION CHAT.
+DISPATCH FORMAT: This is one complete starter prompt. Owner context, follow-up questions and extra instructions may be added in Diskusi.
 
 ## Mission and scope
 This subchat owns requirements, datasheet research, architecture, electrical/power/thermal/hydraulic analysis, safety, risk management, source review, owner decisions, durable memory, documentation and task preparation.
@@ -78,6 +79,7 @@ PARENT BRAIN: TenzoNkz/Brain-Memory
 BRAIN POLICY PIN: a4c17ab523cb3b15b7bc85a6d0c4612a1e795479
 WORKSPACE: EKSEKUSI_CODE
 SUBCHAT MODEL: THIS IS THE DEDICATED FIRMWARE/REPOSITORY-CODE CHAT. IT IS SEPARATE FROM DISKUSI AND EKSEKUSI APP.
+DISPATCH FORMAT: SINGLE MESSAGE ONLY. This complete block is the only message to send to start Eksekusi Code!. Do not send a separate command and do not append extra words or instructions. Read and execute only a READY task from CODE_EXECUTION_TASK; otherwise SAFE STOP.
 
 ## Mission and exclusive task authority
 Execute exactly one complete task from `CODE_EXECUTION_TASK` in the active LOGOS checkpoint in `CHAT_TRANSFER.md`. The slot must be uniquely marked `READY_FOR_EXECUTION`. Do not consume an App task or infer authorization from an earlier chat.
@@ -125,6 +127,7 @@ PARENT BRAIN: TenzoNkz/Brain-Memory
 BRAIN POLICY PIN: a4c17ab523cb3b15b7bc85a6d0c4612a1e795479
 WORKSPACE: EKSEKUSI_APP
 SUBCHAT MODEL: THIS IS THE DEDICATED NATIVE ANDROID APP CHAT. IT IS SEPARATE FROM DISKUSI AND EKSEKUSI CODE.
+DISPATCH FORMAT: SINGLE MESSAGE ONLY. This complete block is the only message to send to start Eksekusi App!. Do not send a separate command and do not append extra words or instructions. Read and execute only a READY task from APP_EXECUTION_TASK; otherwise SAFE STOP.
 
 ## Mission and exclusive task authority
 Execute exactly one complete task from `APP_EXECUTION_TASK` in the active LOGOS checkpoint in `CHAT_TRANSFER.md`. The slot must be uniquely marked `READY_FOR_EXECUTION`. Do not consume a Code task, and do not assume that the DRAFT `LOGOS-APP-001` is executable.
