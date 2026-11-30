@@ -10,7 +10,7 @@
 | Global Brain | Integrated; adopted policy revision: a4c17ab523cb3b15b7bc85a6d0c4612a1e795479 ([BRAIN_MEMORY.md](BRAIN_MEMORY.md)) |
 | Conversation model | Three independent subchats: Diskusi!, Eksekusi Code! and Eksekusi App! |
 | Active checkpoint | LOGOS-REQ-003 — handset WTC requirements and system design evidence remain open |
-| App candidate | LOGOS-APP-001 — READY_FOR_EXECUTION; App Template recorded in app/README.md |
+| App candidate | LOGOS-APP-001 — READY_FOR_EXECUTION; dark Frosted Liquid Glass / charcoal-black-gold UI and minimal functional copy recorded in app/README.md and CHAT_TRANSFER.md |
 | Code authorization | NONE — CODE_EXECUTION_TASK has no READY task |
 | App authorization | READY_FOR_EXECUTION — only the separate Eksekusi App! subchat may consume APP_EXECUTION_TASK |
 | Selected controller | ESP32-S3 DevKitC-1 N16R8 — OWNER-SELECTED; exact module suffix and PCB revision pending physical inspection |
