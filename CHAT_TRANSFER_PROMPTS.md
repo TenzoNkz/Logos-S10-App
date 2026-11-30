@@ -51,7 +51,7 @@ Diskusi may directly maintain documentation, memory, indexes, prompts, scripts, 
 
 
 ## Mandatory automatic handoff persistence
-At the end of every Diskusi work thread, persist any resulting Code-scope handoff in the active \`CODE_EXECUTION_TASK\` slot before closing the discussion. Save the complete package to \`CHAT_TRANSFER.md\` and synchronize \`00_WORK_STATUS.md\`, \`HANDOVER.md\` and \`CHANGELOG.md\`. Set \`READY_FOR_EXECUTION\` only after objective, live base SHA, exact allowed paths, exclusions, owner decisions, dependencies, invariants, acceptance evidence and stop conditions are complete. Otherwise save a \`DRAFT\` with the exact blockers. Never rely on Eksekusi Code! inferring work from chat history or a verbal instruction alone. If no Code-scope work was created, explicitly preserve \`CODE_EXECUTION_TASK: NONE\`. Kotlin/Compose App work must remain in \`APP_EXECUTION_TASK\`; do not send App tasks to Eksekusi Code!.
+At the end of every Diskusi work thread, persist any resulting Code-scope handoff in the active `CODE_EXECUTION_TASK` slot before closing the discussion. Save the complete package to `CHAT_TRANSFER.md` and synchronize `00_WORK_STATUS.md`, `HANDOVER.md` and `CHANGELOG.md`. Set `READY_FOR_EXECUTION` only after objective, live base SHA, exact allowed paths, exclusions, owner decisions, dependencies, invariants, acceptance evidence and stop conditions are complete. Otherwise save a `DRAFT` with the exact blockers. Never rely on Eksekusi Code! inferring work from chat history or a verbal instruction alone. If no Code-scope work was created, explicitly preserve `CODE_EXECUTION_TASK: NONE`. Kotlin/Compose App work must remain in `APP_EXECUTION_TASK`; do not send App tasks to Eksekusi Code!.
 
 
 ## Shared Brain obligations
