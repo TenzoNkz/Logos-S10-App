@@ -102,8 +102,7 @@ A bug or useful tool discovered in one body is recorded in Brain-Memory and eval
 
 ## Companion App and App execution boundary
 
-`LOGOS-APP-001` is retained as a DRAFT candidate for a standalone native Android UI simulator using Kotlin and Jetpack Compose. It is a proposed local-only preview of the embedded 2.8-inch control surface and 1.8-inch read-only status display; it is not firmware and must not connect to the ESP32-S3 or physical loads unless a later owner decision explicitly changes the architecture. The owner will discuss the App Template in the dedicated LOGOS `Diskusi!` subchat before `LOGOS-APP-001` can move from DRAFT into `APP_EXECUTION_TASK: READY`. No App implementation, build or hardware integration is authorized yet.
-
+LOGOS-APP-001 is READY_FOR_EXECUTION in APP_EXECUTION_TASK for the separate Eksekusi App! subchat. It is a standalone native Android UI simulator using Kotlin and Jetpack Compose, with no connection to ESP32-S3 or physical loads. Its current visual contract is dark Frosted Liquid Glass: charcoal/black frosted surfaces, restrained gold accents, high-contrast light text, and concise functional labels only. No marketing copy, generic slogans, filler text or redundant explanations. SIM markers remain compact and visible on generated temperature/power values. See app/README.md and the active packet in CHAT_TRANSFER.md. Source implementation has not started; APK packaging, signing, release and hardware integration are not authorized by this source task.
 ## Documentation validation scope
 
 | Check | What it covers | What it does not prove |
