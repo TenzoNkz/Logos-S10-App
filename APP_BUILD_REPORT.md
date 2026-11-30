@@ -10,13 +10,13 @@ Append-only evidence ledger for Flutter App source validation, Android builds an
 - Android application ID: com.horizon.logoss10ultra.
 - Active task: BUILD_APP_TASK — LOGOS-FLUTTER-001 — READY_FOR_BUILD_COMMAND.
 - Required deliverable: complete Flutter Android simulator, formatting/analyzer/tests, debug APK, APK SHA-256 and exact-SHA GitHub Actions artifact.
-- Source implementation: NOT STARTED.
+- Flutter source implementation: NOT STARTED. Legacy native Kotlin/Compose source and tests are tracked at commit `7c2b0502314666354af15459085916096c5506b5`; this is superseded and has no successful build/test evidence recorded.
 - Flutter Android workflow: NOT CONFIGURED; the Build App task must create and validate it.
 - Flutter analyze/tests/Android build: NOT RUN.
 - Emulator/device test: NOT RUN.
 - Production signing, Play release and hardware integration: NOT AUTHORIZED.
 
-The previous Android/Kotlin task LOGOS-APP-001 was superseded by the owner's Flutter decision before source implementation. No Kotlin source or Android build result was recorded. Its product functions and visual decisions are preserved in app/README.md as Flutter requirements, not as an active Android source task.
+The previous Android/Kotlin task LOGOS-APP-001 was superseded by the owner's Flutter decision. A native Kotlin/Compose simulator source candidate was committed at `7c2b0502314666354af15459085916096c5506b5`, including Compose UI, reducer and tests, but no successful Android build/test acceptance evidence is recorded. This native implementation is not the current deliverable; LOGOS-FLUTTER-001 must port the behavior to Flutter and retire the legacy Compose files and native project configuration.
 
 ## Required evidence for the active task
 
