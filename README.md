@@ -92,6 +92,10 @@ A bug or useful tool discovered in one body is recorded in Brain-Memory and eval
 ## Companion App and App execution boundary
 
 LOGOS-FLUTTER-001 is READY_FOR_BUILD_COMMAND in BUILD_APP_TASK for the separate Eksekusi Build App! subchat. The owner-selected stack is Flutter 3.50.1 / Dart 3.14.0 with official material_ui 1.11.1. Required deliverables are a complete English-only dark Liquid Glass simulator, tests, Android debug APK, SHA-256 and exact-SHA Actions artifact. No Flutter source or APK has yet been created. A legacy Kotlin/Compose source candidate is tracked but superseded; it has no accepted Android build/test evidence and will be replaced as part of LOGOS-FLUTTER-001. The Android App has no ESP32-S3 or physical-load connection. See app/README.md and the active packet in CHAT_TRANSFER.md.
+## Task dispatch validation
+
+Documentation Validation also runs `scripts/check_task_slots.py` and its unit tests. It verifies that the active `CODE_WORK_PACKAGE` and `BUILD_APP_TASK` headings, slot rows, status values, task IDs, consumer names and one-message executor starters agree. A missing or mismatched field fails the workflow before an executor is dispatched. It does not create authorization; Diskusi must still publish one complete READY task in the matching slot.
+
 ## Documentation validation scope
 
 | Check | What it covers | What it does not prove |
