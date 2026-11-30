@@ -72,7 +72,7 @@ Each executor consumes only its own READY task slot. Neither can revive a DRAFT 
 | `Eksekusi Code!` | Executes only `CODE_EXECUTION_TASK`: ESP32-S3 Firmware, Firmware tests/contracts and explicitly scoped repository-level Code/tooling. |
 | `Eksekusi App!` | Executes only `APP_EXECUTION_TASK`: Kotlin/Jetpack Compose App source, App tests, Android configuration and explicitly authorized App build/QC. |
 
-These are three independent subchats, not mode switches in one conversation. Use a different starter block for each subchat in [CHAT_TRANSFER_PROMPTS.md](CHAT_TRANSFER_PROMPTS.md). A task crossing Code and App must be split into linked packages with explicit dependencies.
+These are three distinct conversations: create one new subchat per workspace and paste only its matching starter. Never switch among these three workspaces inside one conversation. See [CHAT_TRANSFER_PROMPTS.md](CHAT_TRANSFER_PROMPTS.md). A task crossing Code and App must be split into linked packages with explicit dependencies.
 
 No subchat authorizes ArduinoDroid, firmware flashing, serial/device access, energizing loads, physical hardware operation, signing or publication without separate explicit owner authorization and safety gates.
 
