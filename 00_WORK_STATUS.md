@@ -10,7 +10,7 @@ Last updated: 2026-11-30 (Asia/Jakarta)
 | Work status | ACTIVE — LOGOS-REQ-003 handset WTC / electrical / thermal / hydraulic requirements remain open; App source task is ready for its dedicated executor |
 | Workspace | DISKUSI |
 | Available subchats | DISKUSI, EKSEKUSI_CODE, EKSEKUSI_APP |
-| CODE_EXECUTION_TASK | NONE — no Code/Firmware task is READY |
+| CODE_EXECUTION_TASK | NONE — no Code/Firmware task is currently prepared; future Code-scope Diskusi closeouts must persist a DRAFT or READY package in CHAT_TRANSFER.md automatically |
 | APP_EXECUTION_TASK | READY_FOR_EXECUTION — LOGOS-APP-001; only Eksekusi App! may consume it |
 | Active App task | LOGOS-APP-001 — standalone native Kotlin/Jetpack Compose UI simulator source + tests; no APK packaging or hardware integration |
 | App Template decision | DISKUSI-SELECTED under owner delegation; dark Frosted Liquid Glass (charcoal/black/gold), minimal functional copy; canonical design/toolchain: app/README.md and CHAT_TRANSFER.md |
