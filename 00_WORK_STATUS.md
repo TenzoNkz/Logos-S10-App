@@ -13,7 +13,7 @@ Last updated: 2026-11-30 (Asia/Jakarta)
 | CODE_EXECUTION_TASK | NONE — no Code/Firmware task is READY |
 | APP_EXECUTION_TASK | READY_FOR_EXECUTION — LOGOS-APP-001; only Eksekusi App! may consume it |
 | Active App task | LOGOS-APP-001 — standalone native Kotlin/Jetpack Compose UI simulator source + tests; no APK packaging or hardware integration |
-| App Template decision | DISKUSI-SELECTED under owner delegation “lakukan yang terbaik”; canonical design and toolchain: app/README.md |
+| App Template decision | DISKUSI-SELECTED under owner delegation; dark Frosted Liquid Glass (charcoal/black/gold), minimal functional copy; canonical design/toolchain: app/README.md and CHAT_TRANSFER.md |
 | App toolchain | AGP 9.6.0; Gradle 9.8.2; JDK 17; AGP built-in Kotlin / default KGP 2.4.20; Compose compiler plugin 2.4.20; Compose BOM 2026.09.00; Build Tools 37.0.0; compileSdk 37 / targetSdk 36 / minSdk 26 |
 | Brain policy pin | a4c17ab523cb3b15b7bc85a6d0c4612a1e795479 via BRAIN_MEMORY.md |
 | Brain main reviewed | 0fd34ff634d8089cc16a552a066676add1efe46a — 13 commits ahead of the policy pin; no newer change to core policy, shared engineering standards, shared bug register or tool registry |
