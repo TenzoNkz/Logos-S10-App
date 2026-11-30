@@ -73,6 +73,7 @@ LOGOS has exactly three distinct conversations. Each starter is a complete singl
 - The legacy APP_EXECUTION_TASK and CODE_EXECUTION_TASK slots are retired. Do not create, read as current authorization, or dispatch from those aliases.
 - A Parent Brain package may include exact LOGOS paths only when those paths/operations are explicitly listed in its READY checkpoint. It does not silently authorize unlisted paths or override local product/safety requirements.
 - Read live source and connected callers/tests/configuration before editing; fetch current main and target blob SHAs before every write; inspect the full diff and read back every changed path.
+- Before dispatch, the active `CODE_WORK_PACKAGE` and `BUILD_APP_TASK` must pass `scripts/check_task_slots.py`: exact packet heading, one slot row, matching task ID/status/consumer and the matching one-message starter. A failed check is a task-detection blocker; correct the canonical records in Diskusi before sending an executor prompt.
 
 ## 3. Shared memory, checkpoint and interaction lifecycle
 
