@@ -6,8 +6,9 @@ Current interaction and task authorization: 00_WORK_STATUS.md and the active che
 
 LOGOS uses three separate conversations:
 - Diskusi! may directly edit ordinary repository files and non-App/non-Firmware code, but not App or Firmware implementation source.
-- Eksekusi Code! consumes only CODE_EXECUTION_TASK and owns Firmware/repository Code.
-- Eksekusi App! consumes only APP_EXECUTION_TASK and owns native Android App implementation. It must repair fixable in-scope failures iteratively until acceptance or a genuine blocker.
+- Eksekusi Code Full! consumes only CODE_WORK_PACKAGE and owns ESP32-S3 Firmware plus explicitly assigned repository Code/tooling.
+- Eksekusi Build App! consumes only BUILD_APP_TASK and owns Flutter App implementation/tests/configuration and authorized build/QC; it repairs fixable in-scope failures iteratively until acceptance or a genuine blocker.
+- All three starter payloads begin with exact bare tokens Diskusi!, Eksekusi Code Full! and Eksekusi Build App!; no @Thinking prefix is used. CODE_EXECUTION_TASK and APP_EXECUTION_TASK are retired, not aliases.
 
 Code and App starters are complete single-message prompts. Send the matching prompt once, without a separate command, task title or appended words. Only the Diskusi starter accepts extra owner context.
 
