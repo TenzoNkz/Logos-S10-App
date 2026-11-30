@@ -3,7 +3,7 @@
 - Updated the Android simulator visual baseline from the earlier white direction to dark Frosted Liquid Glass: charcoal/black frosted surfaces, restrained gold accents and high-contrast light text.
 - Tightened the microcopy contract to concise functional labels only; removed allowance for ornamental copy, marketing phrases, generic slogans, filler text and redundant explanations.
 - Kept SIM / SIM °C / SIM W markers compact so generated demo telemetry cannot be mistaken for physical measurements.
-- Updated app/README.md, the READY APP_EXECUTION_TASK packet, root README, PROJECT_STATE.md, HANDOVER.md and 00_WORK_STATUS.md to keep the decision synchronized.
+- Updated app/README.md, the READY APP_EXECUTION_TASK packet, the Eksekusi App! starter in CHAT_TRANSFER_PROMPTS.md, root README, PROJECT_STATE.md, HANDOVER.md and 00_WORK_STATUS.md to keep the decision synchronized.
 - App source remains NOT STARTED. APP_EXECUTION_TASK stays READY_FOR_EXECUTION for the separate Eksekusi App! subchat; CODE_EXECUTION_TASK remains NONE. No Firmware, APK, build, device or physical operation was performed.
 
 ## 2026-11-30 — Workspace command names use plain labels
