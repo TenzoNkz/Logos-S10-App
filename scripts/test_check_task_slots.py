@@ -35,14 +35,29 @@ def make_checkpoint(
 """
 
 
-def make_prompts(code_command="@Thinking Eksekusi Code Full!", build_command="@Thinking Eksekusi Build App!", code_slot="CODE_WORK_PACKAGE", build_slot="BUILD_APP_TASK"):
+def make_prompts(
+    diskusi_command="Diskusi!",
+    code_command="Eksekusi Code Full!",
+    build_command="Eksekusi Build App!",
+    code_slot="CODE_WORK_PACKAGE",
+    build_slot="BUILD_APP_TASK",
+):
     return f"""# Starters
+## 1. Diskusi!
+~~~text
+{diskusi_command}
+# Diskusi loader
+~~~
 ## 2. Eksekusi Code Full!
+~~~text
 {code_command}
 Read only {code_slot} for task authorization. Initial dispatch requires exactly one CODE_WORK_PACKAGE with status READY_FOR_EXECUTION_COMMAND.
+~~~
 ## 3. Eksekusi Build App!
+~~~text
 {build_command}
-Read only {build_slot} for task authorization. Initial dispatch requires exactly one BUILD_APP_TASK with status READY_FOR_BUILD_COMMAND.
+Read only {build_slot} for App authorization. Initial dispatch requires exactly one BUILD_APP_TASK with status READY_FOR_BUILD_COMMAND.
+~~~
 """
 
 
@@ -76,9 +91,29 @@ class TaskSlotCheckerTests(unittest.TestCase):
         self.assertTrue(any("Read only BUILD_APP_TASK" in error for error in errors))
 
     def test_wrong_build_command_fails(self):
-        prompts = make_prompts(build_command="@Thinking Eksekusi App!")
+        prompts = make_prompts(build_command="Eksekusi App!")
         errors = validate_task_slots(make_checkpoint(), prompts)
-        self.assertTrue(any("@Thinking Eksekusi Build App!" in error for error in errors))
+        self.assertTrue(any("first non-empty line" in error for error in errors))
+
+    def test_prefixed_diskusi_starter_fails(self):
+        prompts = make_prompts(diskusi_command="@Thinking Diskusi!")
+        errors = validate_task_slots(make_checkpoint(), prompts)
+        self.assertTrue(any("Starter 'Diskusi!'" in error and "first non-empty line" in error for error in errors))
+
+    def test_prefixed_code_starter_fails(self):
+        prompts = make_prompts(code_command="@Thinking Eksekusi Code Full!")
+        errors = validate_task_slots(make_checkpoint(), prompts)
+        self.assertTrue(any("Starter 'Eksekusi Code Full!'" in error and "first non-empty line" in error for error in errors))
+
+    def test_prefixed_build_starter_fails(self):
+        prompts = make_prompts(build_command="@Thinking Eksekusi Build App!")
+        errors = validate_task_slots(make_checkpoint(), prompts)
+        self.assertTrue(any("Starter 'Eksekusi Build App!'" in error and "first non-empty line" in error for error in errors))
+
+    def test_prefixed_active_checkpoint_fails(self):
+        checkpoint = make_checkpoint().replace("CODE_WORK_PACKAGE", "@Thinking CODE_WORK_PACKAGE", 1)
+        errors = validate_task_slots(checkpoint, make_prompts())
+        self.assertTrue(any("Active checkpoint must not contain @Thinking" in error for error in errors))
 
     def test_task_id_mismatch_fails(self):
         checkpoint = make_checkpoint(
