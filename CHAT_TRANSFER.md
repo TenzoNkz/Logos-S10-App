@@ -6,6 +6,8 @@ Shared checkpoint for three independent LOGOS subchats: Diskusi!, Eksekusi Code 
 
 ## Workflow alignment addendum — 2026-11-30
 
+- **Prefix-free command adoption — 2026-11-30:** active dispatch values are now the bare exact tokens `Diskusi!`, `Eksekusi Code Full!` and `Eksekusi Build App!`. `@Thinking` is not part of any active command or starter. Historical checkpoint records below the active markers remain unchanged.
+
 - Parent Brain workflow policy adopted: 66cf62baf7631a145cdad7d25ca9458f061e6678.
 - Child Diskusi may directly change ordinary repository files and non-App/non-Firmware code, but must not modify App or Firmware implementation source.
 - Eksekusi Code Full! and Eksekusi Build App! are separate subchats and consume only CODE_WORK_PACKAGE and BUILD_APP_TASK respectively. Build App must implement the complete Flutter App, diagnose/repair fixable in-scope failures and verify the final Android debug APK until acceptance or a genuine blocker.
@@ -63,7 +65,7 @@ Shared checkpoint for three independent LOGOS subchats: Diskusi!, Eksekusi Code 
 ### CODE_WORK_PACKAGE — NONE
 
 - Status: `NONE` — no Code Full/Firmware implementation task is currently prepared or READY.
-- Exact consumer when a future package is ready: `@Thinking Eksekusi Code Full!`.
+- Exact consumer when a future package is ready: `Eksekusi Code Full!`.
 - Required initial dispatch status: `READY_FOR_EXECUTION_COMMAND`. Do not dispatch Code Full while this slot is NONE.
 
 ### BUILD_APP_TASK — LOGOS-FLUTTER-001 — COMPLETE FLUTTER ANDROID APP + DEBUG APK
@@ -71,7 +73,7 @@ Shared checkpoint for three independent LOGOS subchats: Diskusi!, Eksekusi Code 
 - Status: READY_FOR_BUILD_COMMAND — exactly one App task is published and ready for the separate Eksekusi Build App! subchat.
 - Owner authorization: 2026-11-30 explicit owner decision to restore the earlier separate Code Full / Build App workflow and change the LOGOS App implementation framework to Flutter, with the App completed through implementation, tests, Android build and QC.
 - Superseded work: the previous native Android/Kotlin task LOGOS-APP-001 and its APP_EXECUTION_TASK dispatch are SUPERSEDED by this owner framework decision. The live repository contains a legacy Kotlin/Compose simulator committed at `7c2b0502314666354af15459085916096c5506b5`, including source, reducer, UI and Compose/JUnit tests. No successful Android build/test acceptance evidence is recorded. Preserve the product/UI behavior, port it to Flutter, and retire the native implementation/configuration so the final repository has one coherent Flutter App.
-- Sole command: @Thinking Eksekusi Build App!
+- Sole command: Eksekusi Build App!
 - Sole task slot: BUILD_APP_TASK. The task packet heading, task table row, READY status, command string and starter prompt are intentionally identical. Do not dispatch from APP_EXECUTION_TASK or CODE_EXECUTION_TASK.
 - Target branch: main.
 - Base selection: use the live main HEAD containing this exact READY packet when the owner sends the Build App starter. The executor must re-fetch main and the full recursive tree (truncated=false), record exact HEAD/tree before the first implementation write and stop/reconcile if slot/header/status/allowlist has changed.
