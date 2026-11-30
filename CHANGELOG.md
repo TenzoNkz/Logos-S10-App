@@ -1,3 +1,12 @@
+## 2026-11-30 — Owner confirms Android-first TFT UI prototype and English-only theme
+
+- Confirmed that the native Android Kotlin/Jetpack Compose App is to be implemented first as the complete interactive design/reference prototype for the later embedded 2.8-inch primary touchscreen and 1.8-inch read-only telemetry TFT.
+- Retained all existing LOGOS-APP-001 functions: Control/Lighting destinations, Manual/Adaptive simulation, Peltier Output, Pump/Fan controls and interlock demonstration, read-only telemetry preview, RGB controls, brightness, presets and effects.
+- Set a strict single-language rule: every visible and accessibility string is English only; no Indonesian copy, second language, language selector or switching.
+- Confirmed dark Frosted Liquid Glass with gray/charcoal/black surfaces, restrained gold accents and clear light text. Updated embedded SYS-018 and architecture/traceability records to supersede the earlier white visual direction.
+- Preserved the boundary: Android source is a local simulator/reference and is not deployed to the TFTs or connected to physical hardware. A separate Firmware task will implement the embedded displays after the required hardware/interface decisions.
+- `APP_EXECUTION_TASK — LOGOS-APP-001` remains READY_FOR_EXECUTION for Eksekusi App!; `CODE_EXECUTION_TASK` remains NONE. App/Firmware source and tests remain NOT STARTED; no APK/build/device/hardware operation was performed.
+
 ## 2026-11-30 — Clarified executor SAFE STOP feedback
 
 - Updated the Code starter to state explicitly that `CODE_EXECUTION_TASK = NONE` or DRAFT means no Firmware/Code implementation can begin; the executor must point back to Diskusi! for a complete saved Code Work Package.
