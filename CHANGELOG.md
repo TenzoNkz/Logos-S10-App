@@ -1,3 +1,9 @@
+## 2026-12-01 — Flutter App terminology reconciled in active requirements and architecture
+
+- Diskusi audit found two current design/requirement statements that still described the owner-approved companion App as native Android/Kotlin/Compose after the 2026-11-30 framework decision.
+- Updated `docs/SYSTEM_REQUIREMENTS.md` and `docs/SYSTEM_ARCHITECTURE.md` to identify the App as the owner-approved local-only Flutter simulator and to point App implementation/build authority to `BUILD_APP_TASK`.
+- Historical Kotlin/Compose records remain preserved where explicitly labelled superseded. No App or Firmware implementation source, active task slot, App task scope, dependency, build workflow or physical operation was changed.
+
 ## 2026-12-01 — Adopted 10-prompt conversation lifecycle
 
 - Adopted Parent Brain decision DEC-BRAIN-012 at `506b79c6103b28f1f14631dcb5d94bce321fd02d` across project policy, chat rules and all three complete single-message starters.
