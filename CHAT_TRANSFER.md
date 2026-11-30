@@ -1,6 +1,6 @@
 # Logos S10 — Active Chat Transfer Checkpoint
 
-Shared checkpoint for three independent LOGOS subchats: Diskusi!, Eksekusi Code! and Eksekusi App!. Each executor consumes only its matching local task slot. Only the section between the active markers authorizes current work; historical workspace/task records below remain archive context.
+Shared checkpoint for three independent LOGOS subchats: Diskusi!, Eksekusi Code Full! and Eksekusi Build App!. Code Full consumes only CODE_WORK_PACKAGE; Build App consumes only BUILD_APP_TASK. Only the section between the active markers authorizes current work; superseded records below are historical context.
 
 <!-- ACTIVE_CHECKPOINT_START -->
 
@@ -8,9 +8,9 @@ Shared checkpoint for three independent LOGOS subchats: Diskusi!, Eksekusi Code!
 
 - Parent Brain workflow policy adopted: 66cf62baf7631a145cdad7d25ca9458f061e6678.
 - Child Diskusi may directly change ordinary repository files and non-App/non-Firmware code, but must not modify App or Firmware implementation source.
-- Eksekusi Code and Eksekusi App remain separate subchats and consume only their respective task slots. The App executor must iteratively diagnose, repair and verify fixable in-scope failures until acceptance or a genuine blocker.
+- Eksekusi Code Full! and Eksekusi Build App! are separate subchats and consume only CODE_WORK_PACKAGE and BUILD_APP_TASK respectively. Build App must implement the complete Flutter App, diagnose/repair fixable in-scope failures and verify the final Android debug APK until acceptance or a genuine blocker.
 - The three transfer starters now use REPOSITORY_LOAD_MANIFEST.md to recursively load live role folders. Mutable project facts and hardware specifications remain in canonical LOGOS records rather than prompts.
-- HISTORICAL AT THIS ADDENDUM: APP_EXECUTION_TASK was READY_FOR_EXECUTION before dispatch. The owner later dispatched it; current execution state is IN_PROGRESS as recorded below and in the latest consumption commit.
+- SUPERSEDED: the previous CODE_EXECUTION_TASK / APP_EXECUTION_TASK aliases and Eksekusi Code! / Eksekusi App! topology are no longer active. Current task-slot authority is CODE_WORK_PACKAGE and BUILD_APP_TASK.
 
 ## Workflow validation closeout — 2026-11-30
 
@@ -19,7 +19,7 @@ Shared checkpoint for three independent LOGOS subchats: Diskusi!, Eksekusi Code!
 - First Documentation Validation run 46430851357 failed only because the new manifest lacked an inventory row. The 12/12 checker tests and Markdown validation for 71 files had passed in that run.
 - Final Documentation Validation: SUCCESS — run 46431439220, job 141891975587, exact head SHA a882eeea4dd39ce6db6961d712b86acba0b97300; Python 3.12.3; 12/12 checker tests; Markdown validation passed for 71 files; tracked-file inventory passed for 77 files.
 - This is repository documentation/inventory evidence only; it is not an Android App build, Firmware compilation or physical validation.
-- CODE_EXECUTION_TASK remains NONE. APP_EXECUTION_TASK remains READY_FOR_EXECUTION — LOGOS-APP-001; no App implementation was started or consumed by this governance task.
+- Historical workflow closeout only. Current task-slot values are recorded in the latest active checkpoint below; do not use archived task values for dispatch.
 
 
 ## Active checkpoint — LOGOS-REQ-003 — HANDSET WTC + POWER PATH + OWNER BOM — REQUIREMENTS OPEN
@@ -60,15 +60,22 @@ Shared checkpoint for three independent LOGOS subchats: Diskusi!, Eksekusi Code!
 - `docs/HARDWARE_BASELINE.md`: records DevKitC-1 board revision dependence and provisional GPIO availability; N16R8 module suffix and PCB remain physically unverified.
 - `hardware/COMPONENT_REGISTER.md` and `docs/HARDWARE_BASELINE.md`: record owner no-SD decision and source-inspected 1.8-inch TFT header; voltage/logic/backlight details remain unverified.
 
+### CODE_WORK_PACKAGE — NONE
+
+- Status: `NONE` — no Code Full/Firmware implementation task is currently prepared or READY.
+- Exact consumer when a future package is ready: `@Thinking Eksekusi Code Full!`.
+- Required initial dispatch status: `READY_FOR_EXECUTION_COMMAND`. Do not dispatch Code Full while this slot is NONE.
+
 ### BUILD_APP_TASK — LOGOS-FLUTTER-001 — COMPLETE FLUTTER ANDROID APP + DEBUG APK
 
 - Status: READY_FOR_BUILD_COMMAND — exactly one App task is published and ready for the separate Eksekusi Build App! subchat.
 - Owner authorization: 2026-11-30 explicit owner decision to restore the earlier separate Code Full / Build App workflow and change the LOGOS App implementation framework to Flutter, with the App completed through implementation, tests, Android build and QC.
-- Superseded work: the previous native Android/Kotlin task LOGOS-APP-001 and its APP_EXECUTION_TASK dispatch are SUPERSEDED by this owner framework decision. The repository had no Kotlin source or Android build evidence. Preserve its product/UI requirements, but do not implement Kotlin/Compose.
+- Superseded work: the previous native Android/Kotlin task LOGOS-APP-001 and its APP_EXECUTION_TASK dispatch are SUPERSEDED by this owner framework decision. The live repository contains a legacy Kotlin/Compose simulator committed at `7c2b0502314666354af15459085916096c5506b5`, including source, reducer, UI and Compose/JUnit tests. No successful Android build/test acceptance evidence is recorded. Preserve the product/UI behavior, port it to Flutter, and retire the native implementation/configuration so the final repository has one coherent Flutter App.
 - Sole command: @Thinking Eksekusi Build App!
 - Sole task slot: BUILD_APP_TASK. The task packet heading, task table row, READY status, command string and starter prompt are intentionally identical. Do not dispatch from APP_EXECUTION_TASK or CODE_EXECUTION_TASK.
 - Target branch: main.
 - Base selection: use the live main HEAD containing this exact READY packet when the owner sends the Build App starter. The executor must re-fetch main and the full recursive tree (truncated=false), record exact HEAD/tree before the first implementation write and stop/reconcile if slot/header/status/allowlist has changed.
+- Legacy-source migration: the native Kotlin/Compose implementation was added at `7c2b0502314666354af15459085916096c5506b5`. This is a superseded source candidate, not the target stack. Port its required behavior to Flutter, then remove the legacy Compose classes/tests/old native app manifest and obsolete root Gradle wrapper/catalog files listed below. Generate the Flutter Android runner from Flutter 3.50.1; retain that generated runner rather than indiscriminately removing all Kotlin files.
 
 #### Objective
 
@@ -119,6 +126,8 @@ Create the complete LOGOS S10 ULTRA Android App using Flutter, build it, run for
 #### Exact allowed paths
 
 - app/** — complete Flutter project: pubspec.yaml, pubspec.lock, analysis_options.yaml, .metadata, Dart source, tests, assets, generated Android runner and native configuration, Gradle wrapper/configuration and app-specific documentation.
+- Legacy native-Android cleanup is authorized within app/**: retire/replace the superseded Compose source, old native MainActivity/manifest, Compose instrumentation tests, JUnit simulator tests and old app module configuration once equivalent Flutter source/widget tests cover the behavior. Keep the Flutter-generated app/android/** runner.
+- Obsolete root native Android Gradle files may be deleted because the Flutter runner is self-contained under app/android/**: build.gradle.kts, settings.gradle.kts, gradle.properties, gradle/libs.versions.toml, gradle/wrapper/gradle-wrapper.jar, gradle/wrapper/gradle-wrapper.properties, gradlew and gradlew.bat. Do not remove any unrelated root tool configuration.
 - .github/workflows/flutter-android.yml — exact Flutter Android analyze/test/debug-APK workflow described in this task.
 - .gitignore — only if needed to correctly ignore Flutter/Gradle build outputs and local IDE files without ignoring source or lockfiles.
 - README.md
