@@ -5,7 +5,7 @@
 This file is the canonical product/UI specification for `LOGOS-FLUTTER-001`. The owner explicitly changed the companion application framework from native Android/Kotlin to Flutter on 2026-11-30 and restored the separate `Eksekusi Build App!` workflow.
 
 - Active task authority: `BUILD_APP_TASK` in the active section of `CHAT_TRANSFER.md`.
-- Required command: `@Thinking Eksekusi Build App!`.
+- Required command: `Eksekusi Build App!`.
 - Current Flutter source status: NOT STARTED — no Flutter/Dart source, pubspec lockfile or Flutter-generated Android runner has been committed yet.
 - Legacy source inventory: Kotlin/Jetpack Compose simulator classes, Compose/JUnit tests, a native Android manifest and the old root/app Gradle project are currently tracked from commit `7c2b0502314666354af15459085916096c5506b5`. This is a superseded implementation candidate with no successful Android build/test evidence recorded. `LOGOS-FLUTTER-001` must port the agreed behavior to Flutter and retire/replace those legacy files within its allowlist.
 - This App is a self-contained Android UI simulator and interactive reference for later ESP32-S3 TFT firmware. It does not connect to or control hardware.
