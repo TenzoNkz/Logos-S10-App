@@ -1,57 +1,78 @@
-# Logos S10 — Android App Build and QC Notes
+# LOGOS S10 — Flutter Build App Procedure
 
-## Authority and current state
+## Authority and current dispatch
 
-`MASTER_PROMPT.md` and the active `APP_EXECUTION_TASK` in `CHAT_TRANSFER.md` are the only permission and task authorities. This document is an operational aid, not a separate task slot or authorization.
+The sole execution authority is BUILD_APP_TASK in the active section of CHAT_TRANSFER.md. The required command is @Thinking Eksekusi Build App!. This document is a procedure guide, not a second task slot.
 
-- App lane: `Eksekusi App!`.
-- Current task: `LOGOS-APP-001`, `IN_PROGRESS` from base commit `b1359fbf6ac48c7a238be7ec6e0191f4f319e5fd`; consumption was recorded in commit `f9a23a4dfdc6b6735ec8ce5b851616ccdbc3d920`.
-- Current implementation baseline at the latest inspected main: App module source, Gradle project and wrapper files are not yet committed. This is not evidence of a compiler failure; it means App source/build verification has not yet been evidenced in this repository.
-- App-specific Android CI workflow: NOT CONFIGURED. The documentation-only workflow does not compile, test or lint the Android App.
-- No APK packaging, signing, publication, release or physical-device operation is authorized by LOGOS-APP-001.
+- Current task: LOGOS-FLUTTER-001 — COMPLETE FLUTTER ANDROID APP + DEBUG APK.
+- Current slot: BUILD_APP_TASK = READY_FOR_BUILD_COMMAND.
+- Current App framework: Flutter stable 3.50.1 / bundled Dart 3.14.0.
+- Official Material package: material_ui 1.11.1; do not use deprecated package:flutter/material.dart imports.
+- Current output: complete local simulator source, formatter/analyzer/unit/widget tests, Android debug APK, SHA-256, and exact-SHA GitHub Actions artifact.
+- No Flutter source, Android runner or debug APK has yet been committed. This is a task readiness record, not a build result.
 
-There is no separate current `BUILD_APP_TASK`, `Build App!` executor or `READY_FOR_BUILD_COMMAND` dispatch. Those records are historical/superseded. App source implementation, tests, Android configuration and the source-task build/QC checks all belong to `Eksekusi App!` under `APP_EXECUTION_TASK`.
+## One-command / one-slot dispatch contract
 
-## Scope of App source verification
+| Exact command | Sole task slot | Initial ready value |
+|---|---|---|
+| @Thinking Eksekusi Code Full! | CODE_WORK_PACKAGE | READY_FOR_EXECUTION_COMMAND |
+| @Thinking Eksekusi Build App! | BUILD_APP_TASK | READY_FOR_BUILD_COMMAND |
 
-The App executor performs only the checks required by the active App task and records actual tool versions and results:
+The task packet heading, slot table row, status string and matching starter must agree exactly. Build App must not search APP_EXECUTION_TASK or CODE_EXECUTION_TASK as aliases. A task already IN_PROGRESS belongs only to its original conversation; a fresh parallel chat must SAFE STOP. If the task field is absent or ambiguous, report the precise missing header/status and do not infer authorization.
 
-1. Confirm the exact source commit, full recursive tree, current task state and allowlisted paths before changing anything.
-2. Confirm JDK 17, Gradle Wrapper 9.8.2, Android Gradle Plugin 9.6.0, SDK platform/API 37 and Android Build Tools 37.0.0 are available. Do not silently downgrade or substitute versions.
-3. Run an available Kotlin formatter and record the exact formatter/version. Do not add a runtime dependency only to format source.
-4. Run `./gradlew testDebugUnitTest`.
-5. Run available static/lint verification, including `./gradlew lintDebug` when supported by the configured Android SDK.
-6. Author the required instrumentation tests. Run them only when a compatible Android emulator/test target is available; otherwise record `NOT RUN` and why.
-7. Record exact commands, source SHA, Gradle/JDK/SDK versions, job/log identifiers if applicable, test counts, terminal status and unresolved checks in `APP_BUILD_REPORT.md`.
+## Flutter source and build procedure
 
-These tasks may compile source as part of tests or lint. They do not authorize APK assembly/package, signing, publishing, release, physical-device operation or hardware integration.
+The authorized Build App task performs the following on the exact source revision:
+
+1. Re-fetch live main and the recursive tree; record exact commit and tree SHA. Verify BUILD_APP_TASK is the one READY task.
+2. Verify flutter --version and dart --version. The required version is Flutter 3.50.1 stable / Dart 3.14.0.
+3. Run flutter doctor -v and assess Android toolchain readiness. Distinguish Android blockers from unrelated iOS/desktop tooling warnings.
+4. Run flutter pub get --enforce-lockfile.
+5. Run dart format --output=none --set-exit-if-changed lib test.
+6. Run flutter analyze --fatal-infos.
+7. Run flutter test --reporter expanded.
+8. Run flutter build apk --debug.
+9. Verify app/build/app/outputs/flutter-apk/app-debug.apk exists, is non-empty, record file size and SHA-256.
+10. Implement the pinned Flutter Android GitHub Actions workflow in .github/workflows/flutter-android.yml. Pin third-party actions to full immutable commit SHAs. CI runs locked dependencies, format, analyze, tests and debug APK build; it uploads the APK artifact.
+11. Verify the workflow's actual run against the exact final App source commit. Inspect terminal result, all jobs/steps and logs. Documentation Validation alone is not App verification.
+12. If an emulator is available, run a real app launch/smoke check. Otherwise mark it NOT RUN with the environment reason.
+
+## Flutter 3.50 migration constraints
+
+Flutter 3.50 formally deprecated the Material/Cupertino libraries formerly bundled inside the SDK. Use the standalone official material_ui package at the exact version in app/README.md. Do not keep old imports, a compatibility bridge, or suppress deprecation warnings to hide a migration issue. Pin pubspec.lock and resolve all transitive dependencies reproducibly.
+
+Keep packages minimal. Do not add state management, navigation, animation, glass UI, icon, charts, networking or hardware plugins unless a proven need and explicit owner approval exist. No BLE/network/hardware dependencies are needed for the local simulator.
 
 ## Failure diagnosis and repair
 
-A failed source-task check remains owned by the same `Eksekusi App!` task. The App executor must identify the first causal error, distinguish source/configuration defects from unavailable environment or external dependency failures, make the minimal in-scope repair and rerun the affected check plus relevant regressions.
+A failed in-scope App build/test is owned by the same Build App task. Record the first causal error and exact source SHA, command, version and environment before editing.
 
-| Failure class | Evidence to capture | Correct disposition |
+| Failure class | Required evidence | Correct response |
 |---|---|---|
-| JDK / Gradle mismatch | `java -version`, `./gradlew --version`, exact Gradle exception | Restore the pinned JDK 17 / wrapper 9.8.2 environment; do not change project versions to mask the mismatch. |
-| Wrapper missing or invalid | Presence/hash of wrapper scripts, properties and JAR; first wrapper error | Generate/restore the official Gradle 9.8.2 wrapper artifacts and verify them. If no compatible Gradle installation or trustworthy wrapper source is available, report the exact environment blocker. |
-| Android SDK absent or incomplete | SDK location, installed platform/build-tools list, SDK license result and first SDK error | Install/accept only the task-pinned API 37 / Build Tools 37.0.0 in the execution environment when available; never claim an unrun build. |
-| Plugin/Kotlin/Compose resolution | First `Could not resolve` / plugin marker / variant error and dependency coordinates | Verify the AGP 9.6 built-in Kotlin and Compose plugin alignment specified in `app/README.md`; correct repository/configuration errors without arbitrary upgrades. |
-| Dependency download / repository outage | Exact URL/coordinate, HTTP/TLS/status and retry result | Retry only transient transport failures; persistent external outages are `BLOCKED / NOT RUN`, not source failures. |
-| Kotlin / Compose compile or lint failure | First source location, diagnostic and complete task result | Fix the relevant App source/configuration within the active App allowlist, then rerun tests and lint. |
-| Test failure | Failing test name, assertion, source SHA and full failure output | Fix implementation or test only when the expectation conflicts with the canonical task; never delete/weaken tests to force green. |
-| Emulator unavailable | Device/AVD inventory and instrumentation task output | Keep instrumentation authored and mark execution `NOT RUN`; do not claim UI runtime verification. |
+| Flutter SDK/version | flutter --version, dart --version, SDK channel/ref | Restore the pinned stable SDK; do not silently move to beta or a different patch. |
+| Android toolchain/JDK | flutter doctor -v, java -version, Android SDK platform/build-tools, licenses | Fix the runner/host environment or report exact missing tool; unrelated platform warnings must not be confused with Android build failure. |
+| pub dependency resolution | First pub solver error, package/version, lockfile diff | Correct exact compatible package/version or repo availability; do not use dynamic versions or omit the lockfile. |
+| Deprecated Material imports | flutter analyze diagnostics and imports | Use material_ui 1.11.1 imports; do not downgrade to the old SDK-embedded library or silence warnings. |
+| Dart formatting/analyzer | First file/line diagnostic and exact command | Repair source; rerun format and analyzer. |
+| Unit/widget test | Failing test and assertion plus relevant reducer/widget source | Correct implementation or genuinely invalid test expectation; do not delete/weaken tests to force green. |
+| Android Gradle/runner | First Gradle exception, Flutter/Java versions, generated Android config | Keep Flutter 3.50.1-generated template consistent; fix only evidenced compatibility problems. Avoid manual AGP/Gradle upgrades guessed from older project templates. |
+| APK packaging | First build exception, task and path | Repair source/Android runner/config and rerun the full acceptance set. Do not call a successful analyze/test an APK build. |
+| GitHub Actions | Exact run SHA, job/step, runner env and complete failed logs | Repair workflow or source in allowlist; rerun until exact-SHA CI passes. |
+| Emulator/device unavailable | flutter devices output, emulator inventory and failed/unavailable launch | Keep emulator acceptance NOT RUN. Do not fabricate runtime/device evidence. |
 
-Do not classify a missing source file or absent App workflow as a failed Android build. Record it as `NOT STARTED` / `NOT CONFIGURED` until the corresponding source or workflow exists.
+Do not classify a missing source or workflow as a compiler error. Do not classify documentation CI as an Android build.
 
-## Future APK / release phase
+## Artifact, signing and physical boundary
 
-Any APK packaging or later release operation requires a new, explicit owner-approved App task recorded in `APP_EXECUTION_TASK` after the source task is complete. That task must list the exact source SHA, artifact type/name, build profile, signing/release permissions, credentials mechanism, validation and rollback/containment rules. Never place secrets in source, chat, logs or reports.
-
-Firmware compilation, ArduinoDroid, flashing, serial/device access, GPIO actuation and physical tests remain outside App build/QC and are never implied by an Android build.
+- The task must produce an installable Android debug APK and publish it as an Actions artifact with exact source SHA and SHA-256.
+- The debug artifact is for owner review/sideload testing, not a production-signed release.
+- Production signing, Play publication, credentials, hardware integration, firmware flashing, ArduinoDroid, serial/device access, GPIO actuation and physical tests are outside this task.
+- Generated build directories, caches, signing keys, keystores and secrets must not be committed.
 
 ## Related records
 
-- Product and toolchain baseline: `app/README.md`
-- Current task, allowlist and acceptance: active `APP_EXECUTION_TASK` in `CHAT_TRANSFER.md`
-- Workspace permissions and failure-repair policy: `MASTER_PROMPT.md`
-- Append-only validation evidence: `APP_BUILD_REPORT.md`
+- Complete product/UI/toolchain requirements: app/README.md
+- Current authorization/allowlist/acceptance: BUILD_APP_TASK in CHAT_TRANSFER.md
+- Role and permission authority: MASTER_PROMPT.md
+- Append-only build/QC evidence: APP_BUILD_REPORT.md
+- Exact executor command and task-detection contract: CHAT_TRANSFER_PROMPTS.md
