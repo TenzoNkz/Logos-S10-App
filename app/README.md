@@ -99,7 +99,7 @@ Dependencies remain minimal: AndroidX Activity Compose, Compose UI/Foundation/Ma
 ## Build and implementation status
 
 - Framework and App Template: SELECTED under owner delegation.
-- Source implementation: NOT STARTED.
-- Required source-task verification: formatter where available, ./gradlew testDebugUnitTest, and available Android lint/static checks; record exact tool versions and commands.
+- Source implementation: IN_PROGRESS — LOGOS-APP-001 was consumed by Eksekusi App!; no Kotlin/Compose source is committed in the latest audited main tree yet.
+- Required source-task verification: PENDING — run an available Kotlin formatter, ./gradlew testDebugUnitTest, and available Android lint/static checks; record exact tool versions and commands. No Android build/test/lint result is currently evidenced.
 - Instrumentation tests must be authored for fixed-canvas geometry and key UI flows. Execute them only if an Android emulator/test target is available; otherwise report NOT RUN.
-- APK packaging, signing, release and hardware integration are not included in the source task. A separate App build/QC task is required after the source commit exists.
+- APK packaging, signing, release and hardware integration are not included in LOGOS-APP-001. A later APK/package/release phase requires separate explicit owner authorization in APP_EXECUTION_TASK after source completion; there is no separate current BUILD_APP_TASK.
