@@ -1,3 +1,9 @@
+## 2026-12-01 — Clarified ChatGPT, repository and App language boundaries
+
+- Owner confirms that all ChatGPT conversation with the owner remains in Bahasa Indonesia.
+- All committed GitHub/repository content remains in technical English; all visible Flutter App text, accessibility/semantics and validation/status strings remain English only.
+- Clarified the canonical communication policy, Chat Rules and all three transfer starters. The existing English-only App specification and implementation scope are unchanged.
+
 ## 2026-12-01 — Flutter App terminology reconciled in active requirements and architecture
 
 - Diskusi audit found two current design/requirement statements that still described the owner-approved companion App as native Android/Kotlin/Compose after the 2026-11-30 framework decision.
