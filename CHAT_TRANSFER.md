@@ -85,6 +85,14 @@ Create a complete, locally runnable Android application project under `app/` tha
 5. Every temperature and watt value is generated demo data. Use SIM °C / SIM W labels and a visible simulator disclaimer. Never state Connected, Measured, Hardware Active or Safe. Do not derive wattage from the owner-reported 12 V / 8 A TEC shorthand.
 6. Lighting color, brightness and effects remain local presentation state. No state is persisted to hardware or a remote service; process relaunch resets the demo.
 
+#### Dependencies and execution assumptions
+
+- No Code/Firmware package, physical hardware, hardware identity, sensor, network service or external API is a prerequisite. The simulator is self-contained.
+- The App source paths do not exist yet; this task creates only the exact App and root Gradle paths listed below.
+- The environment must provide JDK 17, Android SDK platform/API 37 and Build Tools 37.0.0, with network access to resolve the pinned Android/Gradle/Compose artifacts. Toolchain availability is not assumed from this packet.
+- No APK packaging, App signing, release publication, physical-device testing or hardware integration is a dependency or deliverable. Instrumentation tests are authored in this task and run only if an Android emulator/test target is available.
+- If the exact pinned toolchain, SDK platform, required dependency or wrapper cannot be resolved, stop with the exact blocker. Do not downgrade, substitute, add dependencies or widen the allowlist silently.
+
 #### Functional contract
 
 1. Peltier master ON/OFF. Fixed-voltage indicator only; no voltage selector. Label the percentage `Peltier Output`, not speed. Output steps are 0–100% by 10 points.
