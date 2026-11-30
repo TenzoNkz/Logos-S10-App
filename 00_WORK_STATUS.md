@@ -17,6 +17,7 @@ Owner-confirmed App decision (2026-11-30): Flutter Android App is now the only a
 | Workspace | DISKUSI |
 | Current conversation prompt counter | PROMPT 2/10 — NORMAL; starter was 1/10; this owner clarification is message 2; assistant/tool messages do not increment |
 | Language boundary | ChatGPT owner-facing conversation: standard Bahasa Indonesia. GitHub/repository artefacts: technical English. Flutter App visible/accessibility/validation/status strings: English only. Canonical policy: MASTER_PROMPT.md §9; summary: CHAT_RULES.md; starters: CHAT_TRANSFER_PROMPTS.md. |
+| Language-boundary Documentation Validation | SUCCESS — run 46486405811, job 142087060081, exact content SHA 0bb01554decb0afbb48405f8573e6bc9dcf32cb3; 25/25 checker unit tests, task-slot validator, 71 Markdown files and 100 tracked files; every job step succeeded. Final main adds only CHANGELOG.md and 00_WORK_STATUS.md, both excluded by workflow path filters. Documentation only; not Flutter build/test evidence. |
 | Available subchats | DISKUSI, EKSEKUSI_CODE_FULL, EKSEKUSI_BUILD_APP |
 | Conversation prompt budget | 10 owner/user messages per individual subchat; starters begin at 1/10; marker on every assistant response; thresholds at 8/9/10 |
 | CODE_WORK_PACKAGE | NONE — no Firmware/repository-Code task is READY_FOR_EXECUTION_COMMAND; prepare only when Code-scope requirements are complete |
