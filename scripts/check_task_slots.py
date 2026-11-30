@@ -37,7 +37,7 @@ VALID_STATES = {
     "SUPERSEDED",
 }
 TASK_ID_RE = re.compile(r"\bLOGOS-[A-Z0-9]+(?:-[A-Z0-9]+)*\b")
-STATUS_LINE_RE = re.compile(r"^\s*- Status:\s*`([^\`]+)`", re.MULTILINE)
+STATUS_LINE_RE = re.compile(r"^\s*- Status:\s*`?(NONE|DRAFT|READY_FOR_EXECUTION_COMMAND|READY_FOR_BUILD_COMMAND|IN_PROGRESS|COMPLETED|SUPERSEDED)`?(?:\s*[—-].*)?$", re.MULTILINE)
 
 
 def extract_active_checkpoint(markdown: str) -> tuple[str, list[str]]:
