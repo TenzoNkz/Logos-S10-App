@@ -1,3 +1,15 @@
+## Parent executor and Flutter standard adoption — 2026-11-30
+
+- Adopted Parent Brain policy revision: `ee115ead17d82d928a803ee32ff543fdce00ab13` (see `BRAIN_MEMORY.md`).
+- The three current starter payloads begin with the exact bare command tokens `Diskusi!`, `Eksekusi Code Full!` and `Eksekusi Build App!`. No `@Thinking` prefix is part of a current command.
+- `CODE_WORK_PACKAGE` is the sole Firmware/repository-Code task lane for Eksekusi Code Full!; `BUILD_APP_TASK` is the sole Flutter App implementation/test/Android build-QC lane for Eksekusi Build App!. The old `CODE_EXECUTION_TASK` and `APP_EXECUTION_TASK` names are retired, not aliases.
+- `scripts/check_task_slots.py` now validates the first non-empty line inside all three starter payloads and rejects `@Thinking` in the active checkpoint or starter blocks. `scripts/test_check_task_slots.py` adds regression cases for all three prefixed starters and the active checkpoint while preserving existing slot/task-ID/consumer tests.
+- The active task state is unchanged: `CODE_WORK_PACKAGE = NONE`; `BUILD_APP_TASK = READY_FOR_BUILD_COMMAND — LOGOS-FLUTTER-001`. The existing Flutter task's objective, paths, exclusions, acceptance and safety boundaries are not re-scoped. The legacy Kotlin/Compose app and the ESP32-S3 Firmware remain governed by their existing local authorities.
+- Flutter is the default framework for Android/mobile companion Apps. LOGOS keeps its local Flutter/Dart/material_ui pins and its own hardware/electrical/thermal/hydraulic/condensation/GPIO/ArduinoDroid requirements. No JE product-specific skill, code, dependency or plugin was copied or installed.
+- This is a governance/checker change only. No tracked-file inventory row was added, deleted, renamed or moved; the inventory body below remains unchanged.
+
+---
+
 # Repository Upgrade Plan and Tracked-File Inventory
 
 Last reconciled: 2026-11-30 (Asia/Jakarta)  
