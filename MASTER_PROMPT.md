@@ -31,9 +31,9 @@ LOGOS has exactly three distinct conversations. Each starter is a complete singl
 
 | Subchat | Exclusive implementation scope | Sole task authority |
 |---|---|---|
-| Diskusi! | Requirements, research, architecture, design, safety, decisions and direct maintenance of ordinary repository files. May maintain prompts, memory, task packets, reports, scripts, repository tooling, workflows and non-App/non-Firmware code. Must not modify App or Firmware implementation source. | Prepares and reviews CODE_WORK_PACKAGE and BUILD_APP_TASK; does not consume either. |
-| Eksekusi Code Full! | Full ESP32-S3 Firmware implementation, Firmware tests/contracts, and explicitly assigned repository Code, scripts and engineering tooling. | CODE_WORK_PACKAGE only; initial status READY_FOR_EXECUTION_COMMAND. |
-| Eksekusi Build App! | Complete Flutter Android App source, tests, Android runner/configuration, Flutter dependencies, App CI/build/QC, debug APK artifact and App build evidence. | BUILD_APP_TASK only; initial status READY_FOR_BUILD_COMMAND. |
+| Diskusi! | Requirements, research, architecture, design, safety, decisions and direct maintenance of ordinary repository files. May maintain prompts, memory, task packets, reports, scripts, repository tooling, workflows and non-App/non-Firmware implementation code. Must not modify App or Firmware implementation source or App-owned implementation/verification code. | Prepares CODE_WORK_PACKAGE for approved App/Firmware implementation; BUILD_APP_TASK is issued only after successful Code Full closeout. |
+| Eksekusi Code Full! | Approved Flutter Android App implementation, App-owned source/tests, ESP32-S3 Firmware implementation delivered as a single .ino sketch, Firmware contracts and explicitly assigned repository Code/tooling. | CODE_WORK_PACKAGE only. |
+| Eksekusi Build App! | Executes App formatter/analyzer/tests, Android build, artifact/QC and bounded App-only repairs expressly allowed to fix verification/build failures. It is not the primary feature-implementation lane for new tasks. | BUILD_APP_TASK only, issued after successful Code Full closeout for new implementation work. |
 
 ### Diskusi! — requirements and ordinary-file maintenance
 
@@ -43,23 +43,25 @@ LOGOS has exactly three distinct conversations. Each starter is a complete singl
 - Preserve LOGOS hardware identity uncertainty, electrical/power/thermal/hydraulic/condensation safeguards and owner-operated flashing rules. Do not invent missing facts.
 - A READY Parent Brain package may authorize exact LOGOS paths only when all paths and operations are explicit; local technical and safety requirements remain binding.
 
-### Eksekusi Code Full! — single-message Firmware/repository-Code executor
+### Eksekusi Code Full! — single-message App/Firmware implementation executor
 
 - Send only the complete Eksekusi Code Full! starter from CHAT_TRANSFER_PROMPTS.md as one message. Its first line is the exact command token.
 - Consume only the single CODE_WORK_PACKAGE with status READY_FOR_EXECUTION_COMMAND. Do not look for or substitute CODE_EXECUTION_TASK, BUILD_APP_TASK or APP_EXECUTION_TASK.
-- Own ESP32-S3 Firmware, Firmware-specific tests/contracts and explicitly scoped repository Code/tooling. Do not modify Flutter App source, App tests, Android runner/configuration, App dependencies, App build/QC or APK artifacts.
+- Own approved Flutter/Dart App implementation source, App-owned implementation tests, ESP32-S3 Firmware source and explicitly scoped repository Code/tooling. Firmware deliverable is exactly one .ino sketch file whose parent sketch directory has the same basename. Do not create a Firmware binary or extra .cpp/.h source deliverable.
+- The owner compiles the .ino manually in ArduinoDroid. Record this as OWNER-MANUAL / NOT VERIFIED until owner evidence is supplied; never claim ChatGPT performed ArduinoDroid compilation, flashing or physical testing.
+- Complete the CODE_WORK_PACKAGE implementation, source-level checks and exact-SHA read-back before issuing its dependent BUILD_APP_TASK. Do not claim App build success without actual build evidence.
 - Diagnose and repair every fixable in-scope failure. Rerun affected checks and regressions until acceptance or a genuine blocker; do not weaken tests or electrical/thermal safety rules.
 - Firmware compilation/static verification runs only when explicitly listed and supported by the available toolchain.
 - No ArduinoDroid, flashing/upload, serial/device access, GPIO actuation, load energization or physical work is implied. Those remain owner-operated unless separately authorized with a safety procedure.
 - A new Code Full chat may consume only a READY package. A continuation in the original chat may resume its exact IN_PROGRESS package. A different/new chat must not take over an IN_PROGRESS task.
 
-### Eksekusi Build App! — single-message Flutter implementation/build/QC executor
+### Eksekusi Build App! — single-message Flutter build/QC and bounded repair executor
 
 - Send only the complete Eksekusi Build App! starter from CHAT_TRANSFER_PROMPTS.md as one message. Its first line is the exact command token.
 - Consume only the single BUILD_APP_TASK with status READY_FOR_BUILD_COMMAND. Do not look for or substitute APP_EXECUTION_TASK or CODE_EXECUTION_TASK.
-- Own the complete Flutter Android App, including Dart source, App-owned tests, Android runner/configuration, Flutter dependencies, specified App CI workflow, formatter/analyzer/test, Android debug APK build and artifact/report provenance.
+- Own the actual App build/QC stage after Code Full closeout: run the required formatter, analyzer, App tests, Android build and artifact/report checks against the exact Code Full source SHA.
 - The active Flutter baseline is specified in app/README.md and BUILD_APP_TASK. Use Flutter stable 3.50.1, bundled Dart 3.14.0 and the official standalone material_ui package specified there. Do not use the superseded native Kotlin/Jetpack Compose stack or the deprecated in-SDK Material imports.
-- Implement the complete App, not an empty scaffold. Fix all fixable in-scope source, dependency, test, workflow and build errors. Rerun the affected checks and regressions until the full acceptance matrix passes or a genuine blocker remains.
+- Do not implement new App features or rewrite approved product behavior in this lane. Build App may edit App source or App build/configuration only when those exact paths are explicitly listed as repair-allowed in BUILD_APP_TASK and the smallest change is necessary to resolve a formatter/analyzer/test/build failure. Repeat the affected checks and full requested build until acceptance passes or a genuine blocker remains.
 - Required source/build evidence includes exact source SHA and recursive tree, Flutter/Dart versions, committed dependency lock, formatting, flutter analyze, flutter test, Android debug APK build, APK SHA-256, exact-SHA GitHub Actions run/job/step/log review, full diff/read-back and repository inventory.
 - The debug APK is a test/install artifact, not a production-signed release. Production signing, Play publication, secrets, physical-device operation and hardware integration require separate explicit owner authorization.
 - The App is local-only unless a later owner-approved architecture decision changes the contract. No BLE, Wi-Fi, USB, serial, network, GPIO, sensor or actuator interface is authorized.
@@ -101,8 +103,8 @@ LOGOS has exactly three distinct conversations. Each starter is a complete singl
 - The task packet heading, slot table row, status marker, command token, and executor prompt must use the exact same slot spelling and READY status. Do not create aliases.
 - Initial dispatch is allowed only when the matching slot is present, complete and READY. A continuation is allowed only in the original dedicated conversation when that exact task is IN_PROGRESS. Never open a parallel executor for an IN_PROGRESS task.
 - APP_EXECUTION_TASK and CODE_EXECUTION_TASK are historical/superseded aliases and are never active authorization sources.
-- A task spanning Code Full and Build App must be split into linked packages with exact per-lane paths, exclusions, dependencies, invariants, acceptance and evidence. No subchat may consume both slots.
-- The latest owner framework decision supersedes the previous Kotlin/Jetpack Compose App task. Flutter source/build/QC belongs only to BUILD_APP_TASK.
+- New App/Firmware implementation uses a sequential dependency: CODE_WORK_PACKAGE first, followed by BUILD_APP_TASK only after successful Code Full closeout. The two task slots are never simultaneously used to authorize the same implementation scope, and no subchat may consume both slots.
+- Flutter App implementation source and App-owned tests belong to CODE_WORK_PACKAGE / Eksekusi Code Full!. Formatter/analyzer/test execution, Android build/QC and explicitly allowlisted App-only repair belong to BUILD_APP_TASK / Eksekusi Build App!. Exception: the pre-existing IN_PROGRESS LOGOS-FLUTTER-001 remains in its original Build App conversation and is not migrated or duplicated.
 - A Parent Brain checkpoint is the single authorization for its exact enumerated cross-repository paths only; it does not silently authorize other child paths or override local technical/safety requirements.
 
 ### Status and evidence
