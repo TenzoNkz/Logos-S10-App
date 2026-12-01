@@ -6,7 +6,7 @@ The sole execution authority is BUILD_APP_TASK in the active section of CHAT_TRA
 
 - Current source task: CODE_WORK_PACKAGE = READY_FOR_EXECUTION_COMMAND — LOGOS-FLUTTER-CODE-002; Code Full owns the bounded App-owned test repair and source-level closeout.
 - Current build slot: BUILD_APP_TASK = NONE. Code Full must issue the dependent task with the exact source SHA after successful source-level acceptance; do not dispatch Build App before that closeout.
-- Previous task LOGOS-FLUTTER-001 is superseded as an active Build App dispatch by the owner-directed Code Full-first sequence. Its failed CI evidence is recorded in APP_BUILD_REPORT.md.
+- Previous task LOGOS-FLUTTER-001 is superseded as an active Build App dispatch by the owner-directed Code Full-first sequence. Its failed CI evidence is recorded in evidence/app/APP_BUILD_REPORT.md.
 - Current App framework: Flutter stable 3.50.1 / bundled Dart 3.14.0.
 - Official Material package: material_ui 1.11.1; do not use deprecated package:flutter/material.dart imports.
 - Current output: complete local simulator source, formatter/analyzer/unit/widget tests, Android debug APK, SHA-256, and exact-SHA GitHub Actions artifact.
@@ -34,15 +34,15 @@ The authorized Build App task performs the following on the exact source revisio
 7. Run flutter test --reporter expanded.
 8. Run flutter build apk --debug.
 9. Verify app/build/app/outputs/flutter-apk/app-debug.apk exists, is non-empty, record file size and SHA-256.
-10. Implement the pinned Flutter Android GitHub Actions workflow in .github/workflows/flutter-android.yml. Pin third-party actions to full immutable commit SHAs. CI runs locked dependencies, format, analyze, tests and debug APK build; it uploads the APK artifact.
+10. Implement the pinned Flutter Android GitHub Actions workflow in .github/workflows/app-validation.yml. Pin third-party actions to full immutable commit SHAs. CI runs locked dependencies, format, analyze, tests and debug APK build; it uploads the APK artifact.
 11. Verify the workflow's actual run against the exact final App source commit. Inspect terminal result, all jobs/steps and logs. Documentation Validation alone is not App verification.
 12. If an emulator is available, run a real app launch/smoke check. Otherwise mark it NOT RUN with the environment reason.
 
-The initial workflow run is a runner-generation bootstrap only when app/android or pubspec.lock is absent. It generates them with the pinned SDK, commits the generated native runner, lockfile and exact inventory, and dispatches a follow-up workflow. The follow-up run on the resulting main SHA is the required final build/QC evidence; do not mistake the bootstrap run for APK acceptance.
+The workflow does not generate, commit or push a project scaffold. The complete Flutter Android runner and lockfile must already be committed in the Code Full source closeout. The workflow verifies them and skips the build job while app/pubspec.yaml is absent. The follow-up run on the resulting main SHA is the required final build/QC evidence; do not mistake the bootstrap run for APK acceptance.
 
 ## Flutter 3.50 migration constraints
 
-Flutter 3.50 formally deprecated the Material/Cupertino libraries formerly bundled inside the SDK. Use the standalone official material_ui package at the exact version in app/README.md. Do not keep old imports, a compatibility bridge, or suppress deprecation warnings to hide a migration issue. Pin pubspec.lock and resolve all transitive dependencies reproducibly.
+Flutter 3.50 formally deprecated the Material/Cupertino libraries formerly bundled inside the SDK. Use the standalone official material_ui package at the exact version in docs/product/APP_SPECIFICATION.md. Do not keep old imports, a compatibility bridge, or suppress deprecation warnings to hide a migration issue. Pin pubspec.lock and resolve all transitive dependencies reproducibly.
 
 Keep packages minimal. Do not add state management, navigation, animation, glass UI, icon, charts, networking or hardware plugins unless a proven need and explicit owner approval exist. No BLE/network/hardware dependencies are needed for the local simulator.
 
@@ -74,8 +74,8 @@ Do not classify a missing source or workflow as a compiler error. Do not classif
 
 ## Related records
 
-- Complete product/UI/toolchain requirements: app/README.md
+- Complete product/UI/toolchain requirements: docs/product/APP_SPECIFICATION.md
 - Current authorization/allowlist/acceptance: BUILD_APP_TASK in CHAT_TRANSFER.md
 - Role and permission authority: MASTER_PROMPT.md
-- Append-only build/QC evidence: APP_BUILD_REPORT.md
+- Append-only build/QC evidence: evidence/app/APP_BUILD_REPORT.md
 - Exact executor command and task-detection contract: CHAT_TRANSFER_PROMPTS.md
