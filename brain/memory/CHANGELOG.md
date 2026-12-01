@@ -1,3 +1,13 @@
+## 2026-12-01 — Parent PHASE-04 LOGOS structure rebuild and Flutter reset verified
+
+- Completed the LOGOS repository reorganization and active Flutter App reset under the Parent-authorized PHASE-04 package. The old Flutter source, Pub files, generated Android runner and obsolete Flutter workflow were removed from the active tree; the approved App specification and historical failure evidence were preserved in canonical locations.
+- Reconciled the canonical governance, documentation, hardware, Firmware reference, evidence, scripts and repository-test paths. The full comparison from Child baseline `bf5a0afd3ae5651e614443e8ae11ad188656457e` to pre-navigation-correction HEAD `90e2bc5ad611e9790e5b85546cbe80a9942f03fa` covered 27 commits and 86 changed paths; every path was inside the exact PHASE-04 allowlist.
+- A follow-up navigation review corrected `AGENTS.md`, `docs/README.md`, `brain/maps/REPOSITORY_GUIDE.md`, `brain/maps/SKILLS_INDEX.md` and `brain/maps/REPOSITORY_UPGRADE_PLAN.md` in commit `70dcfd0f98ce767693405b99821d70f838c43d54`. The correction aligns canonical file paths, Code Full / Build App ownership and the current rebuild task identifier.
+- Final reviewed content commit: `70dcfd0f98ce767693405b99821d70f838c43d54`; recursive tree: 134 entries, `truncated=false`; `app/` is absent and no Firmware `.ino` exists.
+- Documentation Validation: SUCCESS — run `46682606477`, job `142767814365`, exact SHA `70dcfd0f98ce767693405b99821d70f838c43d54`; 25/25 repository checker tests, task-slot validation, Markdown links/fragments and tracked-file inventory all passed. This is documentation/structure validation only.
+- `CODE_WORK_PACKAGE = READY_FOR_EXECUTION_COMMAND — LOGOS-FLUTTER-REBUILD-001` at validated structural baseline `5ece04b0704725204e85ee96f087ebee3a28fd79`; the executor must compare against latest live main and confirm `app/` remains absent before writing. `BUILD_APP_TASK = NONE`.
+- No Flutter/Dart analysis or tests, Android build/APK, Firmware compilation, ArduinoDroid, flashing, device access, hardware actuation, production signing or physical validation was performed or claimed.
+
 ## 2026-12-01 — Flutter Android rebuild package reconciled for Code Full
 
 - Reconciled the canonical App specification with the active `CODE_WORK_PACKAGE = READY_FOR_EXECUTION_COMMAND — LOGOS-FLUTTER-REBUILD-001` status.
