@@ -38,7 +38,7 @@ void main() {
       expect(identical(fanAttempt, active), isTrue);
     });
 
-    test('Peltier OFF zeros output and retains Pump and Fan state and speeds', () {
+    test('Peltier OFF zeros output and preserves Pump and Fan states', () {
       var state = reduceSimulatorState(
         const SimulatorState(),
         const SetPeltierEnabled(true),
@@ -60,7 +60,7 @@ void main() {
       expect(stopped.fanSpeed, 80);
     });
 
-    test('Pump and Fan remain independently controllable while Peltier is OFF', () {
+    test('Pump and Fan remain independent while Peltier is OFF', () {
       var state = const SimulatorState();
       state = reduceSimulatorState(state, const SetPumpEnabled(true));
       state = reduceSimulatorState(state, const SetFanEnabled(true));
@@ -71,7 +71,7 @@ void main() {
       expect(state.fanEnabled, isFalse);
     });
 
-    test('Output and speed values are clamped and quantized in ten-point steps', () {
+    test('Output and speeds clamp to ten-point steps', () {
       var state = reduceSimulatorState(
         const SimulatorState(),
         const SetPeltierEnabled(true),
@@ -113,7 +113,7 @@ void main() {
     });
   });
 
-  testWidgets('App exposes its two specified destinations and SIM header', (
+  testWidgets('App displays Control and Lighting destinations', (
     tester,
   ) async {
     await tester.pumpWidget(const LogosS10App());

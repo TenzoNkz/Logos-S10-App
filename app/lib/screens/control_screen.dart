@@ -60,9 +60,9 @@ class ControlScreen extends StatelessWidget {
                   Text(
                     'Adaptive response: ${state.adaptiveDemoOutput}%',
                     style: Theme.of(context).textTheme.labelMedium?.copyWith(
-                          color: AppColors.ice,
-                          fontWeight: FontWeight.w600,
-                        ),
+                      color: AppColors.ice,
+                      fontWeight: FontWeight.w600,
+                    ),
                   ),
                   const SizedBox(height: 4),
                   const Text(
@@ -156,9 +156,9 @@ class ControlScreen extends StatelessWidget {
                     Text(
                       'NOT USER-ADJUSTABLE',
                       style: Theme.of(context).textTheme.labelSmall?.copyWith(
-                            color: AppColors.mutedText,
-                            letterSpacing: 0.6,
-                          ),
+                        color: AppColors.mutedText,
+                        letterSpacing: 0.6,
+                      ),
                     ),
                   ],
                 ),

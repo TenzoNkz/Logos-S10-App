@@ -111,10 +111,10 @@ class _BrandHeader extends StatelessWidget {
                 Text(
                   'LOGOS S10 ULTRA',
                   style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                        color: AppColors.primaryText,
-                        fontWeight: FontWeight.w800,
-                        letterSpacing: 1.5,
-                      ),
+                    color: AppColors.primaryText,
+                    fontWeight: FontWeight.w800,
+                    letterSpacing: 1.5,
+                  ),
                 ),
                 const SizedBox(height: 3),
                 const Text(

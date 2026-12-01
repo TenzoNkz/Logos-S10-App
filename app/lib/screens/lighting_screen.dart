@@ -17,8 +17,13 @@ class LightingScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final selectedColor = _colorForPreset(state.rgbPreset);
-    final glowOpacity =
-        state.rgbEnabled ? state.rgbBrightness / 100 * 0.34 : 0.0;
+    final glowOpacity = state.rgbEnabled
+        ? state.rgbBrightness / 100 * 0.34
+        : 0.0;
+    final effectCaption = [
+      '${state.rgbBrightness}%',
+      _effectLabel(state.lightingEffect),
+    ].join(' · ');
 
     return SingleChildScrollView(
       padding: const EdgeInsets.fromLTRB(18, 6, 18, 28),
@@ -194,7 +199,7 @@ class LightingScreen extends StatelessWidget {
                       const SizedBox(height: 6),
                       Text(
                         state.rgbEnabled
-                            ? '${state.rgbBrightness}% · ${_effectLabel(state.lightingEffect)}'
+                            ? effectCaption
                             : 'Local preview disabled',
                         style: const TextStyle(
                           color: AppColors.secondaryText,
