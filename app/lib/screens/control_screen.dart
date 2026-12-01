@@ -508,10 +508,7 @@ class _SectionHeading extends StatelessWidget {
           ),
         ),
         const SizedBox(height: 4),
-        Text(
-          subtitle,
-          style: _sectionSubtitleStyle,
-        ),
+        Text(subtitle, style: _sectionSubtitleStyle),
       ],
     );
   }
