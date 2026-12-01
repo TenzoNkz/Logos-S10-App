@@ -213,10 +213,7 @@ class LightingScreen extends StatelessWidget {
                 const SizedBox(height: 10),
                 const Text(
                   'Preview only. No LED hardware is connected.',
-                  style: TextStyle(
-                    color: AppColors.mutedText,
-                    fontSize: 11,
-                  ),
+                  style: TextStyle(color: AppColors.mutedText, fontSize: 11),
                 ),
               ],
             ),

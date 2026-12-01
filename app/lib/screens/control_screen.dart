@@ -515,10 +515,7 @@ class _SectionHeading extends StatelessWidget {
         const SizedBox(height: 4),
         Text(
           subtitle,
-          style: const TextStyle(
-            color: AppColors.secondaryText,
-            fontSize: 12,
-          ),
+          style: const TextStyle(color: AppColors.secondaryText, fontSize: 12),
         ),
       ],
     );
