@@ -8,7 +8,7 @@ import sys
 from collections import Counter
 from pathlib import Path
 
-INVENTORY_FILE = "REPOSITORY_UPGRADE_PLAN.md"
+INVENTORY_FILE = "brain/maps/REPOSITORY_UPGRADE_PLAN.md"
 SECTION_HEADING = "## Tracked-file inventory"
 
 

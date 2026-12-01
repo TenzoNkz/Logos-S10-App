@@ -1,168 +1,73 @@
 name: LOGOS S10 — Flutter Android Validation
-
+# Manual dispatch is reserved for the Build App lane after a READY BUILD_APP_TASK.
+# Read-only: this workflow never generates, commits or pushes source files.
 on:
-  push:
-    branches: [main]
-    paths:
-      - 'app/**'
-      - '.github/workflows/app-validation.yml'
-      - 'brain/maps/REPOSITORY_UPGRADE_PLAN.md'
-  pull_request:
-    branches: [main]
-    paths:
-      - 'app/**'
-      - '.github/workflows/app-validation.yml'
   workflow_dispatch:
-
+    inputs:
+      expected_source_sha:
+        description: Exact main commit SHA authorized by BUILD_APP_TASK
+        required: true
+        type: string
 permissions:
-  contents: write
-  actions: write
-
+  contents: read
 concurrency:
-  group: logos-s10-app-validation-\${{ github.ref }}-\${{ github.run_id }}
+  group: logos-s10-app-validation-${{ github.ref }}
   cancel-in-progress: false
-
 jobs:
   android:
-    name: Flutter analyze, tests and Android debug APK
+    name: Flutter source checks and Android debug APK
     runs-on: ubuntu-24.04
     timeout-minutes: 45
     steps:
       - name: Checkout exact source revision
         uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
-          persist-credentials: true
-
+          persist-credentials: false
+      - name: Verify authorized source revision and complete Flutter project
+        env:
+          EXPECTED_SOURCE_SHA: ${{ inputs.expected_source_sha }}
+        run: |
+          set -euo pipefail
+          test "$GITHUB_SHA" = "$EXPECTED_SOURCE_SHA"
+          test -s app/pubspec.yaml
+          test -s app/pubspec.lock
+          test -s app/.metadata
+          test -x app/android/gradlew
+          test -f app/android/gradlew.bat
+          test -s app/android/gradle/wrapper/gradle-wrapper.jar
+          echo "VERIFIED_SOURCE_SHA=$GITHUB_SHA"
       - name: Set up Java 17
         uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961 # v5
         with:
           distribution: temurin
           java-version: '17'
-
       - name: Set up pinned Flutter stable
         uses: subosito/flutter-action@44ac965b96f18d999802d4b807e3256d5a3f9fa1 # v2.16.0
         with:
           channel: stable
           flutter-version: '3.50.1'
           cache: true
-
       - name: Record SDK and Android toolchain diagnosis
         run: |
           flutter --version
           dart --version
           java -version
-          flutter doctor -v 2>&1 | tee "$RUNNER_TEMP/flutter-doctor.log"
-
-      - name: Generate complete Android runner and Pub lockfile
-        id: bootstrap
-        shell: bash
-        env:
-          GH_TOKEN: \${{ github.token }}
-        run: |
-          set -euo pipefail
-          cd app
-          generated=false
-
-          if [ ! -f android/gradlew ] || [ ! -f android/gradlew.bat ] || [ ! -f android/gradle/wrapper/gradle-wrapper.jar ] || [ ! -f .metadata ]; then
-            seed="$RUNNER_TEMP/logos-s10-flutter-runner"
-            rm -rf "$seed"
-            flutter create --no-pub --platforms=android --project-name=logoss10ultra --org=com.horizon "$seed"
-            rm -rf android
-            mkdir -p android
-            cp -R "$seed/android/." android/
-            cp "$seed/.metadata" .metadata
-
-            cat >> android/.gitignore <<'EOF'
-
-          # Keep the Android Gradle wrapper executable and JAR tracked.
-          !gradle-wrapper.jar
-          !/gradlew
-          !/gradlew.bat
-          EOF
-            generated=true
-          fi
-
-          if [ ! -f pubspec.lock ]; then
-            flutter pub get
-            generated=true
-          fi
-
-          if [ "$generated" = true ] && [ "$GITHUB_REF" = "refs/heads/main" ] && [ "$GITHUB_EVENT_NAME" != "pull_request" ]; then
-            cd "$GITHUB_WORKSPACE"
-            git add app/.metadata app/android app/pubspec.lock
-            git add -f app/android/gradlew app/android/gradlew.bat app/android/gradle/wrapper/gradle-wrapper.jar
-
-            python3 - <<'PY'
-          from pathlib import Path
-          import re
-          import subprocess
-
-          inventory = Path("brain/maps/REPOSITORY_UPGRADE_PLAN.md")
-          lines = inventory.read_text(encoding="utf-8").splitlines()
-          start = lines.index("## Tracked-file inventory")
-          end = next(
-              (i for i in range(start + 1, len(lines)) if lines[i].startswith("## ")),
-              len(lines),
-          )
-          existing = {}
-          pattern = re.compile(r"^\| \[([^\]]+)\]\(([^)]+)\) \| (.*?) \| (.*?) \|$")
-          for line in lines[start + 1:end]:
-              match = pattern.match(line)
-              if match:
-                  existing[match.group(2)] = (match.group(3), match.group(4))
-
-          tracked = subprocess.check_output(["git", "ls-files", "-z"], text=False).decode("utf-8").split("\0")
-          paths = sorted(path for path in tracked if path)
-          rows = []
-          for path in paths:
-              purpose, retention = existing.get(
-                  path,
-                  ("Flutter 3.50.1-generated Android runner or locked Pub dependency", "TRACKED"),
-              )
-              rows.append(f"| [{path}]({path}) | {purpose} | {retention} |")
-
-          replacement = [
-              "## Tracked-file inventory",
-              "",
-              "| Path | Purpose | Retention |",
-              "|---|---|---|",
-              *rows,
-              "",
-          ]
-          inventory.write_text("\n".join(lines[:start] + replacement + lines[end:]) + "\n", encoding="utf-8")
-          PY
-            git add brain/maps/REPOSITORY_UPGRADE_PLAN.md
-            git config user.name "github-actions[bot]"
-            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            if ! git diff --cached --quiet; then
-              git commit -m "build(app): add Flutter-generated Android runner and Pub lockfile"
-              git push origin HEAD:main
-              gh workflow run app-validation.yml --repo "$GITHUB_REPOSITORY" --ref main
-              echo "Runner and lockfile committed; exact-SHA verification run dispatched."
-              exit 0
-            fi
-          fi
-
+          flutter doctor -v || true
       - name: Resolve locked Pub dependencies
         working-directory: app
         run: flutter pub get --enforce-lockfile
-
       - name: Check Dart formatting
         working-directory: app
         run: dart format --output=none --set-exit-if-changed lib test
-
       - name: Analyze Flutter application
         working-directory: app
         run: flutter analyze --fatal-infos
-
       - name: Run unit and widget tests
         working-directory: app
         run: flutter test --reporter expanded
-
       - name: Build Android debug APK
         working-directory: app
         run: flutter build apk --debug
-
       - name: Verify APK and record SHA-256
         working-directory: app
         run: |
@@ -171,10 +76,8 @@ jobs:
           test -s "$apk"
           stat --printf='APK_SIZE_BYTES=%s\n' "$apk"
           sha256sum "$apk"
-
       - name: Validate repository inventory
         run: python3 scripts/check_repository_inventory.py
-
       - name: Upload Android debug APK
         uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
         with:

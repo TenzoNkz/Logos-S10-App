@@ -8,12 +8,13 @@ on:
       - "*.md"
       - "**/*.md"
       - "scripts/*.py"
+      - "tests/**/*.py"
       - ".github/workflows/documentation-validation.yml"
-      - "!00_WORK_STATUS.md"
-      - "!PROJECT_STATE.md"
-      - "!HANDOVER.md"
-      # Keep CHAT_TRANSFER.md included: task-slot/packet/starter consistency is validated on every checkpoint update.
-      - "!CHANGELOG.md"
+      - ".github/workflows/app-validation.yml"
+      - "!brain/operations/00_WORK_STATUS.md"
+      - "!brain/memory/PROJECT_STATE.md"
+      - "!brain/memory/HANDOVER.md"
+      - "!brain/memory/CHANGELOG.md"
   pull_request:
     branches: [main]
     paths:
@@ -21,11 +22,9 @@ on:
       - "*.md"
       - "**/*.md"
       - "scripts/*.py"
+      - "tests/**/*.py"
       - ".github/workflows/documentation-validation.yml"
-      - "!00_WORK_STATUS.md"
-      - "!PROJECT_STATE.md"
-      - "!HANDOVER.md"
-      - "!CHANGELOG.md"
+      - ".github/workflows/app-validation.yml"
 permissions:
   contents: read
 concurrency:
@@ -35,7 +34,7 @@ jobs:
   validate:
     name: Markdown links, inventory and unit tests
     runs-on: ubuntu-24.04
-    timeout-minutes: 5
+    timeout-minutes: 10
     steps:
       - name: Checkout exact revision
         uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
@@ -44,7 +43,7 @@ jobs:
       - name: Verify Python runtime
         run: python3 --version
       - name: Run all repository checker unit tests
-        run: python3 -m unittest discover -s scripts -p 'test_*.py' -v
+        run: PYTHONPATH=scripts python3 -m unittest discover -s tests/repository -p 'test_*.py' -v
       - name: Validate task slots, packet IDs and executor starters
         run: python3 scripts/check_task_slots.py
       - name: Validate tracked Markdown links and fragments

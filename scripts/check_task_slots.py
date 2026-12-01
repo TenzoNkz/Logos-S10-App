@@ -215,7 +215,7 @@ def validate_task_slots(
                 errors.append(f"{slot}: matching starter does not identify {config['role']!r}.")
 
         if master_prompt and config["role"] not in master_prompt:
-            errors.append(f"MASTER_PROMPT.md: missing current role {config['role']!r}.")
+            errors.append(f"brain/policy/MASTER_POLICY.md: missing current role {config['role']!r}.")
         if readme and config["role"] not in readme:
             errors.append(f"README.md: missing current role {config['role']!r}.")
 
@@ -232,9 +232,9 @@ def validate_task_slots(
 def main() -> int:
     root = Path(__file__).resolve().parents[1]
     files = {
-        "CHAT_TRANSFER.md": root / "CHAT_TRANSFER.md",
-        "CHAT_TRANSFER_PROMPTS.md": root / "CHAT_TRANSFER_PROMPTS.md",
-        "MASTER_PROMPT.md": root / "MASTER_PROMPT.md",
+        "CHAT_TRANSFER.md": root / "brain/operations/CHAT_TRANSFER.md",
+        "CHAT_TRANSFER_PROMPTS.md": root / "brain/operations/CHAT_TRANSFER_PROMPTS.md",
+        "MASTER_POLICY.md": root / "brain/policy/MASTER_POLICY.md",
         "README.md": root / "README.md",
     }
     try:
@@ -246,7 +246,7 @@ def main() -> int:
     errors = validate_task_slots(
         contents["CHAT_TRANSFER.md"],
         contents["CHAT_TRANSFER_PROMPTS.md"],
-        contents["MASTER_PROMPT.md"],
+        contents["MASTER_POLICY.md"],
         contents["README.md"],
     )
     if errors:

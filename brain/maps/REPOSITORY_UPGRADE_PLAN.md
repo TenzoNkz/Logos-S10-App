@@ -130,46 +130,9 @@ Apply the anti-slop quality standard in MASTER_PROMPT.md to source, documentatio
 | [.github/skills/technical-research-and-datasheet-review/SKILL.md](.github/skills/technical-research-and-datasheet-review/SKILL.md) | Byte-identical GitHub skill mirror: technical-research-and-datasheet-review | TRACKED |
 | [.github/workflows/app-validation.yml](.github/workflows/app-validation.yml) | Pinned Flutter 3.50.1 Android analyze, test, debug APK, checksum and artifact workflow | TRACKED |
 | [.github/workflows/documentation-validation.yml](.github/workflows/documentation-validation.yml) | Read-only documentation and inventory CI | TRACKED |
-| [.github/workflows/flutter-android.yml](.github/workflows/flutter-android.yml) | Flutter 3.50.1-generated Android runner or locked Pub dependency | TRACKED |
 | [.gitignore](.gitignore) | Local secrets, generated output and build-file ignore policy | TRACKED |
 | [AGENTS.md](AGENTS.md) | Agent startup and workspace entrypoint | TRACKED |
-| [FIRMWARE_NOTES.md](FIRMWARE_NOTES.md) | Flutter 3.50.1-generated Android runner or locked Pub dependency | TRACKED |
 | [README.md](README.md) | Repository landing page and navigation | TRACKED |
-| [app/.metadata](app/.metadata) | Flutter 3.50.1-generated Android runner or locked Pub dependency | TRACKED |
-| [app/analysis_options.yaml](app/analysis_options.yaml) | Flutter 3.50.1-generated Android runner or locked Pub dependency | TRACKED |
-| [app/android/.gitignore](app/android/.gitignore) | Flutter 3.50.1-generated Android runner or locked Pub dependency | TRACKED |
-| [app/android/app/build.gradle.kts](app/android/app/build.gradle.kts) | Flutter 3.50.1-generated Android runner or locked Pub dependency | TRACKED |
-| [app/android/app/src/debug/AndroidManifest.xml](app/android/app/src/debug/AndroidManifest.xml) | Flutter 3.50.1-generated Android runner or locked Pub dependency | TRACKED |
-| [app/android/app/src/main/AndroidManifest.xml](app/android/app/src/main/AndroidManifest.xml) | Flutter 3.50.1-generated Android runner or locked Pub dependency | TRACKED |
-| [app/android/app/src/main/kotlin/com/horizon/logoss10ultra/MainActivity.kt](app/android/app/src/main/kotlin/com/horizon/logoss10ultra/MainActivity.kt) | Flutter 3.50.1-generated Android runner or locked Pub dependency | TRACKED |
-| [app/android/app/src/main/res/drawable-v21/launch_background.xml](app/android/app/src/main/res/drawable-v21/launch_background.xml) | Flutter 3.50.1-generated Android runner or locked Pub dependency | TRACKED |
-| [app/android/app/src/main/res/drawable/launch_background.xml](app/android/app/src/main/res/drawable/launch_background.xml) | Flutter 3.50.1-generated Android runner or locked Pub dependency | TRACKED |
-| [app/android/app/src/main/res/mipmap-hdpi/ic_launcher.png](app/android/app/src/main/res/mipmap-hdpi/ic_launcher.png) | Flutter 3.50.1-generated Android runner or locked Pub dependency | TRACKED |
-| [app/android/app/src/main/res/mipmap-mdpi/ic_launcher.png](app/android/app/src/main/res/mipmap-mdpi/ic_launcher.png) | Flutter 3.50.1-generated Android runner or locked Pub dependency | TRACKED |
-| [app/android/app/src/main/res/mipmap-xhdpi/ic_launcher.png](app/android/app/src/main/res/mipmap-xhdpi/ic_launcher.png) | Flutter 3.50.1-generated Android runner or locked Pub dependency | TRACKED |
-| [app/android/app/src/main/res/mipmap-xxhdpi/ic_launcher.png](app/android/app/src/main/res/mipmap-xxhdpi/ic_launcher.png) | Flutter 3.50.1-generated Android runner or locked Pub dependency | TRACKED |
-| [app/android/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png](app/android/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png) | Flutter 3.50.1-generated Android runner or locked Pub dependency | TRACKED |
-| [app/android/app/src/main/res/values-night/styles.xml](app/android/app/src/main/res/values-night/styles.xml) | Flutter 3.50.1-generated Android runner or locked Pub dependency | TRACKED |
-| [app/android/app/src/main/res/values/styles.xml](app/android/app/src/main/res/values/styles.xml) | Flutter 3.50.1-generated Android runner or locked Pub dependency | TRACKED |
-| [app/android/app/src/profile/AndroidManifest.xml](app/android/app/src/profile/AndroidManifest.xml) | Flutter 3.50.1-generated Android runner or locked Pub dependency | TRACKED |
-| [app/android/build.gradle.kts](app/android/build.gradle.kts) | Flutter 3.50.1-generated Android runner or locked Pub dependency | TRACKED |
-| [app/android/gradle.properties](app/android/gradle.properties) | Flutter 3.50.1-generated Android runner or locked Pub dependency | TRACKED |
-| [app/android/gradle/wrapper/gradle-wrapper.jar](app/android/gradle/wrapper/gradle-wrapper.jar) | Flutter 3.50.1-generated Android runner or locked Pub dependency | TRACKED |
-| [app/android/gradle/wrapper/gradle-wrapper.properties](app/android/gradle/wrapper/gradle-wrapper.properties) | Flutter 3.50.1-generated Android runner or locked Pub dependency | TRACKED |
-| [app/android/gradlew](app/android/gradlew) | Flutter 3.50.1-generated Android runner or locked Pub dependency | TRACKED |
-| [app/android/gradlew.bat](app/android/gradlew.bat) | Flutter 3.50.1-generated Android runner or locked Pub dependency | TRACKED |
-| [app/android/settings.gradle.kts](app/android/settings.gradle.kts) | Flutter 3.50.1-generated Android runner or locked Pub dependency | TRACKED |
-| [app/lib/main.dart](app/lib/main.dart) | Flutter 3.50.1-generated Android runner or locked Pub dependency | TRACKED |
-| [app/lib/simulation/simulator_state.dart](app/lib/simulation/simulator_state.dart) | Flutter 3.50.1-generated Android runner or locked Pub dependency | TRACKED |
-| [app/lib/ui/app_primitives.dart](app/lib/ui/app_primitives.dart) | Flutter 3.50.1-generated Android runner or locked Pub dependency | TRACKED |
-| [app/lib/ui/control_screen.dart](app/lib/ui/control_screen.dart) | Flutter 3.50.1-generated Android runner or locked Pub dependency | TRACKED |
-| [app/lib/ui/lighting_screen.dart](app/lib/ui/lighting_screen.dart) | Flutter 3.50.1-generated Android runner or locked Pub dependency | TRACKED |
-| [app/lib/ui/logos_s10_app.dart](app/lib/ui/logos_s10_app.dart) | Flutter 3.50.1-generated Android runner or locked Pub dependency | TRACKED |
-| [app/lib/ui/status_display.dart](app/lib/ui/status_display.dart) | Flutter 3.50.1-generated Android runner or locked Pub dependency | TRACKED |
-| [app/pubspec.lock](app/pubspec.lock) | Flutter 3.50.1-generated Android runner or locked Pub dependency | TRACKED |
-| [app/pubspec.yaml](app/pubspec.yaml) | Flutter 3.50.1-generated Android runner or locked Pub dependency | TRACKED |
-| [app/test/logos_s10_app_test.dart](app/test/logos_s10_app_test.dart) | Flutter 3.50.1-generated Android runner or locked Pub dependency | TRACKED |
-| [app/test/simulation/simulator_reducer_test.dart](app/test/simulation/simulator_reducer_test.dart) | Flutter 3.50.1-generated Android runner or locked Pub dependency | TRACKED |
 | [archive/README.md](archive/README.md) | Immutable historical snapshot policy | TRACKED |
 | [brain/README.md](brain/README.md) | LOGOS-local governance and brain navigation index | TRACKED |
 | [brain/integration/PARENT_BRAIN.md](brain/integration/PARENT_BRAIN.md) | Pinned global Shared Brain, bug/tool registries and cross-project rules | TRACKED |
