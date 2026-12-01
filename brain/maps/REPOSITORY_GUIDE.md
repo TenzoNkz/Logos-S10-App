@@ -1,21 +1,21 @@
 # Logos S10 — Repository Guide
 
-This guide explains where project information belongs and how LOGOS consumes the Tenzo Shared Brain. `BRAIN_MEMORY.md` pins the global Brain; `MASTER_PROMPT.md` remains the local permission and safety authority.
+This guide explains where project information belongs and how LOGOS consumes the Tenzo Shared Brain. `brain/integration/PARENT_BRAIN.md` pins the global Brain; `brain/policy/MASTER_POLICY.md` remains the local permission and safety authority.
 
 ## 1. Quick navigation
 
 | Need | Open |
 |---|---|
-| Current interaction and workspace | `00_WORK_STATUS.md` |
-| Current verified project facts and unknowns | `PROJECT_STATE.md` |
-| Continue in the correct permanent subchat | `CHAT_TRANSFER_PROMPTS.md` |
-| Current bounded checkpoint and separate task slots | Active section in `CHAT_TRANSFER.md` |
-| Permission, safety and operating rules | `MASTER_PROMPT.md` |
-| Global reusable rules, bug/tool registry | `BRAIN_MEMORY.md` |
-| Immediate next owner action | `HANDOVER.md` |
-| Canonical memory ownership | `MEMORY_INDEX.md` |
-| Repository inventory and maturity | `REPOSITORY_UPGRADE_PLAN.md` |
-| Repeatable engineering workflows | `SKILLS_INDEX.md` and `.agents/skills/` |
+| Current interaction and workspace | `brain/operations/00_WORK_STATUS.md` |
+| Current verified project facts and unknowns | `brain/memory/PROJECT_STATE.md` |
+| Continue in the correct permanent subchat | `brain/operations/CHAT_TRANSFER_PROMPTS.md` |
+| Current bounded checkpoint and separate task slots | Active section in `brain/operations/CHAT_TRANSFER.md` |
+| Permission, safety and operating rules | `brain/policy/MASTER_POLICY.md` |
+| Global reusable rules, bug/tool registry | `brain/integration/PARENT_BRAIN.md` |
+| Immediate next owner action | `brain/memory/HANDOVER.md` |
+| Canonical memory ownership | `brain/memory/MEMORY_INDEX.md` |
+| Repository inventory and maturity | `brain/maps/REPOSITORY_UPGRADE_PLAN.md` |
+| Repeatable engineering workflows | `brain/maps/SKILLS_INDEX.md` and `.agents/skills/` |
 | Owner-approved engineering decision | `docs/decisions/` |
 | Source-backed research | `docs/research/` |
 | Measurements and validation evidence | `docs/records/` |
@@ -26,7 +26,7 @@ This guide explains where project information belongs and how LOGOS consumes the
 
 ## 2. Three independent subchats
 
-LOGOS uses three distinct conversations. Create one subchat per workspace and paste only its complete matching starter from `CHAT_TRANSFER_PROMPTS.md`. Eksekusi Code Full! and Eksekusi Build App! require one complete message with no extra command/task message. Diskusi! alone accepts additional owner context/instructions. Do not switch workspaces inside one conversation.
+LOGOS uses three distinct conversations. Create one subchat per workspace and paste only its complete matching starter from `brain/operations/CHAT_TRANSFER_PROMPTS.md`. Eksekusi Code Full! and Eksekusi Build App! require one complete message with no extra command/task message. Diskusi! alone accepts additional owner context/instructions. Do not switch workspaces inside one conversation.
 
 | Subchat | Sole task authority | Responsibility and boundary |
 |---|---|---|
@@ -42,7 +42,7 @@ Brain-Memory is the Parent Repository and uses its own one-chat/two-mode model (
 
 | Template / starter | Use |
 |---|---|
-| `CHAT_TRANSFER_PROMPTS.md` | Three complete starters. Paste each matching block into its own dedicated LOGOS subchat. |
+| `brain/operations/CHAT_TRANSFER_PROMPTS.md` | Three complete starters. Paste each matching block into its own dedicated LOGOS subchat. |
 | `docs/templates/CODE_WORK_PACKAGE_TEMPLATE.md` | Scope one Firmware/repository-Code task for `CODE_WORK_PACKAGE` (READY_FOR_EXECUTION_COMMAND). |
 | `docs/templates/BUILD_APP_TASK_TEMPLATE.md` | Template for the active Flutter Android implementation/build/QC package in BUILD_APP_TASK. |
 | `docs/templates/ADR_TEMPLATE.md` | Preserve an owner-approved architecture decision and its rationale. |
@@ -51,23 +51,23 @@ Brain-Memory is the Parent Repository and uses its own one-chat/two-mode model (
 | `docs/templates/RESEARCH_NOTE_TEMPLATE.md` | Record source-backed technical research. |
 | `docs/templates/TEST_RECORD_TEMPLATE.md` | Record reproducible static, electrical or thermal validation. |
 
-Copy the full applicable template and replace every placeholder. A template never grants authorization. The active checkpoint in `CHAT_TRANSFER.md` is the sole local task authority; DRAFT/WAITING_OWNER is not execution permission.
+Copy the full applicable template and replace every placeholder. A template never grants authorization. The active checkpoint in `brain/operations/CHAT_TRANSFER.md` is the sole local task authority; DRAFT/WAITING_OWNER is not execution permission.
 
 ## 4. Document ownership and source of truth
 
 | Document | Owns |
 |---|---|
-| `MASTER_PROMPT.md` | Workspace permissions, lane boundaries, safety invariants and interaction lifecycle |
-| `00_WORK_STATUS.md` | Latest event-driven session/workspace/external-operation snapshot |
-| `CHAT_TRANSFER.md` | One bounded active checkpoint with independent CODE_WORK_PACKAGE and BUILD_APP_TASK slots |
-| `CHAT_TRANSFER_PROMPTS.md` | Three role-specific starters for the three separate LOGOS subchats |
-| `PROJECT_STATE.md` | Concise current verified LOGOS truth and unresolved questions |
-| `HANDOVER.md` | Immediate next owner action |
-| `MEMORY_INDEX.md` | Canonical document ownership and navigation |
+| `brain/policy/MASTER_POLICY.md` | Workspace permissions, lane boundaries, safety invariants and interaction lifecycle |
+| `brain/operations/00_WORK_STATUS.md` | Latest event-driven session/workspace/external-operation snapshot |
+| `brain/operations/CHAT_TRANSFER.md` | One bounded active checkpoint with independent CODE_WORK_PACKAGE and BUILD_APP_TASK slots |
+| `brain/operations/CHAT_TRANSFER_PROMPTS.md` | Three role-specific starters for the three separate LOGOS subchats |
+| `brain/memory/PROJECT_STATE.md` | Concise current verified LOGOS truth and unresolved questions |
+| `brain/memory/HANDOVER.md` | Immediate next owner action |
+| `brain/memory/MEMORY_INDEX.md` | Canonical document ownership and navigation |
 | Subject documents | Detailed requirements, decisions, architecture, hardware, firmware, risks and validation contracts |
-| `CHANGELOG.md` | Dated notable changes and project chronology |
-| `APP_BUILD_REPORT.md` | Append-only evidence of Flutter formatting/analyze/tests, Android debug APK builds, artifacts and authorized releases |
-| `REPOSITORY_UPGRADE_PLAN.md` | Exact tracked-file inventory, retention and repository maturity |
+| `brain/memory/CHANGELOG.md` | Dated notable changes and project chronology |
+| `evidence/app/APP_BUILD_REPORT.md` | Append-only evidence of Flutter formatting/analyze/tests, Android debug APK builds, artifacts and authorized releases |
+| `brain/maps/REPOSITORY_UPGRADE_PLAN.md` | Exact tracked-file inventory, retention and repository maturity |
 
 Save a fact in its canonical owner document, then update only affected summaries/checkpoints. Do not create competing sources of truth or paste raw chat transcripts into project memory.
 
@@ -84,7 +84,7 @@ Save a fact in its canonical owner document, then update only affected summaries
 | Per-file review and disposition | Record actual content review, keep/change/protect decision, acceptance and read-back in the existing upgrade register | Path inventory alone is not a content audit |
 | Minimal-correct / anti-slop | Apply evidence-first, YAGNI and no-fabrication checks | Do not import JE product-specific tools, dependencies or design rules |
 
-Owner-approved LOGOS decisions and this repository's `MASTER_PROMPT.md` and subject requirements remain authoritative for product facts and safety. JE X FYZ is a process-quality reference, not a LOGOS engineering specification.
+Owner-approved LOGOS decisions and this repository's `brain/policy/MASTER_POLICY.md` and subject requirements remain authoritative for product facts and safety. JE X FYZ is a process-quality reference, not a LOGOS engineering specification.
 
 ## 6. Evidence language
 
@@ -110,12 +110,12 @@ A proposal is not an approval. A build is not a flash. Source-level tests are no
 2. Prefer adapting an existing LOGOS file over adding a duplicate.
 3. Inspect live JE X FYZ files when an established reusable process pattern is needed; do not rely on recollection.
 4. Never bulk-copy JE source, product contracts, frameworks, workflows, dependencies, board definitions or hardware assumptions into LOGOS.
-5. When adding/removing a tracked file, update `REPOSITORY_UPGRADE_PLAN.md` and the relevant README/`MEMORY_INDEX.md`.
+5. When adding/removing a tracked file, update `brain/maps/REPOSITORY_UPGRADE_PLAN.md` and the relevant README/`brain/memory/MEMORY_INDEX.md`.
 6. Re-fetch live `main` and target blob SHAs immediately before each write; reconcile concurrent commits and serialize writes.
 7. Inspect the complete diff, run required exact-scope checks, read back changed files and verify the resulting commit.
 8. Keep `.agents/skills` and `.github/skills` copies byte-identical.
 9. Run only checks permitted by the active workspace; do not label an unrun check as passed.
-10. For a repository-wide content audit, track each file's actual disposition and closure evidence in `REPOSITORY_UPGRADE_PLAN.md`; do not infer review status from inventory presence.
+10. For a repository-wide content audit, track each file's actual disposition and closure evidence in `brain/maps/REPOSITORY_UPGRADE_PLAN.md`; do not infer review status from inventory presence.
 
 Before relying on CI, inspect the workflow's actual triggers, path filters, permissions and steps. Verify the terminal result against the exact commit SHA. Record absent triggers, unavailable tools or unrun checks as `NOT RUN` or `BLOCKED`; never claim PASS without evidence. Documentation validation does not establish App build, Firmware compilation or physical safety.
 
