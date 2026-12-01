@@ -5,11 +5,7 @@ import '../theme/app_colors.dart';
 import '../widgets/glass_panel.dart';
 
 class LightingScreen extends StatelessWidget {
-  const LightingScreen({
-    super.key,
-    required this.state,
-    required this.onEvent,
-  });
+  const LightingScreen({super.key, required this.state, required this.onEvent});
 
   final SimulatorState state;
   final ValueChanged<SimulatorEvent> onEvent;

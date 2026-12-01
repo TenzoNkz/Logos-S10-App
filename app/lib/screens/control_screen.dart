@@ -5,11 +5,7 @@ import '../theme/app_colors.dart';
 import '../widgets/glass_panel.dart';
 
 class ControlScreen extends StatelessWidget {
-  const ControlScreen({
-    super.key,
-    required this.state,
-    required this.onEvent,
-  });
+  const ControlScreen({super.key, required this.state, required this.onEvent});
 
   final SimulatorState state;
   final ValueChanged<SimulatorEvent> onEvent;
@@ -213,10 +209,7 @@ class ControlScreen extends StatelessWidget {
 }
 
 class _AdaptiveTargetField extends StatelessWidget {
-  const _AdaptiveTargetField({
-    required this.value,
-    required this.onChanged,
-  });
+  const _AdaptiveTargetField({required this.value, required this.onChanged});
 
   final double value;
   final ValueChanged<double> onChanged;
