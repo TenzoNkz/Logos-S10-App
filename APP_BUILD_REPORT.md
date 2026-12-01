@@ -68,3 +68,11 @@ LOGOS-APP-001 was a native Kotlin/Jetpack Compose simulator proposal. It was sup
 - New active package: CODE_WORK_PACKAGE = READY_FOR_EXECUTION_COMMAND — LOGOS-FLUTTER-CODE-002. Exact writable path: app/test/simulation/simulator_reducer_test.dart. The package requires the two const-correct declarations, preserved test assertions, formatter/analyzer/test PASS, full diff review and exact-SHA read-back.
 - BUILD_APP_TASK = NONE until Code Full successfully closes LOGOS-FLUTTER-CODE-002 and issues a linked task with the exact source SHA, Android build/QC commands, APK/artifact acceptance and any justified App-only repair allowlist.
 - No Flutter App implementation source, App-owned test, Firmware source, dependencies, Android runner, build workflow, hardware or physical operation was modified by this Diskusi re-sequencing. No successful APK or artifact is claimed.
+
+## Additional documentation-triggered Flutter run — 2026-12-01
+
+- Run 46604196289 used source SHA f17194d9a73535214a55c2e6d775ea9ac06ec3ae. It was triggered by the app/README.md specification/status documentation update; no Dart source or App-owned test file changed in that commit.
+- The run repeated the same two analyzer diagnostics: prefer_const_declarations at app/test/simulation/simulator_reducer_test.dart:22:7 and :36:7. Dependency resolution and Dart formatting passed; unit/widget tests, APK build, APK checksum, inventory validation and artifact upload were skipped. The artifact list was empty.
+- This was not a new source regression; it confirms the original two findings remain unresolved. No successful APK or artifact is established.
+- Documentation Validation run 46604196263 on the same SHA was still IN_PROGRESS when last inspected. A new Documentation Validation run is expected from the later task-checkpoint workflow-filter correction; do not claim its result until its exact-SHA terminal conclusion is inspected.
+
