@@ -23,6 +23,9 @@ This guide explains where project information belongs and how LOGOS consumes the
 | GPIO and peripheral decisions | `hardware/pinout/PINOUT_REGISTER.md` |
 | Firmware source and owner flash handoff | `firmware/README.md` and `firmware/ARDUINODROID_FLASH_HANDOFF.md` |
 | App build evidence | `evidence/app/APP_BUILD_REPORT.md` |
+| Code Full Flutter bootstrap | `.github/workflows/code-full-bootstrap.yml` |
+| App source validation | `.github/workflows/app-code-validation.yml` |
+| Build App debug APK and artifact | `.github/workflows/app-validation.yml` |
 
 ## 2. Three independent subchats
 
@@ -84,3 +87,13 @@ A proposal is not an approval. A build is not a flash. A source test is not a ph
 - Hardware parts remain unidentified until exact marking and matching manufacturer documentation are verified.
 - No workspace may flash or upload firmware, operate ArduinoDroid, access serial/devices, actuate GPIO, energize Peltier/pump/fan loads or perform physical testing without separate explicit owner authorization and safety gates.
 - Production signing, publication, hardware integration and release require separate explicit task authorization.
+
+
+## 7. GitHub-hosted Flutter execution
+
+LOGOS does not require Flutter, Dart, Android SDK or Pub network access in the Work container. The hosted-runner chain is:
+1. `code-full-bootstrap.yml` — owner/title/body-token and exact-main-SHA guarded Flutter 3.50.1 / Dart 3.14.0 bootstrap. MODE=verify is read-only; MODE=bootstrap creates the Android-only runner and exact App inventory.
+2. `app-code-validation.yml` — read-only locked Pub, formatter, fatal analyzer, unit/widget tests and inventory on App pushes/PRs.
+3. `app-validation.yml` — owner-issue or controlled manual-dispatch Build App; exact-SHA checks, Android Debug APK, SHA-256 and Actions artifact.
+
+The App remains a local simulator. This pipeline does not authorize production signing/release, hardware connectivity, Firmware compile or physical operations.

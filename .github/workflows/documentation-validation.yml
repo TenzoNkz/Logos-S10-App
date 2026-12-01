@@ -11,6 +11,8 @@ on:
       - "tests/**/*.py"
       - ".github/workflows/documentation-validation.yml"
       - ".github/workflows/app-validation.yml"
+      - ".github/workflows/code-full-bootstrap.yml"
+      - ".github/workflows/app-code-validation.yml"
       - "!brain/operations/00_WORK_STATUS.md"
       - "!brain/memory/PROJECT_STATE.md"
       - "!brain/memory/HANDOVER.md"

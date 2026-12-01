@@ -1,3 +1,11 @@
+## 2026-12-01 — GitHub-hosted Flutter execution repair — Parent package BRAIN-LOGOS-GITHUB-ACTIONS-EXECUTION-001
+
+- Reworked LOGOS execution so Flutter 3.50.1, Dart 3.14.0, Android SDK visibility, Pub resolution, formatter, analyzer, Flutter tests and Android debug APK build run on GitHub-hosted Actions rather than the network-restricted Work container.
+- Added an owner/title/body-token and exact-main-SHA guarded Code Full bootstrap workflow. Verification mode checks the hosted toolchain/Pub without repository writes; bootstrap mode creates the Android-only runner, pins material_ui 1.11.1 and adds exact App inventory rows.
+- Added read-only App source validation for main pushes and pull requests, plus an owner-issue exact-SHA trigger for Build App. The Build App workflow uploads the debug APK as an Actions artifact and records SHA-256; production signing/publication remain excluded.
+- Updated the Code Full and Build App starters, task packet, load manifest, repository guide and tracked-file inventory. CODE_WORK_PACKAGE remains READY; BUILD_APP_TASK remains NONE until source-level acceptance.
+- No App feature source, Firmware source, hardware integration, signing or physical operation is included in this infrastructure repair.
+
 ## 2026-12-01 — Parent PHASE-04 LOGOS structure rebuild and Flutter reset verified
 
 - Completed the LOGOS repository reorganization and active Flutter App reset under the Parent-authorized PHASE-04 package. The old Flutter source, Pub files, generated Android runner and obsolete Flutter workflow were removed from the active tree; the approved App specification and historical failure evidence were preserved in canonical locations.

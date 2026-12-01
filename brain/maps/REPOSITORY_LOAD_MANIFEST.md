@@ -12,11 +12,11 @@ Load `docs/**` and `hardware/**` recursively, along with relevant `brain/**`, `f
 
 ## Eksekusi Code Full!
 
-Load `app/**` for the complete Flutter project, App implementation and App-owned tests. Load `firmware/**`, `hardware/**`, related engineering requirements/safety/design in `docs/**`, repository config, workflows, tests and applicable skills. Read only `CODE_WORK_PACKAGE` for authorization. Current package: `LOGOS-FLUTTER-REBUILD-001` (READY_FOR_EXECUTION_COMMAND; baseline SHA 5ece04b0704725204e85ee96f087ebee3a28fd79).
+Load `app/**` for the complete Flutter project, App implementation and App-owned tests. Load `firmware/**`, `hardware/**`, related requirements/safety/design in `docs/**`, repository config, `.github/workflows/code-full-bootstrap.yml`, `.github/workflows/app-code-validation.yml`, tests and applicable skills. Read only `CODE_WORK_PACKAGE` for authorization. Current package: `LOGOS-FLUTTER-REBUILD-001` (READY_FOR_EXECUTION_COMMAND). Do not install Flutter or run Flutter commands in Work; bootstrap and source checks run on GitHub-hosted Actions.
 
 ## Eksekusi Build App!
 
-Load `app/**`, including Pub files, `lib/`, `test/`, analyzer configuration and the complete Android runner/Gradle wrapper. Read only `BUILD_APP_TASK` for authorization, plus `.github/workflows/app-validation.yml`, `docs/product/APP_SPECIFICATION.md`, `docs/validation/APP_BUILD_PROCEDURE.md` and `evidence/app/APP_BUILD_REPORT.md`. Repair only exact paths allowed by that task.
+Load `app/**`, including Pub files, `lib/`, `test/`, analyzer configuration and the complete Android runner/Gradle wrapper. Read only `BUILD_APP_TASK` for authorization, plus `.github/workflows/app-validation.yml`, `.github/workflows/app-code-validation.yml`, `docs/product/APP_SPECIFICATION.md`, `docs/validation/APP_BUILD_PROCEDURE.md` and `evidence/app/APP_BUILD_REPORT.md`. Dispatch the guarded Build App issue with the exact READY source SHA; repair only paths allowed by that task. All Flutter/Android commands run on the GitHub-hosted runner.
 
 ## Folder ownership
 

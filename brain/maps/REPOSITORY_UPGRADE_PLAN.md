@@ -128,7 +128,9 @@ Apply the anti-slop quality standard in brain/policy/MASTER_POLICY.md to source,
 | [.github/skills/peltier-watercooling-safety/SKILL.md](../../.github/skills/peltier-watercooling-safety/SKILL.md) | Byte-identical GitHub skill mirror: peltier-watercooling-safety | TRACKED |
 | [.github/skills/repository-forensics/SKILL.md](../../.github/skills/repository-forensics/SKILL.md) | Byte-identical GitHub skill mirror: repository-forensics | TRACKED |
 | [.github/skills/technical-research-and-datasheet-review/SKILL.md](../../.github/skills/technical-research-and-datasheet-review/SKILL.md) | Byte-identical GitHub skill mirror: technical-research-and-datasheet-review | TRACKED |
+| [.github/workflows/app-code-validation.yml](../../.github/workflows/app-code-validation.yml) | Read-only hosted Flutter source validation for App pushes and pull requests | TRACKED |
 | [.github/workflows/app-validation.yml](../../.github/workflows/app-validation.yml) | Pinned Flutter 3.50.1 Android analyze, test, debug APK, checksum and artifact workflow | TRACKED |
+| [.github/workflows/code-full-bootstrap.yml](../../.github/workflows/code-full-bootstrap.yml) | Owner- and exact-SHA-guarded hosted Flutter SDK, Android runner and Pub bootstrap | TRACKED |
 | [.github/workflows/documentation-validation.yml](../../.github/workflows/documentation-validation.yml) | Read-only documentation and inventory CI | TRACKED |
 | [.gitignore](../../.gitignore) | Local secrets, generated output and build-file ignore policy | TRACKED |
 | [AGENTS.md](../../AGENTS.md) | Agent startup and workspace entrypoint | TRACKED |

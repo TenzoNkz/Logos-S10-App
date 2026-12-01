@@ -64,85 +64,81 @@ Shared checkpoint for three independent LOGOS subchats: Diskusi!, Eksekusi Code 
 - `docs/HARDWARE_BASELINE.md`: records DevKitC-1 board revision dependence and provisional GPIO availability; N16R8 module suffix and PCB remain physically unverified.
 - `hardware/COMPONENT_REGISTER.md` and `docs/HARDWARE_BASELINE.md`: record owner no-SD decision and source-inspected 1.8-inch TFT header; voltage/logic/backlight details remain unverified.
 
-### CODE_WORK_PACKAGE — LOGOS-FLUTTER-REBUILD-001 — clean Flutter Android App rebuild
+### CODE_WORK_PACKAGE — LOGOS-FLUTTER-REBUILD-001 — GitHub-hosted Flutter Android App rebuild
 
 - Status: READY_FOR_EXECUTION_COMMAND — approved for initial Code Full dispatch.
-- Owner authorization: explicit owner instruction dated 2026-12-01 to remove the failed active App implementation and rebuild as a clean Flutter Android project.
+- Owner authorization: explicit owner instruction dated 2026-12-01 to rebuild the failed Flutter App and move network-dependent Flutter/Android commands to GitHub-hosted Actions.
 - Target branch: main.
 - Validated structural baseline SHA: 5ece04b0704725204e85ee96f087ebee3a28fd79.
-- Validated structural baseline tree SHA: b8402f876d4ebc7bf2a68d3df85873f3756a7e10.
-- Validated structural baseline: 134 recursive entries / 83 blobs; truncated=false; app/ absent.
-- Latest main inspected during this package reconciliation: 859dbe95d2bef223b02b87bada6affd9a7fb6a44; tree SHA 7f370f9e87ded3d30d3e591c6d7990841fd42853; 134 entries / 83 blobs; truncated=false; app/ absent.
-- Main-to-baseline comparison at reconciliation showed only documentation/status/evidence paths changed; no app/** or Firmware .ino implementation was introduced.
-- Execution parent rule: Code Full must fetch the latest main HEAD and complete recursive tree at dispatch, compare them with the validated structural baseline, and use the latest main HEAD as the commit parent. Preserve all current documentation/status commits. Proceed only when app/ remains absent and no App/Firmware implementation path has changed since the validated baseline. If any such path changed or main moves during the initial write sequence, stop and reconcile before editing.
-- Product authority: docs/product/APP_SPECIFICATION.md.
-- App project/package name: logos_s10_ultra.
-- Android application ID and namespace: com.horizon.logoss10ultra.
-- Build/QC authority: dependent BUILD_APP_TASK, issued only after Code Full source-level closeout.
+- Current infrastructure-ready baseline: executor must re-fetch live main and the complete recursive tree after the Parent GitHub Actions repair commit.
+- Initial structural condition: `app/` must be absent before the guarded bootstrap issue is opened. The bootstrap workflow may then create it once and only once.
+- Product authority: `docs/product/APP_SPECIFICATION.md`.
+- App project/package name: `logos_s10_ultra`.
+- Android application ID and namespace: `com.horizon.logoss10ultra`.
+- Flutter/Dart: stable Flutter 3.50.1 / bundled Dart 3.14.0.
+- Direct App package: standalone `material_ui` exactly 1.11.1.
+- Build/QC authority: dependent `BUILD_APP_TASK`, issued only after Code Full source-level closeout.
 
 #### Objective
 
-Create a complete Android-only Flutter project under the absent app/ directory. Generate the Android runner with the pinned Flutter SDK, implement the approved local-only LOGOS S10 ULTRA simulator, add App-owned tests and close formatter/analyzer/test checks at an exact source commit.
+Use the owner-guarded Code Full Bootstrap GitHub Action to create the Android-only Flutter runner and Pub lock on an internet-enabled hosted runner. Then implement the approved local-only LOGOS S10 ULTRA simulator, App-owned tests and source acceptance. No Flutter SDK installation, `flutter create`, Pub resolution, formatter, analyzer or Flutter tests may be run inside the Work container.
 
 #### Exact writable paths
 
-- ADD/MODIFY: app/** only. No tracked app/ directory exists at the validated structural baseline.
-- No other path is writable. The read-only Build App workflow exists at .github/workflows/app-validation.yml.
+- ADD/MODIFY: `app/**`.
+- MODIFY: `brain/maps/REPOSITORY_UPGRADE_PLAN.md` only to add, update or remove exact inventory rows for the tracked `app/**` paths created by this task.
+- No other path is writable by the Code Full executor. GitHub Actions workflow definitions are Parent-authorized infrastructure and are not Code Full-editable paths.
 
 #### Dependencies and preconditions
 
-- docs/product/APP_SPECIFICATION.md is the canonical product/UI and dependency authority.
-- Flutter stable 3.50.1 and bundled Dart 3.14.0 must be available. Record exact command output; do not silently substitute another channel or patch.
-- Use the standalone official material_ui package at exactly 1.11.1. Keep direct dependencies minimal and exact; do not add unapproved third-party packages.
-- app/ must still be absent at the live execution parent. Do not overwrite an unexpected directory or import historical source from Git history.
-- Firmware, hardware identity, GPIO, power and physical-operation work are not dependencies for this local-only App task and are outside its scope.
+- `docs/product/APP_SPECIFICATION.md` is the canonical UI, behavior and dependency authority.
+- Before dispatch, fetch latest `main`, full recursive tree and compare with the validated structural baseline. Require `app/` absent and no App/Firmware implementation drift.
+- Create an owner-authored GitHub issue titled exactly `LOGOS S10 — CODE FULL BOOTSTRAP` with this body:
+  ```text
+  LOGOS_CODE_FULL_BOOTSTRAP_V1
+  MODE=bootstrap
+  EXPECTED_MAIN_SHA=<exact live main SHA>
+  ```
+- The workflow checks owner, issue title, fixed body token, main branch, exact SHA and absence of `app/`. It installs Flutter 3.50.1 / Dart 3.14.0, checks Android SDK and Pub reachability, creates the Android-only runner, pins `material_ui: 1.11.1`, enforces the Pub lock and commits only `app/**` plus the tracked-file inventory to main.
+- If bootstrap fails, inspect exact workflow job/logs. Do not install Flutter inside Work as a workaround.
+- After bootstrap SUCCESS, fetch new main, complete tree, every App blob and updated inventory. Continue from the generated runner; never run flutter create a second time.
 
 #### Required implementation
 
-1. Generate the project using Flutter stable 3.50.1: flutter create --platforms=android --project-name=logos_s10_ultra --org=com.horizon app.
-2. Keep one Flutter project root at app/ with pubspec.yaml, pubspec.lock, analysis_options.yaml, lib/, test/, .metadata and the complete generated android/ runner, including executable gradlew, gradlew.bat and gradle-wrapper.jar.
-3. Pin Flutter 3.50.1 / bundled Dart 3.14.0 and official standalone material_ui 1.11.1. Do not use package:flutter/material.dart or unbounded direct dependencies.
-4. Set the Android application ID and namespace to com.horizon.logoss10ultra. Do not generate iOS, web or desktop scaffolds.
-5. Implement Control and Lighting; Peltier master interlock with Pump/Fan behavior; 0–100% controls in 10% increments; retained individual Pump/Fan states after Peltier is switched off; read-only SIM °C / SIM W telemetry; RGB presets, brightness and effects.
-6. Use one explicit simulator state owner/reducer and typed events, clamped/quantized values and deterministic simulation only. Keep all visible UI, semantics, validation and status text in English.
-7. Preserve the dark Liquid Glass charcoal/near-black visual system with restrained gold accents and LOGOS S10 ULTRA / DEVELOPED BY HORIZON identity.
-8. Add focused unit/widget tests for state transitions, interlock, range quantization, retained states, read-only telemetry and both primary destinations. Do not weaken expected behavior.
-9. Create the initial committed Pub lock by running flutter pub get after the final dependency declarations are in place. Then verify the committed lock with flutter pub get --enforce-lockfile; do not run the enforce-only command against a project that has no lockfile yet.
+1. Preserve one Flutter root under `app/`, including Pub files, analyzer config, `lib/`, `test/`, `.metadata` and complete Android runner/wrapper.
+2. Keep Flutter 3.50.1 / Dart 3.14.0 and standalone `material_ui` 1.11.1 exactly. No unapproved direct dependencies and no `package:flutter/material.dart`.
+3. Set Android application ID and namespace to `com.horizon.logoss10ultra`. Do not generate iOS, web or desktop targets.
+4. Implement Control and Lighting; Peltier master interlock with Pump/Fan behavior; 0–100% controls in 10% increments; retained independent Pump/Fan states after Peltier is switched off; read-only SIM °C / SIM W telemetry; RGB presets, brightness and effects.
+5. Use one explicit simulator state owner/reducer and typed events, clamped/quantized values and deterministic simulation only. Keep all App visible, semantic, validation and status text in English.
+6. Preserve the dark Liquid Glass charcoal/near-black visual system with restrained gold accents and LOGOS S10 ULTRA / DEVELOPED BY HORIZON identity.
+7. Add focused unit/widget tests for state transitions, interlock, range quantization, retained states, read-only telemetry and both primary destinations.
+8. Update `brain/maps/REPOSITORY_UPGRADE_PLAN.md` so its exact tracked-file inventory matches the final `app/**` tree. No wildcard or omitted App paths.
+9. Every source write must be a normal GitHub commit based on freshly re-fetched main. Hosted Actions validate the exact resulting commit.
 
 #### Invariants and exclusions
 
 - App remains a local visual simulator only. No BLE, Bluetooth, Wi-Fi, network, USB, serial, GPIO, sensor, actuator, hardware or external-service interfaces.
 - No fake physical measurement, telemetry assertion, cooling-performance statement or safety approval.
-- No Firmware source, hardware, requirements, safety, documentation, workflow, repository tooling, production signing, Play publication, secret, emulator, device or physical operation.
-- Do not modify .github/workflows/app-validation.yml, repository scripts, inventory or any path outside app/**.
+- No Firmware source, hardware, requirements, safety or product documentation change.
+- No workflow definition, repository script, test outside `app/**`, secret, signing, production release, emulator/device or physical operation.
 - No APK/build artifact is a Code Full deliverable. Build App handles debug APK, checksum and Actions artifact after Code Full closes.
 
-#### Required source checks
+#### Required source checks and evidence
 
-Record exact flutter --version and dart --version, then run from app/:
-- flutter pub get --enforce-lockfile (after app/pubspec.lock has been created and committed).
-- dart format --output=none --set-exit-if-changed lib test.
-- flutter analyze --fatal-infos.
-- flutter test --reporter expanded.
-
-Do not fabricate results when the pinned toolchain is unavailable. Do not dispatch Build App until formatter, analyzer and all tests are verified PASS.
-
-#### Required evidence
-
-- Exact live execution-parent SHA/tree before the first write; validated structural baseline SHA/tree and comparison result.
-- Exact resulting source commit SHA and recursive tree SHA/count/truncation state.
-- Flutter/Dart versions, pubspec.yaml and pubspec.lock read-back, and actual command output for lock verification, formatting, analysis and tests.
-- Full diff, changed-path list, blob read-back and confirmation that all changed paths are within app/**.
-- Explicit NOT RUN / BLOCKED reasons and residual limitations; no APK, hardware or physical evidence is implied.
+- `app-code-validation.yml` must run on the exact source commit and report locked Pub resolution, formatter, fatal analyzer, Flutter tests and inventory.
+- Verify terminal SUCCESS and every step/job against the exact source SHA. Documentation CI is not App acceptance.
+- Record exact hosted Flutter/Dart output, Pub lock read-back, source commit/tree, run/job/steps, complete changed paths, blob read-back and final inventory.
+- Do not claim any command passed unless it ran on the exact source SHA.
 
 #### Acceptance and stop conditions
 
-- One complete Android Flutter project exists under app/ with the exact project name, Android application ID/namespace, pinned dependency state, generated Android runner and no second project root.
-- All approved UI/simulator behavior is implemented and covered by passing tests.
-- Mandatory source checks pass; record tool versions, command outputs, base/final SHA, recursive tree, full diff and read-back.
-- Diff is wholly within app/; product specification and Firmware/hardware/safety records remain unchanged.
-- After successful closeout, Code Full publishes linked BUILD_APP_TASK = READY_FOR_BUILD_COMMAND with exact source SHA, Android debug APK/QC/artifact acceptance and an explicit App-only repair allowlist. Until then BUILD_APP_TASK = NONE.
-- Stop if app/ unexpectedly exists, the validated baseline comparison shows implementation drift, Flutter/material_ui versions cannot be honored, an out-of-scope product or safety decision is required, a new dependency is needed without approval, a hardware interface is proposed, signing secrets/services are required, the toolchain is unavailable, or a failure cannot be repaired within app/**.
+- One complete Android Flutter project exists under `app/` with exact project name, Android application ID/namespace, pinned dependency state and generated runner.
+- Approved simulator behavior is implemented and covered by passing unit/widget tests.
+- Exact-SHA App Source Validation is terminal SUCCESS; formatter, analyzer, tests and inventory are verified.
+- Changes are wholly inside `app/**` plus exact tracked-file inventory; product specification, Firmware/hardware/safety records remain unchanged.
+- After successful closeout, Code Full publishes linked `BUILD_APP_TASK = READY_FOR_BUILD_COMMAND` with exact source SHA, Android debug APK/QC/artifact acceptance and an explicit App-only repair allowlist. Until then `BUILD_APP_TASK = NONE`.
+- Stop if `app/` exists before bootstrap, owner/SHA guard fails, a non-fast-forward push occurs, pinned versions cannot be honored, an out-of-scope product/safety decision is needed, a new dependency is needed without approval, hardware interface is proposed, or a failure cannot be repaired within the authorized paths.
+
 
 
 ### BUILD_APP_TASK — NONE
@@ -160,7 +156,7 @@ Do not fabricate results when the pinned toolchain is unavailable. Do not dispat
 
 | Slot | Current state | Exact consumer |
 |---|---|---|
-| CODE_WORK_PACKAGE | READY_FOR_EXECUTION_COMMAND — LOGOS-FLUTTER-REBUILD-001; clean Flutter App rebuild from empty app/. | Eksekusi Code Full! |
+| CODE_WORK_PACKAGE | READY_FOR_EXECUTION_COMMAND — LOGOS-FLUTTER-REBUILD-001; GitHub-hosted Flutter bootstrap and local-only App rebuild. | Eksekusi Code Full! |
 | BUILD_APP_TASK | NONE — awaiting successful Code Full closeout. | Eksekusi Build App! |
 | APP_EXECUTION_TASK | RETIRED / SUPERSEDED — old Android/Kotlin alias; not an active authorization slot. | NONE |
 
@@ -173,7 +169,7 @@ Each active slot may hold at most one READY task. For new implementation, CODE_W
 
 At the end of every Diskusi work thread for new App/Firmware implementation, save the approved source implementation package in CODE_WORK_PACKAGE. Diskusi does not issue BUILD_APP_TASK for new implementation. After Code Full completes that package, verifies source-level acceptance and records the exact SHA, it issues the dependent BUILD_APP_TASK with exact build/QC commands, source SHA, expected artifact and App-only repair allowlist. Keep BUILD_APP_TASK NONE until that closeout. For a pure build rerun, a previously verified source SHA may be used with an explicit task. Synchronize this checkpoint, 00_WORK_STATUS.md, HANDOVER.md and CHANGELOG.md. Never infer a task from another chat's history or verbal dispatch.
 
-Current state: CODE_WORK_PACKAGE = READY_FOR_EXECUTION_COMMAND — LOGOS-FLUTTER-REBUILD-001; validated source baseline 5ece04b0704725204e85ee96f087ebee3a28fd79. BUILD_APP_TASK = NONE until Code Full completes source validation. LOGOS-FLUTTER-001 and LOGOS-FLUTTER-CODE-002 are superseded as active dispatches; historical implementation and failure evidence remain in Git history and evidence/app/APP_BUILD_REPORT.md.
+Current state: CODE_WORK_PACKAGE = READY_FOR_EXECUTION_COMMAND — LOGOS-FLUTTER-REBUILD-001; initial app/ absence is checked before the owner-guarded GitHub bootstrap; Code Full uses hosted Actions for Flutter/Pub/analysis/tests. BUILD_APP_TASK = NONE until Code Full completes source validation. LOGOS-FLUTTER-001 and LOGOS-FLUTTER-CODE-002 are superseded as active dispatches; historical implementation and failure evidence remain in Git history and evidence/app/APP_BUILD_REPORT.md.
 
 
 ### Single-message execution dispatch
@@ -182,7 +178,7 @@ For a new Eksekusi Code Full! or Eksekusi Build App! task, send the entire corre
 
 ### Next exact owner action
 
-The structural-validation commit 5ece04b0704725204e85ee96f087ebee3a28fd79 passed exact-SHA Documentation Validation (run 46640922872). Dispatch only the READY CODE_WORK_PACKAGE — LOGOS-FLUTTER-REBUILD-001. Build App remains NONE until successful Code Full source closeout.
+The structural-validation commit 5ece04b0704725204e85ee96f087ebee3a28fd79 passed exact-SHA Documentation Validation (run 46640922872). Dispatch only the READY CODE_WORK_PACKAGE — LOGOS-FLUTTER-REBUILD-001. First use the guarded GitHub bootstrap; do not install Flutter in Work. Build App remains NONE until successful Code Full source closeout.
 <!-- ACTIVE_CHECKPOINT_END -->
 
 ## Historical checkpoint — LOGOS-FLOW-002 — COMPLETED

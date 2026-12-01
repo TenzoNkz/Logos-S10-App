@@ -7,7 +7,7 @@ Last updated: 2026-12-01 (Asia/Jakarta)
 | Field | Value |
 |---|---|
 | Session status | COMPLETED — Parent PHASE-04 structural rebuild, validation and LOGOS Code Full handoff reconciliation recorded |
-| Work status | Repository structure and Flutter reset complete; CODE_WORK_PACKAGE = READY_FOR_EXECUTION_COMMAND — LOGOS-FLUTTER-REBUILD-001; BUILD_APP_TASK = NONE; no executor started |
+| Work status | GitHub Actions infrastructure repair in progress; CODE_WORK_PACKAGE = READY_FOR_EXECUTION_COMMAND — LOGOS-FLUTTER-REBUILD-001; BUILD_APP_TASK = NONE |
 | Workspace | DISKUSI! — LOGOS S10 Child; next execution belongs to the separate Eksekusi Code Full! conversation |
 | LOGOS child-chat counter | PROMPT 2/10 — NORMAL (counter belongs to the Child Diskusi conversation; Parent counter is independent) |
 | Language contract | ChatGPT owner-facing conversation: standard Bahasa Indonesia. Committed GitHub/repository text: technical English. Flutter App visible/accessibility/validation/status text: English only. |
@@ -20,11 +20,11 @@ Last updated: 2026-12-01 (Asia/Jakarta)
 | BUILD_APP_TASK | NONE — Build App waits for successful Code Full source closeout and linked READY task |
 | Superseded work | LOGOS-FLUTTER-001 and LOGOS-FLUTTER-CODE-002 remain superseded as active dispatches; their source/CI history stays preserved |
 | App specification | docs/product/APP_SPECIFICATION.md is canonical; Flutter 3.50.1 / Dart 3.14.0 / material_ui 1.11.1; project name logos_s10_ultra; application ID/namespace com.horizon.logoss10ultra |
-| Workflow boundary | .github/workflows/app-validation.yml is read-only and exact-SHA/manual-dispatch gated; Code Full must deliver complete runner and locked Pub dependencies before Build App |
+| Workflow boundary | code-full-bootstrap.yml provisions Flutter 3.50.1/Dart 3.14.0 and Pub; app-code-validation.yml runs source gates on App pushes/PRs; app-validation.yml accepts guarded issue triggers and produces debug APK artifacts |
 | Firmware source state | No .ino sketch exists under firmware/. Exact module/PCB identity, framework and GPIO allocation remain open; ArduinoDroid compilation/flashing remains owner-operated |
 | Safety boundary | App is local simulation only; no BLE, Wi-Fi, USB, serial, GPIO, sensor, actuator, hardware or physical integration. No ChatGPT ArduinoDroid, flashing, device/serial, load or physical operation. |
 | Canonical update commits | 2b4493707abe7ed13bb8530f0e743040dd48d62b reconciled the App package; 339ee63ee4bba52c46e18eaa92d1388a3c870742 recorded the Code Full handoff; 70dcfd0f98ce767693405b99821d70f838c43d54 reconciled navigation/entrypoints and passed Documentation Validation. |
-| Next owner action | Send the complete Eksekusi Code Full! starter from brain/operations/CHAT_TRANSFER_PROMPTS.md exactly once in its dedicated conversation. Code Full must re-fetch main and confirm app/ is absent. Do not dispatch Build App yet. |
+| Next owner action | Continue the READY Code Full task using the guarded GitHub bootstrap issue from the revised starter. Do not run Flutter commands in Work and do not dispatch Build App before Code Full closeout. |
 
 ## Parent Child-lane, prefix-free starter and Flutter policy adoption — verified 2026-11-30
 
@@ -53,3 +53,13 @@ Last updated: 2026-12-01 (Asia/Jakarta)
 - Firmware remains a single .ino sketch for owner-manual ArduinoDroid compilation. No ChatGPT compile/flash/physical-validation claim is made.
 - LOGOS-FLUTTER-001 remains IN_PROGRESS in its original Build App conversation and is explicitly grandfathered. Its task packet, allowlist, source paths and active Flutter workflow are unchanged by this governance adoption.
 - CODE_WORK_PACKAGE remains NONE. BUILD_APP_TASK remains IN_PROGRESS — LOGOS-FLUTTER-001. No parallel executor is authorized.
+
+
+## GitHub Actions execution repair — 2026-12-01
+
+- Parent task: BRAIN-LOGOS-GITHUB-ACTIONS-EXECUTION-001.
+- All Flutter SDK/Pub/format/analyze/test/Android build steps will run on GitHub-hosted runners; the Work container is not a toolchain host.
+- Added guarded Code Full bootstrap with MODE=verify (read-only) and MODE=bootstrap (creates Android-only runner and exact inventory under the active Code Full package).
+- Added read-only App source validation on App pushes/PRs.
+- Extended Build App validation with an owner-authored issue and exact source SHA; manual dispatch remains a controlled rerun path.
+- CODE_WORK_PACKAGE remains READY_FOR_EXECUTION_COMMAND — LOGOS-FLUTTER-REBUILD-001. Initial app/ remains absent until guarded bootstrap. BUILD_APP_TASK = NONE.
