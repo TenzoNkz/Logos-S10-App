@@ -70,7 +70,7 @@ Shared checkpoint for three independent LOGOS subchats: Diskusi!, Eksekusi Code 
 
 ### BUILD_APP_TASK — LOGOS-FLUTTER-001 — COMPLETE FLUTTER ANDROID APP + DEBUG APK
 
-- Status: READY_FOR_BUILD_COMMAND — exactly one App task is published and ready for the separate Eksekusi Build App! subchat.
+- Status: IN_PROGRESS — LOGOS-FLUTTER-001 is consumed by the current Eksekusi Build App! conversation. Do not dispatch a parallel executor.
 - Owner authorization: 2026-11-30 explicit owner decision to restore the earlier separate Code Full / Build App workflow and change the LOGOS App implementation framework to Flutter, with the App completed through implementation, tests, Android build and QC.
 - Superseded work: the previous native Android/Kotlin task LOGOS-APP-001 and its APP_EXECUTION_TASK dispatch are SUPERSEDED by this owner framework decision. The live repository contains a legacy Kotlin/Compose simulator committed at `7c2b0502314666354af15459085916096c5506b5`, including source, reducer, UI and Compose/JUnit tests. No successful Android build/test acceptance evidence is recorded. Preserve the product/UI behavior, port it to Flutter, and retire the native implementation/configuration so the final repository has one coherent Flutter App.
 - Sole command: Eksekusi Build App!
@@ -196,11 +196,11 @@ The uploaded debug APK is the deliverable for owner installation/testing. It is 
 | Slot | Current state | Exact consumer |
 |---|---|---|
 | CODE_WORK_PACKAGE | NONE — no Code Full/Firmware task is READY_FOR_EXECUTION_COMMAND. | Eksekusi Code Full! |
-| BUILD_APP_TASK | READY_FOR_BUILD_COMMAND — LOGOS-FLUTTER-001 is the single Flutter App task. | Eksekusi Build App! |
+| BUILD_APP_TASK | IN_PROGRESS — LOGOS-FLUTTER-001 is owned by the current Eksekusi Build App! conversation. | Eksekusi Build App! |
 | APP_EXECUTION_TASK | RETIRED / SUPERSEDED — old Android/Kotlin alias; not an active authorization slot. | NONE |
 
 READY_FOR_EXECUTION_COMMAND count: 0  
-READY_FOR_BUILD_COMMAND count: 1
+READY_FOR_BUILD_COMMAND count: 0
 
 Each active slot may hold at most one READY task. Eksekusi Code Full! consumes only CODE_WORK_PACKAGE. Eksekusi Build App! consumes only BUILD_APP_TASK. If a task spans both lanes, create linked packages with explicit dependencies and disjoint allowlists. No executor may consume both slots.
 
@@ -208,7 +208,7 @@ Each active slot may hold at most one READY task. Eksekusi Code Full! consumes o
 
 At the end of every Diskusi work thread, any resulting Firmware/repository-Code work must be saved as a complete package in CODE_WORK_PACKAGE before the discussion is closed. Flutter App work must be saved in BUILD_APP_TASK. Diskusi must synchronize this checkpoint, 00_WORK_STATUS.md, HANDOVER.md and CHANGELOG.md. Use READY_FOR_EXECUTION_COMMAND only when the Code package is complete; use READY_FOR_BUILD_COMMAND only when the Flutter App packet is complete. Otherwise persist DRAFT/NONE with explicit blockers. Neither executor may infer a task from another chat's history or a verbal dispatch. If no Code-scope work exists, keep CODE_WORK_PACKAGE = NONE.
 
-Current state: CODE_WORK_PACKAGE = NONE; no Firmware/Code package is ready. BUILD_APP_TASK = READY_FOR_BUILD_COMMAND — LOGOS-FLUTTER-001; Flutter App is assigned only to Eksekusi Build App!. The prior Android LOGOS-APP-001 task is superseded.
+Current state: CODE_WORK_PACKAGE = NONE; no Firmware/Code package is ready. BUILD_APP_TASK = IN_PROGRESS — LOGOS-FLUTTER-001 is owned by this Eksekusi Build App! conversation. Do not open a parallel executor. The prior Android LOGOS-APP-001 task is superseded.
 
 
 ### Single-message execution dispatch
@@ -217,7 +217,7 @@ For a new Eksekusi Code Full! or Eksekusi Build App! task, send the entire corre
 
 ### Next exact owner action
 
-The owner has superseded the Android/Kotlin task and approved Flutter. The next exact owner action is to open a separate Build App conversation and paste the complete Eksekusi Build App! starter as one message. It must detect BUILD_APP_TASK = READY_FOR_BUILD_COMMAND — LOGOS-FLUTTER-001. Do not use APP_EXECUTION_TASK or the old Eksekusi App! prompt. Eksekusi Code Full! is not ready because CODE_WORK_PACKAGE = NONE.
+The owner has superseded the Android/Kotlin task and approved Flutter. Continue only this exact Eksekusi Build App! conversation for BUILD_APP_TASK = IN_PROGRESS — LOGOS-FLUTTER-001. Do not open a parallel executor or use APP_EXECUTION_TASK. Eksekusi Code Full! remains not ready because CODE_WORK_PACKAGE = NONE.
 <!-- ACTIVE_CHECKPOINT_END -->
 
 ## Historical checkpoint — LOGOS-FLOW-002 — COMPLETED
