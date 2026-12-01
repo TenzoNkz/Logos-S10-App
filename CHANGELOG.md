@@ -380,3 +380,12 @@ References:
 - App execution now requires iterative diagnosis, repair and verification for fixable in-scope failures until acceptance or a genuine blocker.
 - Added REPOSITORY_LOAD_MANIFEST.md and replaced verbose transfer starters with stable role-based loaders that recursively load current folder contents.
 - Preserved the existing APP_EXECUTION_TASK readiness and all LOGOS hardware, electrical, thermal, hydraulic and physical-operation safety boundaries.
+
+
+## 2026-12-01 — Parent architecture and Child execution transfer adopted
+
+- Adopted Parent architecture/transfer revision `ecc80aa5c8d7c18644fb61c485de17e180ba7b86`, including DEC-BRAIN-013 and DEC-BRAIN-014.
+- Updated LOGOS role boundaries, all three transfer starters, active checkpoint guidance, Agent entrypoint, README navigation, recursive load manifest, CODE_WORK_PACKAGE and BUILD_APP_TASK templates, Brain pin and status.
+- For future work, Code Full owns App/Firmware implementation; Build App owns actual App build/QC and minimum App-only repairs expressly listed in its task. Firmware remains one .ino deliverable for manual owner ArduinoDroid compilation.
+- Preserved LOGOS-FLUTTER-001 as the sole grandfathered IN_PROGRESS task in its original Build App conversation. Its packet, allowlist, app/** source and flutter-android workflow were not changed.
+- CODE_WORK_PACKAGE remains NONE; BUILD_APP_TASK remains IN_PROGRESS. No new executor was dispatched. No hardware/electrical/thermal/safety/physical operation was performed.
