@@ -24,6 +24,12 @@ class LightingScreen extends StatelessWidget {
       '${state.rgbBrightness}%',
       _effectLabel(state.lightingEffect),
     ].join(' · ');
+    final previewTitle =
+        state.rgbEnabled ? _presetLabel(state.rgbPreset) : 'RGB OFF';
+    final previewCaption =
+        state.rgbEnabled ? effectCaption : 'Local preview disabled';
+    final previewTextColor =
+        state.rgbEnabled ? selectedColor : AppColors.secondaryText;
 
     return SingleChildScrollView(
       padding: const EdgeInsets.fromLTRB(18, 6, 18, 28),
@@ -96,8 +102,7 @@ class LightingScreen extends StatelessWidget {
                       label: Text(_presetLabel(preset)),
                       selected: state.rgbPreset == preset,
                       onSelected: (_) => onEvent(SetRgbPreset(preset)),
-                      selectedColor:
-                          _colorForPreset(preset).withValues(alpha: 0.24),
+                      selectedColor: _selectedPresetColor(preset),
                     );
                   }).toList(),
                 ),
@@ -185,22 +190,16 @@ class LightingScreen extends StatelessWidget {
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
                       Text(
-                        state.rgbEnabled
-                            ? _presetLabel(state.rgbPreset)
-                            : 'RGB OFF',
+                        previewTitle,
                         style: TextStyle(
-                          color: state.rgbEnabled
-                              ? selectedColor
-                              : AppColors.secondaryText,
+                          color: previewTextColor,
                           fontWeight: FontWeight.w800,
                           letterSpacing: 1.1,
                         ),
                       ),
                       const SizedBox(height: 6),
                       Text(
-                        state.rgbEnabled
-                            ? effectCaption
-                            : 'Local preview disabled',
+                        previewCaption,
                         style: const TextStyle(
                           color: AppColors.secondaryText,
                           fontSize: 12,
@@ -242,6 +241,10 @@ String _effectLabel(LightingEffect effect) {
     LightingEffect.pulse => 'Pulse',
     LightingEffect.spectrum => 'Spectrum',
   };
+}
+
+Color _selectedPresetColor(RgbPreset preset) {
+  return _colorForPreset(preset).withValues(alpha: 0.24);
 }
 
 Color _colorForPreset(RgbPreset preset) {

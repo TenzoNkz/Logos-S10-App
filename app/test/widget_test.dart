@@ -38,7 +38,7 @@ void main() {
       expect(identical(fanAttempt, active), isTrue);
     });
 
-    test('Peltier OFF zeros output and preserves Pump and Fan states', () {
+    test('Peltier OFF resets output and preserves Pump/Fan state', () {
       var state = reduceSimulatorState(
         const SimulatorState(),
         const SetPeltierEnabled(true),
@@ -60,7 +60,7 @@ void main() {
       expect(stopped.fanSpeed, 80);
     });
 
-    test('Pump and Fan remain independent while Peltier is OFF', () {
+    test('Pump and Fan stay independent when Peltier is OFF', () {
       var state = const SimulatorState();
       state = reduceSimulatorState(state, const SetPumpEnabled(true));
       state = reduceSimulatorState(state, const SetFanEnabled(true));
@@ -113,9 +113,7 @@ void main() {
     });
   });
 
-  testWidgets('App displays Control and Lighting destinations', (
-    tester,
-  ) async {
+  testWidgets('App navigation', (tester) async {
     await tester.pumpWidget(const LogosS10App());
 
     expect(find.text('LOGOS S10 ULTRA'), findsOneWidget);
@@ -135,9 +133,7 @@ void main() {
     expect(find.text('LIGHTING EFFECT'), findsOneWidget);
   });
 
-  testWidgets('Peltier master activates Pump and Fan interlocks', (
-    tester,
-  ) async {
+  testWidgets('Peltier interlocks', (tester) async {
     await tester.pumpWidget(const LogosS10App());
 
     await tester.tap(find.byKey(const ValueKey('peltier-master-switch')));

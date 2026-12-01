@@ -16,6 +16,9 @@ class ControlScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final canAdjustPeltierOutput =
+        state.peltierEnabled && state.mode == OperatingMode.manual;
+
     return SingleChildScrollView(
       padding: const EdgeInsets.fromLTRB(18, 6, 18, 28),
       child: Column(
@@ -59,8 +62,9 @@ class ControlScreen extends StatelessWidget {
                   const SizedBox(height: 8),
                   Text(
                     'Adaptive response: ${state.adaptiveDemoOutput}%',
-                    style: Theme.of(context).textTheme.labelMedium?.copyWith(
+                    style: const TextStyle(
                       color: AppColors.ice,
+                      fontSize: 12,
                       fontWeight: FontWeight.w600,
                     ),
                   ),
@@ -128,10 +132,8 @@ class ControlScreen extends StatelessWidget {
                   max: 100,
                   divisions: 10,
                   label: '${state.peltierOutput}%',
-                  semanticFormatterCallback: (value) =>
-                      'Peltier output ${value.round()} percent',
-                  onChanged: state.peltierEnabled &&
-                          state.mode == OperatingMode.manual
+                  semanticFormatterCallback: _formatPeltierOutput,
+                  onChanged: canAdjustPeltierOutput
                       ? (value) => onEvent(SetPeltierOutput(value))
                       : null,
                 ),
@@ -155,8 +157,9 @@ class ControlScreen extends StatelessWidget {
                     ),
                     Text(
                       'NOT USER-ADJUSTABLE',
-                      style: Theme.of(context).textTheme.labelSmall?.copyWith(
+                      style: const TextStyle(
                         color: AppColors.mutedText,
+                        fontSize: 10,
                         letterSpacing: 0.6,
                       ),
                     ),
@@ -251,6 +254,9 @@ class _DeviceControlPanel extends StatelessWidget {
   final ValueChanged<bool> onEnabled;
   final ValueChanged<double> onSpeed;
 
+  String _formatSpeed(double value) =>
+      '$title speed ${value.round()} percent';
+
   @override
   Widget build(BuildContext context) {
     return GlassPanel(
@@ -337,8 +343,7 @@ class _DeviceControlPanel extends StatelessWidget {
             max: 100,
             divisions: 10,
             label: '$speed%',
-            semanticFormatterCallback: (value) =>
-                '$title speed ${value.round()} percent',
+            semanticFormatterCallback: _formatSpeed,
             onChanged: onSpeed,
           ),
         ],
@@ -473,6 +478,9 @@ class _TelemetryMetric extends StatelessWidget {
     );
   }
 }
+
+String _formatPeltierOutput(double value) =>
+    'Peltier output ${value.round()} percent';
 
 class _SectionHeading extends StatelessWidget {
   const _SectionHeading({required this.title, required this.subtitle});
