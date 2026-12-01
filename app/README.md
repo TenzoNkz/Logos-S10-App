@@ -1,17 +1,25 @@
-# logos_s10_ultra
+# LOGOS S10 ULTRA
 
-A new Flutter project.
+An Android-only, offline, local-state simulator for the LOGOS S10 ULTRA control and lighting interface.
 
-## Getting Started
+## Toolchain
 
-This project is a starting point for a Flutter application.
+- Flutter stable 3.50.1
+- Dart 3.14.0
+- Android application ID: `com.horizon.logoss10ultra`
+- Material UI: `material_ui 1.11.1`
 
-A few resources to get you started if this is your first Flutter project:
+## Hosted verification
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
+Run all Flutter and Pub commands on the pinned GitHub Actions runner:
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+```sh
+flutter pub get --enforce-lockfile
+dart format --output=none --set-exit-if-changed lib test
+flutter analyze --fatal-infos
+flutter test --reporter expanded
+```
+
+## Simulator boundary
+
+All controls, telemetry values, adaptive responses and RGB effects are demonstrations stored in local App state. The App has no network, Bluetooth, USB, serial, GPIO, sensor or actuator interface. SIM values are not measurements and do not establish physical operating limits or safety.
