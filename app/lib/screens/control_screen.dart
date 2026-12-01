@@ -381,10 +381,7 @@ class _TelemetryPreview extends StatelessWidget {
                   color: AppColors.gold.withValues(alpha: 0.12),
                   borderRadius: BorderRadius.circular(8),
                 ),
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 9,
-                  vertical: 5,
-                ),
+                padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 5),
                 child: const Text(
                   'SIM',
                   style: TextStyle(
@@ -483,7 +480,7 @@ class _TelemetryMetric extends StatelessWidget {
   }
 }
 
-String _formatPeltierOutput(double value) => 'Peltier output ${value.round()}%';
+String _formatPeltierOutput(double value) => 'Peltier ${value.round()}%';
 
 class _SectionHeading extends StatelessWidget {
   const _SectionHeading({required this.title, required this.subtitle});
