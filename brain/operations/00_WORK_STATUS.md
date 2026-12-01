@@ -13,7 +13,7 @@ Last updated: 2026-12-01 (Asia/Jakarta)
 | Language contract | ChatGPT owner-facing conversation: standard Bahasa Indonesia. Committed repository text: technical English. Flutter App visible/accessibility/validation/status text: English only. |
 | Canonical repository | TenzoNkz/Logos-S10-App, branch main |
 | Validated source baseline | 5ece04b0704725204e85ee96f087ebee3a28fd79; tree b8402f876d4ebc7bf2a68d3df85873f3756a7e10; 134 recursive entries / 83 blobs; truncated=false; app/ absent |
-| Latest Documentation Validation | SUCCESS — run 46640922872 on exact SHA 5ece04b0704725204e85ee96f087ebee3a28fd79; 25/25 tests, task-slot validation, Markdown links and 83-file inventory passed |
+| Latest Documentation Validation | SUCCESS — run 46641161407 on exact dispatch SHA f5b12a945cd62870430fad63b01e92374c2549f6; 25/25 tests, task-slot validation, Markdown links and 83-file inventory passed |
 | Latest Flutter Android QC retry | FAILURE — run 46604196289 on f17194d9a73535214a55c2e6d775ea9ac06ec3ae, triggered by app/README.md documentation update; repeated the same two reducer-test analyzer findings; tests/build/artifact skipped |
 | Parent Brain | Live main reviewed at db780da9fc4782a5d34b1b2dadcd2494da460847; adopted content pin remains 1dcadc441a2cb8f1bb7bf6c9099a95ff0bc7b92c. Current master policy, shared standards, shared bug register, tools registry and findings log have identical blobs to the adopted pin; no new global policy change requires implementation adoption. |
 | CODE_WORK_PACKAGE | READY_FOR_EXECUTION_COMMAND — LOGOS-FLUTTER-REBUILD-001; base 5ece04b0704725204e85ee96f087ebee3a28fd79 |
@@ -22,7 +22,7 @@ Last updated: 2026-12-01 (Asia/Jakarta)
 | App source baseline | No active Flutter source exists. The failed implementation and runner were removed; canonical UI/product specification remains at docs/product/APP_SPECIFICATION.md. |
 | Confirmed analyzer failures | Runs 46570492802 (SHA aa36a15f2c7b5dad35f740d182ec45d8f679b3a6) and 46570665191 (SHA 2f916c4048021a84142e72348d459dc7d1e4b7ef) both failed at flutter analyze --fatal-infos: prefer_const_declarations in app/test/simulation/simulator_reducer_test.dart at 22:7 and 36:7. |
 | Build evidence | Both runs passed dependency resolution and Dart formatting, then failed analysis. Unit/widget tests, Android APK build, checksum and artifact upload were skipped. Artifact lists were empty. No successful APK/artifact is verified. |
-| Code Full allowlist | New rebuild package is DRAFT for ADD/MODIFY app/** only; no other path is writable. |
+| Code Full allowlist | READY package ADD/MODIFY app/** only; no other path is writable. |
 | Build App dispatch | DO NOT send Eksekusi Build App! now. A fresh Build App starter correctly requires READY_FOR_BUILD_COMMAND and must not take over an IN_PROGRESS or NONE slot. |
 | Hardware state | ESP32-S3 DevKitC-1 N16R8 and Peltier 12708 [12 V / 8 A] remain owner-selected with exact identity/datasheet gates open. No GPIO allocation, power approval or physical operation. |
 | Safety boundary | App remains local simulation only. No BLE/Wi-Fi/USB/serial/GPIO/sensor/actuator integration. Firmware compilation in ArduinoDroid and all flashing/physical testing remain owner-operated. |

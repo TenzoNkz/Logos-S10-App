@@ -8,7 +8,7 @@ Canonical engineering repository for the LOGOS S10 Peltier watercooling project.
 
 | Work item | State |
 |---|---|
-| Repository structure | Canonical governance, docs, hardware, tests and evidence paths committed; Markdown link recovery is in progress |
+| Repository structure | Canonical governance, docs, hardware, tests and evidence paths committed; exact-SHA Documentation Validation passed |
 | Active Flutter source | ABSENT — old failed implementation removed; fresh source not yet created |
 | CODE_WORK_PACKAGE | READY_FOR_EXECUTION_COMMAND — LOGOS-FLUTTER-REBUILD-001; baseline SHA 5ece04b0704725204e85ee96f087ebee3a28fd79 |
 | BUILD_APP_TASK | NONE — available only after successful Code Full source closeout |

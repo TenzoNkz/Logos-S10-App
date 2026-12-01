@@ -65,4 +65,4 @@ LOGOS-FLUTTER-CODE-002 was superseded by the owner-directed full reset. Its one-
 - Flutter workflow run 46627014358 failed when its self-mutating bootstrap tried to dispatch a follow-up run and received HTTP 401. The replacement workflow is manual, exact-source-SHA gated and read-only.
 - Documentation Validation run 46627294722 initially failed because tests had moved to tests/repository/ but discovery still pointed to scripts/.
 - The first checker repair run 46639986052 on bac4675532ebc18f7e46eb7e51557dbf6f4dc81c discovered and ran 25 tests: 24 passed; one task-slot checker assertion expected the retired MASTER_PROMPT.md path. No downstream validation step ran after the test failure.
-- The rebuild package remains DRAFT until the full structural-validation workflow succeeds and its exact source SHA is recorded. No new Flutter source, APK or artifact is claimed.
+- The rebuild package LOGOS-FLUTTER-REBUILD-001 is READY_FOR_EXECUTION_COMMAND at validated baseline 5ece04b0704725204e85ee96f087ebee3a28fd79. No new Flutter source, APK or artifact is claimed.

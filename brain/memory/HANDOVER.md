@@ -27,7 +27,7 @@
 
 ## Immediate next owner action
 
-Update the failed task-slot assertion; synchronize checkpoint, status, project state, handover, prompt starter, manifest, App specification and report. Run Documentation Validation on the exact resulting commit. Only after SUCCESS should LOGOS-FLUTTER-REBUILD-001 be promoted to READY with that exact SHA as its base. Then send the Code Full starter.
+Structural validation and READY dispatch are complete. Send the full Eksekusi Code Full! starter from brain/operations/CHAT_TRANSFER_PROMPTS.md as one message in its dedicated conversation. It consumes LOGOS-FLUTTER-REBUILD-001 at validated baseline 5ece04b0704725204e85ee96f087ebee3a28fd79. Do not send Build App until Code Full closes source verification.
 
 The new package rebuilds a complete Android-only Flutter project under an empty app/, generates the runner with Flutter 3.50.1, implements the approved specification and adds tests. Build App remains NONE until Code Full closes source validation.
 
