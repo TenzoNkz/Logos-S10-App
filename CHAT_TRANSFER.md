@@ -1,6 +1,6 @@
 # Logos S10 — Active Chat Transfer Checkpoint
 
-Shared checkpoint for three independent LOGOS subchats: Diskusi!, Eksekusi Code Full! and Eksekusi Build App!. Code Full consumes only CODE_WORK_PACKAGE; Build App consumes only BUILD_APP_TASK. Only the section between the active markers authorizes current work; superseded records below are historical context.
+Shared checkpoint for three independent LOGOS subchats: Diskusi!, Eksekusi Code Full! and Eksekusi Build App!. For new work, Code Full consumes CODE_WORK_PACKAGE for App/Firmware implementation; Build App consumes the dependent BUILD_APP_TASK for App build/QC and bounded App-only repair. Only the section between the active markers authorizes current work; superseded records below are historical context.
 
 <!-- ACTIVE_CHECKPOINT_START -->
 
@@ -8,10 +8,12 @@ Shared checkpoint for three independent LOGOS subchats: Diskusi!, Eksekusi Code 
 
 - **Prefix-free command adoption — 2026-11-30:** active dispatch values are now the bare exact tokens `Diskusi!`, `Eksekusi Code Full!` and `Eksekusi Build App!`. No command prefix is used in any active command or starter. Historical checkpoint records below the active markers remain unchanged.
 
-- Parent Brain workflow policy adopted: 66cf62baf7631a145cdad7d25ca9458f061e6678.
+- Parent Brain architecture/transfer policy adopted: ecc80aa5c8d7c18644fb61c485de17e180ba7b86 (DEC-BRAIN-013/014).
 - Child Diskusi may directly change ordinary repository files and non-App/non-Firmware code, but must not modify App or Firmware implementation source.
-- Eksekusi Code Full! and Eksekusi Build App! are separate subchats and consume only CODE_WORK_PACKAGE and BUILD_APP_TASK respectively. Build App must implement the complete Flutter App, diagnose/repair fixable in-scope failures and verify the final Android debug APK until acceptance or a genuine blocker.
+- New-work sequence: Diskusi prepares CODE_WORK_PACKAGE; Code Full implements approved Flutter App and Firmware .ino source and closes at an exact SHA; Code Full then issues BUILD_APP_TASK for the App build/QC and bounded App-only repair loop. Build App may repair only App paths explicitly marked repair-allowed in that task.
 - The three transfer starters now use REPOSITORY_LOAD_MANIFEST.md to recursively load live role folders. Mutable project facts and hardware specifications remain in canonical LOGOS records rather than prompts.
+- Firmware deliverable is one .ino sketch whose folder and file basename match; the owner compiles it manually in ArduinoDroid. No ChatGPT compile, flash or physical test is claimed.
+- Grandfathered active task: LOGOS-FLUTTER-001 was already IN_PROGRESS in its original Build App conversation before DEC-BRAIN-014. Preserve its entire existing task packet and allowlist; do not cancel, reset, duplicate or re-scope it.
 - SUPERSEDED: the previous CODE_EXECUTION_TASK / APP_EXECUTION_TASK aliases and Eksekusi Code! / Eksekusi App! topology are no longer active. Current task-slot authority is CODE_WORK_PACKAGE and BUILD_APP_TASK.
 
 ## Workflow validation closeout — 2026-11-30
@@ -195,18 +197,18 @@ The uploaded debug APK is the deliverable for owner installation/testing. It is 
 
 | Slot | Current state | Exact consumer |
 |---|---|---|
-| CODE_WORK_PACKAGE | NONE — no Code Full/Firmware task is READY_FOR_EXECUTION_COMMAND. | Eksekusi Code Full! |
+| CODE_WORK_PACKAGE | NONE — no App/Firmware implementation task is READY_FOR_EXECUTION_COMMAND. | Eksekusi Code Full! |
 | BUILD_APP_TASK | IN_PROGRESS — LOGOS-FLUTTER-001 is owned by the current Eksekusi Build App! conversation. | Eksekusi Build App! |
 | APP_EXECUTION_TASK | RETIRED / SUPERSEDED — old Android/Kotlin alias; not an active authorization slot. | NONE |
 
 READY_FOR_EXECUTION_COMMAND count: 0  
 READY_FOR_BUILD_COMMAND count: 0
 
-Each active slot may hold at most one READY task. Eksekusi Code Full! consumes only CODE_WORK_PACKAGE. Eksekusi Build App! consumes only BUILD_APP_TASK. If a task spans both lanes, create linked packages with explicit dependencies and disjoint allowlists. No executor may consume both slots.
+Each active slot may hold at most one READY task. For new implementation, CODE_WORK_PACKAGE is completed first; after successful exact-SHA Code Full closeout, the linked BUILD_APP_TASK is issued for App build/QC. Build App may repair only explicitly allowlisted App paths. The two subchats never consume the same task or bypass the dependency. Existing IN_PROGRESS tasks remain in their original chats.
 
 ### Mandatory automatic Diskusi handoff persistence
 
-At the end of every Diskusi work thread, any resulting Firmware/repository-Code work must be saved as a complete package in CODE_WORK_PACKAGE before the discussion is closed. Flutter App work must be saved in BUILD_APP_TASK. Diskusi must synchronize this checkpoint, 00_WORK_STATUS.md, HANDOVER.md and CHANGELOG.md. Use READY_FOR_EXECUTION_COMMAND only when the Code package is complete; use READY_FOR_BUILD_COMMAND only when the Flutter App packet is complete. Otherwise persist DRAFT/NONE with explicit blockers. Neither executor may infer a task from another chat's history or a verbal dispatch. If no Code-scope work exists, keep CODE_WORK_PACKAGE = NONE.
+At the end of every Diskusi work thread for new App/Firmware implementation, save the approved source implementation package in CODE_WORK_PACKAGE. Diskusi does not issue BUILD_APP_TASK for new implementation. After Code Full completes that package, verifies source-level acceptance and records the exact SHA, it issues the dependent BUILD_APP_TASK with exact build/QC commands, source SHA, expected artifact and App-only repair allowlist. Keep BUILD_APP_TASK NONE until that closeout. For a pure build rerun, a previously verified source SHA may be used with an explicit task. Synchronize this checkpoint, 00_WORK_STATUS.md, HANDOVER.md and CHANGELOG.md. Never infer a task from another chat's history or verbal dispatch.
 
 Current state: CODE_WORK_PACKAGE = NONE; no Firmware/Code package is ready. BUILD_APP_TASK = IN_PROGRESS — LOGOS-FLUTTER-001 is owned by this Eksekusi Build App! conversation. Do not open a parallel executor. The prior Android LOGOS-APP-001 task is superseded.
 
