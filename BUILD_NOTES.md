@@ -4,8 +4,9 @@
 
 The sole execution authority is BUILD_APP_TASK in the active section of CHAT_TRANSFER.md. The required command is Eksekusi Build App!. This document is a procedure guide, not a second task slot.
 
-- Current task: LOGOS-FLUTTER-001 — COMPLETE FLUTTER ANDROID APP + DEBUG APK.
-- Current slot: BUILD_APP_TASK = IN_PROGRESS — LOGOS-FLUTTER-001 is owned by the original Build App conversation.
+- Current source task: CODE_WORK_PACKAGE = READY_FOR_EXECUTION_COMMAND — LOGOS-FLUTTER-CODE-002; Code Full owns the bounded App-owned test repair and source-level closeout.
+- Current build slot: BUILD_APP_TASK = NONE. Code Full must issue the dependent task with the exact source SHA after successful source-level acceptance; do not dispatch Build App before that closeout.
+- Previous task LOGOS-FLUTTER-001 is superseded as an active Build App dispatch by the owner-directed Code Full-first sequence. Its failed CI evidence is recorded in APP_BUILD_REPORT.md.
 - Current App framework: Flutter stable 3.50.1 / bundled Dart 3.14.0.
 - Official Material package: material_ui 1.11.1; do not use deprecated package:flutter/material.dart imports.
 - Current output: complete local simulator source, formatter/analyzer/unit/widget tests, Android debug APK, SHA-256, and exact-SHA GitHub Actions artifact.
