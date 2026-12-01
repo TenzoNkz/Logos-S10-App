@@ -82,7 +82,7 @@ class ControlScreen extends StatelessWidget {
                   ),
                   const SizedBox(height: 4),
                   const Text(
-                    'Demo only. No sensor or physical control loop is connected.',
+                    'No physical sensor or control loop is connected. Demo only.',
                     style: TextStyle(
                       color: AppColors.secondaryText,
                       fontSize: 12,

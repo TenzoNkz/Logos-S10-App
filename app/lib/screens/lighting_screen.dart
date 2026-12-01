@@ -35,8 +35,10 @@ class LightingScreen extends StatelessWidget {
     final selectedColor = _colorForPreset(state.rgbPreset);
     var glowOpacity = 0.0;
     var previewTitle = _presetLabel(state.rgbPreset);
-    var previewCaption = '${state.rgbBrightness}%';
-    previewCaption = '$previewCaption · ${_effectLabel(state.lightingEffect)}';
+    var previewCaption = [
+      '${state.rgbBrightness}%',
+      _effectLabel(state.lightingEffect),
+    ].join(' · ');
     var previewTextColor = selectedColor;
     var previewBorderColor = AppColors.border;
 
