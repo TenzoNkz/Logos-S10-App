@@ -79,6 +79,21 @@ jobs:
           channel: stable
           flutter-version: '3.50.1'
           cache: true
+      - name: Accept Android SDK licenses on the hosted runner
+        shell: bash
+        run: |
+          set -euo pipefail
+          android_sdk="${ANDROID_SDK_ROOT:-${ANDROID_HOME:-/usr/local/lib/android/sdk}}"
+          test -d "$android_sdk"
+          sdkmanager_bin="$(find "$android_sdk/cmdline-tools" -type f -name sdkmanager -perm /111 -print -quit 2>/dev/null || true)"
+          test -n "$sdkmanager_bin"
+          set +e
+          yes | "$sdkmanager_bin" --licenses
+          license_status=${PIPESTATUS[1]}
+          set -e
+          test "$license_status" -eq 0
+          echo "ANDROID_SDK_LICENSES_ACCEPTED=PASS"
+
       - name: Record SDK and Android toolchain diagnosis
         shell: bash
         run: |

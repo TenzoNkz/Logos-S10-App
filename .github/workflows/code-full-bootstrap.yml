@@ -102,6 +102,12 @@ jobs:
           echo "ANDROID_SDK_ROOT=$android_sdk"
           echo "SDKMANAGER=$sdkmanager_bin"
           "$sdkmanager_bin" --version
+          set +e
+          yes | "$sdkmanager_bin" --licenses
+          license_status=${PIPESTATUS[1]}
+          set -e
+          test "$license_status" -eq 0
+          echo "ANDROID_SDK_LICENSES_ACCEPTED=PASS"
           test -d "$android_sdk/platform-tools"
           test -d "$android_sdk/platforms"
           test -d "$android_sdk/build-tools"
