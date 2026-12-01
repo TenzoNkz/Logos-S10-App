@@ -39,7 +39,6 @@ class LightingScreen extends StatelessWidget {
       '${state.rgbBrightness}%',
       _effectLabel(state.lightingEffect),
     ].join(' · ');
-    final glowColor = selectedColor.withValues(alpha: glowOpacity);
     var previewTextColor = selectedColor;
     var previewBorderColor = AppColors.border;
 
@@ -51,6 +50,8 @@ class LightingScreen extends StatelessWidget {
       previewCaption = 'Local preview disabled';
       previewTextColor = AppColors.secondaryText;
     }
+
+    final glowColor = selectedColor.withValues(alpha: glowOpacity);
 
     return SingleChildScrollView(
       padding: const EdgeInsets.fromLTRB(18, 6, 18, 28),
