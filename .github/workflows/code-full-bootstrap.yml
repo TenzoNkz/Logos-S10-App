@@ -73,16 +73,34 @@ jobs:
           grep -Fq "Flutter 3.50.1" "$RUNNER_TEMP/flutter-version.txt"
           grep -Fq "Dart 3.14.0" "$RUNNER_TEMP/dart-version.txt"
           android_sdk="${ANDROID_SDK_ROOT:-${ANDROID_HOME:-}}"
-          test -n "$android_sdk"
-          test -d "$android_sdk"
-          if command -v sdkmanager >/dev/null 2>&1; then
-            sdkmanager --version
-          elif [ -x "$android_sdk/cmdline-tools/latest/bin/sdkmanager" ]; then
-            "$android_sdk/cmdline-tools/latest/bin/sdkmanager" --version
-          else
-            echo "Android SDK command-line tools are missing."
+          sdkmanager_bin="$(command -v sdkmanager || true)"
+          if [ -z "$sdkmanager_bin" ]; then
+            for candidate in \
+              /usr/local/lib/android/sdk/cmdline-tools/latest/bin/sdkmanager \
+              /usr/local/lib/android/sdk/cmdline-tools/*/bin/sdkmanager \
+              /opt/android-sdk/cmdline-tools/latest/bin/sdkmanager \
+              /usr/lib/android-sdk/cmdline-tools/latest/bin/sdkmanager; do
+              if [ -x "$candidate" ]; then
+                sdkmanager_bin="$candidate"
+                break
+              fi
+            done
+          fi
+          if [ -z "$android_sdk" ] && [ -n "$sdkmanager_bin" ]; then
+            android_sdk="$(dirname "$(dirname "$(dirname "$(dirname "$sdkmanager_bin")")")")"
+          fi
+          if [ -z "$android_sdk" ] || [ ! -d "$android_sdk" ]; then
+            echo "Android SDK root could not be resolved."
+            echo "ANDROID_HOME=${ANDROID_HOME:-<unset>}"
+            echo "ANDROID_SDK_ROOT=${ANDROID_SDK_ROOT:-<unset>}"
+            echo "sdkmanager_bin=${sdkmanager_bin:-<not-found>}"
             exit 1
           fi
+          test -n "$sdkmanager_bin"
+          export ANDROID_HOME="$android_sdk"
+          export ANDROID_SDK_ROOT="$android_sdk"
+          echo "ANDROID_SDK_ROOT=$android_sdk"
+          "$sdkmanager_bin" --version
           flutter doctor -v
           probe="$(mktemp -d)"
           cat > "$probe/pubspec.yaml" <<'EOF'
@@ -91,9 +109,11 @@ jobs:
           environment:
             sdk: ">=3.14.0 <4.0.0"
           dependencies:
+            flutter:
+              sdk: flutter
             material_ui: 1.11.1
           EOF
-          (cd "$probe" && dart pub get && dart pub get --enforce-lockfile)
+          (cd "$probe" && flutter pub get && flutter pub get --enforce-lockfile)
           echo "HOSTED_FLUTTER_DART_ANDROID_PUB_CHECK=PASS"
       - name: Generate the Android-only Flutter project
         if: steps.request.outputs.mode == 'bootstrap'
