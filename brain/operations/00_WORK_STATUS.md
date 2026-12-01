@@ -7,7 +7,7 @@ Last updated: 2026-12-01 (Asia/Jakarta)
 | Field | Value |
 |---|---|
 | Session status | COMPLETED — Parent PHASE-04 structural rebuild, validation and LOGOS Code Full handoff reconciliation recorded |
-| Work status | GitHub Actions infrastructure repair in progress; CODE_WORK_PACKAGE = READY_FOR_EXECUTION_COMMAND — LOGOS-FLUTTER-REBUILD-001; BUILD_APP_TASK = NONE |
+| Work status | GitHub Actions execution infrastructure verified; CODE_WORK_PACKAGE = READY_FOR_EXECUTION_COMMAND — LOGOS-FLUTTER-REBUILD-001; BUILD_APP_TASK = NONE |
 | Workspace | DISKUSI! — LOGOS S10 Child; next execution belongs to the separate Eksekusi Code Full! conversation |
 | LOGOS child-chat counter | PROMPT 2/10 — NORMAL (counter belongs to the Child Diskusi conversation; Parent counter is independent) |
 | Language contract | ChatGPT owner-facing conversation: standard Bahasa Indonesia. Committed GitHub/repository text: technical English. Flutter App visible/accessibility/validation/status text: English only. |
@@ -24,7 +24,7 @@ Last updated: 2026-12-01 (Asia/Jakarta)
 | Firmware source state | No .ino sketch exists under firmware/. Exact module/PCB identity, framework and GPIO allocation remain open; ArduinoDroid compilation/flashing remains owner-operated |
 | Safety boundary | App is local simulation only; no BLE, Wi-Fi, USB, serial, GPIO, sensor, actuator, hardware or physical integration. No ChatGPT ArduinoDroid, flashing, device/serial, load or physical operation. |
 | Canonical update commits | 2b4493707abe7ed13bb8530f0e743040dd48d62b reconciled the App package; 339ee63ee4bba52c46e18eaa92d1388a3c870742 recorded the Code Full handoff; 70dcfd0f98ce767693405b99821d70f838c43d54 reconciled navigation/entrypoints and passed Documentation Validation. |
-| Next owner action | Continue the READY Code Full task using the guarded GitHub bootstrap issue from the revised starter. Do not run Flutter commands in Work and do not dispatch Build App before Code Full closeout. |
+| Next owner action | Send the complete Eksekusi Code Full! starter from brain/operations/CHAT_TRANSFER_PROMPTS.md in its dedicated conversation. Use the guarded MODE=bootstrap issue on the latest main SHA; do not run Flutter commands in Work. Do not dispatch Build App before Code Full source closeout. |
 
 ## Parent Child-lane, prefix-free starter and Flutter policy adoption — verified 2026-11-30
 
@@ -63,3 +63,16 @@ Last updated: 2026-12-01 (Asia/Jakarta)
 - Added read-only App source validation on App pushes/PRs.
 - Extended Build App validation with an owner-authored issue and exact source SHA; manual dispatch remains a controlled rerun path.
 - CODE_WORK_PACKAGE remains READY_FOR_EXECUTION_COMMAND — LOGOS-FLUTTER-REBUILD-001. Initial app/ remains absent until guarded bootstrap. BUILD_APP_TASK = NONE.
+
+
+## GitHub-hosted execution infrastructure — verification closed — 2026-12-01
+
+- Infrastructure HEAD: `9c5994ec8d9589f064c67810efb97dad7bd9b573`; recursive tree 136 entries, `truncated=false`; `app/` remains absent.
+- Code Full bootstrap workflow: `.github/workflows/code-full-bootstrap.yml`; owner/title/body-token and exact-main-SHA guarded. `MODE=verify` is read-only; `MODE=bootstrap` is reserved for the active READY Code Full package.
+- Successful hosted verification issue: #6, closed after success. Workflow run `46699153952`, job `142827460672`, exact source SHA `9c5994ec8d9589f064c67810efb97dad7bd9b573`; terminal SUCCESS, all executed steps succeeded.
+- Verified runner: Ubuntu 24.04; Java 17.0.21; Flutter 3.50.1; Dart SDK 3.14.0; Android SDK 37.0.0 at `/usr/local/lib/android/sdk`; `sdkmanager` at `cmdline-tools/latest/bin/sdkmanager`; Android SDK license acceptance PASS; `flutter doctor -v` reports Android toolchain [✓].
+- Pub connectivity: temporary Flutter package resolved and enforced standalone `material_ui 1.11.1`; `flutter pub get` and `flutter pub get --enforce-lockfile` completed and `HOSTED_FLUTTER_DART_ANDROID_PUB_CHECK=PASS` was emitted.
+- Latest Documentation Validation: SUCCESS — run `46699089862`, job `142827230840`, exact SHA `9c5994ec8d9589f064c67810efb97dad7bd9b573`; repository checker tests, task-slot/starter validation, Markdown links and tracked-file inventory all passed.
+- App source validation is read-only and runs only on `app/**` changes. Build App now accepts the guarded owner-authored exact-SHA issue and accepts Android SDK licenses on the hosted runner before building Debug APK, verifying SHA-256 and uploading the Actions artifact.
+- No App source or scaffold, APK, artifact, Firmware, signing, production release, hardware or physical operation was created/performed by this infrastructure verification.
+- `CODE_WORK_PACKAGE = READY_FOR_EXECUTION_COMMAND — LOGOS-FLUTTER-REBUILD-001`; `BUILD_APP_TASK = NONE`.

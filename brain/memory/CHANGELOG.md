@@ -1,3 +1,12 @@
+## 2026-12-01 — GitHub-hosted execution verified — Parent package BRAIN-LOGOS-GITHUB-ACTIONS-EXECUTION-001
+
+- Final infrastructure main: `9c5994ec8d9589f064c67810efb97dad7bd9b573`.
+- Code Full bootstrap `MODE=verify`: SUCCESS — run `46699153952`, job `142827460672`, exact source SHA `9c5994ec8d9589f064c67810efb97dad7bd9b573`; owner guard, exact SHA, Java, Flutter and Pub steps passed; no repository source was generated or committed.
+- Hosted toolchain evidence: Flutter 3.50.1 / Dart 3.14.0, Android SDK 37.0.0, sdkmanager discovered in command-line tools, Android licenses accepted, Flutter doctor Android toolchain [✓], standalone `material_ui 1.11.1` Pub resolution and lock enforcement PASS.
+- Documentation Validation: SUCCESS — run `46699089862`, job `142827230840`, exact final infrastructure SHA; all repository checker tests, task-slot/starter checks, Markdown links and inventory checks passed.
+- Code Full starter now forbids SDK/Flutter commands in Work and requires the guarded GitHub bootstrap issue before source implementation. App source checks run on GitHub-hosted Actions; Build App issue trigger enforces owner/title/body token and exact source SHA and uploads the Android Debug APK artifact with SHA-256.
+- `app/` remains absent intentionally; `CODE_WORK_PACKAGE` remains READY and `BUILD_APP_TASK` remains NONE. No App feature code, Firmware, signing, production release or physical operation is claimed.
+
 ## 2026-12-01 — GitHub-hosted Flutter execution repair — Parent package BRAIN-LOGOS-GITHUB-ACTIONS-EXECUTION-001
 
 - Reworked LOGOS execution so Flutter 3.50.1, Dart 3.14.0, Android SDK visibility, Pub resolution, formatter, analyzer, Flutter tests and Android debug APK build run on GitHub-hosted Actions rather than the network-restricted Work container.
