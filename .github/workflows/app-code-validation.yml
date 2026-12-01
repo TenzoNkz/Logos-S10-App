@@ -5,14 +5,10 @@ on:
     branches: [main]
     paths:
       - "app/**"
-      - "brain/maps/REPOSITORY_UPGRADE_PLAN.md"
-      - ".github/workflows/app-code-validation.yml"
   pull_request:
     branches: [main]
     paths:
       - "app/**"
-      - "brain/maps/REPOSITORY_UPGRADE_PLAN.md"
-      - ".github/workflows/app-code-validation.yml"
 permissions:
   contents: read
 concurrency:
