@@ -12,7 +12,7 @@ Current interaction and task authorization: 00_WORK_STATUS.md and the active che
 
 
 LOGOS uses three separate conversations:
-- Diskusi! may directly edit ordinary repository files and non-App/non-Firmware code, but not App or Firmware implementation source.
+- Diskusi! may directly edit in-scope ordinary repository files and non-App/non-Firmware implementation code, but not App/Firmware implementation source or App-owned implementation/verification tests.
 - Eksekusi Code Full! consumes only CODE_WORK_PACKAGE and owns approved Flutter App implementation/App-owned tests plus ESP32-S3 Firmware .ino source and explicitly assigned repository Code/tooling.
 - After successful exact-SHA Code Full closeout, Code Full issues the dependent BUILD_APP_TASK.
 - Eksekusi Build App! consumes only BUILD_APP_TASK for App formatter/analyzer/tests/Android build/QC and explicitly allowlisted App-only repairs; it repeats repair/verification until acceptance or a genuine blocker.
