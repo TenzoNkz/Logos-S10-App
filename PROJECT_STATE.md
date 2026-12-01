@@ -1,6 +1,6 @@
 # Logos S10 — Project State
 
-Last reconciled: 2026-12-01 (Asia/Jakarta) — owner-directed Code Full-first Flutter App source repair is READY; Android build/QC is pending
+Last reconciled: 2026-12-01 (Asia/Jakarta) — CODE_WORK_PACKAGE LOGOS-FLUTTER-CODE-002 is READY_FOR_EXECUTION_COMMAND; BUILD_APP_TASK is NONE; Android APK acceptance is NOT VERIFIED
 
 ## Current phase
 
@@ -38,12 +38,12 @@ JE-specific product, application, Flutter, ESP32-C3, BLE/P1, OTA, electrical, GP
 | Canonical repository | TenzoNkz/Logos-S10-App, branch main |
 | Workspace topology | Three independent subchats: Diskusi!, Eksekusi Code Full! and Eksekusi Build App! |
 | Code ownership | Eksekusi Code Full! owns ESP32-S3 Firmware and repository-Code work through CODE_WORK_PACKAGE |
-| App ownership | Eksekusi Build App! owns the complete Flutter Android App, Dart tests, Android runner/configuration, dependencies, App CI, debug APK and QC through BUILD_APP_TASK |
-| Build/QC ownership | Flutter source/analyze/test/Android debug APK/QC belongs to Eksekusi Build App! through BUILD_APP_TASK; Firmware build/verification belongs to Eksekusi Code Full! through CODE_WORK_PACKAGE |
+| App source ownership | Eksekusi Code Full! owns approved Flutter App source and App-owned tests through CODE_WORK_PACKAGE |
+| Build/QC ownership | Eksekusi Build App! owns formatter/analyzer/tests re-check, Android debug APK build/QC and artifact evidence through the dependent BUILD_APP_TASK; Firmware source and source-level verification belong to Eksekusi Code Full! |
 | Physical operations | Firmware flashing and hardware operation remain owner-operated |
 | Skills | Nine canonical engineering skills and nine byte-identical compatibility mirrors |
 | Reusable templates | Three subchat starters; CODE_WORK_PACKAGE and BUILD_APP_TASK slots; ADR, requirement, component, research and test templates |
-| Inventory | 76 tracked files matched the inventory in the latest verified adoption validation |
+| Inventory | Live recursive tree at 40c7d226648c03200218be36095d372b01921de8 contains 173 entries; inventory acceptance must be re-run on the current structural rework commit |
 | Documentation CI | Latest governance/content validation: run 46310288786, job 141494908126, exact commit a6067125a9495eef0bf5e426d8bb19146bfecd5a; 12/12 checker tests, 70 Markdown files and 76 tracked-file inventory entries passed |
 
 The historical documentation CI result records 12/12 unit tests, 69 Markdown files scanned, 75/75 inventory entries and nine identical skill mirror pairs. It does not compile App/Firmware or validate physical hardware.
@@ -91,7 +91,7 @@ The active checkpoint also records the owner decision that microSD is not used a
 - `LOGOS-GOV-001 — Governance & Prompt System Alignment` completed as a Tier 3 documentation/governance task. Its scope was documentation/governance; App/Firmware source, physical hardware and release operations were excluded.
 - The later shared-Brain adoption validation supersedes the earlier governance-only baseline: run `46310288786`, job `141494908126`, exact validated content commit `a6067125a9495eef0bf5e426d8bb19146bfecd5a`; 12/12 checker tests, 70 Markdown files and 76 tracked-file inventory entries passed.
 - Hosted Documentation Validation is the recorded execution evidence. Do not treat it as App/Firmware compilation or physical validation.
-- The current owner-approved App stack is Flutter stable 3.50.1 / Dart 3.14.0, with official material_ui 1.11.1. The Android App is a local UI simulator/reference for the later ESP32-S3 two-TFT interface, not firmware or a hardware-connected controller. Owner-confirmed baseline: English-only dark Liquid Glass in gray/charcoal/black with restrained gold accents. `LOGOS-FLUTTER-001` is READY_FOR_BUILD_COMMAND in `BUILD_APP_TASK`; `CODE_WORK_PACKAGE` is NONE. Flutter source implementation has not started.
+- The current owner-approved App stack is Flutter stable 3.50.1 / Dart 3.14.0, with official material_ui 1.11.1. The Android App is a local UI simulator/reference for the later ESP32-S3 two-TFT interface, not firmware or a hardware-connected controller. Owner-confirmed baseline: English-only dark Liquid Glass in gray/charcoal/black with restrained gold accents. Flutter source is PRESENT. The former LOGOS-FLUTTER-001 dispatch is superseded; LOGOS-FLUTTER-CODE-002 is the sole READY source package in CODE_WORK_PACKAGE, and BUILD_APP_TASK is NONE until its successful closeout.
 
 ## Owner-defined cooling target — handset WTC
 
@@ -271,7 +271,7 @@ The owner refined the LOGOS-APP-001 Android simulator direction on 2026-11-30. T
 - Branding: retain LOGOS S10 ULTRA and the previously requested DEVELOPED BY HORIZON line in a compact lockup.
 - Simulation clarity: keep compact SIM / SIM °C / SIM W markers on generated data; do not add a long disclaimer block or imply measured/connected hardware.
 - Frosted effects must remain restrained and lightweight; never blur text or controls, and do not rely on color alone to communicate state.
-- This visual direction remains current and is carried forward to Flutter. The App is the first interactive design reference; the 2.8-inch touchscreen and 1.8-inch telemetry TFT will be implemented separately in Firmware. Active task: BUILD_APP_TASK — LOGOS-FLUTTER-001, READY_FOR_BUILD_COMMAND. CODE_WORK_PACKAGE remains NONE.
+- This visual direction remains current and is carried forward to Flutter. The App is the first interactive design reference; the 2.8-inch touchscreen and 1.8-inch telemetry TFT will be implemented separately in Firmware. Historical task state (superseded on 2026-12-01): BUILD_APP_TASK — LOGOS-FLUTTER-001, READY_FOR_BUILD_COMMAND. Current state is LOGOS-FLUTTER-CODE-002 READY in CODE_WORK_PACKAGE; BUILD_APP_TASK is NONE.
 
 
 ## Owner framework and workflow decision — Flutter Build App — 2026-11-30
@@ -284,7 +284,7 @@ The owner explicitly changed the LOGOS S10 Android App framework to Flutter and 
 
 Exact command tokens are @Thinking Diskusi!, @Thinking Eksekusi Code Full! and @Thinking Eksekusi Build App!. Each executor receives only its complete matching one-message starter. The task header, task slot, READY status and prompt slot must match exactly.
 
-The previous Android/Kotlin LOGOS-APP-001 / APP_EXECUTION_TASK was SUPERSEDED by the owner's framework change after a native source candidate had been committed. It is not an active task; the legacy source is explicitly retired through the Flutter migration. The new sole READY App task is LOGOS-FLUTTER-001 in BUILD_APP_TASK with status READY_FOR_BUILD_COMMAND. CODE_WORK_PACKAGE is NONE.
+The previous Android/Kotlin LOGOS-APP-001 / APP_EXECUTION_TASK was SUPERSEDED by the owner's framework change after a native source candidate had been committed. It is not an active task; the legacy source is explicitly retired through the Flutter migration. At the time of this historical snapshot, LOGOS-FLUTTER-001 was the READY Build App task. The 2026-12-01 owner-directed re-sequencing superseded that dispatch and created LOGOS-FLUTTER-CODE-002 in CODE_WORK_PACKAGE.
 
 Flutter baseline: stable 3.50.1, bundled Dart 3.14.0, official material_ui 1.11.1. The complete product/UI behavior is preserved from the previous approved specification: English-only labels/accessibility copy; dark Liquid Glass using gray/charcoal/black with restrained gold accents; Control and Lighting destinations; Manual/Adaptive simulation; Peltier Output; Pump/Fan interlock; read-only 1.8-inch telemetry preview; RGB presets/brightness/effects. The App remains a local-only simulator with no hardware/network integration.
 
@@ -293,7 +293,7 @@ Acceptance requires complete Flutter source and tests, formatting/analyzer/test 
 
 ## Flutter App implementation execution — 2026-12-01
 
-- BUILD_APP_TASK consumed exactly once in the original Eksekusi Build App! conversation; status is IN_PROGRESS. No parallel App executor is authorized. CODE_WORK_PACKAGE remains NONE.
+- Historical execution snapshot: BUILD_APP_TASK was consumed in the original Eksekusi Build App! conversation before the 2026-12-01 owner-directed re-sequencing. That dispatch was subsequently superseded; it is not a current IN_PROGRESS task.
 - Main source base: 27d15c6734b6b626babd4281ba870fce769df756; recursive tree contained 100 tracked files and was not truncated.
 - The migration replaces the superseded Kotlin/Compose simulator and root native Gradle project with a Flutter 3.50.1 / Dart 3.14.0 project using only material_ui 1.11.1 and Flutter SDK test dependencies.
 - Flutter source now contains a pure typed simulator reducer, one immutable state owner, responsive dark Liquid Glass Control/Lighting UI, English-only accessibility/status text, read-only telemetry preview and unit/widget coverage. No hardware, network, Bluetooth, Wi-Fi, USB, serial or GPIO dependency is included.

@@ -104,7 +104,7 @@ LOGOS has exactly three distinct conversations. Each starter is a complete singl
 - Initial dispatch is allowed only when the matching slot is present, complete and READY. A continuation is allowed only in the original dedicated conversation when that exact task is IN_PROGRESS. Never open a parallel executor for an IN_PROGRESS task.
 - APP_EXECUTION_TASK and CODE_EXECUTION_TASK are historical/superseded aliases and are never active authorization sources.
 - New App/Firmware implementation uses a sequential dependency: CODE_WORK_PACKAGE first, followed by BUILD_APP_TASK only after successful Code Full closeout. The two task slots are never simultaneously used to authorize the same implementation scope, and no subchat may consume both slots.
-- Flutter App implementation source and App-owned tests belong to CODE_WORK_PACKAGE / Eksekusi Code Full!. Formatter/analyzer/test execution, Android build/QC and explicitly allowlisted App-only repair belong to BUILD_APP_TASK / Eksekusi Build App!. Exception: the pre-existing IN_PROGRESS LOGOS-FLUTTER-001 remains in its original Build App conversation and is not migrated or duplicated.
+- Flutter App implementation source and App-owned tests belong to CODE_WORK_PACKAGE / Eksekusi Code Full!. Formatter/analyzer/test execution, Android build/QC and explicitly allowlisted App-only repair belong to BUILD_APP_TASK / Eksekusi Build App!. LOGOS-FLUTTER-001 was superseded as an active dispatch on 2026-12-01; it is historical evidence only and has no grandfathered executor exception.
 - A Parent Brain checkpoint is the single authorization for its exact enumerated cross-repository paths only; it does not silently authorize other child paths or override local technical/safety requirements.
 
 ### Status and evidence

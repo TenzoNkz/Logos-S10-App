@@ -21,7 +21,7 @@ This is the canonical dynamic path map for loading current LOGOS files. Transfer
 - Load hardware/** plus relevant docs/** requirements, architecture, safety, power/thermal, hydraulic, condensation and validation records connected to the package.
 - Load scripts/**, relevant tests/** paths, repository configuration and connected source callers/interfaces.
 - Load applicable .agents/skills/** definitions for Flutter engineering, ESP32-S3 Firmware, power/thermal safety, ArduinoDroid handoff, code review and source verification.
-- Read only CODE_WORK_PACKAGE for Code Full task authorization. Current state is NONE; do not dispatch until one complete task is READY_FOR_EXECUTION_COMMAND.
+- Read only CODE_WORK_PACKAGE for Code Full task authorization. Current live state is READY_FOR_EXECUTION_COMMAND — LOGOS-FLUTTER-CODE-002; consume it only in its dedicated Code Full conversation.
 - Firmware output is one .ino source sketch for owner-manual ArduinoDroid compilation; no compile, flash or device validation is implied.
 
 ## Eksekusi Build App! — Flutter App build/QC and bounded repair
@@ -31,8 +31,8 @@ This is the canonical dynamic path map for loading current LOGOS files. Transfer
 - Load root README, repository inventory and required status/handover/checkpoint records named in BUILD_APP_TASK.
 - Load docs/** product/UI/safety requirements and Flutter/Dart design, testing, Android build and App quality skills.
 - Run only the authorized formatter/analyzer/test/build/QC steps. Build App may modify only App paths explicitly listed as repair-allowed and only to fix the approved build/verification task; it does not implement new features or modify Firmware.
-- Existing LOGOS-FLUTTER-001 is the grandfathered IN_PROGRESS exception in its original Build App conversation. A new Build App chat must not take it over.
-- Read only BUILD_APP_TASK for Build App task authorization. For new tasks, it is issued only after successful Code Full exact-SHA closeout; the active grandfathered task retains its original status and allowlist.
+- LOGOS-FLUTTER-001 is SUPERSEDED as an active dispatch and retained only as historical source/CI evidence. No grandfathered Build App task is active.
+- Read only BUILD_APP_TASK for Build App task authorization. Current state is NONE; a new task is issued only after successful Code Full exact-SHA closeout. Do not start or revive LOGOS-FLUTTER-001.
 - Do not load or consume legacy APP_EXECUTION_TASK as an authorization source.
 
 ## Shared rules
