@@ -1,3 +1,12 @@
+## 2026-12-01 — Flutter Android App migration started
+
+- Consumed BUILD_APP_TASK LOGOS-FLUTTER-001 in the original Eksekusi Build App! conversation; the slot is IN_PROGRESS and must not be dispatched to a parallel executor.
+- Replaced the superseded Kotlin/Jetpack Compose simulator and root native Gradle project with a Flutter 3.50.1 / Dart 3.14.0 source project using the pinned official material_ui 1.11.1 package.
+- Added pure simulator state/reducer logic, Control and Lighting screens, read-only telemetry, English-only semantics, unit/widget tests and a pinned Flutter Android Actions workflow.
+- The workflow generates the Android runner and lockfile from the pinned Flutter SDK, updates the exact tracked-file inventory, dispatches a final-SHA run, and uploads only the Android debug APK.
+- Hosted format/analyze/tests/build/artifact validation is pending. The local execution container has no Flutter/Dart/Android SDK or adb; no local build or physical-device test is claimed.
+- No Firmware source, hardware interface, network dependency, production signing, Play publication or physical operation was added.
+
 ## 2026-12-01 — Clarified ChatGPT, repository and App language boundaries
 
 - Owner confirms that all ChatGPT conversation with the owner remains in Bahasa Indonesia.

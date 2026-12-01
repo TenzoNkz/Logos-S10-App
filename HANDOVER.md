@@ -1,7 +1,7 @@
 # LOGOS S10 — Immediate Handover
 
-> **Current phase:** Flutter Android App implementation READY; handset WTC / Firmware requirements remain open.
-> **Execution state:** CODE_WORK_PACKAGE = NONE; BUILD_APP_TASK = READY_FOR_BUILD_COMMAND — LOGOS-FLUTTER-001.
+> **Current phase:** Flutter Android App implementation IN_PROGRESS; handset WTC / Firmware requirements remain open.
+> **Execution state:** CODE_WORK_PACKAGE = NONE; BUILD_APP_TASK = IN_PROGRESS — LOGOS-FLUTTER-001 is owned by the original Eksekusi Build App! conversation.
 
 ## Current status
 
@@ -10,7 +10,7 @@
 | Global Brain | Integrated; pinned policy and updates are recorded in BRAIN_MEMORY.md |
 | Permanent subchats | Diskusi!, Eksekusi Code Full! and Eksekusi Build App! — separate conversations |
 | Code workflow | CODE_WORK_PACKAGE = NONE — no Firmware/Code task is ready |
-| App workflow | BUILD_APP_TASK = READY_FOR_BUILD_COMMAND — LOGOS-FLUTTER-001; only Eksekusi Build App! may consume it |
+| App workflow | BUILD_APP_TASK = IN_PROGRESS — LOGOS-FLUTTER-001; do not dispatch a second Build App executor |
 | Retired Android lane | APP_EXECUTION_TASK / LOGOS-APP-001 = SUPERSEDED; do not resume Kotlin/Compose |
 | App stack | Flutter stable 3.50.1 / Dart 3.14.0 / official material_ui 1.11.1 |
 | App output | Complete local simulator, tests, Android debug APK, SHA-256 and exact-SHA Actions artifact |
@@ -32,17 +32,15 @@ The exact task header, slot name, status value and executor starter are aligned.
 
 ## Immediate next owner action
 
-Open the separate Eksekusi Build App! conversation and send the complete third starter block from CHAT_TRANSFER_PROMPTS.md exactly once. It must detect:
+The original Eksekusi Build App! conversation has consumed LOGOS-FLUTTER-001 and is the sole owner of the IN_PROGRESS task. Continue only that conversation; do not open or dispatch a parallel Build App executor.
 
 - Active slot: BUILD_APP_TASK
 - Task: LOGOS-FLUTTER-001 — COMPLETE FLUTTER ANDROID APP + DEBUG APK
-- Status: READY_FOR_BUILD_COMMAND
+- Status: IN_PROGRESS
 - App spec: app/README.md
-- Current source: no Flutter/Dart project yet; legacy Kotlin/Compose source exists at 7c2b050 but is superseded and will be replaced by Build App
+- Implementation: Flutter/Dart simulator and App-owned tests are being migrated; the Flutter Android workflow generates its runner and dependency lock from the pinned SDK before exact-SHA build validation.
 
-The executor must create the complete Flutter app, tests and Android runner, implement the pinned Flutter Android QC workflow, run format/analyze/tests/build, generate an Android debug APK, calculate its SHA-256 and verify the final exact-SHA Actions artifact. A scaffold or source without a successful APK build is not complete.
-
-Do not start another Build App conversation while the task is IN_PROGRESS. Continue in the original Build App conversation. If the required slot field is missing or stale, stop and report the exact missing field; do not infer the task.
+The executor must continue through formatter, analyzer, unit/widget tests, Android debug APK build, APK SHA-256 and final exact-SHA Actions artifact verification. Close the task only after all required acceptance evidence and repository inventory read-back are recorded.
 
 ## Code Full next state
 

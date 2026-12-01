@@ -2,21 +2,21 @@
 
 ## Authority and current dispatch
 
-The sole execution authority is BUILD_APP_TASK in the active section of CHAT_TRANSFER.md. The required command is @Thinking Eksekusi Build App!. This document is a procedure guide, not a second task slot.
+The sole execution authority is BUILD_APP_TASK in the active section of CHAT_TRANSFER.md. The required command is Eksekusi Build App!. This document is a procedure guide, not a second task slot.
 
 - Current task: LOGOS-FLUTTER-001 — COMPLETE FLUTTER ANDROID APP + DEBUG APK.
-- Current slot: BUILD_APP_TASK = READY_FOR_BUILD_COMMAND.
+- Current slot: BUILD_APP_TASK = IN_PROGRESS — LOGOS-FLUTTER-001 is owned by the original Build App conversation.
 - Current App framework: Flutter stable 3.50.1 / bundled Dart 3.14.0.
 - Official Material package: material_ui 1.11.1; do not use deprecated package:flutter/material.dart imports.
 - Current output: complete local simulator source, formatter/analyzer/unit/widget tests, Android debug APK, SHA-256, and exact-SHA GitHub Actions artifact.
-- No Flutter/Dart source, Flutter-generated Android runner or debug APK has yet been committed. Legacy Kotlin/Compose source and tests are present from commit `7c2b0502314666354af15459085916096c5506b5`, but are superseded and have no verified Android build/test acceptance result. The active Build App task must migrate the behavior and retire the old native project configuration.
+- Flutter/Dart simulator source, unit/widget tests and the pinned Flutter Android workflow are part of the current migration. The first hosted workflow generates the Android runner and pubspec.lock from Flutter 3.50.1, commits them with an updated inventory, then dispatches a second run on the exact final SHA. The superseded Kotlin/Compose source and root Gradle project are retired; no APK is accepted until the final run and uploaded artifact are verified.
 
 ## One-command / one-slot dispatch contract
 
 | Exact command | Sole task slot | Initial ready value |
 |---|---|---|
-| @Thinking Eksekusi Code Full! | CODE_WORK_PACKAGE | READY_FOR_EXECUTION_COMMAND |
-| @Thinking Eksekusi Build App! | BUILD_APP_TASK | READY_FOR_BUILD_COMMAND |
+| Eksekusi Code Full! | CODE_WORK_PACKAGE | READY_FOR_EXECUTION_COMMAND |
+| Eksekusi Build App! | BUILD_APP_TASK | READY_FOR_BUILD_COMMAND (new dispatch only) |
 
 The task packet heading, slot table row, status string and matching starter must agree exactly. Build App must not search APP_EXECUTION_TASK or CODE_EXECUTION_TASK as aliases. A task already IN_PROGRESS belongs only to its original conversation; a fresh parallel chat must SAFE STOP. If the task field is absent or ambiguous, report the precise missing header/status and do not infer authorization.
 
@@ -24,7 +24,7 @@ The task packet heading, slot table row, status string and matching starter must
 
 The authorized Build App task performs the following on the exact source revision:
 
-1. Re-fetch live main and the recursive tree; record exact commit and tree SHA. Verify BUILD_APP_TASK is the one READY task.
+1. Re-fetch live main and the recursive tree; record exact commit and tree SHA. Initial dispatch must have found exactly one READY task; this original conversation continues only while that same task is IN_PROGRESS.
 2. Verify flutter --version and dart --version. The required version is Flutter 3.50.1 stable / Dart 3.14.0.
 3. Run flutter doctor -v and assess Android toolchain readiness. Distinguish Android blockers from unrelated iOS/desktop tooling warnings.
 4. Run flutter pub get --enforce-lockfile.
@@ -36,6 +36,8 @@ The authorized Build App task performs the following on the exact source revisio
 10. Implement the pinned Flutter Android GitHub Actions workflow in .github/workflows/flutter-android.yml. Pin third-party actions to full immutable commit SHAs. CI runs locked dependencies, format, analyze, tests and debug APK build; it uploads the APK artifact.
 11. Verify the workflow's actual run against the exact final App source commit. Inspect terminal result, all jobs/steps and logs. Documentation Validation alone is not App verification.
 12. If an emulator is available, run a real app launch/smoke check. Otherwise mark it NOT RUN with the environment reason.
+
+The initial workflow run is a runner-generation bootstrap only when app/android or pubspec.lock is absent. It generates them with the pinned SDK, commits the generated native runner, lockfile and exact inventory, and dispatches a follow-up workflow. The follow-up run on the resulting main SHA is the required final build/QC evidence; do not mistake the bootstrap run for APK acceptance.
 
 ## Flutter 3.50 migration constraints
 

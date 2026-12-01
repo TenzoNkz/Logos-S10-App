@@ -43,3 +43,14 @@ venv/
 # OS
 .DS_Store
 Thumbs.db
+
+# Flutter and Dart
+.dart_tool/
+.packages
+.flutter-plugins
+.flutter-plugins-dependencies
+.pub-cache/
+app/build/
+app/android/.gradle/
+app/android/local.properties
+*.iml

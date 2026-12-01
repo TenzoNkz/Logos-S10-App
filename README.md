@@ -91,7 +91,7 @@ A bug or useful tool discovered in one body is recorded in Brain-Memory and eval
 
 ## Companion App and App execution boundary
 
-LOGOS-FLUTTER-001 is READY_FOR_BUILD_COMMAND in BUILD_APP_TASK for the separate Eksekusi Build App! subchat. The owner-selected stack is Flutter 3.50.1 / Dart 3.14.0 with official material_ui 1.11.1. Required deliverables are a complete English-only dark Liquid Glass simulator, tests, Android debug APK, SHA-256 and exact-SHA Actions artifact. No Flutter source or APK has yet been created. A legacy Kotlin/Compose source candidate is tracked but superseded; it has no accepted Android build/test evidence and will be replaced as part of LOGOS-FLUTTER-001. The Android App has no ESP32-S3 or physical-load connection. See app/README.md and the active packet in CHAT_TRANSFER.md.
+LOGOS-FLUTTER-001 is IN_PROGRESS in this Eksekusi Build App! conversation. Flutter 3.50.1 / Dart 3.14.0 and material_ui 1.11.1 are pinned. The Flutter Dart simulator, unit/widget tests and Android QC workflow are being committed; the workflow generates the Android runner and dependency lock using the pinned SDK, then builds and publishes a debug APK artifact from the exact final source SHA. Legacy Kotlin/Compose source and root Gradle files are retired by this migration. The App remains local-only with no ESP32-S3 or physical-load connection. See app/README.md and the active packet in CHAT_TRANSFER.md.
 ## Task dispatch validation
 
 Documentation Validation also runs `scripts/check_task_slots.py` and its unit tests. It verifies that the active `CODE_WORK_PACKAGE` and `BUILD_APP_TASK` headings, slot rows, status values, task IDs, consumer names and one-message executor starters agree. A missing or mismatched field fails the workflow before an executor is dispatched. It does not create authorization; Diskusi must still publish one complete READY task in the matching slot.
@@ -119,12 +119,12 @@ A status/checkpoint-only change may be excluded by workflow path filters. Such a
 | scripts/ | Repository validators and their unit tests |
 | .agents/skills/ | Canonical LOGOS engineering skills |
 | .github/skills/ | Byte-identical compatibility mirrors |
-| .github/workflows/ | Read-only documentation validation automation |
+| .github/workflows/ | Documentation validation and pinned Flutter Android analyze/test/debug-APK CI |
 | archive/ | Preserved superseded snapshots when an archival need exists |
 
 ## Current maturity
 
-Repository governance, documentation and inventory validation are established. The workflow now distinguishes path-complete inventory from per-file content-review dispositions, uses evidence-backed minimal-correct / anti-slop checks, and loads context progressively without skipping risk-driven validation. The active task, current engineering decisions, evidence and next owner action are always defined by the live checkpoint and current-state documents. The native Kotlin/Compose simulator source is present only as a superseded legacy implementation; no successful Android build/test acceptance is recorded. Flutter App source, tests, Android runner, debug APK and CI artifact are not yet created. The current BUILD_APP_TASK owns the migration and complete Flutter delivery. Embedded firmware framework, physical component identification, electrical design, GPIO assignment and bench validation remain open. See [PROJECT_STATE.md](PROJECT_STATE.md) and [HANDOVER.md](HANDOVER.md).
+Repository governance and documentation checks remain separate from App build acceptance. LOGOS-FLUTTER-001 is in progress: the Flutter simulator, state reducer and App-owned unit/widget tests are being migrated from the superseded Kotlin/Compose prototype. The Flutter Android workflow pins the approved SDK and immutable actions, generates the Android runner through Flutter 3.50.1, locks Pub dependencies, runs formatter/analyzer/tests, builds a debug APK and uploads the artifact. Final acceptance depends on exact-SHA workflow and artifact evidence. Embedded firmware framework, physical component identification, electrical design, GPIO assignment and bench validation remain open. See [PROJECT_STATE.md](PROJECT_STATE.md) and [HANDOVER.md](HANDOVER.md).
 
 ## Documentation validation and evidence
 

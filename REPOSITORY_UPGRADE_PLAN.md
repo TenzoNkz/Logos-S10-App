@@ -5,9 +5,9 @@
 - `CODE_WORK_PACKAGE` is the sole Firmware/repository-Code task lane for Eksekusi Code Full!; `BUILD_APP_TASK` is the sole Flutter App implementation/test/Android build-QC lane for Eksekusi Build App!. The old `CODE_EXECUTION_TASK` and `APP_EXECUTION_TASK` names are retired, not aliases.
 - `scripts/check_task_slots.py` now validates the first non-empty line inside all three starter payloads and rejects `@Thinking` in the active checkpoint or starter blocks. `scripts/test_check_task_slots.py` adds regression cases for all three prefixed starters and the active checkpoint while preserving existing slot/task-ID/consumer tests.
 - First hosted Documentation Validation attempt after the checker update: run `46470900447`, exact SHA `aef1446e4ac15489504286dbe038aedfb5109bd9`, failed at the task-slot guard after all 25 unit tests passed. The cause was a prose note inside the active checkpoint quoting the retired prefix while saying it was forbidden. The active-marker note was corrected without changing historical records; exact-SHA revalidation is required on the next documentation-content commit.
-- The active task state is unchanged: `CODE_WORK_PACKAGE = NONE`; `BUILD_APP_TASK = READY_FOR_BUILD_COMMAND — LOGOS-FLUTTER-001`. The existing Flutter task's objective, paths, exclusions, acceptance and safety boundaries are not re-scoped. The legacy Kotlin/Compose app and the ESP32-S3 Firmware remain governed by their existing local authorities.
+- Current execution state: `CODE_WORK_PACKAGE = NONE`; `BUILD_APP_TASK = IN_PROGRESS — LOGOS-FLUTTER-001` in the original Eksekusi Build App! conversation. The Flutter migration preserves the task's original paths, exclusions, acceptance and safety boundaries; Firmware remains independently governed.
 - Flutter is the default framework for Android/mobile companion Apps. LOGOS keeps its local Flutter/Dart/material_ui pins and its own hardware/electrical/thermal/hydraulic/condensation/GPIO/ArduinoDroid requirements. No JE product-specific skill, code, dependency or plugin was copied or installed.
-- This is a governance/checker change only. No tracked-file inventory row was added, deleted, renamed or moved; the inventory body below remains unchanged.
+- The 2026-12-01 Flutter migration supersedes the preceding governance-only snapshots. The Kotlin/Compose source and root native Gradle project are retired; the tracked-file inventory below is updated for the Dart App, tests and pinned Android workflow. Flutter-generated Android runner paths and the lockfile are added by the first CI bootstrap commit.
 
 ---
 
@@ -31,12 +31,12 @@ The inventory is checked against Git's tracked file list by scripts/check_reposi
 | docs/ | Requirements, system architecture, ADRs, research, safety, validation and templates | English technical narrative; link to canonical memory |
 | hardware/ | Exact component records, power distribution and GPIO allocation | Never fill unverified ratings or pins |
 | firmware/ | Firmware contracts, source, build provenance and owner flash handoff | Framework and source remain unselected until design gates pass |
-| app/ | Flutter Android UI simulator, Dart source/tests, generated Android runner and app-specific documentation | Offline simulator only; legacy Kotlin/Compose files are superseded and will be retired after Flutter behavior/tests replace them; embedded TFT drivers and physical control remain Firmware-owned and excluded |
+| app/ | Flutter Android simulator source, Dart unit/widget tests, SDK-generated Android runner, lockfile and App specification | Offline simulator only; no network or hardware bridge; embedded TFT drivers and physical control remain Firmware-owned and excluded |
 | tests/ | Automated host and integration test plans | Separate source tests from physical evidence |
 | scripts/ | Repository consistency checkers and tests | Standard-library-only where practicable |
 | .agents/skills/ | Canonical repeatable engineering skills | Edit canonical first |
 | .github/skills/ | GitHub compatibility skill mirrors | Must be byte-identical to canonical |
-| .github/workflows/ | Documentation validation plus separately scoped Flutter Android analyze/test/debug-APK CI | Build App workflow may build/upload only the authorized debug APK; no production signing, firmware flash or physical operation |
+| .github/workflows/ | Documentation validation plus pinned Flutter Android analyze/test/debug-APK CI | Build App workflow may build/upload only the authorized debug APK; no production signing, firmware flash or physical operation |
 | archive/ | Historical snapshots | Preserve; do not routinely load or rewrite |
 
 ## Repository quality gates
@@ -129,46 +129,55 @@ Apply the anti-slop quality standard in MASTER_PROMPT.md to source, documentatio
 | [.github/skills/repository-forensics/SKILL.md](.github/skills/repository-forensics/SKILL.md) | Byte-identical GitHub skill mirror: repository-forensics | TRACKED |
 | [.github/skills/technical-research-and-datasheet-review/SKILL.md](.github/skills/technical-research-and-datasheet-review/SKILL.md) | Byte-identical GitHub skill mirror: technical-research-and-datasheet-review | TRACKED |
 | [.github/workflows/documentation-validation.yml](.github/workflows/documentation-validation.yml) | Read-only documentation and inventory CI | TRACKED |
+| [.github/workflows/flutter-android.yml](.github/workflows/flutter-android.yml) | Pinned Flutter Android CI: SDK bootstrap, lockfile, formatter, analyzer, unit/widget tests, debug APK and artifact | TRACKED |
 | [.gitignore](.gitignore) | Local secrets, generated output and build-file ignore policy | TRACKED |
 | [00_WORK_STATUS.md](00_WORK_STATUS.md) | Shared current interaction status | TRACKED |
 | [AGENTS.md](AGENTS.md) | Agent startup and workspace entrypoint | TRACKED |
 | [APP_BUILD_REPORT.md](APP_BUILD_REPORT.md) | Append-only application build evidence ledger | TRACKED |
-| [app/build.gradle.kts](app/build.gradle.kts) | Legacy native Kotlin/Compose Android module configuration, superseded by the Flutter project | TRACKED / LEGACY — retire after Flutter migration |
-| [app/README.md](app/README.md) | Canonical Flutter Android UI, simulation, language, theme, dependency and SDK specification | TRACKED |
-| [app/src/androidTest/java/com/horizon/logoss10ultra/ui/ControlFlowTest.kt](app/src/androidTest/java/com/horizon/logoss10ultra/ui/ControlFlowTest.kt) | Legacy Compose UI-flow test; behavior must be covered by Flutter widget tests before deletion | TRACKED / LEGACY — retire after Flutter replacement |
-| [app/src/androidTest/java/com/horizon/logoss10ultra/ui/FixedCanvasTest.kt](app/src/androidTest/java/com/horizon/logoss10ultra/ui/FixedCanvasTest.kt) | Legacy Compose canvas test; geometry/accessibility behavior must be covered by Flutter widget tests before deletion | TRACKED / LEGACY — retire after Flutter replacement |
-| [app/src/main/AndroidManifest.xml](app/src/main/AndroidManifest.xml) | Legacy native Android app manifest; replaced by Flutter-generated app/android runner manifest | TRACKED / LEGACY — retire after Flutter runner generated |
-| [app/src/main/java/com/horizon/logoss10ultra/MainActivity.kt](app/src/main/java/com/horizon/logoss10ultra/MainActivity.kt) | Legacy native Compose launcher Activity; replace with Flutter-generated Android runner entrypoint | TRACKED / LEGACY — retire after Flutter runner generated |
-| [app/src/main/java/com/horizon/logoss10ultra/simulation/SimulatorReducer.kt](app/src/main/java/com/horizon/logoss10ultra/simulation/SimulatorReducer.kt) | Legacy Kotlin simulator reducer; port invariants into pure Dart state transitions and tests | TRACKED / LEGACY — retire after Flutter tests pass |
-| [app/src/main/java/com/horizon/logoss10ultra/simulation/SimulatorState.kt](app/src/main/java/com/horizon/logoss10ultra/simulation/SimulatorState.kt) | Legacy Kotlin immutable simulator state; port state ownership/telemetry projections into Dart | TRACKED / LEGACY — retire after Flutter tests pass |
-| [app/src/main/java/com/horizon/logoss10ultra/ui/ControlScreen.kt](app/src/main/java/com/horizon/logoss10ultra/ui/ControlScreen.kt) | Legacy Compose Control UI; port all functions/interlocks to Flutter Control destination | TRACKED / LEGACY — retire after Flutter widget tests pass |
-| [app/src/main/java/com/horizon/logoss10ultra/ui/FixedCanvas.kt](app/src/main/java/com/horizon/logoss10ultra/ui/FixedCanvas.kt) | Legacy Compose fixed-canvas layout; port responsive scaling/insets/scrolling contract to Flutter | TRACKED / LEGACY — retire after Flutter geometry tests pass |
-| [app/src/main/java/com/horizon/logoss10ultra/ui/LightingScreen.kt](app/src/main/java/com/horizon/logoss10ultra/ui/LightingScreen.kt) | Legacy Compose Lighting UI; port RGB/presets/brightness/effects to Flutter Lighting destination | TRACKED / LEGACY — retire after Flutter widget tests pass |
-| [app/src/main/java/com/horizon/logoss10ultra/ui/LogosS10App.kt](app/src/main/java/com/horizon/logoss10ultra/ui/LogosS10App.kt) | Legacy Compose application shell/theme/navigation; rebuild shell/theme/navigation in Flutter | TRACKED / LEGACY — retire after Flutter app passes tests |
-| [app/src/main/java/com/horizon/logoss10ultra/ui/StatusDisplay.kt](app/src/main/java/com/horizon/logoss10ultra/ui/StatusDisplay.kt) | Legacy Compose read-only telemetry preview; port projection to Flutter | TRACKED / LEGACY — retire after Flutter widget tests pass |
-| [app/src/test/java/com/horizon/logoss10ultra/simulation/SimulatorReducerTest.kt](app/src/test/java/com/horizon/logoss10ultra/simulation/SimulatorReducerTest.kt) | Legacy JUnit reducer tests; port all assertions to Flutter unit/widget tests before deletion | TRACKED / LEGACY — retire after Flutter tests pass |
-| [archive/README.md](archive/README.md) | Immutable historical snapshot policy | TRACKED |
 | [BRAIN_MEMORY.md](BRAIN_MEMORY.md) | Pinned global Shared Brain, bug/tool registries and cross-project rules | NEW / INTEGRATED |
 | [BUILD_NOTES.md](BUILD_NOTES.md) | Conditional companion-app build procedure | TRACKED |
-| [build.gradle.kts](build.gradle.kts) | Legacy root Android/Compose Gradle plugin configuration; obsolete after Flutter runner generation | TRACKED / LEGACY — delete during Flutter migration |
 | [CHANGELOG.md](CHANGELOG.md) | Dated repository history | TRACKED |
 | [CHAT_RULES.md](CHAT_RULES.md) | Compatibility pointer to master policy | TRACKED |
-| [CHAT_TRANSFER_PROMPTS.md](CHAT_TRANSFER_PROMPTS.md) | Three copy-ready dedicated chat starters | TRACKED |
 | [CHAT_TRANSFER.md](CHAT_TRANSFER.md) | Bounded shared checkpoint and task dispatch | TRACKED |
-| [docs/decisions/ADR-0001-controller-platform.md](docs/decisions/ADR-0001-controller-platform.md) | Initial controller decision record | TRACKED |
-| [docs/decisions/README.md](docs/decisions/README.md) | ADR lifecycle and governance | TRACKED |
+| [CHAT_TRANSFER_PROMPTS.md](CHAT_TRANSFER_PROMPTS.md) | Three copy-ready dedicated chat starters | TRACKED |
+| [FIRMWARE_NOTES.md](FIRMWARE_NOTES.md) | Root firmware status and navigation | TRACKED |
+| [HANDOVER.md](HANDOVER.md) | Immediate owner action | TRACKED |
+| [MASTER_PROMPT.md](MASTER_PROMPT.md) | Sole operating, authorization and safety policy | TRACKED |
+| [MEMORY_INDEX.md](MEMORY_INDEX.md) | Canonical document ownership index | TRACKED |
+| [PROJECT_STATE.md](PROJECT_STATE.md) | Current-only project truth | TRACKED |
+| [README.md](README.md) | Repository landing page and navigation | TRACKED |
+| [REPOSITORY_GUIDE.md](REPOSITORY_GUIDE.md) | How to navigate, copy and maintain the repository | TRACKED |
+| [REPOSITORY_LOAD_MANIFEST.md](REPOSITORY_LOAD_MANIFEST.md) | Recursive role-based source/document loading map for Diskusi, Code and App subchats | TRACKED |
+| [REPOSITORY_UPGRADE_PLAN.md](REPOSITORY_UPGRADE_PLAN.md) | Exact tracked-file inventory and maintenance register | TRACKED |
+| [SKILLS_INDEX.md](SKILLS_INDEX.md) | Canonical engineering skill catalogue | TRACKED |
+| [app/README.md](app/README.md) | Canonical Flutter Android UI, simulation, language, theme, dependency and SDK specification | TRACKED |
+| [app/analysis_options.yaml](app/analysis_options.yaml) | Dart analyzer strictness and App lint rules | TRACKED |
+| [app/lib/main.dart](app/lib/main.dart) | Flutter Android application entrypoint | TRACKED |
+| [app/lib/simulation/simulator_state.dart](app/lib/simulation/simulator_state.dart) | Pure typed simulator state, deterministic reducer and read-only telemetry projection | TRACKED |
+| [app/lib/ui/app_primitives.dart](app/lib/ui/app_primitives.dart) | Dark Liquid Glass design tokens and reusable accessible controls | TRACKED |
+| [app/lib/ui/control_screen.dart](app/lib/ui/control_screen.dart) | Manual/Adaptive, Peltier, Pump and Fan simulator controls | TRACKED |
+| [app/lib/ui/lighting_screen.dart](app/lib/ui/lighting_screen.dart) | Local RGB presets, brightness, effects and preview | TRACKED |
+| [app/lib/ui/logos_s10_app.dart](app/lib/ui/logos_s10_app.dart) | LOGOS S10 ULTRA Flutter app shell, state owner and Control/Lighting navigation | TRACKED |
+| [app/lib/ui/status_display.dart](app/lib/ui/status_display.dart) | Read-only 1.8-inch simulated telemetry preview | TRACKED |
+| [app/pubspec.yaml](app/pubspec.yaml) | Flutter package manifest, pinned framework constraints and official material_ui dependency | TRACKED |
+| [app/test/logos_s10_app_test.dart](app/test/logos_s10_app_test.dart) | Flutter widget tests for branding, navigation, interlocks, target validation and RGB UI | TRACKED |
+| [app/test/simulation/simulator_reducer_test.dart](app/test/simulation/simulator_reducer_test.dart) | Pure simulator reducer unit tests for bounds, interlocks, Adaptive logic and telemetry | TRACKED |
+| [archive/README.md](archive/README.md) | Immutable historical snapshot policy | TRACKED |
 | [docs/ENGINEERING_GLOSSARY.md](docs/ENGINEERING_GLOSSARY.md) | Project engineering terminology | TRACKED |
 | [docs/FIRMWARE_PLAN.md](docs/FIRMWARE_PLAN.md) | Firmware platform and architecture plan | TRACKED |
 | [docs/HARDWARE_BASELINE.md](docs/HARDWARE_BASELINE.md) | Controller identity and hardware evidence | TRACKED |
 | [docs/POWER_THERMAL_DESIGN.md](docs/POWER_THERMAL_DESIGN.md) | Electrical budget, Peltier and heat rejection | TRACKED |
 | [docs/PROJECT_CHARTER.md](docs/PROJECT_CHARTER.md) | Project purpose, boundaries and success criteria | TRACKED |
 | [docs/README.md](docs/README.md) | Engineering document index | TRACKED |
-| [docs/records/README.md](docs/records/README.md) | Measurement and validation evidence record policy | TRACKED |
 | [docs/REQUIREMENTS_TRACEABILITY.md](docs/REQUIREMENTS_TRACEABILITY.md) | Requirement-to-design-to-test traceability | TRACKED |
-| [docs/research/README.md](docs/research/README.md) | Research record policy | TRACKED |
 | [docs/SAFETY_AND_RISK_REGISTER.md](docs/SAFETY_AND_RISK_REGISTER.md) | Hazards, mitigations and safety design constraints | TRACKED |
 | [docs/SYSTEM_ARCHITECTURE.md](docs/SYSTEM_ARCHITECTURE.md) | System decomposition and interfaces | TRACKED |
 | [docs/SYSTEM_REQUIREMENTS.md](docs/SYSTEM_REQUIREMENTS.md) | Traceable system requirements | TRACKED |
+| [docs/VALIDATION_PLAN.md](docs/VALIDATION_PLAN.md) | Verification stages and acceptance gates | TRACKED |
+| [docs/decisions/ADR-0001-controller-platform.md](docs/decisions/ADR-0001-controller-platform.md) | Initial controller decision record | TRACKED |
+| [docs/decisions/README.md](docs/decisions/README.md) | ADR lifecycle and governance | TRACKED |
+| [docs/records/README.md](docs/records/README.md) | Measurement and validation evidence record policy | TRACKED |
+| [docs/research/README.md](docs/research/README.md) | Research record policy | TRACKED |
 | [docs/templates/ADR_TEMPLATE.md](docs/templates/ADR_TEMPLATE.md) | Copy-ready architecture decision record | TRACKED |
 | [docs/templates/BUILD_APP_TASK_TEMPLATE.md](docs/templates/BUILD_APP_TASK_TEMPLATE.md) | Copy-ready application build task | TRACKED |
 | [docs/templates/CODE_WORK_PACKAGE_TEMPLATE.md](docs/templates/CODE_WORK_PACKAGE_TEMPLATE.md) | Copy-ready source implementation work package | TRACKED |
@@ -177,38 +186,20 @@ Apply the anti-slop quality standard in MASTER_PROMPT.md to source, documentatio
 | [docs/templates/REQUIREMENT_TEMPLATE.md](docs/templates/REQUIREMENT_TEMPLATE.md) | Copy-ready requirement definition | TRACKED |
 | [docs/templates/RESEARCH_NOTE_TEMPLATE.md](docs/templates/RESEARCH_NOTE_TEMPLATE.md) | Copy-ready technical research note | TRACKED |
 | [docs/templates/TEST_RECORD_TEMPLATE.md](docs/templates/TEST_RECORD_TEMPLATE.md) | Copy-ready verification and bench record | TRACKED |
-| [docs/VALIDATION_PLAN.md](docs/VALIDATION_PLAN.md) | Verification stages and acceptance gates | TRACKED |
-| [FIRMWARE_NOTES.md](FIRMWARE_NOTES.md) | Root firmware status and navigation | TRACKED |
 | [firmware/ARDUINODROID_FLASH_HANDOFF.md](firmware/ARDUINODROID_FLASH_HANDOFF.md) | Owner-operated firmware artifact handoff | TRACKED |
 | [firmware/FIRMWARE_TECHNICAL_REFERENCE.md](firmware/FIRMWARE_TECHNICAL_REFERENCE.md) | Canonical firmware architecture and build contract | TRACKED |
 | [firmware/README.md](firmware/README.md) | Firmware source workspace entrypoint | TRACKED |
 | [firmware/RELEASE_MANIFEST_TEMPLATE.md](firmware/RELEASE_MANIFEST_TEMPLATE.md) | Firmware binary provenance template | TRACKED |
-| [gradle.properties](gradle.properties) | Legacy root Android Gradle properties; obsolete after Flutter runner generation | TRACKED / LEGACY — delete during Flutter migration |
-| [gradle/libs.versions.toml](gradle/libs.versions.toml) | Legacy Kotlin/Compose dependency version catalog; obsolete after Flutter runner generation | TRACKED / LEGACY — delete during Flutter migration |
-| [gradle/wrapper/gradle-wrapper.jar](gradle/wrapper/gradle-wrapper.jar) | Legacy root Android Gradle wrapper JAR; Flutter runner uses its own generated Android wrapper | TRACKED / LEGACY — delete during Flutter migration |
-| [gradle/wrapper/gradle-wrapper.properties](gradle/wrapper/gradle-wrapper.properties) | Legacy root Android Gradle wrapper properties; Flutter runner has its own wrapper | TRACKED / LEGACY — delete during Flutter migration |
-| [gradlew](gradlew) | Legacy root Android Gradle wrapper launcher; Flutter Android runner owns its wrapper | TRACKED / LEGACY — delete during Flutter migration |
-| [gradlew.bat](gradlew.bat) | Legacy root Android Gradle wrapper launcher; Flutter Android runner owns its wrapper | TRACKED / LEGACY — delete during Flutter migration |
-| [HANDOVER.md](HANDOVER.md) | Immediate owner action | TRACKED |
 | [hardware/COMPONENT_REGISTER.md](hardware/COMPONENT_REGISTER.md) | Exact component, rating and datasheet register | TRACKED |
 | [hardware/PINOUT_REGISTER.md](hardware/PINOUT_REGISTER.md) | GPIO and peripheral allocation register | TRACKED |
 | [hardware/POWER_TREE.md](hardware/POWER_TREE.md) | Source-to-load distribution design record | TRACKED |
 | [hardware/README.md](hardware/README.md) | Hardware evidence workspace index | TRACKED |
-| [MASTER_PROMPT.md](MASTER_PROMPT.md) | Sole operating, authorization and safety policy | TRACKED |
-| [MEMORY_INDEX.md](MEMORY_INDEX.md) | Canonical document ownership index | TRACKED |
-| [PROJECT_STATE.md](PROJECT_STATE.md) | Current-only project truth | TRACKED |
-| [README.md](README.md) | Repository landing page and navigation | TRACKED |
-| [REPOSITORY_GUIDE.md](REPOSITORY_GUIDE.md) | How to navigate, copy and maintain the repository | TRACKED |
-| [REPOSITORY_LOAD_MANIFEST.md](REPOSITORY_LOAD_MANIFEST.md) | Recursive role-based source/document loading map for Diskusi, Code and App subchats | TRACKED |
-| [REPOSITORY_UPGRADE_PLAN.md](REPOSITORY_UPGRADE_PLAN.md) | Exact tracked-file inventory and maintenance register | TRACKED |
 | [scripts/check_markdown_links.py](scripts/check_markdown_links.py) | Local Markdown link and heading checker | TRACKED |
 | [scripts/check_repository_inventory.py](scripts/check_repository_inventory.py) | Tracked-file inventory consistency checker | TRACKED |
 | [scripts/check_task_slots.py](scripts/check_task_slots.py) | Fail-closed validator for active Code/App slots, task packets, consumer names and single-message starter detection | TRACKED |
-| [scripts/test_check_task_slots.py](scripts/test_check_task_slots.py) | Unit tests for missing/mismatched task headers, states, IDs, aliases and starter prompts | TRACKED |
 | [scripts/test_check_markdown_links.py](scripts/test_check_markdown_links.py) | Unit tests for Markdown link checker | TRACKED |
 | [scripts/test_check_repository_inventory.py](scripts/test_check_repository_inventory.py) | Unit tests for inventory checker | TRACKED |
-| [settings.gradle.kts](settings.gradle.kts) | Legacy root Android project settings; obsolete after Flutter runner generation | TRACKED / LEGACY — delete during Flutter migration |
-| [SKILLS_INDEX.md](SKILLS_INDEX.md) | Canonical engineering skill catalogue | TRACKED |
+| [scripts/test_check_task_slots.py](scripts/test_check_task_slots.py) | Unit tests for missing/mismatched task headers, states, IDs, aliases and starter prompts | TRACKED |
 | [tests/README.md](tests/README.md) | Automated test placement and evidence rules | TRACKED |
 
 ## Current maturity and upgrade roadmap
@@ -222,7 +213,7 @@ Apply the anti-slop quality standard in MASTER_PROMPT.md to source, documentatio
 | Cooling requirements | OPEN | Cooling target, heat load, temperature and ambient envelope approved |
 | Peltier/power/thermal design | OPEN | Exact module and datasheets, power tree, heat rejection and protection reviewed |
 | Firmware framework and GPIO | NOT STARTED | Board verified, framework selected, pins and safe states approved |
-| Companion application | FLUTTER TASK READY / LEGACY COMPOSE SOURCE SUPERSEDED | Port the existing simulator behaviors to Flutter 3.50.1/Dart 3.14.0; retire legacy Compose/Gradle files; pass format/analyze/tests; build debug APK; upload exact-SHA artifact and record SHA-256 |
+| Companion application | FLUTTER SOURCE MIGRATION / ANDROID CI PENDING | Preserve simulator behavior in Flutter 3.50.1/Dart 3.14.0; generate runner/lock from pinned SDK; pass format/analyze/tests; build debug APK; upload exact-SHA artifact and record SHA-256 |
 | Physical validation | NOT STARTED | Owner-approved safe test procedures and actual measurements recorded |
 
 No future roadmap row is standing authorization. Every implementation and build still requires a task selected in the active checkpoint.
@@ -232,5 +223,5 @@ No future roadmap row is standing authorization. Every implementation and build 
 
 - `BRAIN_MEMORY.md` pins the global Brain revision and links global standards, bug and tool/plugin registries.
 - `CHAT_TRANSFER_PROMPTS.md` contains three one-message starters for Diskusi!, Eksekusi Code Full! and Eksekusi Build App!; each loads current role-specific files through `REPOSITORY_LOAD_MANIFEST.md`.
-- `CHAT_TRANSFER.md` contains independent `CODE_WORK_PACKAGE` and `BUILD_APP_TASK` slots. Code Full consumes only READY_FOR_EXECUTION_COMMAND; Build App consumes only READY_FOR_BUILD_COMMAND. The older Kotlin/Compose source/config files are tracked as superseded until the Flutter migration removes them.
+- `CHAT_TRANSFER.md` contains independent `CODE_WORK_PACKAGE` and `BUILD_APP_TASK` slots. Code Full consumes only READY_FOR_EXECUTION_COMMAND; Build App consumes only READY_FOR_BUILD_COMMAND for a new dispatch and continues only its original IN_PROGRESS conversation. Legacy Kotlin/Compose source and root Gradle files are retired by the Flutter migration.
 - LOGOS-specific engineering skills and safety contracts remain local. JE generic workflow patterns are mapped in `SKILLS_INDEX.md`.

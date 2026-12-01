@@ -1,10 +1,10 @@
 # Logos S10 — Project State
 
-Last reconciled: 2026-11-30 (Asia/Jakarta) — owner-supplied DIY BOM and electrical constraints recorded
+Last reconciled: 2026-12-01 (Asia/Jakarta) — owner-supplied DIY BOM and electrical constraints recorded; Flutter App execution is in progress
 
 ## Current phase
 
-**REQUIREMENTS DISCOVERY — HANDSET WTC OPEN; FLUTTER APP IMPLEMENTATION READY FOR BUILD APP**
+**REQUIREMENTS DISCOVERY — HANDSET WTC OPEN; FLUTTER APP IMPLEMENTATION IN PROGRESS**
 
 The repository governance and documentation baseline is established and now follows reusable quality patterns inspected from the live JE X FYZ repository. Product requirements, electrical/thermal design, firmware architecture and physical test procedures remain open.
 
@@ -289,3 +289,14 @@ The previous Android/Kotlin LOGOS-APP-001 / APP_EXECUTION_TASK was SUPERSEDED by
 Flutter baseline: stable 3.50.1, bundled Dart 3.14.0, official material_ui 1.11.1. The complete product/UI behavior is preserved from the previous approved specification: English-only labels/accessibility copy; dark Liquid Glass using gray/charcoal/black with restrained gold accents; Control and Lighting destinations; Manual/Adaptive simulation; Peltier Output; Pump/Fan interlock; read-only 1.8-inch telemetry preview; RGB presets/brightness/effects. The App remains a local-only simulator with no hardware/network integration.
 
 Acceptance requires complete Flutter source and tests, formatting/analyzer/test PASS, Android debug APK build PASS, APK size/SHA-256, an exact-SHA GitHub Actions build/QC workflow PASS and an uploaded APK artifact. Production signing and physical validation remain separately authorized work.
+
+
+## Flutter App implementation execution — 2026-12-01
+
+- BUILD_APP_TASK consumed exactly once in the original Eksekusi Build App! conversation; status is IN_PROGRESS. No parallel App executor is authorized. CODE_WORK_PACKAGE remains NONE.
+- Main source base: 27d15c6734b6b626babd4281ba870fce769df756; recursive tree contained 100 tracked files and was not truncated.
+- The migration replaces the superseded Kotlin/Compose simulator and root native Gradle project with a Flutter 3.50.1 / Dart 3.14.0 project using only material_ui 1.11.1 and Flutter SDK test dependencies.
+- Flutter source now contains a pure typed simulator reducer, one immutable state owner, responsive dark Liquid Glass Control/Lighting UI, English-only accessibility/status text, read-only telemetry preview and unit/widget coverage. No hardware, network, Bluetooth, Wi-Fi, USB, serial or GPIO dependency is included.
+- The Flutter Android CI is pinned to immutable GitHub Action revisions and JDK 17. It generates the Android runner with Flutter 3.50.1, commits the generated runner and Pub lock, updates the tracked inventory and dispatches an exact-SHA verification run that performs format, analyze, tests, debug APK build and artifact upload.
+- Local Flutter/Dart/Android SDK and adb are unavailable in the execution environment. Local formatting, analysis, tests, Android build and device launch are therefore not claimed; hosted CI is the required verification path.
+- Physical controller/module identity, handset WTC, thermal envelope, cooling and condensation safety remain independently open. The Flutter App is a local simulator only.
