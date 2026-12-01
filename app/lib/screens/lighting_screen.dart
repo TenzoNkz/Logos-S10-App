@@ -39,6 +39,7 @@ class LightingScreen extends StatelessWidget {
       '${state.rgbBrightness}%',
       _effectLabel(state.lightingEffect),
     ].join(' · ');
+    final glowColor = selectedColor.withValues(alpha: glowOpacity);
     var previewTextColor = selectedColor;
     var previewBorderColor = AppColors.border;
 
@@ -182,7 +183,7 @@ class LightingScreen extends StatelessWidget {
                     boxShadow: [
                       if (glowOpacity > 0)
                         BoxShadow(
-                          color: selectedColor.withValues(alpha: glowOpacity),
+                          color: glowColor,
                           blurRadius: 26,
                           spreadRadius: 1,
                         ),

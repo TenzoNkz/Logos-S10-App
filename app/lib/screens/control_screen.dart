@@ -82,7 +82,7 @@ class ControlScreen extends StatelessWidget {
                   ),
                   const SizedBox(height: 4),
                   const Text(
-                    'No physical sensor or control loop is connected. Demo only.',
+                    'Simulation only; no physical sensors or control loop.',
                     style: TextStyle(
                       color: AppColors.secondaryText,
                       fontSize: 12,
@@ -266,7 +266,7 @@ class _DeviceControlPanel extends StatelessWidget {
   final ValueChanged<bool> onEnabled;
   final ValueChanged<double> onSpeed;
 
-  String _formatSpeed(double value) => '$title speed ${value.round()} percent';
+  String _formatSpeed(double value) => '$title speed ${value.round()}%';
 
   @override
   Widget build(BuildContext context) {
@@ -490,7 +490,7 @@ class _TelemetryMetric extends StatelessWidget {
   }
 }
 
-String _formatPeltierOutput(double value) => 'Peltier ${value.round()} percent';
+String _formatPeltierOutput(double value) => 'Peltier output ${value.round()}%';
 
 class _SectionHeading extends StatelessWidget {
   const _SectionHeading({required this.title, required this.subtitle});
