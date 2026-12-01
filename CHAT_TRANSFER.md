@@ -173,7 +173,7 @@ Review-only inputs (must not be modified by this package): `app/lib/**`, all oth
 | BUILD_APP_TASK | NONE — awaiting successful Code Full closeout. | Eksekusi Build App! |
 | APP_EXECUTION_TASK | RETIRED / SUPERSEDED — old Android/Kotlin alias; not an active authorization slot. | NONE |
 
-READY_FOR_EXECUTION_COMMAND count: 0  
+READY_FOR_EXECUTION_COMMAND count: 1  
 READY_FOR_BUILD_COMMAND count: 0
 
 Each active slot may hold at most one READY task. For new implementation, CODE_WORK_PACKAGE is completed first; after successful exact-SHA Code Full closeout, the linked BUILD_APP_TASK is issued for App build/QC. Build App may repair only explicitly allowlisted App paths. The two subchats never consume the same task or bypass the dependency. Existing IN_PROGRESS tasks remain in their original chats.
