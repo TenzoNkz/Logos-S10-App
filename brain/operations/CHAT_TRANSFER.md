@@ -43,7 +43,7 @@ Shared checkpoint for three independent LOGOS subchats: Diskusi!, Eksekusi Code 
 | Other unresolved evidence | 2.8-inch TFT/touch header map and logic/power levels; final decision shared SPI versus independent SPI2/SPI3 buses; ESP32 module suffix/PCB revision; boot strap, Octal-memory, USB/UART/JTAG and onboard LED reservations; complete GPIO count for MOSFET, ADC, temperature/flow sensing, fan tach/PWM and RGB; remaining power/fluid-loop and protection identities. microSD is not used. |
 | Power-path estimate | 28 V × 5 A = 140 W maximum input. At 86–95% assumed main-buck efficiency, calculated output is 120.4–133 W; at 13 V this is 9.26–10.23 A TOTAL shared by all branches. A fixed-resistance illustration from 12 V / 8 A would estimate 13 V / 8.67 A / 112.7 W for the TEC, leaving only 7.7–20.3 W for all other loads and losses; this is NOT a TEC operating-point prediction. 13 V is 8.3% above nominal 12 V for TEC/fans and is NOT APPROVED. Recommended design basis remains 12 V until exact datasheets justify otherwise. |
 | Component-level constraints | 1.8-inch 8-pin header has 6 signals (LED/SCK/SDA-MOSI/A0-D-C/RESET/CS) plus VCC/GND; no MISO on visible header. Its SD pads are unused. Shared bus plus touch/no SD: estimate 10–13 GPIO; separate SPI2/SPI3 per display: estimate 14–15 GPIO after 2.8-inch touch header arrives. ESP32-S3 has independent GP-SPI hosts SPI2 and SPI3; SPI0/1 are internal flash. Keep GPIO0/3/45/46 (straps), 33–37 (Octal memory), 19/20 USB, 43/44 UART0, onboard LED pin (GPIO48 initial / GPIO38 v1.1) reserved; 39–42 for JTAG as required. No GPIO map approved. |
-| Execution state | CODE_WORK_PACKAGE is READY_FOR_EXECUTION_COMMAND — LOGOS-FLUTTER-CODE-002; BUILD_APP_TASK is NONE pending successful Code Full closeout |
+| Execution state | Active App source removed; CODE_WORK_PACKAGE = DRAFT — LOGOS-FLUTTER-REBUILD-001; BUILD_APP_TASK = NONE |
 | Power-path / BOM documentation commits | Earlier power path: `d0de3661` POWER_TREE; `7666b431` COMPONENT_REGISTER; `5ef8e7a3` POWER_THERMAL_DESIGN; `fd58238d` architecture; `93096c81` safety. Owner BOM: `1f87d058` COMPONENT_REGISTER; `b2fadde5` POWER_TREE; `346b4592` POWER_THERMAL_DESIGN; `4f74c18c` safety; `fc5bef40` PROJECT_STATE; `bb0d50c9` HANDOVER; `b5c8d4d7` / `8eaa265e` ESP32-S3 input wording. Latest 13 V/pump/PWM review: `5683ded8` COMPONENT_REGISTER; `6effcd01` POWER_TREE; `06b3db0d` POWER_THERMAL_DESIGN; `c011b1b8` SYSTEM_ARCHITECTURE; `9aae9a46` safety; `ad8a1740` PROJECT_STATE; `d587f15d` HANDOVER; `4decd3c4` checkpoint; `3ad4995b` TEC/fan PWM references; `ef7e7ba1` PROJECT_STATE pump/13 V reconciliation; `939e5fbf` COMPONENT_REGISTER pump clarification; `43084d67` POWER_TREE parallel pump/9 V clarification; `d3bd75b6` POWER_THERMAL_DESIGN pump analysis; `0b27f134` architecture; `b970a91c` RISK-021/022; `08f47d0f` PROJECT_STATE; `0af64339` HANDOVER; pump-voltage/hydraulic-parallel clarification: `939e5fbf` COMPONENT_REGISTER; `43084d67` POWER_TREE; `d3bd75b6` POWER_THERMAL_DESIGN; `0b27f134` SYSTEM_ARCHITECTURE; `b970a91c` RISK-021/022 and exact CI evidence; `08f47d0f` PROJECT_STATE; `0af64339` prior HANDOVER; `e017e451` checkpoint; `eb6034af` CHANGELOG; `3a3fec5f` COMPONENT_REGISTER owner 5 V observation; `3d55eb28` POWER_TREE; `293465e8` POWER_THERMAL_DESIGN; `aa29958e` SYSTEM_ARCHITECTURE; `81171b60` RISK-021 refinement; `4c6ea270` PROJECT_STATE; `5758b853` HANDOVER. |
 | Documentation Validation | SUCCESS — run `46299189350`, job `141459947145`, exact SHA `3630d1858e2a08c529f1391af1a45a948b45657e`; logs confirm checkout of the exact revision, Python 3.12.3, 12/12 checker unit tests, Markdown validation for 69 files and tracked inventory validation for 75 files. This revision includes the 1.8-inch photo-inspected header, no microSD decision, revised 10–13 GPIO shared-bus / 14–15 GPIO separate-SPI estimate, and the final cleanup marking SD inactive. Later PROJECT_STATE/HANDOVER/checkpoint/CHANGELOG/00_WORK_STATUS-only updates are excluded by workflow path filters. |
 | External operation | COMPLETED — Documentation Validation terminal SUCCESS; no build/release/device operation was started |
@@ -64,96 +64,61 @@ Shared checkpoint for three independent LOGOS subchats: Diskusi!, Eksekusi Code 
 - `docs/HARDWARE_BASELINE.md`: records DevKitC-1 board revision dependence and provisional GPIO availability; N16R8 module suffix and PCB remain physically unverified.
 - `hardware/COMPONENT_REGISTER.md` and `docs/HARDWARE_BASELINE.md`: record owner no-SD decision and source-inspected 1.8-inch TFT header; voltage/logic/backlight details remain unverified.
 
-### CODE_WORK_PACKAGE — LOGOS-FLUTTER-CODE-002 — Flutter source lint repair and source-level closeout
+### CODE_WORK_PACKAGE — LOGOS-FLUTTER-REBUILD-001 — clean Flutter Android App rebuild
 
-- Status: `READY_FOR_EXECUTION_COMMAND`
-- Owner decision reference: Owner instruction dated 2026-12-01 to run App source implementation through Code Full before issuing the dependent Build App task. This explicitly supersedes the dispatch route of LOGOS-FLUTTER-001; product/UI requirements remain unchanged.
-- Prepared date: 2026-12-01
-- Target branch: main
+- Status: DRAFT — awaiting exact base SHA from successful structural validation.
+- Owner authorization: explicit owner instruction dated 2026-12-01 to remove the failed active App implementation and rebuild as a clean Flutter Android project.
+- Target branch: main.
+- Base SHA: PENDING_VALIDATION — replace with the exact successful structural-validation commit before promoting to READY.
+- Product authority: docs/product/APP_SPECIFICATION.md.
+- Build/QC authority: dependent BUILD_APP_TASK, issued only after Code Full source-level closeout.
 
 #### Objective
 
-Complete the bounded source-level repair and review of the already-committed Flutter App baseline so Code Full can close an exact implementation SHA before Build App performs Android build/QC. Resolve the two confirmed analyzer findings in the App-owned reducer test without weakening assertions or expanding the source scope.
+Create a complete Android-only Flutter project under the absent app/ directory. Generate the Android runner with the pinned Flutter SDK, implement the approved local-only LOGOS S10 ULTRA simulator, add App-owned tests and close formatter/analyzer/test checks at an exact source commit.
 
-#### Context and current evidence
+#### Exact writable paths
 
-- Repository: TenzoNkz/Logos-S10-App, branch main.
-- Exact App source baseline SHA: `e39fe7655743f699782c6d55d93549fce02e25eb`.
-- Recursive tree at base: 173 entries, `truncated=false`.
-- Dispatch reconciliation: later commits after the App source baseline changed checkpoint/status/handover/specification/report documentation only. Code Full must record the live main execution SHA at dispatch, require a complete untruncated tree, and verify that the writable reducer-test blob is still `5509305c2a343e1324de2e2dd374510c7b2a0bfb`; stop if any App implementation source or App-owned test changed unexpectedly.
-- Flutter App source, tests, `pubspec.lock` and generated Android project are already present in the base tree. This package does not claim that the App has passed source verification or Android build.
-- GitHub Actions run `46570492802` on `aa36a15f2c7b5dad35f740d182ec45d8f679b3a6` and run `46570665191` on `2f916c4048021a84142e72348d459dc7d1e4b7ef` both failed at `flutter analyze --fatal-infos`. The exact diagnostics were `prefer_const_declarations` at `app/test/simulation/simulator_reducer_test.dart:22:7` and `:36:7`.
-- Both runs passed dependency resolution and Dart formatting before analysis; tests, APK build, checksum and artifact upload were skipped. Both run artifact lists were empty. No successful App test/build/artifact evidence exists from these attempts.
-- The current reducer test blob at the base was `5509305c2a343e1324de2e2dd374510c7b2a0bfb`. Code Full must re-fetch and verify the live blob before editing.
-- The former Build App task `LOGOS-FLUTTER-001` is SUPERSEDED as a dispatch by the owner's latest instruction. Its incomplete implementation/build evidence is preserved; do not revive or dispatch it.
+- ADD/MODIFY: app/** only. No tracked app/ directory exists at the dispatch baseline.
+- No other path is writable. The read-only Build App workflow exists at .github/workflows/app-validation.yml.
 
-#### Allowed paths
+#### Required implementation
 
-- MODIFY ONLY: `app/test/simulation/simulator_reducer_test.dart`.
+1. Generate the project using Flutter stable 3.50.1: flutter create --platforms=android --project-name=logoss10ultra --org=com.horizon app.
+2. Keep one Flutter project root at app/ with pubspec.yaml, pubspec.lock, analysis_options.yaml, lib/, test/, .metadata and the complete generated android/ runner, including executable gradlew, gradlew.bat and gradle-wrapper.jar.
+3. Pin Flutter 3.50.1 / bundled Dart 3.14.0 and official standalone material_ui 1.11.1. Do not use package:flutter/material.dart or unbounded direct dependencies.
+4. Set Android application ID to com.horizon.logoss10ultra. Do not generate iOS, web or desktop scaffolds.
+5. Implement Control and Lighting; Peltier master interlock with Pump/Fan behavior; 0–100% controls in 10% increments; retained individual Pump/Fan states after Peltier is switched off; read-only SIM °C / SIM W telemetry; RGB presets, brightness and effects.
+6. Use one explicit simulator state owner/reducer and typed events, clamped/quantized values and deterministic simulation only. Keep all visible UI, semantics, validation and status text in English.
+7. Preserve the dark Liquid Glass charcoal/near-black visual system with restrained gold accents and LOGOS S10 ULTRA / DEVELOPED BY HORIZON identity.
+8. Add unit/widget tests for state reducer, interlock, range quantization, retained states, read-only telemetry and both primary destinations. Do not weaken expected behavior.
 
-Review-only inputs (must not be modified by this package): `app/lib/**`, all other `app/test/**`, `app/pubspec.yaml`, `app/pubspec.lock`, `app/README.md`, `app/android/**`, and `.github/workflows/flutter-android.yml`.
+#### Invariants and exclusions
 
-#### Explicit exclusions
+- App remains a local visual simulator only. No BLE, Bluetooth, Wi-Fi, network, USB, serial, GPIO, sensor, actuator, hardware or external-service interfaces.
+- No fake physical measurement, telemetry assertion, cooling-performance statement or safety approval.
+- No Firmware source, hardware, requirements, safety, documentation, workflow, dependency outside app/, production signing, Play publication, secret, emulator, device or physical operation.
+- Do not modify .github/workflows/app-validation.yml, repository scripts, inventory or any path outside app/**.
+- No APK/build artifact is a Code Full deliverable. Build App handles debug APK, checksum and Actions artifact after Code Full closes.
 
-- Every path other than the single allowed test file above.
-- All ESP32-S3 Firmware source, including any `.ino` sketch.
-- Flutter feature/UI changes, new dependencies, dependency or lockfile changes, Android runner/Gradle changes, CI workflow changes, assets, package metadata, application identifiers, signing or release configuration.
-- Any hardware, network, Bluetooth, Wi-Fi, USB, serial, GPIO, sensor, actuator, device, emulator, flashing, ArduinoDroid or physical operation.
-- Do not create or issue BUILD_APP_TASK from Diskusi. Only Code Full may issue the dependent Build App task after successful closeout.
+#### Required source checks
 
-#### Invariants
+Record exact flutter --version and dart --version, then run from app/:
+- flutter pub get --enforce-lockfile
+- dart format --output=none --set-exit-if-changed lib test
+- flutter analyze --fatal-infos
+- flutter test --reporter expanded
 
-- Preserve the approved English-only dark Liquid Glass simulator contract and all existing product behavior.
-- Keep the App local-only and simulation-only; telemetry remains generated/read-only and no hardware connectivity or physical-state claim may be added.
-- Preserve all existing test assertions and coverage. Do not delete, skip, dilute or rewrite expectations to force a pass.
-- Only make the two analyzer-driven declaration changes in the allowed test file unless the exact same file has another directly evidenced, necessary source-level repair.
-- Do not change dependency versions, Flutter/Dart pins or the Android build workflow.
-- Build App must remain a separate dependent task and will perform the actual Android APK build/QC.
+Do not fabricate results when the pinned toolchain is unavailable. Do not dispatch Build App until formatter, analyzer and all tests are verified PASS.
 
-#### Dependencies and preconditions
+#### Acceptance and stop conditions
 
-- Flutter stable 3.50.1; bundled Dart baseline 3.14.0; official `material_ui` 1.11.1.
-- Re-fetch live main, complete recursive tree, active checkpoint and target blob SHA before editing. Require the base to be unchanged or document and reconcile any concurrent movement.
-- Read the current App specification and all reducer callers/tests before applying the edit.
-- The exact CI failure logs and current target source are the evidence basis; do not infer additional failures from skipped steps.
-
-#### Implementation outline
-
-1. Inspect the exact target file and confirm the two declarations at the analyzer-reported locations are `final` variables initialized with constant `SimulatorState` values.
-2. Convert only those declarations to `const` declarations, preserving surrounding test logic and assertions.
-3. Run Dart formatting check, `flutter analyze --fatal-infos`, and `flutter test --reporter expanded` from the App project if the pinned toolchain is available.
-4. Review the complete diff, verify only the allowed path changed, fetch the file back, and record the resulting commit SHA and exact check outcomes.
-5. If any additional failure requires an out-of-allowlist edit, stop and report the precise path, diagnostic and evidence. Do not widen this package.
-
-#### Acceptance criteria
-
-- The two confirmed `prefer_const_declarations` findings are removed by const-correct declarations.
-- No existing test assertion, test case or expected behavior is removed or weakened.
-- Dart formatting check passes.
-- `flutter analyze --fatal-infos` passes with no info/warning/error diagnostics.
-- `flutter test --reporter expanded` passes in full.
-- The full diff contains only `app/test/simulation/simulator_reducer_test.dart`.
-- The changed file is read back from GitHub and matches the intended content.
-- Exact resulting commit SHA, changed path, commands and outcomes are reported.
-- No Android APK build or artifact is claimed in Code Full. After source-level closeout, Code Full must issue a separate linked BUILD_APP_TASK for formatter/analyzer/tests re-check, Android debug APK build, checksum, artifact upload and exact-SHA CI evidence.
-
-#### Required evidence
-
-- Base and resulting commit SHA; recursive tree count/truncation state.
-- Target pre-edit and post-edit blob SHA.
-- Complete diff and changed-path list.
-- Exact Flutter/Dart versions and command outputs for checks actually run.
-- Explicit NOT RUN/BLOCKED reasons for any unavailable tool/check.
-- Confirmation that no APK, firmware compile, flash or physical test was performed.
-
-#### Stop conditions
-
-- Live main or target blob differs unexpectedly and cannot be reconciled without changing scope.
-- The two reported findings are absent or diagnostics no longer match the current source.
-- Any necessary code repair falls outside the one-file allowlist.
-- Flutter/Dart toolchain is unavailable, or formatter/analyzer/tests fail for a reason that cannot be fixed within the allowlist.
-- Any request would require a dependency, Android runner/workflow, Firmware, hardware or physical change.
-
+- One complete Android Flutter project exists under app/ with the exact package ID, pinned dependency state, generated Android runner and no second project root.
+- All approved UI/simulator behavior is implemented and covered by passing tests.
+- Mandatory source checks pass; record tool versions, command outputs, base/final SHA, recursive tree, full diff and read-back.
+- Diff is wholly within app/; product specification and Firmware/hardware/safety records remain unchanged.
+- After successful closeout, Code Full publishes linked BUILD_APP_TASK = READY_FOR_BUILD_COMMAND with exact source SHA and Android debug APK/QC/artifact acceptance. Until then BUILD_APP_TASK = NONE.
+- Stop on out-of-scope product decisions, dependency/version changes, safety/hardware interfaces, signing secrets, unavailable services or failures not repairable within app/**.
 
 ### BUILD_APP_TASK — NONE
 
@@ -170,11 +135,11 @@ Review-only inputs (must not be modified by this package): `app/lib/**`, all oth
 
 | Slot | Current state | Exact consumer |
 |---|---|---|
-| CODE_WORK_PACKAGE | READY_FOR_EXECUTION_COMMAND — LOGOS-FLUTTER-CODE-002 is the bounded App source repair. | Eksekusi Code Full! |
+| CODE_WORK_PACKAGE | DRAFT — LOGOS-FLUTTER-REBUILD-001; exact reset-validation base SHA pending. | Eksekusi Code Full! |
 | BUILD_APP_TASK | NONE — awaiting successful Code Full closeout. | Eksekusi Build App! |
 | APP_EXECUTION_TASK | RETIRED / SUPERSEDED — old Android/Kotlin alias; not an active authorization slot. | NONE |
 
-READY_FOR_EXECUTION_COMMAND count: 1  
+READY_FOR_EXECUTION_COMMAND count: 0  
 READY_FOR_BUILD_COMMAND count: 0
 
 Each active slot may hold at most one READY task. For new implementation, CODE_WORK_PACKAGE is completed first; after successful exact-SHA Code Full closeout, the linked BUILD_APP_TASK is issued for App build/QC. Build App may repair only explicitly allowlisted App paths. The two subchats never consume the same task or bypass the dependency. Existing IN_PROGRESS tasks remain in their original chats.
@@ -183,7 +148,7 @@ Each active slot may hold at most one READY task. For new implementation, CODE_W
 
 At the end of every Diskusi work thread for new App/Firmware implementation, save the approved source implementation package in CODE_WORK_PACKAGE. Diskusi does not issue BUILD_APP_TASK for new implementation. After Code Full completes that package, verifies source-level acceptance and records the exact SHA, it issues the dependent BUILD_APP_TASK with exact build/QC commands, source SHA, expected artifact and App-only repair allowlist. Keep BUILD_APP_TASK NONE until that closeout. For a pure build rerun, a previously verified source SHA may be used with an explicit task. Synchronize this checkpoint, 00_WORK_STATUS.md, HANDOVER.md and CHANGELOG.md. Never infer a task from another chat's history or verbal dispatch.
 
-Current state: CODE_WORK_PACKAGE = READY_FOR_EXECUTION_COMMAND — LOGOS-FLUTTER-CODE-002. BUILD_APP_TASK = NONE and cannot be dispatched until Code Full closes the source package at an exact SHA. LOGOS-FLUTTER-001 is superseded as a dispatch by the owner's 2026-12-01 instruction; its failed CI evidence is retained in APP_BUILD_REPORT.md.
+Current state: CODE_WORK_PACKAGE = DRAFT — LOGOS-FLUTTER-REBUILD-001 pending exact successful reset-validation SHA. BUILD_APP_TASK = NONE. LOGOS-FLUTTER-001 and LOGOS-FLUTTER-CODE-002 are superseded as active dispatches; historical implementation and failure evidence remain in Git history and evidence/app/APP_BUILD_REPORT.md.
 
 
 ### Single-message execution dispatch
@@ -192,7 +157,7 @@ For a new Eksekusi Code Full! or Eksekusi Build App! task, send the entire corre
 
 ### Next exact owner action
 
-The owner has now directed that the remaining Flutter App source repair must pass through Eksekusi Code Full! before a new Build App task is issued. Dispatch only the READY CODE_WORK_PACKAGE — LOGOS-FLUTTER-CODE-002. Do not send Eksekusi Build App! until Code Full closes at an exact SHA and publishes BUILD_APP_TASK = READY_FOR_BUILD_COMMAND.
+The owner directed a clean App reset. Verify the structural-validation commit and set its exact SHA in LOGOS-FLUTTER-REBUILD-001 before promoting the package to READY and sending the Code Full starter. Build App remains NONE until successful Code Full source closeout.
 <!-- ACTIVE_CHECKPOINT_END -->
 
 ## Historical checkpoint — LOGOS-FLOW-002 — COMPLETED

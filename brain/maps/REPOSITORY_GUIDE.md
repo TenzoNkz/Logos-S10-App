@@ -43,7 +43,7 @@ Brain-Memory is the Parent Repository and uses its own one-chat/two-mode model (
 | Template / starter | Use |
 |---|---|
 | `brain/operations/CHAT_TRANSFER_PROMPTS.md` | Three complete starters. Paste each matching block into its own dedicated LOGOS subchat. |
-| `docs/templates/CODE_WORK_PACKAGE_TEMPLATE.md` | Scope one Firmware/repository-Code task for `CODE_WORK_PACKAGE` (READY_FOR_EXECUTION_COMMAND). |
+| `docs/templates/CODE_WORK_PACKAGE_TEMPLATE.md` | Scope one Flutter App, Firmware or repository-Code implementation task for `CODE_WORK_PACKAGE` (READY_FOR_EXECUTION_COMMAND). |
 | `docs/templates/BUILD_APP_TASK_TEMPLATE.md` | Template for the active Flutter Android implementation/build/QC package in BUILD_APP_TASK. |
 | `docs/templates/ADR_TEMPLATE.md` | Preserve an owner-approved architecture decision and its rationale. |
 | `docs/templates/HARDWARE_COMPONENT_TEMPLATE.md` | Record exact part identity, ratings and datasheet evidence. |

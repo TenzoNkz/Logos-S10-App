@@ -136,7 +136,7 @@ class TaskSlotCheckerTests(unittest.TestCase):
 
     def test_master_or_readme_role_mismatch_fails(self):
         errors = validate_task_slots(make_checkpoint(), make_prompts(), "Eksekusi Code Full!", "Eksekusi Build App!")
-        self.assertTrue(any("MASTER_PROMPT.md" in error for error in errors))
+        self.assertTrue(any("brain/policy/MASTER_POLICY.md" in error for error in errors))
 
 
 if __name__ == "__main__":

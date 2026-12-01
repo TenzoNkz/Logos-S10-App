@@ -6,17 +6,16 @@ Append-only evidence ledger for Flutter App source validation, Android builds an
 
 | Item | Current state |
 |---|---|
-| Flutter project | PRESENT under `app/`; Dart source, App-owned tests, Pub lockfile and Flutter-generated Android project are tracked |
-| Flutter baseline | Flutter stable 3.50.1 / bundled Dart 3.14.0 / official `material_ui` 1.11.1 |
-| CODE_WORK_PACKAGE | READY_FOR_EXECUTION_COMMAND — LOGOS-FLUTTER-CODE-002 |
-| Code Full scope | MODIFY ONLY `app/test/simulation/simulator_reducer_test.dart`; change the two analyzer-reported declarations to const without changing assertions |
-| BUILD_APP_TASK | NONE — wait for successful Code Full exact-SHA closeout |
-| LOGOS-FLUTTER-001 | SUPERSEDED as an active dispatch; historical attempts and source baseline retained below |
-| Android debug APK | NOT VERIFIED |
-| APK SHA-256 / Actions artifact | NOT AVAILABLE; no successful artifact upload is recorded |
+| Active Flutter project | ABSENT — failed implementation and Android runner removed from active tree; no tracked app/ directory |
+| Product specification | PRESERVED at docs/product/APP_SPECIFICATION.md |
+| Flutter baseline for rebuild | Flutter stable 3.50.1 / bundled Dart 3.14.0 / official material_ui 1.11.1 |
+| CODE_WORK_PACKAGE | DRAFT — LOGOS-FLUTTER-REBUILD-001, pending validated reset-base SHA |
+| BUILD_APP_TASK | NONE — Code Full must close new source package before Build App dispatch |
+| Former tasks | LOGOS-FLUTTER-001 and LOGOS-FLUTTER-CODE-002 superseded as active dispatches; historical source and CI evidence retained |
+| Android debug APK | NOT VERIFIED — no successful APK build exists |
+| APK SHA-256 / Actions artifact | NOT AVAILABLE — no successful artifact upload is recorded |
 | Emulator/device validation | NOT RUN |
-
-## Latest verified CI evidence
+## Historical Flutter source verification evidence
 
 - Flutter Android QC run `46604196289` on source SHA `f17194d9a73535214a55c2e6d775ea9ac06ec3ae`: FAILURE at `flutter analyze --fatal-infos`; the same two `prefer_const_declarations` findings remained in `app/test/simulation/simulator_reducer_test.dart`. Formatter and dependency resolution passed. Unit/widget tests, APK build, checksum and artifact upload were skipped.
 - Documentation Validation run `46604682125` on exact SHA `2b3f8c9ea0bb763e03874bf72836a78f4ad119a8`: SUCCESS. This validates documentation/checker scope only. It is not Android build evidence.
@@ -26,7 +25,7 @@ No successful APK, checksum, emulator launch, production signature, firmware com
 
 ## Required evidence for the dependent Build App task
 
-After Code Full closes LOGOS-FLUTTER-CODE-002, the linked BUILD_APP_TASK must identify:
+After Code Full closes LOGOS-FLUTTER-REBUILD-001, the linked BUILD_APP_TASK must identify:
 - Exact resulting source commit and recursive tree SHA.
 - Flutter/Dart/JDK/Android SDK versions and locked dependency state.
 - Formatter, analyzer and complete unit/widget test results.
@@ -52,4 +51,13 @@ The original task began from source base `27d15c6734b6b626babd4281ba870fce769df7
 
 ### LOGOS-FLUTTER-CODE-002 — current source package
 
-The exact allowed source file is `app/test/simulation/simulator_reducer_test.dart`. The package requires const-correct declarations, unchanged test assertions, formatter/analyzer/test PASS, full diff review and exact-SHA read-back. The Build App task remains NONE until this package closes successfully.
+LOGOS-FLUTTER-CODE-002 was superseded by the owner-directed full reset. Its one-file test repair is not active and must not be executed against the empty App tree.
+
+
+## 2026-12-01 — Owner-directed reset and repository validation findings
+
+- The failed Flutter implementation and Android runner were removed from the active tree. The product specification remains at docs/product/APP_SPECIFICATION.md; Git history retains the removed implementation.
+- Flutter workflow run 46627014358 failed when its self-mutating bootstrap tried to dispatch a follow-up run and received HTTP 401. The replacement workflow is manual, exact-source-SHA gated and read-only.
+- Documentation Validation run 46627294722 initially failed because tests had moved to tests/repository/ but discovery still pointed to scripts/.
+- The first checker repair run 46639986052 on bac4675532ebc18f7e46eb7e51557dbf6f4dc81c discovered and ran 25 tests: 24 passed; one task-slot checker assertion expected the retired MASTER_PROMPT.md path. No downstream validation step ran after the test failure.
+- The rebuild package remains DRAFT until the full structural-validation workflow succeeds and its exact source SHA is recorded. No new Flutter source, APK or artifact is claimed.

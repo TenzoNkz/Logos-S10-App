@@ -1,10 +1,10 @@
 # Logos S10 — Project State
 
-Last reconciled: 2026-12-01 (Asia/Jakarta) — failed Flutter App reset; fresh rebuild package LOGOS-FLUTTER-REBUILD-001 is READY at base UNRESOLVED
+Last reconciled: 2026-12-01 (Asia/Jakarta) — failed Flutter implementation removed; structural validation repair in progress; clean rebuild package LOGOS-FLUTTER-REBUILD-001 remains DRAFT pending exact validated base SHA
 
 ## Current phase
 
-**REQUIREMENTS DISCOVERY — HANDSET WTC OPEN; FLUTTER APP RESET COMPLETE; FRESH SOURCE REBUILD READY**
+**REPOSITORY STRUCTURE RESET — ACTIVE APP IMPLEMENTATION REMOVED; HANDSET WTC REQUIREMENTS OPEN; FRESH FLUTTER SOURCE REBUILD NOT YET DISPATCHED**
 
 The repository structure now follows the shared Brain/JE governance layout. The former failed Flutter App implementation has been removed from the active tree. Product requirements, electrical/thermal design, Firmware architecture and physical test procedures remain open.
 
@@ -65,7 +65,7 @@ The historical documentation CI result records 12/12 unit tests, 69 Markdown fil
 | Power | Supply, current capacity, driver, wiring, fuse and protection |
 | Watercooling | External handset contact interface/cold plate, pump, reservoir, radiator/heat exchanger, fans, coolant, flow sensing and plumbing |
 | Instrumentation | Sensor models, placement, calibration and independent cut-outs |
-| Control/software | GPIO map, embedded firmware framework, hardware control algorithm and sensor/actuator interfaces remain open; English-only dark Liquid Glass Flutter App source exists; LOGOS-FLUTTER-REBUILD-001 is READY in the Code Full lane to create a complete Flutter project from an empty app/ directory; BUILD_APP_TASK remains NONE until exact-SHA source closeout; embedded TFT implementation remains separate Firmware work |
+| Control/software | GPIO map, embedded firmware framework, hardware control algorithm and sensor/actuator interfaces remain open; the approved English-only dark Liquid Glass Flutter App specification is preserved at docs/product/APP_SPECIFICATION.md; no active App implementation exists; LOGOS-FLUTTER-REBUILD-001 is DRAFT pending validated base SHA; BUILD_APP_TASK remains NONE until exact-SHA source closeout; embedded TFT implementation remains separate Firmware work |
 | Validation | Physical thermal performance, electrical safety, condensation performance and any certification |
 
 ## Next requirements inputs
@@ -86,12 +86,12 @@ The active checkpoint also records the owner decision that microSD is not used a
 
 ## Governance and workspace prompt alignment — LOGOS-GOV-001 COMPLETED
 
-- `MASTER_PROMPT.md` remains the sole operating, permission, safety and lifecycle authority. The repository maintains three copy-ready starters for Diskusi!, Eksekusi Code Full! and Eksekusi Build App!, each in its own permanent conversation.
+- `brain/policy/MASTER_POLICY.md` remains the sole operating, permission, safety and lifecycle authority. The repository maintains three copy-ready starters for Diskusi!, Eksekusi Code Full! and Eksekusi Build App!, each in its own permanent conversation.
 - LOGOS engineering and owner decisions remain authoritative. No JE application framework, ESP32-C3 assumptions, BLE/P1 protocol, OTA behavior, electrical design, GPIO map, hardware choice or release process was imported.
 - `LOGOS-GOV-001 — Governance & Prompt System Alignment` completed as a Tier 3 documentation/governance task. Its scope was documentation/governance; App/Firmware source, physical hardware and release operations were excluded.
 - The later shared-Brain adoption validation supersedes the earlier governance-only baseline: run `46310288786`, job `141494908126`, exact validated content commit `a6067125a9495eef0bf5e426d8bb19146bfecd5a`; 12/12 checker tests, 70 Markdown files and 76 tracked-file inventory entries passed.
 - Hosted Documentation Validation is the recorded execution evidence. Do not treat it as App/Firmware compilation or physical validation.
-- The current owner-approved App stack is Flutter stable 3.50.1 / Dart 3.14.0, with official material_ui 1.11.1. The Android App is a local UI simulator/reference for the later ESP32-S3 two-TFT interface, not firmware or a hardware-connected controller. Owner-confirmed baseline: English-only dark Liquid Glass in gray/charcoal/black with restrained gold accents. Flutter source is PRESENT. The former LOGOS-FLUTTER-001 dispatch is superseded; LOGOS-FLUTTER-CODE-002 is the sole READY source package in CODE_WORK_PACKAGE, and BUILD_APP_TASK is NONE until its successful closeout.
+- The current owner-approved App stack is Flutter stable 3.50.1 / Dart 3.14.0, with official material_ui 1.11.1. The Android App is a local UI simulator/reference for the later ESP32-S3 two-TFT interface, not firmware or a hardware-connected controller. Owner-confirmed baseline: English-only dark Liquid Glass in gray/charcoal/black with restrained gold accents. Flutter source is PRESENT. The failed Flutter implementation is absent from the active tree. LOGOS-FLUTTER-001 and LOGOS-FLUTTER-CODE-002 are superseded as active dispatches. LOGOS-FLUTTER-REBUILD-001 is DRAFT until reset validation passes and its exact base SHA is recorded.
 
 ## Owner-defined cooling target — handset WTC
 
@@ -102,7 +102,7 @@ The owner has defined the cooled object as a handphone and the intended cooling 
 - Reconciled LOGOS workflow governance against the live JE X FYZ process reference without transferring JE application/firmware source, product requirements, frameworks, dependencies, plugins, hardware assumptions or release behavior.
 - Added a formal per-file review/disposition/closure model to the existing repository upgrade register; the 75-path inventory remains path-completeness evidence and does not falsely imply all content has been individually audited.
 - Added minimal-correct / anti-AI-slop controls: evidence traceability, YAGNI, no fabricated claims/results, no generic filler or duplicate authority, and findings only when substantiated.
-- Historical prompt review removed dispatch tokens from three starters at that time. The owner has since restored three explicit, role-specific starters with exact commands; MASTER_PROMPT.md remains the sole authority for their workspace permissions.
+- Historical prompt review removed dispatch tokens from three starters at that time. The owner has since restored three explicit, role-specific starters with exact commands; brain/policy/MASTER_POLICY.md remains the sole authority for their workspace permissions.
 - No application/firmware source, tests, executable configuration, workflow, dependency, release, build or physical operation was changed or run.
 
 ## Current owner-selected hardware — evidence unchanged
@@ -271,7 +271,7 @@ The owner refined the LOGOS-APP-001 Android simulator direction on 2026-11-30. T
 - Branding: retain LOGOS S10 ULTRA and the previously requested DEVELOPED BY HORIZON line in a compact lockup.
 - Simulation clarity: keep compact SIM / SIM °C / SIM W markers on generated data; do not add a long disclaimer block or imply measured/connected hardware.
 - Frosted effects must remain restrained and lightweight; never blur text or controls, and do not rely on color alone to communicate state.
-- This visual direction remains current and is carried forward to Flutter. The App is the first interactive design reference; the 2.8-inch touchscreen and 1.8-inch telemetry TFT will be implemented separately in Firmware. Historical task state (superseded on 2026-12-01): BUILD_APP_TASK — LOGOS-FLUTTER-001, READY_FOR_BUILD_COMMAND. Current state is LOGOS-FLUTTER-CODE-002 READY in CODE_WORK_PACKAGE; BUILD_APP_TASK is NONE.
+- This visual direction remains current and is carried forward to Flutter. The App is the first interactive design reference; the 2.8-inch touchscreen and 1.8-inch telemetry TFT will be implemented separately in Firmware. Historical task state (superseded on 2026-12-01): BUILD_APP_TASK — LOGOS-FLUTTER-001, READY_FOR_BUILD_COMMAND. Current state is LOGOS-FLUTTER-REBUILD-001 DRAFT in CODE_WORK_PACKAGE; BUILD_APP_TASK is NONE.
 
 
 ## Owner framework and workflow decision — Flutter Build App — 2026-11-30
@@ -306,7 +306,7 @@ Acceptance requires complete Flutter source and tests, formatting/analyzer/test 
 
 - The owner directed that the remaining Flutter App source repair must be handled by Eksekusi Code Full! before a new Eksekusi Build App! task is issued.
 - The former LOGOS-FLUTTER-001 Build App dispatch is SUPERSEDED. Its source tree remains the implementation baseline; supersession does not claim that tests, Android build or artifact acceptance passed.
-- New active source package: LOGOS-FLUTTER-CODE-002, base e39fe7655743f699782c6d55d93549fce02e25eb, MODIFY ONLY app/test/simulation/simulator_reducer_test.dart.
+- Former one-file source package LOGOS-FLUTTER-CODE-002 was superseded by the full App reset. The new package LOGOS-FLUTTER-REBUILD-001 is DRAFT with exact future allowlist app/** only.
 - Two hosted Flutter Android runs (46570492802, 46570665191) failed at flutter analyze --fatal-infos with prefer_const_declarations at lines 22:7 and 36:7. Tests, APK build and artifact upload were skipped; no artifact was returned.
 - BUILD_APP_TASK remains NONE until Code Full closes the package with passing source-level acceptance and issues a linked task at the exact resulting SHA.
 - Product/UI requirements and hardware/safety boundaries are unchanged. No source file, Firmware file, workflow, dependency, hardware or physical operation was changed by this Diskusi update.
@@ -317,6 +317,6 @@ Acceptance requires complete Flutter source and tests, formatting/analyzer/test 
 - Structural reset base: UNRESOLVED; verify the live recursive tree remains complete and that no old app/** source, Pub files, Android runner or legacy flutter-android workflow remains.
 - Preserved the authoritative product/UI specification at docs/product/APP_SPECIFICATION.md and preserved historical failed CI/bootstrap provenance at evidence/app/APP_BUILD_REPORT.md. Hardware, requirements, safety and Firmware facts were not deleted.
 - Superseded dispatches: LOGOS-FLUTTER-001 and LOGOS-FLUTTER-CODE-002. Do not resume either.
-- New package: LOGOS-FLUTTER-REBUILD-001; CODE_WORK_PACKAGE READY_FOR_EXECUTION_COMMAND at the exact reset base SHA. BUILD_APP_TASK NONE until Code Full successfully completes the source package.
+- New package LOGOS-FLUTTER-REBUILD-001 is being prepared as DRAFT; promote to READY only after the structural validation commit is recorded as the exact base SHA. BUILD_APP_TASK remains NONE until Code Full successfully completes.
 - Flutter baseline remains 3.50.1 stable / Dart 3.14.0 / official material_ui 1.11.1. The App is Android-only, English-only, dark Liquid Glass, local simulation; no BLE/network/USB/serial/GPIO/sensor/actuator integration.
 - No successful Android debug APK, checksum, artifact or physical/device validation is claimed. Those gates remain open for the new project.
