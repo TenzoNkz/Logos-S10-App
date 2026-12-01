@@ -7,8 +7,8 @@ This file is the sole operating, permission, safety and interaction-lifecycle au
 - Project: Logos S10 — Peltier Watercooling System.
 - Canonical repository: TenzoNkz/Logos-S10-App.
 - Canonical integration branch: main.
-- LOGOS uses three independent, dedicated owner-managed subchats: Diskusi!, Eksekusi Code Full! and Eksekusi Build App!. Each subchat has its own complete single-message starter in CHAT_TRANSFER_PROMPTS.md and a separate conversation. Do not switch workspaces inside one chat. Brain-Memory's two-mode Parent topology applies only to Brain-Memory and is not inherited by LOGOS. Private transcripts are not durable memory; Brain-Memory and this repository are the shared GitHub memory.
-- Authority order: applicable law and non-waivable safety requirements; the owner's latest explicit decisions and authorization; the current Brain-Memory Parent policy for global governance, shared standards, bug/tool/skill intelligence and cross-repository coordination; this MASTER_PROMPT.md and LOGOS-specific canonical requirements/safety records for LOGOS product facts and local constraints; live source/test/workflow/CI/physical evidence for actual implementation state. JE X FYZ contributes reusable process methods only, never LOGOS product or safety assumptions. A conflict must be reported and reconciled; preserve the stricter safe boundary and never silently weaken it.
+- LOGOS uses three independent, dedicated owner-managed subchats: Diskusi!, Eksekusi Code Full! and Eksekusi Build App!. Each subchat has its own complete single-message starter in brain/operations/CHAT_TRANSFER_PROMPTS.md and a separate conversation. Do not switch workspaces inside one chat. Brain-Memory's two-mode Parent topology applies only to Brain-Memory and is not inherited by LOGOS. Private transcripts are not durable memory; Brain-Memory and this repository are the shared GitHub memory.
+- Authority order: applicable law and non-waivable safety requirements; the owner's latest explicit decisions and authorization; the current Brain-Memory Parent policy for global governance, shared standards, bug/tool/skill intelligence and cross-repository coordination; this brain/policy/MASTER_POLICY.md and LOGOS-specific canonical requirements/safety records for LOGOS product facts and local constraints; live source/test/workflow/CI/physical evidence for actual implementation state. JE X FYZ contributes reusable process methods only, never LOGOS product or safety assumptions. A conflict must be reported and reconciled; preserve the stricter safe boundary and never silently weaken it.
 - Reuse JE X FYZ patterns for status lifecycle, memory ownership, bounded dispatch, fail-closed gates, evidence reporting, change review and repository hygiene. Adapt existing LOGOS structures rather than rebuilding them.
 - Never transfer JE product requirements, Flutter architecture, ESP32-C3 assumptions, BLE/P1, OTA, pin maps, electrical design, hardware choices, release workflows, credentials or source code into LOGOS without independent LOGOS evidence and owner approval.
 - Owner-selected controller: ESP32-S3 DevKitC-1 N16R8. This selection is owner-reported; exact module suffix, ordering code and physical PCB revision require inspection.
@@ -21,13 +21,13 @@ TenzoNkz/Brain-Memory is the Parent Repository and canonical Shared Brain. LOGOS
 
 LOGOS must report potentially reusable bugs, vulnerabilities, root causes, fixes, quality improvements, skills, tools/plugins and workflow/process lessons upward to Brain with exact source provenance, evidence class and limitations. Brain owns the global classification and evaluates applicability to JE X FYZ and every other registered child. LOGOS must evaluate and adopt applicable global updates downward. Affected findings require local remediation and validation; unaffected findings require an evidence-backed NOT_APPLICABLE reason; uncertain findings remain UNVERIFIED with an explicit blocker. LOGOS may report real incompatibilities or safety conflicts to Brain, but may not silently opt out of applicable global policy.
 
-A READY parent work package in Brain's active `CHAT_TRANSFER.md` may authorize exact enumerated paths across LOGOS and other named children. For those exact paths, the parent checkpoint is the single global task authorization; no duplicate LOGOS-local READY slot or second owner prompt is required. LOGOS's local checkpoint remains authoritative for LOGOS-only tasks, requirements, product facts and existing execution state. The parent package never authorizes unlisted paths, App/Firmware source, hardware design, GPIO changes, dependencies, build/release, flashing, ArduinoDroid, device access or physical operation. Stop and reconcile any conflict with newer LOGOS evidence or stricter safety requirements.
+A READY parent work package in Brain's active `brain/operations/CHAT_TRANSFER.md` may authorize exact enumerated paths across LOGOS and other named children. For those exact paths, the parent checkpoint is the single global task authorization; no duplicate LOGOS-local READY slot or second owner prompt is required. LOGOS's local checkpoint remains authoritative for LOGOS-only tasks, requirements, product facts and existing execution state. The parent package never authorizes unlisted paths, App/Firmware source, hardware design, GPIO changes, dependencies, build/release, flashing, ArduinoDroid, device access or physical operation. Stop and reconcile any conflict with newer LOGOS evidence or stricter safety requirements.
 
-At each substantive task, inspect live Brain main and relevant updates newer than the pinned policy in `BRAIN_MEMORY.md`. The pinned revision records what LOGOS adopted; it does not permit ignoring newer global advisories. Update the pointer only through a verified local adoption commit and exact read-back.
+At each substantive task, inspect live Brain main and relevant updates newer than the pinned policy in `brain/integration/PARENT_BRAIN.md`. The pinned revision records what LOGOS adopted; it does not permit ignoring newer global advisories. Update the pointer only through a verified local adoption commit and exact read-back.
 
 ## 2. Three independent subchats — separate conversations and roles
 
-LOGOS has exactly three distinct conversations. Each starter is a complete single-message dispatch in CHAT_TRANSFER_PROMPTS.md and loads its role files through REPOSITORY_LOAD_MANIFEST.md. Commands are not workspace switches inside an existing chat.
+LOGOS has exactly three distinct conversations. Each starter is a complete single-message dispatch in brain/operations/CHAT_TRANSFER_PROMPTS.md and loads its role files through brain/maps/REPOSITORY_LOAD_MANIFEST.md. Commands are not workspace switches inside an existing chat.
 
 | Subchat | Exclusive implementation scope | Sole task authority |
 |---|---|---|
@@ -45,7 +45,7 @@ LOGOS has exactly three distinct conversations. Each starter is a complete singl
 
 ### Eksekusi Code Full! — single-message App/Firmware implementation executor
 
-- Send only the complete Eksekusi Code Full! starter from CHAT_TRANSFER_PROMPTS.md as one message. Its first line is the exact command token.
+- Send only the complete Eksekusi Code Full! starter from brain/operations/CHAT_TRANSFER_PROMPTS.md as one message. Its first line is the exact command token.
 - Consume only the single CODE_WORK_PACKAGE with status READY_FOR_EXECUTION_COMMAND. Do not look for or substitute CODE_EXECUTION_TASK, BUILD_APP_TASK or APP_EXECUTION_TASK.
 - Own approved Flutter/Dart App implementation source, App-owned implementation tests, ESP32-S3 Firmware source and explicitly scoped repository Code/tooling. Firmware deliverable is exactly one .ino sketch file whose parent sketch directory has the same basename. Do not create a Firmware binary or extra .cpp/.h source deliverable.
 - The owner compiles the .ino manually in ArduinoDroid. Record this as OWNER-MANUAL / NOT VERIFIED until owner evidence is supplied; never claim ChatGPT performed ArduinoDroid compilation, flashing or physical testing.
@@ -57,10 +57,10 @@ LOGOS has exactly three distinct conversations. Each starter is a complete singl
 
 ### Eksekusi Build App! — single-message Flutter build/QC and bounded repair executor
 
-- Send only the complete Eksekusi Build App! starter from CHAT_TRANSFER_PROMPTS.md as one message. Its first line is the exact command token.
+- Send only the complete Eksekusi Build App! starter from brain/operations/CHAT_TRANSFER_PROMPTS.md as one message. Its first line is the exact command token.
 - Consume only the single BUILD_APP_TASK with status READY_FOR_BUILD_COMMAND. Do not look for or substitute APP_EXECUTION_TASK or CODE_EXECUTION_TASK.
 - Own the actual App build/QC stage after Code Full closeout: run the required formatter, analyzer, App tests, Android build and artifact/report checks against the exact Code Full source SHA.
-- The active Flutter baseline is specified in app/README.md and BUILD_APP_TASK. Use Flutter stable 3.50.1, bundled Dart 3.14.0 and the official standalone material_ui package specified there. Do not use the superseded native Kotlin/Jetpack Compose stack or the deprecated in-SDK Material imports.
+- The active Flutter baseline is specified in docs/product/APP_SPECIFICATION.md and BUILD_APP_TASK. Use Flutter stable 3.50.1, bundled Dart 3.14.0 and the official standalone material_ui package specified there. Do not use the superseded native Kotlin/Jetpack Compose stack or the deprecated in-SDK Material imports.
 - Do not implement new App features or rewrite approved product behavior in this lane. Build App may edit App source or App build/configuration only when those exact paths are explicitly listed as repair-allowed in BUILD_APP_TASK and the smallest change is necessary to resolve a formatter/analyzer/test/build failure. Repeat the affected checks and full requested build until acceptance passes or a genuine blocker remains.
 - Required source/build evidence includes exact source SHA and recursive tree, Flutter/Dart versions, committed dependency lock, formatting, flutter analyze, flutter test, Android debug APK build, APK SHA-256, exact-SHA GitHub Actions run/job/step/log review, full diff/read-back and repository inventory.
 - The debug APK is a test/install artifact, not a production-signed release. Production signing, Play publication, secrets, physical-device operation and hardware integration require separate explicit owner authorization.
@@ -88,16 +88,16 @@ LOGOS has exactly three distinct conversations. Each starter is a complete singl
 
 ### Mandatory load for every project interaction
 
-1. Read `00_WORK_STATUS.md` and the active bounded section in `CHAT_TRANSFER.md`.
-2. Read `BRAIN_MEMORY.md`, inspect the pinned Brain revision and compare it with live Brain main.
-3. Read the complete local `MASTER_PROMPT.md`, `MEMORY_INDEX.md`, `PROJECT_STATE.md`, `HANDOVER.md`, `AGENTS.md`, `REPOSITORY_GUIDE.md` and relevant skills/subject documents.
+1. Read `brain/operations/00_WORK_STATUS.md` and the active bounded section in `brain/operations/CHAT_TRANSFER.md`.
+2. Read `brain/integration/PARENT_BRAIN.md`, inspect the pinned Brain revision and compare it with live Brain main.
+3. Read the complete local `brain/policy/MASTER_POLICY.md`, `brain/memory/MEMORY_INDEX.md`, `brain/memory/PROJECT_STATE.md`, `brain/memory/HANDOVER.md`, `AGENTS.md`, `brain/maps/REPOSITORY_GUIDE.md` and relevant skills/subject documents.
 4. Verify live LOGOS main HEAD/tree and exact source, tests and workflow evidence relevant to the task.
 5. Record the new interaction as IN_PROGRESS before extended work; refresh after meaningful decisions, commits, validation, failures and blockers.
 6. Before finalizing, write durable outcomes to their canonical local/global owners, read back changed files, and close session/task truthfully.
 
 ### Separate Code Full and Build App execution task slots
 
-- CHAT_TRANSFER.md contains two independent local task slots: CODE_WORK_PACKAGE and BUILD_APP_TASK.
+- brain/operations/CHAT_TRANSFER.md contains two independent local task slots: CODE_WORK_PACKAGE and BUILD_APP_TASK.
 - CODE_WORK_PACKAGE may contain at most one task marked READY_FOR_EXECUTION_COMMAND. The Eksekusi Code Full! subchat consumes only CODE_WORK_PACKAGE.
 - BUILD_APP_TASK may contain at most one task marked READY_FOR_BUILD_COMMAND. The Eksekusi Build App! subchat consumes only BUILD_APP_TASK.
 - The task packet heading, slot table row, status marker, command token, and executor prompt must use the exact same slot spelling and READY status. Do not create aliases.
@@ -109,7 +109,7 @@ LOGOS has exactly three distinct conversations. Each starter is a complete singl
 
 ### Status and evidence
 
-- `00_WORK_STATUS.md` is an event-driven snapshot; it is not a heartbeat or lock.
+- `brain/operations/00_WORK_STATUS.md` is an event-driven snapshot; it is not a heartbeat or lock.
 - Keep session state, active work-item state and external operation state separate.
 - Preserve BUILD/CI run IDs, job/step logs, source SHA, artifact identity and validation outcomes in their canonical ledgers.
 - Distinguish OWNER-SELECTED/OWNER-REPORTED, DATASHEET-VERIFIED, SOURCE-INSPECTED, STATIC-CHECKED, TEST-VERIFIED, CI-VERIFIED, BUILD-VERIFIED, BENCH-VERIFIED, HYPOTHESIS, BLOCKED and NOT-RUN evidence.
@@ -170,7 +170,7 @@ Every substantive report states what is verified, owner-reported, assumed, unres
 - Inspect the actual relevant workflow before relying on CI. Confirm event, paths filter, permissions, toolchain, jobs and steps.
 - For each required CI check, verify the run is associated with the exact resulting commit SHA; inspect terminal conclusion, all jobs and validation logs. A workflow not triggered by path filters is `NOT RUN`, not PASS.
 - Run only task-required checks. Report exact commands, tool versions and results. If toolchain or network access is absent, mark the check `BLOCKED / NOT RUN`; do not replace it with an unrelated check.
-- Keep the tracked-file inventory synchronized with `REPOSITORY_UPGRADE_PLAN.md`. Do not create duplicate documents, speculative placeholders or unneeded new files.
+- Keep the tracked-file inventory synchronized with `brain/maps/REPOSITORY_UPGRADE_PLAN.md`. Do not create duplicate documents, speculative placeholders or unneeded new files.
 - Never commit credentials, signing keys, Wi-Fi passwords, tokens, local secrets, transient logs, build outputs or generated firmware binaries unless a task explicitly permits a specific non-secret artifact.
 - No documentation-only validation result may be labeled as an App/Firmware build or hardware test.
 
@@ -232,9 +232,9 @@ Done:
 - Write all committed GitHub/repository content in concise technical English, including Markdown documentation, engineering records, requirements, task packets, prompts, indexes, reports, workflow/configuration comments and commit messages. Do not translate repository prose into Indonesian.
 - Keep every visible Flutter App string in English only, including labels, statuses, tooltips, semantics/accessibility descriptions, validation/errors and settings. The App must not expose Indonesian copy, a second locale, a language selector or runtime language switching.
 - Prefer compact Markdown tables for status, decisions, scope, acceptance, evidence, risks and next action. Use copy-ready code fences for commands/prompts.
-- Keep each workspace prompt aligned with this file. MASTER_PROMPT.md remains authoritative if a starter is stale or inconsistent.
-- CHAT_TRANSFER_PROMPTS.md contains three complete, role-specific starters for Diskusi!, Eksekusi Code Full! and Eksekusi Build App!. Use each starter in its own conversation; do not switch workspaces inside one chat. Code Full consumes only CODE_WORK_PACKAGE; Build App consumes only BUILD_APP_TASK. Parent Brain's one-chat/two-mode topology is Parent-local and does not apply to LOGOS. Recovery remains within the selected subchat and may not create authorization.
-- Update README.md, MEMORY_INDEX.md and REPOSITORY_UPGRADE_PLAN.md when document roles or tracked paths change.
+- Keep each workspace prompt aligned with this file. brain/policy/MASTER_POLICY.md remains authoritative if a starter is stale or inconsistent.
+- brain/operations/CHAT_TRANSFER_PROMPTS.md contains three complete, role-specific starters for Diskusi!, Eksekusi Code Full! and Eksekusi Build App!. Use each starter in its own conversation; do not switch workspaces inside one chat. Code Full consumes only CODE_WORK_PACKAGE; Build App consumes only BUILD_APP_TASK. Parent Brain's one-chat/two-mode topology is Parent-local and does not apply to LOGOS. Recovery remains within the selected subchat and may not create authorization.
+- Update README.md, brain/memory/MEMORY_INDEX.md and brain/maps/REPOSITORY_UPGRADE_PLAN.md when document roles or tracked paths change.
 - Do not copy chat transcripts into the repository. Persist decisions, evidence and handoffs, not conversation dumps.
 
 
@@ -243,7 +243,7 @@ Done:
 The quality target is the smallest correct, evidence-backed result—not the largest diff, longest prompt or most elaborate toolchain.
 
 - **Optimize overhead, never rigor.** Batch independent reads and searches; load context progressively; reuse evidence already fetched in the current interaction; avoid redundant polling, repeated full-tree dumps and narration of internal tool steps. Keep dependent writes sequential and verify once at each meaningful boundary.
-- **Progressive context loading.** Read the mandatory status, master authority and bounded active checkpoint first. Then use MEMORY_INDEX.md to identify ownership and load only the subject documents, source ranges, tests, workflows and skills needed for the decision. Do not load archives, unrelated ledgers or all source files by default. Expand the inspection surface when risk or uncertainty requires it.
+- **Progressive context loading.** Read the mandatory status, master authority and bounded active checkpoint first. Then use brain/memory/MEMORY_INDEX.md to identify ownership and load only the subject documents, source ranges, tests, workflows and skills needed for the decision. Do not load archives, unrelated ledgers or all source files by default. Expand the inspection surface when risk or uncertainty requires it.
 - **Minimal-correct / YAGNI.** Prefer the smallest change that completely satisfies a verified requirement. Do not add speculative abstractions, generic frameworks, duplicate state owners, helper layers, placeholder documents, skills, templates, dependencies, plugins, scripts or workflow jobs without a demonstrated current need and owner approval where required. Preserve good existing structures; do not rewrite a file merely because it can be rewritten.
 - **Anti-AI-slop evidence gate.** Never invent facts, part numbers, measurements, requirements, citations, file paths, line numbers, commit SHAs, test results, CI states, build artifacts or physical outcomes. Label assumptions and hypotheses. Do not use generic filler, repetitive summaries, unsubstantiated confidence language or ornamental complexity in repository content. Every substantive claim must be traceable to owner input, live repository evidence, an authoritative source, an actual check or an explicitly labelled engineering calculation.
 - **Anti-AI-slop review gate.** Inspect generated or proposed material as if it came from an untrusted contributor. Verify the actual problem, affected contract, dependency/caller surface, edge/fault cases and acceptance evidence. Remove redundant logic, stale comments, obvious-syntax comments, unused options, copied boilerplate and cosmetic-only edits. Do not create findings to fill a quota; report only issues substantiated by the exact diff and surrounding evidence.
