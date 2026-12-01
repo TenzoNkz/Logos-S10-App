@@ -1,10 +1,10 @@
 # Logos S10 — Project State
 
-Last reconciled: 2026-12-01 (Asia/Jakarta) — owner-supplied DIY BOM and electrical constraints recorded; Flutter App execution is in progress
+Last reconciled: 2026-12-01 (Asia/Jakarta) — owner-directed Code Full-first Flutter App source repair is READY; Android build/QC is pending
 
 ## Current phase
 
-**REQUIREMENTS DISCOVERY — HANDSET WTC OPEN; FLUTTER APP IMPLEMENTATION IN PROGRESS**
+**REQUIREMENTS DISCOVERY — HANDSET WTC OPEN; FLUTTER APP SOURCE REVIEW IN CODE FULL; BUILD/QC PENDING**
 
 The repository governance and documentation baseline is established and now follows reusable quality patterns inspected from the live JE X FYZ repository. Product requirements, electrical/thermal design, firmware architecture and physical test procedures remain open.
 
@@ -65,7 +65,7 @@ The historical documentation CI result records 12/12 unit tests, 69 Markdown fil
 | Power | Supply, current capacity, driver, wiring, fuse and protection |
 | Watercooling | External handset contact interface/cold plate, pump, reservoir, radiator/heat exchanger, fans, coolant, flow sensing and plumbing |
 | Instrumentation | Sensor models, placement, calibration and independent cut-outs |
-| Control/software | GPIO map, embedded firmware framework, hardware control algorithm and sensor/actuator interfaces remain open; English-only dark Liquid Glass Flutter App LOGOS-FLUTTER-001 is READY in the Build App lane; embedded TFT implementation remains separate Firmware work |
+| Control/software | GPIO map, embedded firmware framework, hardware control algorithm and sensor/actuator interfaces remain open; English-only dark Liquid Glass Flutter App source exists; LOGOS-FLUTTER-CODE-002 is READY in the Code Full lane for source-level repair, and a dependent Build App task will be issued only after exact-SHA closeout; embedded TFT implementation remains separate Firmware work |
 | Validation | Physical thermal performance, electrical safety, condensation performance and any certification |
 
 ## Next requirements inputs
@@ -300,3 +300,13 @@ Acceptance requires complete Flutter source and tests, formatting/analyzer/test 
 - The Flutter Android CI is pinned to immutable GitHub Action revisions and JDK 17. It generates the Android runner with Flutter 3.50.1, commits the generated runner and Pub lock, updates the tracked inventory and dispatches an exact-SHA verification run that performs format, analyze, tests, debug APK build and artifact upload.
 - Local Flutter/Dart/Android SDK and adb are unavailable in the execution environment. Local formatting, analysis, tests, Android build and device launch are therefore not claimed; hosted CI is the required verification path.
 - Physical controller/module identity, handset WTC, thermal envelope, cooling and condensation safety remain independently open. The Flutter App is a local simulator only.
+
+
+## Owner-directed Flutter App task re-sequencing — 2026-12-01
+
+- The owner directed that the remaining Flutter App source repair must be handled by Eksekusi Code Full! before a new Eksekusi Build App! task is issued.
+- The former LOGOS-FLUTTER-001 Build App dispatch is SUPERSEDED. Its source tree remains the implementation baseline; supersession does not claim that tests, Android build or artifact acceptance passed.
+- New active source package: LOGOS-FLUTTER-CODE-002, base e39fe7655743f699782c6d55d93549fce02e25eb, MODIFY ONLY app/test/simulation/simulator_reducer_test.dart.
+- Two hosted Flutter Android runs (46570492802, 46570665191) failed at flutter analyze --fatal-infos with prefer_const_declarations at lines 22:7 and 36:7. Tests, APK build and artifact upload were skipped; no artifact was returned.
+- BUILD_APP_TASK remains NONE until Code Full closes the package with passing source-level acceptance and issues a linked task at the exact resulting SHA.
+- Product/UI requirements and hardware/safety boundaries are unchanged. No source file, Firmware file, workflow, dependency, hardware or physical operation was changed by this Diskusi update.
