@@ -78,7 +78,7 @@ Complete the bounded source-level repair and review of the already-committed Flu
 #### Context and current evidence
 
 - Repository: TenzoNkz/Logos-S10-App, branch main.
-- Exact base SHA: `e39fe7655743f699782c6d55d93549fce02e25eb`.
+- Exact base SHA: `eea51f88fb307dfbdb3da2e2d9d430af0302f881`.
 - Recursive tree at base: 173 entries, `truncated=false`.
 - Flutter App source, tests, `pubspec.lock` and generated Android project are already present in the base tree. This package does not claim that the App has passed source verification or Android build.
 - GitHub Actions run `46570492802` on `aa36a15f2c7b5dad35f740d182ec45d8f679b3a6` and run `46570665191` on `2f916c4048021a84142e72348d459dc7d1e4b7ef` both failed at `flutter analyze --fatal-infos`. The exact diagnostics were `prefer_const_declarations` at `app/test/simulation/simulator_reducer_test.dart:22:7` and `:36:7`.
