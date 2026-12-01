@@ -1,52 +1,44 @@
 # LOGOS S10 — Immediate Handover
 
-> **Current phase:** Flutter Android App implementation IN_PROGRESS; handset WTC / Firmware requirements remain open.
-> **Execution state:** CODE_WORK_PACKAGE = NONE; BUILD_APP_TASK = IN_PROGRESS — LOGOS-FLUTTER-001 is owned by the original Eksekusi Build App! conversation.
+> **Current phase:** Flutter App source-level repair routed through Code Full; Android build/QC pending.
+> **Task state:** CODE_WORK_PACKAGE = READY_FOR_EXECUTION_COMMAND — LOGOS-FLUTTER-CODE-002. BUILD_APP_TASK = NONE.
 
-## Current status
+## Current execution state
 
 | Topic | Current record |
 |---|---|
-| Global Brain | Integrated; pinned policy and updates are recorded in BRAIN_MEMORY.md |
-| Permanent subchats | Diskusi!, Eksekusi Code Full! and Eksekusi Build App! — separate conversations |
-| Code workflow | CODE_WORK_PACKAGE = NONE — no Firmware/Code task is ready |
-| App workflow | BUILD_APP_TASK = IN_PROGRESS — LOGOS-FLUTTER-001; do not dispatch a second Build App executor |
-| Retired Android lane | APP_EXECUTION_TASK / LOGOS-APP-001 = SUPERSEDED; do not resume Kotlin/Compose |
-| App stack | Flutter stable 3.50.1 / Dart 3.14.0 / official material_ui 1.11.1 |
-| App output | Complete local simulator, tests, Android debug APK, SHA-256 and exact-SHA Actions artifact |
-| App visual/language | English-only dark Liquid Glass; gray/charcoal/black with restrained gold; full features in app/README.md |
-| Firmware | ESP32-S3 code remains separate Code Full work; no Code task is READY now |
+| Repository | TenzoNkz/Logos-S10-App / main |
+| Code Full | READY — LOGOS-FLUTTER-CODE-002 |
+| Build App | NONE — wait for successful Code Full exact-SHA closeout |
+| Previous App task | LOGOS-FLUTTER-001 is SUPERSEDED as a dispatch by the owner's 2026-12-01 Code Full-first instruction; historical evidence is preserved |
+| Flutter stack | Flutter stable 3.50.1 / Dart 3.14.0 / official material_ui 1.11.1 |
+| App output | Complete local simulator, formatter/analyzer/tests, Android debug APK, SHA-256 and exact-SHA Actions artifact |
+| App visual/language | English-only dark Liquid Glass; gray/charcoal/black with restrained gold; complete UI contract remains in app/README.md |
+| Firmware | No firmware task is READY; all ESP32-S3 source remains Code Full-owned under a future explicit package |
 | Physical operation | Firmware flashing, ArduinoDroid, serial/device access and hardware testing remain owner-operated |
 
-## Exact task-dispatch commands
+## Why the previous Build App starter was rejected
 
-Each executor starter is a complete one-message prompt. Use only the matching command and paste the entire matching block from CHAT_TRANSFER_PROMPTS.md as the one and only message in its dedicated conversation.
-
-| Command | Sole task slot | Required initial state |
-|---|---|---|
-| Diskusi! | No execution slot; discussion/task preparation only | — |
-| Eksekusi Code Full! | CODE_WORK_PACKAGE | READY_FOR_EXECUTION_COMMAND |
-| Eksekusi Build App! | BUILD_APP_TASK | READY_FOR_BUILD_COMMAND |
-
-The exact task header, slot name, status value and executor starter are aligned. The Build App prompt explicitly reads BUILD_APP_TASK, never APP_EXECUTION_TASK. Do not send the App command to the Code Full conversation or vice versa.
+The live checkpoint previously had BUILD_APP_TASK = IN_PROGRESS — LOGOS-FLUTTER-001. A new Build App conversation is not allowed to take over that task; its starter correctly requires a new READY_FOR_BUILD_COMMAND task or continuation in the original conversation. The owner has now directed that the remaining App source repair first pass through Code Full, so the old dispatch has been superseded and a new bounded Code Full package is READY.
 
 ## Immediate next owner action
 
-The original Eksekusi Build App! conversation has consumed LOGOS-FLUTTER-001 and is the sole owner of the IN_PROGRESS task. Continue only that conversation; do not open or dispatch a parallel Build App executor.
+Send the complete Eksekusi Code Full! starter from CHAT_TRANSFER_PROMPTS.md exactly once as the only message in the dedicated Code Full conversation.
 
-- Active slot: BUILD_APP_TASK
-- Task: LOGOS-FLUTTER-001 — COMPLETE FLUTTER ANDROID APP + DEBUG APK
-- Status: IN_PROGRESS
-- App spec: app/README.md
-- Implementation: Flutter/Dart simulator and App-owned tests are being migrated; the Flutter Android workflow generates its runner and dependency lock from the pinned SDK before exact-SHA build validation.
+- Task: LOGOS-FLUTTER-CODE-002.
+- Base source SHA: e39fe7655743f699782c6d55d93549fce02e25eb.
+- Exact writable path: app/test/simulation/simulator_reducer_test.dart.
+- Objective: replace the two analyzer-flagged final declarations initialized from constant SimulatorState values with const declarations, preserve all test assertions, and close source-level analysis/tests at an exact SHA.
+- Known diagnostics: prefer_const_declarations at lines 22:7 and 36:7 from runs 46570492802 and 46570665191.
+- No Android APK build is part of Code Full acceptance.
 
-The executor must continue through formatter, analyzer, unit/widget tests, Android debug APK build, APK SHA-256 and final exact-SHA Actions artifact verification. Close the task only after all required acceptance evidence and repository inventory read-back are recorded.
+Do not send the Build App starter yet. After Code Full completes and verifies the exact source SHA, it must issue the dependent BUILD_APP_TASK with the final source SHA, exact commands, APK/artifact requirements, any justified App-only repair allowlist and stop conditions. The owner then starts a new Build App conversation using that complete starter.
 
-## Code Full next state
+## Build App acceptance after Code Full
 
-No Firmware/Code Work Package is currently ready. Continue LOGOS-REQ-003 requirements discovery in Diskusi. When a Firmware/repository-Code implementation package is mature, Diskusi must persist it in CODE_WORK_PACKAGE with exact paths, dependencies, safety invariants, acceptance, evidence and stop conditions before dispatching Eksekusi Code Full!.
+The dependent Build App task must rerun dependency resolution, Dart formatting, Flutter analysis, unit/widget tests, build app-debug.apk, verify its size and SHA-256, inspect the exact-SHA GitHub Actions run and upload the APK artifact. No successful APK or artifact is currently verified.
 
-## Required hardware inputs still open
+## Hardware and requirements still open
 
 | Required input | Current state |
 |---|---|
@@ -59,7 +51,7 @@ No Firmware/Code Work Package is currently ready. Continue LOGOS-REQ-003 require
 
 ## Safety and implementation boundaries
 
-- Flutter App is a local simulator only. No BLE, Wi-Fi, USB, serial, network, GPIO, sensor or actuator integration.
+- Flutter App is a local simulator only. No BLE, Wi-Fi, USB, serial, network, GPIO, sensor or physical actuator integration.
 - Peltier, Pump and Fan controls are demonstration state only. No physical output or safety approval is implied.
 - Adaptive temperature target is simulation only; RISK-024 remains OPEN.
 - The 2.8-inch primary touchscreen and 1.8-inch telemetry TFT will be separately implemented by ESP32-S3 Firmware in the Code Full lane.
