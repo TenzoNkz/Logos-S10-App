@@ -47,21 +47,21 @@ Use the complete matching starter block from CHAT_TRANSFER_PROMPTS.md in its own
 
 | Subchat | Startup rule |
 |---|---|
-| Diskusi! | Start with its complete starter. Owner may add context, questions and extra instructions. |
-| Eksekusi Code Full! | Send only its complete starter block as one message. Reads only CODE_WORK_PACKAGE; initial state must be READY_FOR_EXECUTION_COMMAND. |
-| Eksekusi Build App! | Send only its complete starter block as one message. Reads only BUILD_APP_TASK; initial state must be READY_FOR_BUILD_COMMAND. |
+| Diskusi! | Starts with its complete starter. Discusses/designs work and directly maintains in-scope non-App/non-Firmware implementation files. |
+| Eksekusi Code Full! | Reads only CODE_WORK_PACKAGE. Implements approved Flutter App source/App-owned tests and Firmware .ino source. Initial dispatch requires READY_FOR_EXECUTION_COMMAND. |
+| Eksekusi Build App! | Starts after successful Code Full closeout and reads only BUILD_APP_TASK. Runs App formatter/analyzer/tests/build/QC and minimum App-only repairs expressly allowlisted by that task. |
 
-The one-message rule does not bypass task authorization. Each executor must stop unless its own exact slot is READY. A continuation is allowed only in the original chat for that task while IN_PROGRESS. Build App must repair fixable in-scope failures iteratively until acceptance or a genuine blocker.
+The one-message rule does not bypass task authorization. For new App/Firmware implementation, Code Full completes CODE_WORK_PACKAGE first; only after exact-SHA closeout is BUILD_APP_TASK issued for Build App. A continuation is allowed only in the original chat for an IN_PROGRESS task. Build App must repair every fixable App-only failure within its explicit repair allowlist and repeat the required checks/build until acceptance or a genuine blocker.
 
 ## Three-subchat operation — separate conversations
 
 | Dedicated subchat | Responsibility |
 |---|---|
-| `Diskusi!` | Requirements, research, datasheets, architecture, safety review, owner decisions and direct maintenance of ordinary files/non-App/non-Firmware code. Prepares both task slots. |
-| `Eksekusi Code Full!` | Executes only `CODE_WORK_PACKAGE`: ESP32-S3 Firmware, Firmware tests/contracts and explicitly scoped repository-level Code/tooling. |
-| `Eksekusi Build App!` | Executes only `BUILD_APP_TASK`: complete Flutter Android App, tests, Android runner/configuration, App CI, Android debug build/QC and APK artifact. |
+| `Diskusi!` | Requirements, research, datasheets, architecture, safety review, owner decisions and direct maintenance of ordinary files/non-App/non-Firmware implementation code. Prepares CODE_WORK_PACKAGE; does not issue a new BUILD_APP_TASK before Code Full closeout. |
+| `Eksekusi Code Full!` | Executes only `CODE_WORK_PACKAGE`: approved Flutter App implementation/App-owned tests, ESP32-S3 Firmware as a single .ino sketch and explicitly scoped repository code/tooling. |
+| `Eksekusi Build App!` | Executes only `BUILD_APP_TASK`: App formatter/analyzer/tests, Android debug build/QC, artifact evidence and explicitly allowlisted App-only build/verification repairs. |
 
-These are three distinct conversations: create one new subchat per workspace and paste only its matching starter. Never switch among them inside one conversation. See [CHAT_TRANSFER_PROMPTS.md](CHAT_TRANSFER_PROMPTS.md). A task crossing Code Full and Build App must be split into linked packages with explicit dependencies and disjoint allowlists.
+These are three distinct conversations: create one new subchat per workspace and paste only its matching starter. Never switch among them inside one conversation. See [CHAT_TRANSFER_PROMPTS.md](CHAT_TRANSFER_PROMPTS.md). New App/Firmware work follows the sequential dependency CODE_WORK_PACKAGE → successful Code Full closeout → BUILD_APP_TASK. Preserve the current LOGOS-FLUTTER-001 exception in its original IN_PROGRESS Build App conversation.
 
 No subchat authorizes ArduinoDroid, firmware flashing, serial/device access, energizing loads, physical hardware operation, signing or publication without separate explicit owner authorization and safety gates.
 
@@ -72,10 +72,10 @@ No subchat authorizes ArduinoDroid, firmware flashing, serial/device access, ene
 Every project interaction reloads live Brain-Memory and LOGOS `main`, then reads `00_WORK_STATUS.md`, `MASTER_PROMPT.md`, the bounded active section in `CHAT_TRANSFER.md`, `MEMORY_INDEX.md`, `PROJECT_STATE.md` and `HANDOVER.md`, plus relevant skills and subject references.
 
 The active checkpoint has two independent slots:
-- `CODE_WORK_PACKAGE` — Firmware/repository Code; consumed only by Eksekusi Code Full! with READY_FOR_EXECUTION_COMMAND.
-- `BUILD_APP_TASK` — complete Flutter Android App/build/QC; consumed only by Eksekusi Build App! with READY_FOR_BUILD_COMMAND.
+- `CODE_WORK_PACKAGE` — approved Flutter App and/or Firmware .ino implementation; consumed only by Eksekusi Code Full! with READY_FOR_EXECUTION_COMMAND.
+- `BUILD_APP_TASK` — dependent App formatter/analyzer/test/build/QC and bounded App-only repair; issued only after successful Code Full closeout and consumed only by Eksekusi Build App! with READY_FOR_BUILD_COMMAND.
 
-Each slot permits at most one READY task. Diskusi publishes a task only after objective, verified base/source rule, exact allowed paths, exclusions, dependencies, owner decisions, invariants, acceptance criteria, required evidence and stop conditions are complete. A READY task in one lane never authorizes the other. APP_EXECUTION_TASK and CODE_EXECUTION_TASK are retired aliases.
+Each slot permits at most one READY task. Diskusi publishes CODE_WORK_PACKAGE only after objective, verified base, exact allowed paths, exclusions, dependencies, owner decisions, invariants, acceptance criteria, required evidence and stop conditions are complete. Code Full issues BUILD_APP_TASK only after successful exact-SHA implementation closeout, including a source SHA, exact build commands, expected artifact, repair-allowed App paths and stop conditions. The slots are sequential dependencies, not interchangeable authorization. APP_EXECUTION_TASK and CODE_EXECUTION_TASK are retired aliases.
 
 A bug or useful tool discovered in one body is recorded in Brain-Memory and evaluated in every potentially affected/compatible body. Global updates do not automatically alter separate repositories; each adoption is explicitly committed and verified.
 
@@ -91,7 +91,7 @@ A bug or useful tool discovered in one body is recorded in Brain-Memory and eval
 
 ## Companion App and App execution boundary
 
-LOGOS-FLUTTER-001 is IN_PROGRESS in this Eksekusi Build App! conversation. Flutter 3.50.1 / Dart 3.14.0 and material_ui 1.11.1 are pinned. The Flutter Dart simulator, unit/widget tests and Android QC workflow are being committed; the workflow generates the Android runner and dependency lock using the pinned SDK, then builds and publishes a debug APK artifact from the exact final source SHA. Legacy Kotlin/Compose source and root Gradle files are retired by this migration. The App remains local-only with no ESP32-S3 or physical-load connection. See app/README.md and the active packet in CHAT_TRANSFER.md.
+LOGOS-FLUTTER-001 is IN_PROGRESS in its original Eksekusi Build App! conversation and is grandfathered from the newer Code Full → Build App sequence. Flutter 3.50.1 / Dart 3.14.0 and material_ui 1.11.1 are pinned. The Flutter Dart simulator, unit/widget tests and Android QC workflow are being committed; the workflow generates the Android runner and dependency lock using the pinned SDK, then builds and publishes a debug APK artifact from the exact final source SHA. Legacy Kotlin/Compose source and root Gradle files are retired by this migration. The App remains local-only with no ESP32-S3 or physical-load connection. See app/README.md and the active packet in CHAT_TRANSFER.md.
 ## Task dispatch validation
 
 Documentation Validation also runs `scripts/check_task_slots.py` and its unit tests. It verifies that the active `CODE_WORK_PACKAGE` and `BUILD_APP_TASK` headings, slot rows, status values, task IDs, consumer names and one-message executor starters agree. A missing or mismatched field fails the workflow before an executor is dispatched. It does not create authorization; Diskusi must still publish one complete READY task in the matching slot.
