@@ -4,6 +4,11 @@ import '../simulator/simulator_state.dart';
 import '../theme/app_colors.dart';
 import '../widgets/glass_panel.dart';
 
+const TextStyle _sectionSubtitleStyle = TextStyle(
+  color: AppColors.secondaryText,
+  fontSize: 12,
+);
+
 class ControlScreen extends StatelessWidget {
   const ControlScreen({super.key, required this.state, required this.onEvent});
 
@@ -381,7 +386,7 @@ class _TelemetryPreview extends StatelessWidget {
                   color: AppColors.gold.withValues(alpha: 0.12),
                   borderRadius: BorderRadius.circular(8),
                 ),
-                padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 5),
+                padding: const EdgeInsets.fromLTRB(9, 5, 9, 5),
                 child: const Text(
                   'SIM',
                   style: TextStyle(
@@ -505,7 +510,7 @@ class _SectionHeading extends StatelessWidget {
         const SizedBox(height: 4),
         Text(
           subtitle,
-          style: const TextStyle(color: AppColors.secondaryText, fontSize: 12),
+          style: _sectionSubtitleStyle,
         ),
       ],
     );
