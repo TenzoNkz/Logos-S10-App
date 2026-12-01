@@ -26,7 +26,7 @@ The live checkpoint previously had BUILD_APP_TASK = IN_PROGRESS — LOGOS-FLUTTE
 Send the complete Eksekusi Code Full! starter from CHAT_TRANSFER_PROMPTS.md exactly once as the only message in the dedicated Code Full conversation.
 
 - Task: LOGOS-FLUTTER-CODE-002.
-- Base source SHA: 45896c0f25e15ba673d16a5a50dc941cca158c10.
+- App source baseline SHA: e39fe7655743f699782c6d55d93549fce02e25eb.
 - Exact writable path: app/test/simulation/simulator_reducer_test.dart.
 - Objective: replace the two analyzer-flagged final declarations initialized from constant SimulatorState values with const declarations, preserve all test assertions, and close source-level analysis/tests at an exact SHA.
 - Known diagnostics: prefer_const_declarations at lines 22:7 and 36:7 from runs 46570492802 and 46570665191.
