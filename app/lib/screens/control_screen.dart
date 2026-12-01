@@ -16,8 +16,8 @@ class ControlScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final canAdjustPeltierOutput =
-        state.peltierEnabled && state.mode == OperatingMode.manual;
+    final canAdjustPeltierOutput = state.peltierEnabled &&
+        state.mode == OperatingMode.manual;
 
     return SingleChildScrollView(
       padding: const EdgeInsets.fromLTRB(18, 6, 18, 28),
@@ -105,7 +105,9 @@ class ControlScreen extends StatelessWidget {
                     Switch(
                       key: const ValueKey('peltier-master-switch'),
                       value: state.peltierEnabled,
-                      onChanged: (value) => onEvent(SetPeltierEnabled(value)),
+                      onChanged: (value) => onEvent(
+                        SetPeltierEnabled(value),
+                      ),
                     ),
                   ],
                 ),
@@ -218,7 +220,7 @@ class _AdaptiveTargetField extends StatelessWidget {
       decoration: const InputDecoration(
         labelText: 'Demo target (°C)',
         helperText:
-            'Simulation input only. This is not a recommended operating limit.',
+            'Simulation input only; not an operating limit.',
         border: OutlineInputBorder(),
       ),
       onChanged: (text) {

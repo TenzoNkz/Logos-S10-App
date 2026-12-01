@@ -24,12 +24,15 @@ class LightingScreen extends StatelessWidget {
       '${state.rgbBrightness}%',
       _effectLabel(state.lightingEffect),
     ].join(' · ');
-    final previewTitle =
-        state.rgbEnabled ? _presetLabel(state.rgbPreset) : 'RGB OFF';
-    final previewCaption =
-        state.rgbEnabled ? effectCaption : 'Local preview disabled';
-    final previewTextColor =
-        state.rgbEnabled ? selectedColor : AppColors.secondaryText;
+    final previewTitle = state.rgbEnabled
+        ? _presetLabel(state.rgbPreset)
+        : 'RGB OFF';
+    final previewCaption = state.rgbEnabled
+        ? effectCaption
+        : 'Local preview disabled';
+    final previewTextColor = state.rgbEnabled
+        ? selectedColor
+        : AppColors.secondaryText;
 
     return SingleChildScrollView(
       padding: const EdgeInsets.fromLTRB(18, 6, 18, 28),
