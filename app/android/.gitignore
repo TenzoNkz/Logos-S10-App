@@ -12,3 +12,8 @@ GeneratedPluginRegistrant.java
 key.properties
 **/*.keystore
 **/*.jks
+
+# Keep the Android Gradle wrapper executable and JAR tracked.
+!gradle-wrapper.jar
+!/gradlew
+!/gradlew.bat
