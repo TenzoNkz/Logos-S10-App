@@ -10,9 +10,9 @@ on:
       - "scripts/*.py"
       - ".github/workflows/documentation-validation.yml"
       - "!00_WORK_STATUS.md"
-      - "!CHAT_TRANSFER.md"
       - "!PROJECT_STATE.md"
       - "!HANDOVER.md"
+      # Keep CHAT_TRANSFER.md included: task-slot/packet/starter consistency is validated on every checkpoint update.
       - "!CHANGELOG.md"
   pull_request:
     branches: [main]
@@ -23,7 +23,6 @@ on:
       - "scripts/*.py"
       - ".github/workflows/documentation-validation.yml"
       - "!00_WORK_STATUS.md"
-      - "!CHAT_TRANSFER.md"
       - "!PROJECT_STATE.md"
       - "!HANDOVER.md"
       - "!CHANGELOG.md"
