@@ -37,9 +37,9 @@ LOGOS has exactly three distinct conversations. Each starter is a complete singl
 
 ### Diskusi! — requirements and ordinary-file maintenance
 
-- Diskusi may directly change ordinary repository files, including requirements, design records, safety documentation, memory, prompts, task records, indexes, scripts, tooling, workflows, tests/configuration and non-App/non-Firmware code within owner scope.
+- Diskusi may directly change ordinary repository files, including requirements, design records, safety documentation, memory, prompts, task records, indexes, scripts, tooling, workflows, repository-level tests/configuration and non-App/non-Firmware implementation code within owner scope. App-owned implementation/verification tests and App/Firmware implementation source remain protected.
 - App and Firmware implementation source are protected from Diskusi. Diskusi may inspect these folders read-only to understand contracts and prepare correct tasks.
-- Prepare a complete task in the correct slot. Each slot may contain at most one READY task. A task spanning Code Full and Build App must be split into linked packages with explicit dependencies and disjoint path allowlists.
+- Prepare a complete task in the correct slot. Each slot may contain at most one READY task. New App/Firmware work uses a sequential dependency: Diskusi prepares CODE_WORK_PACKAGE, Code Full implements and closes it at an exact SHA, then Code Full issues the linked BUILD_APP_TASK for App build/QC and bounded App-only repair. A standalone build rerun may use an already verified source SHA.
 - Preserve LOGOS hardware identity uncertainty, electrical/power/thermal/hydraulic/condensation safeguards and owner-operated flashing rules. Do not invent missing facts.
 - A READY Parent Brain package may authorize exact LOGOS paths only when all paths and operations are explicit; local technical and safety requirements remain binding.
 
