@@ -1,12 +1,12 @@
 # Logos S10 — Project State
 
-Last reconciled: 2026-12-01 (Asia/Jakarta) — CODE_WORK_PACKAGE LOGOS-FLUTTER-CODE-002 is READY_FOR_EXECUTION_COMMAND; BUILD_APP_TASK is NONE; Android APK acceptance is NOT VERIFIED
+Last reconciled: 2026-12-01 (Asia/Jakarta) — failed Flutter App reset; fresh rebuild package LOGOS-FLUTTER-REBUILD-001 is READY at base UNRESOLVED
 
 ## Current phase
 
-**REQUIREMENTS DISCOVERY — HANDSET WTC OPEN; FLUTTER APP SOURCE REVIEW IN CODE FULL; BUILD/QC PENDING**
+**REQUIREMENTS DISCOVERY — HANDSET WTC OPEN; FLUTTER APP RESET COMPLETE; FRESH SOURCE REBUILD READY**
 
-The repository governance and documentation baseline is established and now follows reusable quality patterns inspected from the live JE X FYZ repository. Product requirements, electrical/thermal design, firmware architecture and physical test procedures remain open.
+The repository structure now follows the shared Brain/JE governance layout. The former failed Flutter App implementation has been removed from the active tree. Product requirements, electrical/thermal design, Firmware architecture and physical test procedures remain open.
 
 ## Owner-provided inputs
 
@@ -65,7 +65,7 @@ The historical documentation CI result records 12/12 unit tests, 69 Markdown fil
 | Power | Supply, current capacity, driver, wiring, fuse and protection |
 | Watercooling | External handset contact interface/cold plate, pump, reservoir, radiator/heat exchanger, fans, coolant, flow sensing and plumbing |
 | Instrumentation | Sensor models, placement, calibration and independent cut-outs |
-| Control/software | GPIO map, embedded firmware framework, hardware control algorithm and sensor/actuator interfaces remain open; English-only dark Liquid Glass Flutter App source exists; LOGOS-FLUTTER-CODE-002 is READY in the Code Full lane for source-level repair, and a dependent Build App task will be issued only after exact-SHA closeout; embedded TFT implementation remains separate Firmware work |
+| Control/software | GPIO map, embedded firmware framework, hardware control algorithm and sensor/actuator interfaces remain open; English-only dark Liquid Glass Flutter App source exists; LOGOS-FLUTTER-REBUILD-001 is READY in the Code Full lane to create a complete Flutter project from an empty app/ directory; BUILD_APP_TASK remains NONE until exact-SHA source closeout; embedded TFT implementation remains separate Firmware work |
 | Validation | Physical thermal performance, electrical safety, condensation performance and any certification |
 
 ## Next requirements inputs
@@ -310,3 +310,13 @@ Acceptance requires complete Flutter source and tests, formatting/analyzer/test 
 - Two hosted Flutter Android runs (46570492802, 46570665191) failed at flutter analyze --fatal-infos with prefer_const_declarations at lines 22:7 and 36:7. Tests, APK build and artifact upload were skipped; no artifact was returned.
 - BUILD_APP_TASK remains NONE until Code Full closes the package with passing source-level acceptance and issues a linked task at the exact resulting SHA.
 - Product/UI requirements and hardware/safety boundaries are unchanged. No source file, Firmware file, workflow, dependency, hardware or physical operation was changed by this Diskusi update.
+
+## Owner-directed Flutter App reset and fresh rebuild — 2026-12-01
+
+- Owner explicitly directed deletion of the failed active Flutter App project and a full rebuild from a clean Flutter Android project.
+- Structural reset base: UNRESOLVED; verify the live recursive tree remains complete and that no old app/** source, Pub files, Android runner or legacy flutter-android workflow remains.
+- Preserved the authoritative product/UI specification at docs/product/APP_SPECIFICATION.md and preserved historical failed CI/bootstrap provenance at evidence/app/APP_BUILD_REPORT.md. Hardware, requirements, safety and Firmware facts were not deleted.
+- Superseded dispatches: LOGOS-FLUTTER-001 and LOGOS-FLUTTER-CODE-002. Do not resume either.
+- New package: LOGOS-FLUTTER-REBUILD-001; CODE_WORK_PACKAGE READY_FOR_EXECUTION_COMMAND at the exact reset base SHA. BUILD_APP_TASK NONE until Code Full successfully completes the source package.
+- Flutter baseline remains 3.50.1 stable / Dart 3.14.0 / official material_ui 1.11.1. The App is Android-only, English-only, dark Liquid Glass, local simulation; no BLE/network/USB/serial/GPIO/sensor/actuator integration.
+- No successful Android debug APK, checksum, artifact or physical/device validation is claimed. Those gates remain open for the new project.
