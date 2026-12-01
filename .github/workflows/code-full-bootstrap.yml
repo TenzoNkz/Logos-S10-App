@@ -71,7 +71,7 @@ jobs:
           flutter --version | tee "$RUNNER_TEMP/flutter-version.txt"
           dart --version 2>&1 | tee "$RUNNER_TEMP/dart-version.txt"
           grep -Fq "Flutter 3.50.1" "$RUNNER_TEMP/flutter-version.txt"
-          grep -Fq "Dart 3.14.0" "$RUNNER_TEMP/dart-version.txt"
+          grep -Fq "Dart SDK version: 3.14.0" "$RUNNER_TEMP/dart-version.txt"
           android_sdk="${ANDROID_SDK_ROOT:-${ANDROID_HOME:-}}"
           if [ -z "$android_sdk" ] && [ -d "/usr/local/lib/android/sdk" ]; then
             android_sdk="/usr/local/lib/android/sdk"
