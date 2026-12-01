@@ -128,101 +128,71 @@ Apply the anti-slop quality standard in MASTER_PROMPT.md to source, documentatio
 | [.github/skills/peltier-watercooling-safety/SKILL.md](.github/skills/peltier-watercooling-safety/SKILL.md) | Byte-identical GitHub skill mirror: peltier-watercooling-safety | TRACKED |
 | [.github/skills/repository-forensics/SKILL.md](.github/skills/repository-forensics/SKILL.md) | Byte-identical GitHub skill mirror: repository-forensics | TRACKED |
 | [.github/skills/technical-research-and-datasheet-review/SKILL.md](.github/skills/technical-research-and-datasheet-review/SKILL.md) | Byte-identical GitHub skill mirror: technical-research-and-datasheet-review | TRACKED |
+| [.github/workflows/app-validation.yml](.github/workflows/app-validation.yml) | Pinned Flutter 3.50.1 Android analyze, test, debug APK, checksum and artifact workflow | TRACKED |
 | [.github/workflows/documentation-validation.yml](.github/workflows/documentation-validation.yml) | Read-only documentation and inventory CI | TRACKED |
-| [.github/workflows/flutter-android.yml](.github/workflows/flutter-android.yml) | Pinned Flutter Android CI: SDK bootstrap, lockfile, formatter, analyzer, unit/widget tests, debug APK and artifact | TRACKED |
 | [.gitignore](.gitignore) | Local secrets, generated output and build-file ignore policy | TRACKED |
-| [00_WORK_STATUS.md](00_WORK_STATUS.md) | Shared current interaction status | TRACKED |
 | [AGENTS.md](AGENTS.md) | Agent startup and workspace entrypoint | TRACKED |
-| [APP_BUILD_REPORT.md](APP_BUILD_REPORT.md) | Append-only application build evidence ledger | TRACKED |
-| [BRAIN_MEMORY.md](BRAIN_MEMORY.md) | Pinned global Shared Brain, bug/tool registries and cross-project rules | NEW / INTEGRATED |
-| [BUILD_NOTES.md](BUILD_NOTES.md) | Conditional companion-app build procedure | TRACKED |
-| [CHANGELOG.md](CHANGELOG.md) | Dated repository history | TRACKED |
-| [CHAT_RULES.md](CHAT_RULES.md) | Compatibility pointer to master policy | TRACKED |
-| [CHAT_TRANSFER.md](CHAT_TRANSFER.md) | Bounded shared checkpoint and task dispatch | TRACKED |
-| [CHAT_TRANSFER_PROMPTS.md](CHAT_TRANSFER_PROMPTS.md) | Three copy-ready dedicated chat starters | TRACKED |
-| [FIRMWARE_NOTES.md](FIRMWARE_NOTES.md) | Root firmware status and navigation | TRACKED |
-| [HANDOVER.md](HANDOVER.md) | Immediate owner action | TRACKED |
-| [MASTER_PROMPT.md](MASTER_PROMPT.md) | Sole operating, authorization and safety policy | TRACKED |
-| [MEMORY_INDEX.md](MEMORY_INDEX.md) | Canonical document ownership index | TRACKED |
-| [PROJECT_STATE.md](PROJECT_STATE.md) | Current-only project truth | TRACKED |
 | [README.md](README.md) | Repository landing page and navigation | TRACKED |
-| [REPOSITORY_GUIDE.md](REPOSITORY_GUIDE.md) | How to navigate, copy and maintain the repository | TRACKED |
-| [REPOSITORY_LOAD_MANIFEST.md](REPOSITORY_LOAD_MANIFEST.md) | Recursive role-based source/document loading map for Diskusi, Code and App subchats | TRACKED |
-| [REPOSITORY_UPGRADE_PLAN.md](REPOSITORY_UPGRADE_PLAN.md) | Exact tracked-file inventory and maintenance register | TRACKED |
-| [SKILLS_INDEX.md](SKILLS_INDEX.md) | Canonical engineering skill catalogue | TRACKED |
-| [app/.metadata](app/.metadata) | Flutter SDK project metadata for the Android-only application | TRACKED |
-| [app/README.md](app/README.md) | Canonical Flutter Android UI, simulation, language, theme, dependency and SDK specification | TRACKED |
-| [app/analysis_options.yaml](app/analysis_options.yaml) | Dart analyzer strictness and App lint rules | TRACKED |
-| [app/android/.gitignore](app/android/.gitignore) | Flutter 3.50.1-generated Android runner and Gradle configuration | TRACKED |
-| [app/android/app/build.gradle.kts](app/android/app/build.gradle.kts) | Flutter 3.50.1-generated Android runner and Gradle configuration | TRACKED |
-| [app/android/app/src/debug/AndroidManifest.xml](app/android/app/src/debug/AndroidManifest.xml) | Flutter 3.50.1-generated Android runner and Gradle configuration | TRACKED |
-| [app/android/app/src/main/AndroidManifest.xml](app/android/app/src/main/AndroidManifest.xml) | Flutter 3.50.1-generated Android runner and Gradle configuration | TRACKED |
-| [app/android/app/src/main/kotlin/com/horizon/logoss10ultra/MainActivity.kt](app/android/app/src/main/kotlin/com/horizon/logoss10ultra/MainActivity.kt) | Flutter 3.50.1-generated Android runner and Gradle configuration | TRACKED |
-| [app/android/app/src/main/res/drawable-v21/launch_background.xml](app/android/app/src/main/res/drawable-v21/launch_background.xml) | Flutter 3.50.1-generated Android runner and Gradle configuration | TRACKED |
-| [app/android/app/src/main/res/drawable/launch_background.xml](app/android/app/src/main/res/drawable/launch_background.xml) | Flutter 3.50.1-generated Android runner and Gradle configuration | TRACKED |
-| [app/android/app/src/main/res/mipmap-hdpi/ic_launcher.png](app/android/app/src/main/res/mipmap-hdpi/ic_launcher.png) | Flutter-generated Android launcher and platform resource | TRACKED |
-| [app/android/app/src/main/res/mipmap-mdpi/ic_launcher.png](app/android/app/src/main/res/mipmap-mdpi/ic_launcher.png) | Flutter-generated Android launcher and platform resource | TRACKED |
-| [app/android/app/src/main/res/mipmap-xhdpi/ic_launcher.png](app/android/app/src/main/res/mipmap-xhdpi/ic_launcher.png) | Flutter-generated Android launcher and platform resource | TRACKED |
-| [app/android/app/src/main/res/mipmap-xxhdpi/ic_launcher.png](app/android/app/src/main/res/mipmap-xxhdpi/ic_launcher.png) | Flutter-generated Android launcher and platform resource | TRACKED |
-| [app/android/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png](app/android/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png) | Flutter-generated Android launcher and platform resource | TRACKED |
-| [app/android/app/src/main/res/values-night/styles.xml](app/android/app/src/main/res/values-night/styles.xml) | Flutter 3.50.1-generated Android runner and Gradle configuration | TRACKED |
-| [app/android/app/src/main/res/values/styles.xml](app/android/app/src/main/res/values/styles.xml) | Flutter 3.50.1-generated Android runner and Gradle configuration | TRACKED |
-| [app/android/app/src/profile/AndroidManifest.xml](app/android/app/src/profile/AndroidManifest.xml) | Flutter 3.50.1-generated Android runner and Gradle configuration | TRACKED |
-| [app/android/build.gradle.kts](app/android/build.gradle.kts) | Flutter 3.50.1-generated Android runner and Gradle configuration | TRACKED |
-| [app/android/gradle.properties](app/android/gradle.properties) | Flutter 3.50.1-generated Android runner and Gradle configuration | TRACKED |
-| [app/android/gradle/wrapper/gradle-wrapper.properties](app/android/gradle/wrapper/gradle-wrapper.properties) | Flutter 3.50.1-generated Android runner and Gradle configuration | TRACKED |
-| [app/android/settings.gradle.kts](app/android/settings.gradle.kts) | Flutter 3.50.1-generated Android runner and Gradle configuration | TRACKED |
-| [app/lib/main.dart](app/lib/main.dart) | Flutter Android application entrypoint | TRACKED |
-| [app/lib/simulation/simulator_state.dart](app/lib/simulation/simulator_state.dart) | Pure typed simulator state, deterministic reducer and read-only telemetry projection | TRACKED |
-| [app/lib/ui/app_primitives.dart](app/lib/ui/app_primitives.dart) | Dark Liquid Glass design tokens and reusable accessible controls | TRACKED |
-| [app/lib/ui/control_screen.dart](app/lib/ui/control_screen.dart) | Manual/Adaptive, Peltier, Pump and Fan simulator controls | TRACKED |
-| [app/lib/ui/lighting_screen.dart](app/lib/ui/lighting_screen.dart) | Local RGB presets, brightness, effects and preview | TRACKED |
-| [app/lib/ui/logos_s10_app.dart](app/lib/ui/logos_s10_app.dart) | LOGOS S10 ULTRA Flutter app shell, state owner and Control/Lighting navigation | TRACKED |
-| [app/lib/ui/status_display.dart](app/lib/ui/status_display.dart) | Read-only 1.8-inch simulated telemetry preview | TRACKED |
-| [app/pubspec.lock](app/pubspec.lock) | Locked Flutter 3.50.1 Pub dependency resolution for reproducible Android builds | TRACKED |
-| [app/pubspec.yaml](app/pubspec.yaml) | Flutter package manifest, pinned framework constraints and official material_ui dependency | TRACKED |
-| [app/test/logos_s10_app_test.dart](app/test/logos_s10_app_test.dart) | Flutter widget tests for branding, navigation, interlocks, target validation and RGB UI | TRACKED |
-| [app/test/simulation/simulator_reducer_test.dart](app/test/simulation/simulator_reducer_test.dart) | Pure simulator reducer unit tests for bounds, interlocks, Adaptive logic and telemetry | TRACKED |
 | [archive/README.md](archive/README.md) | Immutable historical snapshot policy | TRACKED |
-| [docs/ENGINEERING_GLOSSARY.md](docs/ENGINEERING_GLOSSARY.md) | Project engineering terminology | TRACKED |
-| [docs/FIRMWARE_PLAN.md](docs/FIRMWARE_PLAN.md) | Firmware platform and architecture plan | TRACKED |
-| [docs/HARDWARE_BASELINE.md](docs/HARDWARE_BASELINE.md) | Controller identity and hardware evidence | TRACKED |
-| [docs/POWER_THERMAL_DESIGN.md](docs/POWER_THERMAL_DESIGN.md) | Electrical budget, Peltier and heat rejection | TRACKED |
-| [docs/PROJECT_CHARTER.md](docs/PROJECT_CHARTER.md) | Project purpose, boundaries and success criteria | TRACKED |
+| [brain/README.md](brain/README.md) | LOGOS-local governance and brain navigation index | TRACKED |
+| [brain/integration/PARENT_BRAIN.md](brain/integration/PARENT_BRAIN.md) | Pinned global Shared Brain, bug/tool registries and cross-project rules | TRACKED |
+| [brain/maps/REPOSITORY_GUIDE.md](brain/maps/REPOSITORY_GUIDE.md) | How to navigate, copy and maintain the repository | TRACKED |
+| [brain/maps/REPOSITORY_LOAD_MANIFEST.md](brain/maps/REPOSITORY_LOAD_MANIFEST.md) | Recursive role-based source/document loading map for Diskusi, Code and App subchats | TRACKED |
+| [brain/maps/REPOSITORY_UPGRADE_PLAN.md](brain/maps/REPOSITORY_UPGRADE_PLAN.md) | Exact tracked-file inventory and maintenance register | TRACKED |
+| [brain/maps/SKILLS_INDEX.md](brain/maps/SKILLS_INDEX.md) | Canonical engineering skill catalogue | TRACKED |
+| [brain/memory/CHANGELOG.md](brain/memory/CHANGELOG.md) | Dated repository history | TRACKED |
+| [brain/memory/HANDOVER.md](brain/memory/HANDOVER.md) | Immediate owner action | TRACKED |
+| [brain/memory/MEMORY_INDEX.md](brain/memory/MEMORY_INDEX.md) | Canonical document ownership index | TRACKED |
+| [brain/memory/PROJECT_STATE.md](brain/memory/PROJECT_STATE.md) | Current-only project truth | TRACKED |
+| [brain/operations/00_WORK_STATUS.md](brain/operations/00_WORK_STATUS.md) | Shared current interaction status | TRACKED |
+| [brain/operations/CHAT_TRANSFER.md](brain/operations/CHAT_TRANSFER.md) | Bounded shared checkpoint and task dispatch | TRACKED |
+| [brain/operations/CHAT_TRANSFER_PROMPTS.md](brain/operations/CHAT_TRANSFER_PROMPTS.md) | Three copy-ready dedicated chat starters | TRACKED |
+| [brain/policy/CHAT_RULES.md](brain/policy/CHAT_RULES.md) | Compatibility pointer to master policy | TRACKED |
+| [brain/policy/MASTER_POLICY.md](brain/policy/MASTER_POLICY.md) | Sole operating, authorization and safety policy | TRACKED |
 | [docs/README.md](docs/README.md) | Engineering document index | TRACKED |
-| [docs/REQUIREMENTS_TRACEABILITY.md](docs/REQUIREMENTS_TRACEABILITY.md) | Requirement-to-design-to-test traceability | TRACKED |
-| [docs/SAFETY_AND_RISK_REGISTER.md](docs/SAFETY_AND_RISK_REGISTER.md) | Hazards, mitigations and safety design constraints | TRACKED |
-| [docs/SYSTEM_ARCHITECTURE.md](docs/SYSTEM_ARCHITECTURE.md) | System decomposition and interfaces | TRACKED |
-| [docs/SYSTEM_REQUIREMENTS.md](docs/SYSTEM_REQUIREMENTS.md) | Traceable system requirements | TRACKED |
-| [docs/VALIDATION_PLAN.md](docs/VALIDATION_PLAN.md) | Verification stages and acceptance gates | TRACKED |
+| [docs/architecture/FIRMWARE_PLAN.md](docs/architecture/FIRMWARE_PLAN.md) | Firmware platform and architecture plan | TRACKED |
+| [docs/architecture/FIRMWARE_TECHNICAL_REFERENCE.md](docs/architecture/FIRMWARE_TECHNICAL_REFERENCE.md) | Canonical firmware architecture and build contract | TRACKED |
+| [docs/architecture/POWER_THERMAL_DESIGN.md](docs/architecture/POWER_THERMAL_DESIGN.md) | Electrical budget, Peltier and heat rejection | TRACKED |
+| [docs/architecture/SYSTEM_ARCHITECTURE.md](docs/architecture/SYSTEM_ARCHITECTURE.md) | System decomposition and interfaces | TRACKED |
 | [docs/decisions/ADR-0001-controller-platform.md](docs/decisions/ADR-0001-controller-platform.md) | Initial controller decision record | TRACKED |
 | [docs/decisions/README.md](docs/decisions/README.md) | ADR lifecycle and governance | TRACKED |
+| [docs/glossary/ENGINEERING_GLOSSARY.md](docs/glossary/ENGINEERING_GLOSSARY.md) | Project engineering terminology | TRACKED |
+| [docs/product/APP_SPECIFICATION.md](docs/product/APP_SPECIFICATION.md) | Canonical Flutter Android UI, simulation, language, theme, dependency and SDK specification | TRACKED |
+| [docs/product/PROJECT_CHARTER.md](docs/product/PROJECT_CHARTER.md) | Project purpose, boundaries and success criteria | TRACKED |
 | [docs/records/README.md](docs/records/README.md) | Measurement and validation evidence record policy | TRACKED |
+| [docs/requirements/HARDWARE_BASELINE.md](docs/requirements/HARDWARE_BASELINE.md) | Controller identity and hardware evidence | TRACKED |
+| [docs/requirements/REQUIREMENTS_TRACEABILITY.md](docs/requirements/REQUIREMENTS_TRACEABILITY.md) | Requirement-to-design-to-test traceability | TRACKED |
+| [docs/requirements/SYSTEM_REQUIREMENTS.md](docs/requirements/SYSTEM_REQUIREMENTS.md) | Traceable system requirements | TRACKED |
 | [docs/research/README.md](docs/research/README.md) | Research record policy | TRACKED |
+| [docs/safety/SAFETY_AND_RISK_REGISTER.md](docs/safety/SAFETY_AND_RISK_REGISTER.md) | Hazards, mitigations and safety design constraints | TRACKED |
 | [docs/templates/ADR_TEMPLATE.md](docs/templates/ADR_TEMPLATE.md) | Copy-ready architecture decision record | TRACKED |
 | [docs/templates/BUILD_APP_TASK_TEMPLATE.md](docs/templates/BUILD_APP_TASK_TEMPLATE.md) | Copy-ready application build task | TRACKED |
 | [docs/templates/CODE_WORK_PACKAGE_TEMPLATE.md](docs/templates/CODE_WORK_PACKAGE_TEMPLATE.md) | Copy-ready source implementation work package | TRACKED |
 | [docs/templates/HARDWARE_COMPONENT_TEMPLATE.md](docs/templates/HARDWARE_COMPONENT_TEMPLATE.md) | Copy-ready hardware component record | TRACKED |
 | [docs/templates/README.md](docs/templates/README.md) | Reusable document template index | TRACKED |
+| [docs/templates/RELEASE_MANIFEST_TEMPLATE.md](docs/templates/RELEASE_MANIFEST_TEMPLATE.md) | Firmware binary provenance template | TRACKED |
 | [docs/templates/REQUIREMENT_TEMPLATE.md](docs/templates/REQUIREMENT_TEMPLATE.md) | Copy-ready requirement definition | TRACKED |
 | [docs/templates/RESEARCH_NOTE_TEMPLATE.md](docs/templates/RESEARCH_NOTE_TEMPLATE.md) | Copy-ready technical research note | TRACKED |
 | [docs/templates/TEST_RECORD_TEMPLATE.md](docs/templates/TEST_RECORD_TEMPLATE.md) | Copy-ready verification and bench record | TRACKED |
+| [docs/validation/APP_BUILD_PROCEDURE.md](docs/validation/APP_BUILD_PROCEDURE.md) | Conditional companion-app build procedure | TRACKED |
+| [docs/validation/VALIDATION_PLAN.md](docs/validation/VALIDATION_PLAN.md) | Verification stages and acceptance gates | TRACKED |
+| [evidence/README.md](evidence/README.md) | Evidence classification, retention and domain navigation | TRACKED |
+| [evidence/app/APP_BUILD_REPORT.md](evidence/app/APP_BUILD_REPORT.md) | Append-only application build evidence ledger | TRACKED |
 | [firmware/ARDUINODROID_FLASH_HANDOFF.md](firmware/ARDUINODROID_FLASH_HANDOFF.md) | Owner-operated firmware artifact handoff | TRACKED |
-| [firmware/FIRMWARE_TECHNICAL_REFERENCE.md](firmware/FIRMWARE_TECHNICAL_REFERENCE.md) | Canonical firmware architecture and build contract | TRACKED |
 | [firmware/README.md](firmware/README.md) | Firmware source workspace entrypoint | TRACKED |
-| [firmware/RELEASE_MANIFEST_TEMPLATE.md](firmware/RELEASE_MANIFEST_TEMPLATE.md) | Firmware binary provenance template | TRACKED |
-| [hardware/COMPONENT_REGISTER.md](hardware/COMPONENT_REGISTER.md) | Exact component, rating and datasheet register | TRACKED |
-| [hardware/PINOUT_REGISTER.md](hardware/PINOUT_REGISTER.md) | GPIO and peripheral allocation register | TRACKED |
-| [hardware/POWER_TREE.md](hardware/POWER_TREE.md) | Source-to-load distribution design record | TRACKED |
 | [hardware/README.md](hardware/README.md) | Hardware evidence workspace index | TRACKED |
+| [hardware/components/COMPONENT_REGISTER.md](hardware/components/COMPONENT_REGISTER.md) | Exact component, rating and datasheet register | TRACKED |
+| [hardware/pinout/PINOUT_REGISTER.md](hardware/pinout/PINOUT_REGISTER.md) | GPIO and peripheral allocation register | TRACKED |
+| [hardware/power/POWER_TREE.md](hardware/power/POWER_TREE.md) | Source-to-load distribution design record | TRACKED |
+| [scripts/README.md](scripts/README.md) | Maintainer script index and test invocation | TRACKED |
 | [scripts/check_markdown_links.py](scripts/check_markdown_links.py) | Local Markdown link and heading checker | TRACKED |
 | [scripts/check_repository_inventory.py](scripts/check_repository_inventory.py) | Tracked-file inventory consistency checker | TRACKED |
 | [scripts/check_task_slots.py](scripts/check_task_slots.py) | Fail-closed validator for active Code/App slots, task packets, consumer names and single-message starter detection | TRACKED |
-| [scripts/test_check_markdown_links.py](scripts/test_check_markdown_links.py) | Unit tests for Markdown link checker | TRACKED |
-| [scripts/test_check_repository_inventory.py](scripts/test_check_repository_inventory.py) | Unit tests for inventory checker | TRACKED |
-| [scripts/test_check_task_slots.py](scripts/test_check_task_slots.py) | Unit tests for missing/mismatched task headers, states, IDs, aliases and starter prompts | TRACKED |
 | [tests/README.md](tests/README.md) | Automated test placement and evidence rules | TRACKED |
-
+| [tests/repository/README.md](tests/repository/README.md) | Repository checker unit-test placement and execution rules | TRACKED |
+| [tests/repository/test_check_markdown_links.py](tests/repository/test_check_markdown_links.py) | Unit tests for Markdown link checker | TRACKED |
+| [tests/repository/test_check_repository_inventory.py](tests/repository/test_check_repository_inventory.py) | Unit tests for inventory checker | TRACKED |
+| [tests/repository/test_check_task_slots.py](tests/repository/test_check_task_slots.py) | Unit tests for missing/mismatched task headers, states, IDs, aliases and starter prompts | TRACKED |
 ## Current maturity and upgrade roadmap
 
 | Workstream | Status | Exit condition |

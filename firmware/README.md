@@ -1,24 +1,30 @@
 # Firmware Workspace
 
-This folder owns embedded firmware implementation contracts, source, build provenance and owner flash handoff.
+This directory owns the embedded Firmware source workspace and owner-operated ArduinoDroid handoff. No Firmware sketch has been created or approved yet.
 
 ## Current status
-Firmware source has not been created. The exact controller module suffix and PCB revision, firmware framework and GPIO allocation remain unverified or unselected.
+
+- Target selection: ESP32-S3 DevKitC-1 N16R8 — OWNER-REPORTED.
+- Exact module suffix and PCB revision: NOT PHYSICALLY VERIFIED.
+- Framework/toolchain: NOT SELECTED.
+- GPIO allocation: NOT APPROVED.
+- Firmware source: NOT STARTED.
+- Firmware compile evidence: NONE.
+- Firmware flash/bench evidence: NONE.
 
 ## Canonical references
-- [Firmware Plan](../docs/FIRMWARE_PLAN.md)
-- [Hardware Baseline](../docs/HARDWARE_BASELINE.md)
-- [Pinout Register](../hardware/PINOUT_REGISTER.md)
-- [Firmware Technical Reference](FIRMWARE_TECHNICAL_REFERENCE.md)
-- [ArduinoDroid Owner Flash Handoff](ARDUINODROID_FLASH_HANDOFF.md)
-- [Release Manifest Template](RELEASE_MANIFEST_TEMPLATE.md)
 
-## Entry criteria
-- Physical board/module identity recorded.
-- Pin, strap, USB/JTAG and memory constraints reviewed against exact documentation.
-- Firmware framework and toolchain approved and reproducible.
-- Requirements and safe-state behavior approved.
-- Driver and sensor interfaces defined.
-- A bounded firmware Code Work Package is marked READY_FOR_EXECUTION_COMMAND in CHAT_TRANSFER.md.
+- [Firmware plan](../docs/architecture/FIRMWARE_PLAN.md)
+- [Hardware baseline](../docs/requirements/HARDWARE_BASELINE.md)
+- [Component register](../hardware/components/COMPONENT_REGISTER.md)
+- [Power tree](../hardware/power/POWER_TREE.md)
+- [Pinout register](../hardware/pinout/PINOUT_REGISTER.md)
+- [Firmware technical reference](../docs/architecture/FIRMWARE_TECHNICAL_REFERENCE.md)
+- [Owner ArduinoDroid handoff](ARDUINODROID_FLASH_HANDOFF.md)
+- [Release manifest template](../docs/templates/RELEASE_MANIFEST_TEMPLATE.md)
 
-No placeholder application or actuator code is committed during repository bootstrap. Firmware compilation may be performed only in Eksekusi Code under an approved package. Firmware flashing is performed manually by the owner using ArduinoDroid.
+## Ownership and entry criteria
+
+Eksekusi Code Full! owns Firmware source changes through CODE_WORK_PACKAGE. Firmware must be delivered as one Arduino sketch whose directory and primary .ino basename match. The owner manually compiles/flashes using ArduinoDroid. ChatGPT does not connect to the board, operate ArduinoDroid, upload Firmware, open serial/device connections or run physical tests.
+
+Before source implementation, identify the exact physical board/module, verify pin/memory/strap/USB/JTAG constraints, approve the framework/toolchain, define requirements and safe states, and complete driver/sensor interface review. A compiled binary must be traceable to its exact source SHA, board, framework/toolchain, build configuration and checksum before owner handoff.
