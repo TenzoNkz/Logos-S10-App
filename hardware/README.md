@@ -1,15 +1,11 @@
 # Hardware Workspace
 
-This folder owns the evolving physical design evidence for Logos S10.
+This directory owns LOGOS physical component and interface records.
 
-| File | Purpose |
+| Canonical path | Purpose |
 |---|---|
-| COMPONENT_REGISTER.md | Exact parts, ratings, datasheets and procurement/inspection status |
-| POWER_TREE.md | Source-to-load power path, protection and distribution design |
-| PINOUT_REGISTER.md | GPIO and peripheral allocation after exact board verification |
+| `components/COMPONENT_REGISTER.md` | Exact part identity, rating, datasheet and inspection evidence |
+| `pinout/PINOUT_REGISTER.md` | GPIO/peripheral allocation after exact board verification |
+| `power/POWER_TREE.md` | Source-to-load rails, protection and distribution design |
 
-Store schematics, wiring diagrams, BOM revisions, board photos, measurements and owner-provided evidence here as they become available.
-
-For every critical part, record exact manufacturer and part number, revision, datasheet, quantity, operating limits and evidence status. Keep editable source documents with rendered exports.
-
-Do not store personal purchase/order details, credentials or secrets. Marketplace descriptions are candidates, not manufacturer specifications.
+Record manufacturer and part number, revision, limits and evidence class. Owner-selected product names and marketplace descriptions are not datasheet verification. No component rating, pinout, power rail or operating point is approved by a file's presence alone.
