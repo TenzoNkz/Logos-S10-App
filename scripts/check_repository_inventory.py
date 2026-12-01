@@ -7,9 +7,11 @@ import subprocess
 import sys
 from collections import Counter
 from pathlib import Path
+import posixpath
 
 INVENTORY_FILE = "brain/maps/REPOSITORY_UPGRADE_PLAN.md"
 SECTION_HEADING = "## Tracked-file inventory"
+INVENTORY_PARENT = "brain/maps"
 
 
 def parse_inventory(markdown: str) -> list[str]:
@@ -62,7 +64,7 @@ def main() -> int:
     root = Path(__file__).resolve().parents[1]
     inventory_path = root / INVENTORY_FILE
     try:
-        listed = parse_inventory(inventory_path.read_text(encoding="utf-8"))
+        listed = [posixpath.normpath(posixpath.join(INVENTORY_PARENT, path)) for path in parse_inventory(inventory_path.read_text(encoding="utf-8"))]
         tracked = tracked_files(root)
     except (OSError, ValueError, subprocess.CalledProcessError) as exc:
         print(f"Repository inventory check could not run: {exc}", file=sys.stderr)

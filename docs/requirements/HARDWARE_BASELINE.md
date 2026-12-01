@@ -12,7 +12,7 @@ The following items are confirmed by the owner as the intended hardware for the 
 | CTRL-001 | ESP32-S3 DevKitC-1 N16R8 | OWNER-REPORTED | Exact module suffix, board vendor and PCB revision from physical inspection |
 | TEC-001 | Peltier 12708 [12 V / 8 A] | OWNER-REPORTED | Full physical marking, manufacturer/supplier, ordering variant and matching datasheet |
 
-See [Hardware Component Register](../hardware/COMPONENT_REGISTER.md) for the canonical DIY BOM and the evidence/status rules.
+See [Hardware Component Register](../../hardware/components/COMPONENT_REGISTER.md) for the canonical DIY BOM and the evidence/status rules.
 
 ## Peltier selection — TEC-001
 
