@@ -4,10 +4,7 @@ import 'package:logos_s10_ultra/simulation/simulator_state.dart';
 import 'package:logos_s10_ultra/ui/app_primitives.dart';
 
 class StatusDisplay extends StatelessWidget {
-  const StatusDisplay({
-    required this.state,
-    super.key,
-  });
+  const StatusDisplay({required this.state, super.key});
 
   final SimulatorState state;
 

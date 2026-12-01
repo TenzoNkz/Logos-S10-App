@@ -75,8 +75,7 @@ class SimulatorState {
     return SimulatorState(
       mode: mode ?? this.mode,
       peltierEnabled: peltierEnabled ?? this.peltierEnabled,
-      peltierOutputPercent:
-          peltierOutputPercent ?? this.peltierOutputPercent,
+      peltierOutputPercent: peltierOutputPercent ?? this.peltierOutputPercent,
       pumpEnabled: pumpEnabled ?? this.pumpEnabled,
       pumpSpeedPercent: pumpSpeedPercent ?? this.pumpSpeedPercent,
       fanEnabled: fanEnabled ?? this.fanEnabled,
@@ -87,8 +86,7 @@ class SimulatorState {
           : adaptiveTargetC ?? this.adaptiveTargetC,
       rgbEnabled: rgbEnabled ?? this.rgbEnabled,
       rgbPreset: rgbPreset ?? this.rgbPreset,
-      rgbBrightnessPercent:
-          rgbBrightnessPercent ?? this.rgbBrightnessPercent,
+      rgbBrightnessPercent: rgbBrightnessPercent ?? this.rgbBrightnessPercent,
       lightingEffect: lightingEffect ?? this.lightingEffect,
     );
   }
@@ -113,20 +111,20 @@ class SimulatorState {
 
   @override
   int get hashCode => Object.hash(
-        mode,
-        peltierEnabled,
-        peltierOutputPercent,
-        pumpEnabled,
-        pumpSpeedPercent,
-        fanEnabled,
-        fanSpeedPercent,
-        demoTemperatureC,
-        adaptiveTargetC,
-        rgbEnabled,
-        rgbPreset,
-        rgbBrightnessPercent,
-        lightingEffect,
-      );
+    mode,
+    peltierEnabled,
+    peltierOutputPercent,
+    pumpEnabled,
+    pumpSpeedPercent,
+    fanEnabled,
+    fanSpeedPercent,
+    demoTemperatureC,
+    adaptiveTargetC,
+    rgbEnabled,
+    rgbPreset,
+    rgbBrightnessPercent,
+    lightingEffect,
+  );
 }
 
 sealed class SimulatorAction {
@@ -216,8 +214,9 @@ int adaptiveDemoOutputPercent(double temperatureC, double? targetC) {
 SimulatorState _normalize(SimulatorState state) {
   final peltierOn = state.peltierEnabled;
   return state.copyWith(
-    peltierOutputPercent:
-        peltierOn ? quantizePercent(state.peltierOutputPercent) : 0,
+    peltierOutputPercent: peltierOn
+        ? quantizePercent(state.peltierOutputPercent)
+        : 0,
     pumpEnabled: state.pumpEnabled || peltierOn,
     pumpSpeedPercent: quantizePercent(state.pumpSpeedPercent),
     fanEnabled: state.fanEnabled || peltierOn,
@@ -227,24 +226,20 @@ SimulatorState _normalize(SimulatorState state) {
 }
 
 /// Pure, deterministic simulation reducer. It has no platform or device access.
-SimulatorState reduceSimulator(
-  SimulatorState state,
-  SimulatorAction action,
-) {
+SimulatorState reduceSimulator(SimulatorState state, SimulatorAction action) {
   final current = _normalize(state);
 
   if (action is SetMode) {
-    final output = action.mode == OperatingMode.adaptive &&
-            current.peltierEnabled
+    final output =
+        action.mode == OperatingMode.adaptive && current.peltierEnabled
         ? adaptiveDemoOutputPercent(
             current.demoTemperatureC,
             current.adaptiveTargetC,
           )
         : current.peltierOutputPercent;
-    return _normalize(current.copyWith(
-      mode: action.mode,
-      peltierOutputPercent: output,
-    ));
+    return _normalize(
+      current.copyWith(mode: action.mode, peltierOutputPercent: output),
+    );
   }
 
   if (action is SetPeltierEnabled) {
@@ -255,27 +250,25 @@ SimulatorState reduceSimulator(
               current.adaptiveTargetC,
             )
           : current.peltierOutputPercent;
-      return _normalize(current.copyWith(
-        peltierEnabled: true,
-        peltierOutputPercent: output,
-        pumpEnabled: true,
-        fanEnabled: true,
-      ));
+      return _normalize(
+        current.copyWith(
+          peltierEnabled: true,
+          peltierOutputPercent: output,
+          pumpEnabled: true,
+          fanEnabled: true,
+        ),
+      );
     }
-    return _normalize(current.copyWith(
-      peltierEnabled: false,
-      peltierOutputPercent: 0,
-    ));
+    return _normalize(
+      current.copyWith(peltierEnabled: false, peltierOutputPercent: 0),
+    );
   }
 
   if (action is SetPeltierOutput) {
-    if (!current.peltierEnabled ||
-        current.mode != OperatingMode.manual) {
+    if (!current.peltierEnabled || current.mode != OperatingMode.manual) {
       return current;
     }
-    return _normalize(current.copyWith(
-      peltierOutputPercent: action.percent,
-    ));
+    return _normalize(current.copyWith(peltierOutputPercent: action.percent));
   }
 
   if (action is SetPumpEnabled) {
@@ -284,9 +277,7 @@ SimulatorState reduceSimulator(
   }
 
   if (action is SetPumpSpeed) {
-    return _normalize(current.copyWith(
-      pumpSpeedPercent: action.percent,
-    ));
+    return _normalize(current.copyWith(pumpSpeedPercent: action.percent));
   }
 
   if (action is SetFanEnabled) {
@@ -295,33 +286,31 @@ SimulatorState reduceSimulator(
   }
 
   if (action is SetFanSpeed) {
-    return _normalize(current.copyWith(
-      fanSpeedPercent: action.percent,
-    ));
+    return _normalize(current.copyWith(fanSpeedPercent: action.percent));
   }
 
   if (action is SetAdaptiveTargetInput) {
     final parsed = double.tryParse(action.text.trim());
     if (parsed == null || !parsed.isFinite) return current;
-    final output = current.peltierEnabled &&
-            current.mode == OperatingMode.adaptive
+    final output =
+        current.peltierEnabled && current.mode == OperatingMode.adaptive
         ? adaptiveDemoOutputPercent(current.demoTemperatureC, parsed)
         : current.peltierOutputPercent;
-    return _normalize(current.copyWith(
-      adaptiveTargetC: parsed,
-      peltierOutputPercent: output,
-    ));
+    return _normalize(
+      current.copyWith(adaptiveTargetC: parsed, peltierOutputPercent: output),
+    );
   }
 
   if (action is ClearAdaptiveTarget) {
-    return _normalize(current.copyWith(
-      clearAdaptiveTarget: true,
-      peltierOutputPercent:
-          current.peltierEnabled &&
-                  current.mode == OperatingMode.adaptive
-              ? 0
-              : current.peltierOutputPercent,
-    ));
+    return _normalize(
+      current.copyWith(
+        clearAdaptiveTarget: true,
+        peltierOutputPercent:
+            current.peltierEnabled && current.mode == OperatingMode.adaptive
+            ? 0
+            : current.peltierOutputPercent,
+      ),
+    );
   }
 
   if (action is SetRgbEnabled) {
@@ -333,9 +322,7 @@ SimulatorState reduceSimulator(
   }
 
   if (action is SetRgbBrightness) {
-    return _normalize(current.copyWith(
-      rgbBrightnessPercent: action.percent,
-    ));
+    return _normalize(current.copyWith(rgbBrightnessPercent: action.percent));
   }
 
   if (action is SetLightingEffect) {
@@ -375,16 +362,11 @@ TelemetryProjection projectTelemetry(SimulatorState state) {
   final peltierWatts = state.peltierEnabled
       ? state.peltierOutputPercent * 0.22
       : 0.0;
-  final pumpWatts =
-      state.pumpEnabled ? state.pumpSpeedPercent * 0.018 : 0.0;
-  final fanWatts =
-      state.fanEnabled ? state.fanSpeedPercent * 0.012 : 0.0;
-  final rgbWatts = state.rgbEnabled
-      ? state.rgbBrightnessPercent * 0.004
-      : 0.0;
+  final pumpWatts = state.pumpEnabled ? state.pumpSpeedPercent * 0.018 : 0.0;
+  final fanWatts = state.fanEnabled ? state.fanSpeedPercent * 0.012 : 0.0;
+  final rgbWatts = state.rgbEnabled ? state.rgbBrightnessPercent * 0.004 : 0.0;
   final demoWatts =
-      ((peltierWatts + pumpWatts + fanWatts + rgbWatts) * 10).round() /
-          10.0;
+      ((peltierWatts + pumpWatts + fanWatts + rgbWatts) * 10).round() / 10.0;
 
   return TelemetryProjection(
     temperatureC: state.demoTemperatureC,

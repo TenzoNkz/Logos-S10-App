@@ -150,8 +150,28 @@ Apply the anti-slop quality standard in MASTER_PROMPT.md to source, documentatio
 | [REPOSITORY_LOAD_MANIFEST.md](REPOSITORY_LOAD_MANIFEST.md) | Recursive role-based source/document loading map for Diskusi, Code and App subchats | TRACKED |
 | [REPOSITORY_UPGRADE_PLAN.md](REPOSITORY_UPGRADE_PLAN.md) | Exact tracked-file inventory and maintenance register | TRACKED |
 | [SKILLS_INDEX.md](SKILLS_INDEX.md) | Canonical engineering skill catalogue | TRACKED |
+| [app/.metadata](app/.metadata) | Flutter SDK project metadata for the Android-only application | TRACKED |
 | [app/README.md](app/README.md) | Canonical Flutter Android UI, simulation, language, theme, dependency and SDK specification | TRACKED |
 | [app/analysis_options.yaml](app/analysis_options.yaml) | Dart analyzer strictness and App lint rules | TRACKED |
+| [app/android/.gitignore](app/android/.gitignore) | Flutter 3.50.1-generated Android runner and Gradle configuration | TRACKED |
+| [app/android/app/build.gradle.kts](app/android/app/build.gradle.kts) | Flutter 3.50.1-generated Android runner and Gradle configuration | TRACKED |
+| [app/android/app/src/debug/AndroidManifest.xml](app/android/app/src/debug/AndroidManifest.xml) | Flutter 3.50.1-generated Android runner and Gradle configuration | TRACKED |
+| [app/android/app/src/main/AndroidManifest.xml](app/android/app/src/main/AndroidManifest.xml) | Flutter 3.50.1-generated Android runner and Gradle configuration | TRACKED |
+| [app/android/app/src/main/kotlin/com/horizon/logoss10ultra/MainActivity.kt](app/android/app/src/main/kotlin/com/horizon/logoss10ultra/MainActivity.kt) | Flutter 3.50.1-generated Android runner and Gradle configuration | TRACKED |
+| [app/android/app/src/main/res/drawable-v21/launch_background.xml](app/android/app/src/main/res/drawable-v21/launch_background.xml) | Flutter 3.50.1-generated Android runner and Gradle configuration | TRACKED |
+| [app/android/app/src/main/res/drawable/launch_background.xml](app/android/app/src/main/res/drawable/launch_background.xml) | Flutter 3.50.1-generated Android runner and Gradle configuration | TRACKED |
+| [app/android/app/src/main/res/mipmap-hdpi/ic_launcher.png](app/android/app/src/main/res/mipmap-hdpi/ic_launcher.png) | Flutter-generated Android launcher and platform resource | TRACKED |
+| [app/android/app/src/main/res/mipmap-mdpi/ic_launcher.png](app/android/app/src/main/res/mipmap-mdpi/ic_launcher.png) | Flutter-generated Android launcher and platform resource | TRACKED |
+| [app/android/app/src/main/res/mipmap-xhdpi/ic_launcher.png](app/android/app/src/main/res/mipmap-xhdpi/ic_launcher.png) | Flutter-generated Android launcher and platform resource | TRACKED |
+| [app/android/app/src/main/res/mipmap-xxhdpi/ic_launcher.png](app/android/app/src/main/res/mipmap-xxhdpi/ic_launcher.png) | Flutter-generated Android launcher and platform resource | TRACKED |
+| [app/android/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png](app/android/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png) | Flutter-generated Android launcher and platform resource | TRACKED |
+| [app/android/app/src/main/res/values-night/styles.xml](app/android/app/src/main/res/values-night/styles.xml) | Flutter 3.50.1-generated Android runner and Gradle configuration | TRACKED |
+| [app/android/app/src/main/res/values/styles.xml](app/android/app/src/main/res/values/styles.xml) | Flutter 3.50.1-generated Android runner and Gradle configuration | TRACKED |
+| [app/android/app/src/profile/AndroidManifest.xml](app/android/app/src/profile/AndroidManifest.xml) | Flutter 3.50.1-generated Android runner and Gradle configuration | TRACKED |
+| [app/android/build.gradle.kts](app/android/build.gradle.kts) | Flutter 3.50.1-generated Android runner and Gradle configuration | TRACKED |
+| [app/android/gradle.properties](app/android/gradle.properties) | Flutter 3.50.1-generated Android runner and Gradle configuration | TRACKED |
+| [app/android/gradle/wrapper/gradle-wrapper.properties](app/android/gradle/wrapper/gradle-wrapper.properties) | Flutter 3.50.1-generated Android runner and Gradle configuration | TRACKED |
+| [app/android/settings.gradle.kts](app/android/settings.gradle.kts) | Flutter 3.50.1-generated Android runner and Gradle configuration | TRACKED |
 | [app/lib/main.dart](app/lib/main.dart) | Flutter Android application entrypoint | TRACKED |
 | [app/lib/simulation/simulator_state.dart](app/lib/simulation/simulator_state.dart) | Pure typed simulator state, deterministic reducer and read-only telemetry projection | TRACKED |
 | [app/lib/ui/app_primitives.dart](app/lib/ui/app_primitives.dart) | Dark Liquid Glass design tokens and reusable accessible controls | TRACKED |
@@ -159,6 +179,7 @@ Apply the anti-slop quality standard in MASTER_PROMPT.md to source, documentatio
 | [app/lib/ui/lighting_screen.dart](app/lib/ui/lighting_screen.dart) | Local RGB presets, brightness, effects and preview | TRACKED |
 | [app/lib/ui/logos_s10_app.dart](app/lib/ui/logos_s10_app.dart) | LOGOS S10 ULTRA Flutter app shell, state owner and Control/Lighting navigation | TRACKED |
 | [app/lib/ui/status_display.dart](app/lib/ui/status_display.dart) | Read-only 1.8-inch simulated telemetry preview | TRACKED |
+| [app/pubspec.lock](app/pubspec.lock) | Locked Flutter 3.50.1 Pub dependency resolution for reproducible Android builds | TRACKED |
 | [app/pubspec.yaml](app/pubspec.yaml) | Flutter package manifest, pinned framework constraints and official material_ui dependency | TRACKED |
 | [app/test/logos_s10_app_test.dart](app/test/logos_s10_app_test.dart) | Flutter widget tests for branding, navigation, interlocks, target validation and RGB UI | TRACKED |
 | [app/test/simulation/simulator_reducer_test.dart](app/test/simulation/simulator_reducer_test.dart) | Pure simulator reducer unit tests for bounds, interlocks, Adaptive logic and telemetry | TRACKED |

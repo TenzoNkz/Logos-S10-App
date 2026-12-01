@@ -71,83 +71,80 @@ class _LogosS10AppState extends State<LogosS10App> {
         builder: (homeContext) {
           final reducedMotion = MediaQuery.of(homeContext).disableAnimations;
           return Scaffold(
-        body: DecoratedBox(
-          decoration: const BoxDecoration(
-            gradient: LinearGradient(
-              begin: Alignment.topCenter,
-              end: Alignment.bottomCenter,
-              colors: [
-                Color(0xFF1B1D22),
-                canvasColor,
-                Color(0xFF0D0E11),
-              ],
-            ),
-          ),
-          child: SafeArea(
-            child: Center(
-              child: ConstrainedBox(
-                constraints: const BoxConstraints(maxWidth: 360),
-                child: SingleChildScrollView(
-                  padding: const EdgeInsets.fromLTRB(14, 8, 14, 22),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.stretch,
-                    children: [
-                      appHeader(),
-                      const SizedBox(height: 14),
-                      Row(
+            body: DecoratedBox(
+              decoration: const BoxDecoration(
+                gradient: LinearGradient(
+                  begin: Alignment.topCenter,
+                  end: Alignment.bottomCenter,
+                  colors: [Color(0xFF1B1D22), canvasColor, Color(0xFF0D0E11)],
+                ),
+              ),
+              child: SafeArea(
+                child: Center(
+                  child: ConstrainedBox(
+                    constraints: const BoxConstraints(maxWidth: 360),
+                    child: SingleChildScrollView(
+                      padding: const EdgeInsets.fromLTRB(14, 8, 14, 22),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
                         children: [
-                          Expanded(
-                            child: FilledButton(
-                              key: const ValueKey('destination-control'),
-                              style: goldButtonStyle(
-                                selected:
-                                    _destination == _Destination.control,
+                          appHeader(),
+                          const SizedBox(height: 14),
+                          Row(
+                            children: [
+                              Expanded(
+                                child: FilledButton(
+                                  key: const ValueKey('destination-control'),
+                                  style: goldButtonStyle(
+                                    selected:
+                                        _destination == _Destination.control,
+                                  ),
+                                  onPressed: () => setState(
+                                    () => _destination = _Destination.control,
+                                  ),
+                                  child: const Text('CONTROL'),
+                                ),
                               ),
-                              onPressed: () => setState(
-                                () => _destination = _Destination.control,
+                              const SizedBox(width: 8),
+                              Expanded(
+                                child: FilledButton(
+                                  key: const ValueKey('destination-lighting'),
+                                  style: goldButtonStyle(
+                                    selected:
+                                        _destination == _Destination.lighting,
+                                  ),
+                                  onPressed: () => setState(
+                                    () => _destination = _Destination.lighting,
+                                  ),
+                                  child: const Text('LIGHTING'),
+                                ),
                               ),
-                              child: const Text('CONTROL'),
-                            ),
+                            ],
                           ),
-                          const SizedBox(width: 8),
-                          Expanded(
-                            child: FilledButton(
-                              key: const ValueKey('destination-lighting'),
-                              style: goldButtonStyle(
-                                selected:
-                                    _destination == _Destination.lighting,
-                              ),
-                              onPressed: () => setState(
-                                () => _destination = _Destination.lighting,
-                              ),
-                              child: const Text('LIGHTING'),
-                            ),
+                          const SizedBox(height: 14),
+                          AnimatedSwitcher(
+                            duration: reducedMotion
+                                ? Duration.zero
+                                : const Duration(milliseconds: 200),
+                            child: _destination == _Destination.control
+                                ? ControlScreen(
+                                    key: const ValueKey('control-screen'),
+                                    state: _simulator,
+                                    dispatch: _dispatch,
+                                  )
+                                : LightingScreen(
+                                    key: const ValueKey('lighting-screen'),
+                                    state: _simulator,
+                                    dispatch: _dispatch,
+                                  ),
                           ),
                         ],
                       ),
-                      const SizedBox(height: 14),
-                      AnimatedSwitcher(
-                        duration: reducedMotion ? Duration.zero
-                            : const Duration(milliseconds: 200),
-                        child: _destination == _Destination.control
-                            ? ControlScreen(
-                                key: const ValueKey('control-screen'),
-                                state: _simulator,
-                                dispatch: _dispatch,
-                              )
-                            : LightingScreen(
-                                key: const ValueKey('lighting-screen'),
-                                state: _simulator,
-                                dispatch: _dispatch,
-                              ),
-                      ),
-                    ],
+                    ),
                   ),
                 ),
               ),
             ),
-          ),
-        ),
           );
         },
       ),

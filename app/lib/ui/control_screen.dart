@@ -5,11 +5,7 @@ import 'package:logos_s10_ultra/ui/app_primitives.dart';
 import 'package:logos_s10_ultra/ui/status_display.dart';
 
 class ControlScreen extends StatelessWidget {
-  const ControlScreen({
-    required this.state,
-    required this.dispatch,
-    super.key,
-  });
+  const ControlScreen({required this.state, required this.dispatch, super.key});
 
   final SimulatorState state;
   final ValueChanged<SimulatorAction> dispatch;
@@ -99,10 +95,7 @@ class ControlScreen extends StatelessWidget {
                         SizedBox(height: 3),
                         Text(
                           'SUPPLY RAIL',
-                          style: TextStyle(
-                            color: mutedTextColor,
-                            fontSize: 9,
-                          ),
+                          style: TextStyle(color: mutedTextColor, fontSize: 9),
                         ),
                       ],
                     ),
@@ -110,8 +103,7 @@ class ControlScreen extends StatelessWidget {
                   labeledSwitch(
                     label: 'Peltier',
                     value: state.peltierEnabled,
-                    onChanged: (value) =>
-                        dispatch(SetPeltierEnabled(value)),
+                    onChanged: (value) => dispatch(SetPeltierEnabled(value)),
                     key: const ValueKey('peltier-power-toggle'),
                   ),
                 ],
@@ -119,11 +111,10 @@ class ControlScreen extends StatelessWidget {
               percentControl(
                 label: 'PELTIER OUTPUT',
                 percent: state.peltierOutputPercent,
-                enabled: state.peltierEnabled &&
-                    state.mode == OperatingMode.manual,
+                enabled:
+                    state.peltierEnabled && state.mode == OperatingMode.manual,
                 key: const ValueKey('peltier-output'),
-                onChanged: (value) =>
-                    dispatch(SetPeltierOutput(value)),
+                onChanged: (value) => dispatch(SetPeltierOutput(value)),
               ),
             ],
           ),
@@ -135,10 +126,8 @@ class ControlScreen extends StatelessWidget {
           locked: state.peltierEnabled,
           powerKey: const ValueKey('pump-power-toggle'),
           speedKey: const ValueKey('pump-speed'),
-          onPowerChanged: (value) =>
-              dispatch(SetPumpEnabled(value)),
-          onSpeedChanged: (value) =>
-              dispatch(SetPumpSpeed(value)),
+          onPowerChanged: (value) => dispatch(SetPumpEnabled(value)),
+          onSpeedChanged: (value) => dispatch(SetPumpSpeed(value)),
         ),
         _PowerControlCard(
           title: 'FAN',
@@ -147,10 +136,8 @@ class ControlScreen extends StatelessWidget {
           locked: state.peltierEnabled,
           powerKey: const ValueKey('fan-power-toggle'),
           speedKey: const ValueKey('fan-speed'),
-          onPowerChanged: (value) =>
-              dispatch(SetFanEnabled(value)),
-          onSpeedChanged: (value) =>
-              dispatch(SetFanSpeed(value)),
+          onPowerChanged: (value) => dispatch(SetFanEnabled(value)),
+          onSpeedChanged: (value) => dispatch(SetFanSpeed(value)),
         ),
         sectionHeading('1.8-INCH DISPLAY'),
         StatusDisplay(state: state),
@@ -180,9 +167,7 @@ class _AdaptiveTargetInputState extends State<AdaptiveTargetInput> {
   @override
   void initState() {
     super.initState();
-    _controller = TextEditingController(
-      text: widget.targetC?.toString() ?? '',
-    );
+    _controller = TextEditingController(text: widget.targetC?.toString() ?? '');
   }
 
   @override

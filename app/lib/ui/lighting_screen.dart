@@ -17,9 +17,7 @@ class LightingScreen extends StatelessWidget {
 
   BoxDecoration _previewDecoration(BuildContext context) {
     final reducedMotion = MediaQuery.of(context).disableAnimations;
-    final opacity = state.rgbEnabled
-        ? state.rgbBrightnessPercent / 100.0
-        : 0.0;
+    final opacity = state.rgbEnabled ? state.rgbBrightnessPercent / 100.0 : 0.0;
     if (!state.rgbEnabled) {
       return BoxDecoration(
         color: raisedSurfaceColor,
@@ -30,36 +28,39 @@ class LightingScreen extends StatelessWidget {
 
     return switch (state.lightingEffect) {
       LightingEffect.staticEffect => BoxDecoration(
-          color: _activeColor.withValues(alpha: opacity),
-          borderRadius: BorderRadius.circular(14),
-        ),
+        color: _activeColor.withValues(alpha: opacity),
+        borderRadius: BorderRadius.circular(14),
+      ),
       LightingEffect.pulse => BoxDecoration(
-          color: _activeColor.withValues(alpha: 
-            (reducedMotion ? opacity : opacity * 0.72),
-          ),
-          borderRadius: BorderRadius.circular(14),
-          border: Border.all(color: goldColor.withValues(alpha: 150 / 255.0), width: 1.5),
-          boxShadow: reducedMotion
-              ? const []
-              : [
-                  BoxShadow(
-                    color: _activeColor.withValues(alpha: 65 / 255.0),
-                    blurRadius: 16,
-                    spreadRadius: 1,
-                  ),
-                ],
+        color: _activeColor.withValues(
+          alpha: (reducedMotion ? opacity : opacity * 0.72),
         ),
+        borderRadius: BorderRadius.circular(14),
+        border: Border.all(
+          color: goldColor.withValues(alpha: 150 / 255.0),
+          width: 1.5,
+        ),
+        boxShadow: reducedMotion
+            ? const []
+            : [
+                BoxShadow(
+                  color: _activeColor.withValues(alpha: 65 / 255.0),
+                  blurRadius: 16,
+                  spreadRadius: 1,
+                ),
+              ],
+      ),
       LightingEffect.spectrum => BoxDecoration(
-          gradient: LinearGradient(
-            colors: [
-              const Color(0xFFFF647C).withValues(alpha: opacity),
-              const Color(0xFFFFD66B).withValues(alpha: opacity),
-              const Color(0xFF78DDF2).withValues(alpha: opacity),
-              const Color(0xFFB7A0FF).withValues(alpha: opacity),
-            ],
-          ),
-          borderRadius: BorderRadius.circular(14),
+        gradient: LinearGradient(
+          colors: [
+            const Color(0xFFFF647C).withValues(alpha: opacity),
+            const Color(0xFFFFD66B).withValues(alpha: opacity),
+            const Color(0xFF78DDF2).withValues(alpha: opacity),
+            const Color(0xFFB7A0FF).withValues(alpha: opacity),
+          ],
         ),
+        borderRadius: BorderRadius.circular(14),
+      ),
     };
   }
 
@@ -89,8 +90,7 @@ class LightingScreen extends StatelessWidget {
               labeledSwitch(
                 label: 'RGB',
                 value: state.rgbEnabled,
-                onChanged: (value) =>
-                    dispatch(SetRgbEnabled(value)),
+                onChanged: (value) => dispatch(SetRgbEnabled(value)),
                 key: const ValueKey('rgb-power-toggle'),
               ),
               const SizedBox(height: 10),
@@ -126,8 +126,7 @@ class LightingScreen extends StatelessWidget {
                       padding: const EdgeInsets.symmetric(horizontal: 3),
                       child: OutlinedButton(
                         key: ValueKey('rgb-preset-' + preset.name),
-                        onPressed: () =>
-                            dispatch(SetRgbPreset(preset)),
+                        onPressed: () => dispatch(SetRgbPreset(preset)),
                         style: OutlinedButton.styleFrom(
                           minimumSize: const Size(48, 50),
                           padding: const EdgeInsets.symmetric(horizontal: 4),
@@ -193,9 +192,7 @@ class LightingScreen extends StatelessWidget {
                   max: 100,
                   divisions: 10,
                   onChanged: state.rgbEnabled
-                      ? (value) => dispatch(
-                            SetRgbBrightness(value.round()),
-                          )
+                      ? (value) => dispatch(SetRgbBrightness(value.round()))
                       : null,
                 ),
               ),
@@ -222,8 +219,7 @@ class LightingScreen extends StatelessWidget {
                   child: FilledButton(
                     key: ValueKey('lighting-effect-' + effect.name),
                     style: goldButtonStyle(selected: selected),
-                    onPressed: () =>
-                        dispatch(SetLightingEffect(effect)),
+                    onPressed: () => dispatch(SetLightingEffect(effect)),
                     child: Text(effect.label.toUpperCase()),
                   ),
                 );

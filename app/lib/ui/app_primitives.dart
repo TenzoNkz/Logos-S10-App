@@ -95,9 +95,7 @@ Widget percentControl({
           min: 0,
           max: 100,
           divisions: 10,
-          onChanged: enabled
-              ? (value) => onChanged(value.round())
-              : null,
+          onChanged: enabled ? (value) => onChanged(value.round()) : null,
         ),
       ),
     ],
@@ -132,11 +130,7 @@ Widget labeledSwitch({
       Semantics(
         label: '$label power',
         value: value ? 'On' : 'Off',
-        child: Switch(
-          key: key,
-          value: value,
-          onChanged: onChanged,
-        ),
+        child: Switch(key: key, value: value, onChanged: onChanged),
       ),
     ],
   );
@@ -149,9 +143,7 @@ ButtonStyle goldButtonStyle({bool selected = true}) {
     foregroundColor: selected ? const Color(0xFF171717) : primaryTextColor,
     disabledBackgroundColor: const Color(0xFF4B463B),
     disabledForegroundColor: primaryTextColor,
-    shape: RoundedRectangleBorder(
-      borderRadius: BorderRadius.circular(13),
-    ),
+    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(13)),
     textStyle: const TextStyle(
       fontSize: 11,
       fontWeight: FontWeight.w700,
