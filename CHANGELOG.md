@@ -1,3 +1,12 @@
+## 2026-12-01 — Owner-directed Code Full-first Flutter App task sequence
+
+- The owner directed that remaining Flutter App source repair must be completed through CODE_WORK_PACKAGE / Eksekusi Code Full! before a new BUILD_APP_TASK / Eksekusi Build App! is issued.
+- Superseded LOGOS-FLUTTER-001 as an active Build App dispatch after the fresh Build App starter correctly refused to take over an IN_PROGRESS task from another conversation. The task's prior evidence is retained; no App acceptance is implied.
+- Prepared LOGOS-FLUTTER-CODE-002 at base SHA e39fe7655743f699782c6d55d93549fce02e25eb, with exactly one writable path: app/test/simulation/simulator_reducer_test.dart.
+- Recorded the two confirmed prefer_const_declarations analyzer findings at lines 22:7 and 36:7 from failed runs 46570492802 and 46570665191. Tests, APK build and artifact upload were skipped in those runs.
+- BUILD_APP_TASK remains NONE until Code Full closes the new package at an exact SHA and issues the dependent build/QC task.
+- No App/Firmware implementation source, dependency, workflow, hardware or physical operation was changed by this re-sequencing.
+
 ## 2026-12-01 — Flutter Android App migration started
 
 - Consumed BUILD_APP_TASK LOGOS-FLUTTER-001 in the original Eksekusi Build App! conversation; the slot is IN_PROGRESS and must not be dispatched to a parallel executor.
