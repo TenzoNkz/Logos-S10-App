@@ -1,6 +1,6 @@
 # LOGOS S10 — Immediate Handover
 
-> Current phase: Repository reset committed; validation workflow recovery and clean Flutter rebuild preparation.
+> Current phase: Clean Flutter Android source rebuild prepared; canonical documentation aligned for Code Full dispatch.
 > Task state: CODE_WORK_PACKAGE = READY_FOR_EXECUTION_COMMAND — LOGOS-FLUTTER-REBUILD-001. BUILD_APP_TASK = NONE.
 
 ## Verified reset outcome
@@ -11,8 +11,8 @@
 | Active App directory | ABSENT — all former Flutter implementation and generated Android runner files removed from active tree |
 | App specification | Preserved at docs/product/APP_SPECIFICATION.md |
 | Repository layout | Governance under brain/, engineering records under docs/, hardware registers under hardware/, checker tests under tests/repository/, build evidence under evidence/app/ |
-| Current reset-validation repair | Commit bac4675532ebc18f7e46eb7e51557dbf6f4dc81c; initial CI run: 24/25 tests passed, one assertion needs canonical-path update |
-| New Code Full task | LOGOS-FLUTTER-REBUILD-001 — READY_FOR_EXECUTION_COMMAND at baseline 5ece04b0704725204e85ee96f087ebee3a28fd79 |
+| Final structural validation | Baseline 5ece04b0704725204e85ee96f087ebee3a28fd79; Documentation Validation run 46640922872 passed. Follow-up READY-state validation run 46641564491 passed on exact SHA 66af48f76df52f1193d9f47aaefd5f5e16e35e7d. |
+| New Code Full task | LOGOS-FLUTTER-REBUILD-001 — READY_FOR_EXECUTION_COMMAND; source baseline 5ece04b0704725204e85ee96f087ebee3a28fd79; latest reviewed main 859dbe95d2bef223b02b87bada6affd9a7fb6a44 |
 | Build App | NONE — cannot be dispatched until Code Full closes source validation |
 | Former tasks | LOGOS-FLUTTER-001 and LOGOS-FLUTTER-CODE-002 superseded as active dispatches; Git history retained |
 | Flutter stack | Flutter stable 3.50.1 / Dart 3.14.0 / official material_ui 1.11.1 |
@@ -29,7 +29,7 @@
 
 ## Immediate next owner action
 
-Structural validation and READY dispatch are complete. Send the full Eksekusi Code Full! starter from brain/operations/CHAT_TRANSFER_PROMPTS.md as one message in its dedicated conversation. It consumes LOGOS-FLUTTER-REBUILD-001 at validated baseline 5ece04b0704725204e85ee96f087ebee3a28fd79. Do not send Build App until Code Full closes source verification.
+Diskusi has reconciled the product status, project/package name, Code Full implementation ownership and dependent Build App procedure. Send the full Eksekusi Code Full! starter from brain/operations/CHAT_TRANSFER_PROMPTS.md exactly once as one message in its dedicated conversation. It consumes LOGOS-FLUTTER-REBUILD-001 from the latest live main after confirming the validated structural baseline 5ece04b0704725204e85ee96f087ebee3a28fd79 remains free of App/Firmware implementation drift. Do not send Build App until Code Full closes source verification and issues the linked BUILD_APP_TASK.
 
 The new package rebuilds a complete Android-only Flutter project under an empty app/, generates the runner with Flutter 3.50.1, implements the approved specification and adds tests. Build App remains NONE until Code Full closes source validation.
 

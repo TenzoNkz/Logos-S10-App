@@ -1,3 +1,12 @@
+## 2026-12-01 — Flutter Android rebuild package reconciled for Code Full
+
+- Reconciled the canonical App specification with the active `CODE_WORK_PACKAGE = READY_FOR_EXECUTION_COMMAND — LOGOS-FLUTTER-REBUILD-001` status.
+- Aligned the Flutter project/package name to `logos_s10_ultra` while retaining Android application ID and namespace `com.horizon.logoss10ultra`.
+- Clarified that Code Full owns App source, App-owned tests, Android runner and initial Pub lock creation; Build App owns only the dependent formatter/analyzer/test re-check, Android debug APK build/QC, artifact evidence and exact task-allowlisted App-only repairs.
+- Replaced obsolete Build App bootstrap instructions with the existing read-only, exact-source-SHA `app-validation.yml` procedure.
+- Expanded the Code Work Package with explicit current-main comparison rules, dependencies/preconditions, Pub lock creation/verification sequence, source evidence and fail-closed stop conditions. The sole writable path remains `app/**`.
+- No Flutter App source, Firmware source, dependency, hardware record, workflow or physical operation was changed. No APK/build/artifact is claimed.
+
 ## 2026-12-01 — Owner-directed Code Full-first Flutter App task sequence
 
 - The owner directed that remaining Flutter App source repair must be completed through CODE_WORK_PACKAGE / Eksekusi Code Full! before a new BUILD_APP_TASK / Eksekusi Build App! is issued.

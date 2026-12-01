@@ -69,10 +69,15 @@ Shared checkpoint for three independent LOGOS subchats: Diskusi!, Eksekusi Code 
 - Status: READY_FOR_EXECUTION_COMMAND — approved for initial Code Full dispatch.
 - Owner authorization: explicit owner instruction dated 2026-12-01 to remove the failed active App implementation and rebuild as a clean Flutter Android project.
 - Target branch: main.
-- Validated source baseline SHA: 5ece04b0704725204e85ee96f087ebee3a28fd79.
-- Baseline tree SHA: b8402f876d4ebc7bf2a68d3df85873f3756a7e10.
-- Baseline recursive tree: 134 entries / 83 blobs; truncated=false; app/ is absent.
+- Validated structural baseline SHA: 5ece04b0704725204e85ee96f087ebee3a28fd79.
+- Validated structural baseline tree SHA: b8402f876d4ebc7bf2a68d3df85873f3756a7e10.
+- Validated structural baseline: 134 recursive entries / 83 blobs; truncated=false; app/ absent.
+- Latest main inspected during this package reconciliation: 859dbe95d2bef223b02b87bada6affd9a7fb6a44; tree SHA 7f370f9e87ded3d30d3e591c6d7990841fd42853; 134 entries / 83 blobs; truncated=false; app/ absent.
+- Main-to-baseline comparison at reconciliation showed only documentation/status/evidence paths changed; no app/** or Firmware .ino implementation was introduced.
+- Execution parent rule: Code Full must fetch the latest main HEAD and complete recursive tree at dispatch, compare them with the validated structural baseline, and use the latest main HEAD as the commit parent. Preserve all current documentation/status commits. Proceed only when app/ remains absent and no App/Firmware implementation path has changed since the validated baseline. If any such path changed or main moves during the initial write sequence, stop and reconcile before editing.
 - Product authority: docs/product/APP_SPECIFICATION.md.
+- App project/package name: logos_s10_ultra.
+- Android application ID and namespace: com.horizon.logoss10ultra.
 - Build/QC authority: dependent BUILD_APP_TASK, issued only after Code Full source-level closeout.
 
 #### Objective
@@ -81,46 +86,64 @@ Create a complete Android-only Flutter project under the absent app/ directory. 
 
 #### Exact writable paths
 
-- ADD/MODIFY: app/** only. No tracked app/ directory exists at the dispatch baseline.
+- ADD/MODIFY: app/** only. No tracked app/ directory exists at the validated structural baseline.
 - No other path is writable. The read-only Build App workflow exists at .github/workflows/app-validation.yml.
+
+#### Dependencies and preconditions
+
+- docs/product/APP_SPECIFICATION.md is the canonical product/UI and dependency authority.
+- Flutter stable 3.50.1 and bundled Dart 3.14.0 must be available. Record exact command output; do not silently substitute another channel or patch.
+- Use the standalone official material_ui package at exactly 1.11.1. Keep direct dependencies minimal and exact; do not add unapproved third-party packages.
+- app/ must still be absent at the live execution parent. Do not overwrite an unexpected directory or import historical source from Git history.
+- Firmware, hardware identity, GPIO, power and physical-operation work are not dependencies for this local-only App task and are outside its scope.
 
 #### Required implementation
 
-1. Generate the project using Flutter stable 3.50.1: flutter create --platforms=android --project-name=logoss10ultra --org=com.horizon app.
+1. Generate the project using Flutter stable 3.50.1: flutter create --platforms=android --project-name=logos_s10_ultra --org=com.horizon app.
 2. Keep one Flutter project root at app/ with pubspec.yaml, pubspec.lock, analysis_options.yaml, lib/, test/, .metadata and the complete generated android/ runner, including executable gradlew, gradlew.bat and gradle-wrapper.jar.
 3. Pin Flutter 3.50.1 / bundled Dart 3.14.0 and official standalone material_ui 1.11.1. Do not use package:flutter/material.dart or unbounded direct dependencies.
-4. Set Android application ID to com.horizon.logoss10ultra. Do not generate iOS, web or desktop scaffolds.
+4. Set the Android application ID and namespace to com.horizon.logoss10ultra. Do not generate iOS, web or desktop scaffolds.
 5. Implement Control and Lighting; Peltier master interlock with Pump/Fan behavior; 0–100% controls in 10% increments; retained individual Pump/Fan states after Peltier is switched off; read-only SIM °C / SIM W telemetry; RGB presets, brightness and effects.
 6. Use one explicit simulator state owner/reducer and typed events, clamped/quantized values and deterministic simulation only. Keep all visible UI, semantics, validation and status text in English.
 7. Preserve the dark Liquid Glass charcoal/near-black visual system with restrained gold accents and LOGOS S10 ULTRA / DEVELOPED BY HORIZON identity.
-8. Add unit/widget tests for state reducer, interlock, range quantization, retained states, read-only telemetry and both primary destinations. Do not weaken expected behavior.
+8. Add focused unit/widget tests for state transitions, interlock, range quantization, retained states, read-only telemetry and both primary destinations. Do not weaken expected behavior.
+9. Create the initial committed Pub lock by running flutter pub get after the final dependency declarations are in place. Then verify the committed lock with flutter pub get --enforce-lockfile; do not run the enforce-only command against a project that has no lockfile yet.
 
 #### Invariants and exclusions
 
 - App remains a local visual simulator only. No BLE, Bluetooth, Wi-Fi, network, USB, serial, GPIO, sensor, actuator, hardware or external-service interfaces.
 - No fake physical measurement, telemetry assertion, cooling-performance statement or safety approval.
-- No Firmware source, hardware, requirements, safety, documentation, workflow, dependency outside app/, production signing, Play publication, secret, emulator, device or physical operation.
+- No Firmware source, hardware, requirements, safety, documentation, workflow, repository tooling, production signing, Play publication, secret, emulator, device or physical operation.
 - Do not modify .github/workflows/app-validation.yml, repository scripts, inventory or any path outside app/**.
 - No APK/build artifact is a Code Full deliverable. Build App handles debug APK, checksum and Actions artifact after Code Full closes.
 
 #### Required source checks
 
 Record exact flutter --version and dart --version, then run from app/:
-- flutter pub get --enforce-lockfile
-- dart format --output=none --set-exit-if-changed lib test
-- flutter analyze --fatal-infos
-- flutter test --reporter expanded
+- flutter pub get --enforce-lockfile (after app/pubspec.lock has been created and committed).
+- dart format --output=none --set-exit-if-changed lib test.
+- flutter analyze --fatal-infos.
+- flutter test --reporter expanded.
 
 Do not fabricate results when the pinned toolchain is unavailable. Do not dispatch Build App until formatter, analyzer and all tests are verified PASS.
 
+#### Required evidence
+
+- Exact live execution-parent SHA/tree before the first write; validated structural baseline SHA/tree and comparison result.
+- Exact resulting source commit SHA and recursive tree SHA/count/truncation state.
+- Flutter/Dart versions, pubspec.yaml and pubspec.lock read-back, and actual command output for lock verification, formatting, analysis and tests.
+- Full diff, changed-path list, blob read-back and confirmation that all changed paths are within app/**.
+- Explicit NOT RUN / BLOCKED reasons and residual limitations; no APK, hardware or physical evidence is implied.
+
 #### Acceptance and stop conditions
 
-- One complete Android Flutter project exists under app/ with the exact package ID, pinned dependency state, generated Android runner and no second project root.
+- One complete Android Flutter project exists under app/ with the exact project name, Android application ID/namespace, pinned dependency state, generated Android runner and no second project root.
 - All approved UI/simulator behavior is implemented and covered by passing tests.
 - Mandatory source checks pass; record tool versions, command outputs, base/final SHA, recursive tree, full diff and read-back.
 - Diff is wholly within app/; product specification and Firmware/hardware/safety records remain unchanged.
-- After successful closeout, Code Full publishes linked BUILD_APP_TASK = READY_FOR_BUILD_COMMAND with exact source SHA and Android debug APK/QC/artifact acceptance. Until then BUILD_APP_TASK = NONE.
-- Stop on out-of-scope product decisions, dependency/version changes, safety/hardware interfaces, signing secrets, unavailable services or failures not repairable within app/**.
+- After successful closeout, Code Full publishes linked BUILD_APP_TASK = READY_FOR_BUILD_COMMAND with exact source SHA, Android debug APK/QC/artifact acceptance and an explicit App-only repair allowlist. Until then BUILD_APP_TASK = NONE.
+- Stop if app/ unexpectedly exists, the validated baseline comparison shows implementation drift, Flutter/material_ui versions cannot be honored, an out-of-scope product or safety decision is required, a new dependency is needed without approval, a hardware interface is proposed, signing secrets/services are required, the toolchain is unavailable, or a failure cannot be repaired within app/**.
+
 
 ### BUILD_APP_TASK — NONE
 
