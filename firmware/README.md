@@ -1,16 +1,14 @@
 # Firmware Workspace
 
-This directory owns the embedded Firmware source workspace and owner-operated ArduinoDroid handoff. No Firmware sketch has been created or approved yet.
+This directory owns the future embedded Firmware source, build provenance and owner-operated ArduinoDroid handoff.
 
-## Current status
+## Current state
 
-- Target selection: ESP32-S3 DevKitC-1 N16R8 — OWNER-REPORTED.
-- Exact module suffix and PCB revision: NOT PHYSICALLY VERIFIED.
-- Framework/toolchain: NOT SELECTED.
-- GPIO allocation: NOT APPROVED.
-- Firmware source: NOT STARTED.
-- Firmware compile evidence: NONE.
-- Firmware flash/bench evidence: NONE.
+- ESP32-S3 DevKitC-1 N16R8 — OWNER-SELECTED; exact module suffix and PCB revision NOT PHYSICALLY VERIFIED.
+- Firmware framework/toolchain — NOT SELECTED.
+- GPIO allocation — NOT APPROVED.
+- Firmware source — NOT STARTED.
+- Firmware compile, flash and bench evidence — NONE.
 
 ## Canonical references
 
@@ -20,11 +18,11 @@ This directory owns the embedded Firmware source workspace and owner-operated Ar
 - [Power tree](../hardware/power/POWER_TREE.md)
 - [Pinout register](../hardware/pinout/PINOUT_REGISTER.md)
 - [Firmware technical reference](../docs/architecture/FIRMWARE_TECHNICAL_REFERENCE.md)
-- [Owner ArduinoDroid handoff](ARDUINODROID_FLASH_HANDOFF.md)
+- [ArduinoDroid owner handoff](ARDUINODROID_FLASH_HANDOFF.md)
 - [Release manifest template](../docs/templates/RELEASE_MANIFEST_TEMPLATE.md)
 
 ## Ownership and entry criteria
 
-Eksekusi Code Full! owns Firmware source changes through CODE_WORK_PACKAGE. Firmware must be delivered as one Arduino sketch whose directory and primary .ino basename match. The owner manually compiles/flashes using ArduinoDroid. ChatGPT does not connect to the board, operate ArduinoDroid, upload Firmware, open serial/device connections or run physical tests.
+Eksekusi Code Full! owns Firmware source through CODE_WORK_PACKAGE. Deliver one Arduino sketch with a primary `.ino` file whose name matches its sketch directory. Physical board/module identity, memory/strap/USB/JTAG restrictions, firmware platform, safe-state requirements and driver/sensor interfaces must be reviewed before implementation.
 
-Before source implementation, identify the exact physical board/module, verify pin/memory/strap/USB/JTAG constraints, approve the framework/toolchain, define requirements and safe states, and complete driver/sensor interface review. A compiled binary must be traceable to its exact source SHA, board, framework/toolchain, build configuration and checksum before owner handoff.
+The owner compiles and flashes manually in ArduinoDroid. ChatGPT must not connect to a device, open serial, upload Firmware, actuate GPIO, energize loads or perform physical tests.
