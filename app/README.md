@@ -2,12 +2,12 @@
 
 ## Authority and implementation state
 
-This file is the canonical product/UI specification for `LOGOS-FLUTTER-001`. The owner explicitly changed the companion application framework from native Android/Kotlin to Flutter on 2026-11-30 and restored the separate `Eksekusi Build App!` workflow.
+This file is the canonical product/UI specification for the Flutter Android simulator. The owner selected Flutter on 2026-11-30 and directed on 2026-12-01 that new App source implementation/review must pass through Eksekusi Code Full! before the dependent Eksekusi Build App! build/QC task.
 
-- Active task authority: `BUILD_APP_TASK` in the active section of `CHAT_TRANSFER.md`.
-- Required command: `Eksekusi Build App!`.
-- Current Flutter source status: NOT STARTED — no Flutter/Dart source, pubspec lockfile or Flutter-generated Android runner has been committed yet.
-- Legacy source inventory: Kotlin/Jetpack Compose simulator classes, Compose/JUnit tests, a native Android manifest and the old root/app Gradle project are currently tracked from commit `7c2b0502314666354af15459085916096c5506b5`. This is a superseded implementation candidate with no successful Android build/test evidence recorded. `LOGOS-FLUTTER-001` must port the agreed behavior to Flutter and retire/replace those legacy files within its allowlist.
+- Active source-implementation authority: `CODE_WORK_PACKAGE` in the active section of `CHAT_TRANSFER.md`; the current package is `LOGOS-FLUTTER-CODE-002`. The dependent Android build/QC authority is `BUILD_APP_TASK`, issued only after successful Code Full exact-SHA closeout.
+- Current command: `Eksekusi Code Full!` for the source repair; `Eksekusi Build App!` is not ready until the dependent task is published.
+- Current Flutter source status: PRESENT — Dart source, App-owned unit/widget tests, `pubspec.lock` and the Flutter-generated Android project are committed. Source acceptance is NOT VERIFIED: hosted runs `46570492802` and `46570665191` failed at `flutter analyze --fatal-infos` on `prefer_const_declarations` in `app/test/simulation/simulator_reducer_test.dart` at lines 22 and 36. Unit/widget tests, APK build and artifact upload were skipped; no APK/artifact is verified.
+- Legacy source inventory: Kotlin/Jetpack Compose simulator classes, Compose/JUnit tests and the native Android project were present in historical commit `7c2b0502314666354af15459085916096c5506b5`; that implementation is superseded and is not the current Flutter source.
 - This App is a self-contained Android UI simulator and interactive reference for later ESP32-S3 TFT firmware. It does not connect to or control hardware.
 - The superseded Kotlin/Jetpack Compose plan is retained only as history. Do not create Kotlin/Compose source for this task.
 
