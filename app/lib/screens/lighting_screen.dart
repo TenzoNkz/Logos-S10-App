@@ -14,15 +14,29 @@ class LightingScreen extends StatelessWidget {
   final SimulatorState state;
   final ValueChanged<SimulatorEvent> onEvent;
 
+  void _handleRgbEnabled(bool value) {
+    onEvent(SetRgbEnabled(value));
+  }
+
+  void _handleRgbPreset(RgbPreset value) {
+    onEvent(SetRgbPreset(value));
+  }
+
+  void _handleRgbBrightness(double value) {
+    onEvent(SetRgbBrightness(value));
+  }
+
+  void _handleLightingEffect(LightingEffect value) {
+    onEvent(SetLightingEffect(value));
+  }
+
   @override
   Widget build(BuildContext context) {
     final selectedColor = _colorForPreset(state.rgbPreset);
     var glowOpacity = 0.0;
     var previewTitle = _presetLabel(state.rgbPreset);
-    var previewCaption = [
-      '${state.rgbBrightness}%',
-      _effectLabel(state.lightingEffect),
-    ].join(' · ');
+    var previewCaption = '${state.rgbBrightness}%';
+    previewCaption = '$previewCaption · ${_effectLabel(state.lightingEffect)}';
     var previewTextColor = selectedColor;
     var previewBorderColor = AppColors.border;
 
@@ -76,7 +90,7 @@ class LightingScreen extends StatelessWidget {
                     Switch(
                       key: const ValueKey('rgb-master-switch'),
                       value: state.rgbEnabled,
-                      onChanged: (value) => onEvent(SetRgbEnabled(value)),
+                      onChanged: _handleRgbEnabled,
                     ),
                   ],
                 ),
@@ -105,7 +119,7 @@ class LightingScreen extends StatelessWidget {
                     return ChoiceChip(
                       label: Text(_presetLabel(preset)),
                       selected: state.rgbPreset == preset,
-                      onSelected: (_) => onEvent(SetRgbPreset(preset)),
+                      onSelected: (_) => _handleRgbPreset(preset),
                       selectedColor: _selectedPresetColor(preset),
                     );
                   }).toList(),
@@ -135,7 +149,7 @@ class LightingScreen extends StatelessWidget {
                   divisions: 10,
                   label: '${state.rgbBrightness}%',
                   semanticFormatterCallback: _formatBrightness,
-                  onChanged: (value) => onEvent(SetRgbBrightness(value)),
+                  onChanged: _handleRgbBrightness,
                 ),
               ],
             ),
@@ -162,7 +176,7 @@ class LightingScreen extends StatelessWidget {
                     return ChoiceChip(
                       label: Text(_effectLabel(effect)),
                       selected: state.lightingEffect == effect,
-                      onSelected: (_) => onEvent(SetLightingEffect(effect)),
+                      onSelected: (_) => _handleLightingEffect(effect),
                     );
                   }).toList(),
                 ),
@@ -175,9 +189,7 @@ class LightingScreen extends StatelessWidget {
                   decoration: BoxDecoration(
                     color: AppColors.canvas,
                     borderRadius: BorderRadius.circular(18),
-                    border: Border.all(
-                      color: previewBorderColor,
-                    ),
+                    border: Border.all(color: previewBorderColor),
                     boxShadow: [
                       if (glowOpacity > 0)
                         BoxShadow(
@@ -211,7 +223,7 @@ class LightingScreen extends StatelessWidget {
                 ),
                 const SizedBox(height: 10),
                 const Text(
-                  'Presentation state only. No LED hardware output is connected.',
+                  'Preview only. No LED hardware is connected.',
                   style: TextStyle(
                     color: AppColors.mutedText,
                     fontSize: 11,
@@ -244,8 +256,7 @@ String _effectLabel(LightingEffect effect) {
   };
 }
 
-String _formatBrightness(double value) =>
-    'RGB brightness ${value.round()} percent';
+String _formatBrightness(double value) => 'RGB ${value.round()} percent';
 
 Color _selectedPresetColor(RgbPreset preset) {
   return _colorForPreset(preset).withValues(alpha: 0.24);

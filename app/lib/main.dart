@@ -55,8 +55,14 @@ class _LogosS10AppState extends State<LogosS10App> {
                 child: IndexedStack(
                   index: _destinationIndex,
                   children: [
-                    ControlScreen(state: _simulator, onEvent: _dispatch),
-                    LightingScreen(state: _simulator, onEvent: _dispatch),
+                    ControlScreen(
+                      state: _simulator,
+                      onEvent: _dispatch,
+                    ),
+                    LightingScreen(
+                      state: _simulator,
+                      onEvent: _dispatch,
+                    ),
                   ],
                 ),
               ),
@@ -131,7 +137,10 @@ class _BrandHeader extends StatelessWidget {
                 color: AppColors.gold.withValues(alpha: 0.34),
               ),
             ),
-            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 7),
+            padding: const EdgeInsets.symmetric(
+              horizontal: 12,
+              vertical: 7,
+            ),
             child: const Row(
               mainAxisSize: MainAxisSize.min,
               children: [

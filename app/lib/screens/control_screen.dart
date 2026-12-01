@@ -21,6 +21,14 @@ class ControlScreen extends StatelessWidget {
     onEvent(SetPeltierOutput(value));
   }
 
+  void _handlePeltierEnabled(bool value) {
+    onEvent(SetPeltierEnabled(value));
+  }
+
+  void _handleAdaptiveTarget(double value) {
+    onEvent(SetAdaptiveTarget(value));
+  }
+
   @override
   Widget build(BuildContext context) {
     return SingleChildScrollView(
@@ -61,7 +69,7 @@ class ControlScreen extends StatelessWidget {
                   const SizedBox(height: 16),
                   _AdaptiveTargetField(
                     value: state.adaptiveTargetC,
-                    onChanged: (value) => onEvent(SetAdaptiveTarget(value)),
+                    onChanged: _handleAdaptiveTarget,
                   ),
                   const SizedBox(height: 8),
                   Text(
@@ -74,7 +82,7 @@ class ControlScreen extends StatelessWidget {
                   ),
                   const SizedBox(height: 4),
                   const Text(
-                    'Illustrative response only. No physical sensor or control loop is connected.',
+                    'Demo only. No sensor or physical control loop is connected.',
                     style: TextStyle(
                       color: AppColors.secondaryText,
                       fontSize: 12,
@@ -109,7 +117,7 @@ class ControlScreen extends StatelessWidget {
                     Switch(
                       key: const ValueKey('peltier-master-switch'),
                       value: state.peltierEnabled,
-                      onChanged: (value) => onEvent(SetPeltierEnabled(value)),
+                      onChanged: _handlePeltierEnabled,
                     ),
                   ],
                 ),
@@ -221,8 +229,7 @@ class _AdaptiveTargetField extends StatelessWidget {
       keyboardType: const TextInputType.numberWithOptions(decimal: true),
       decoration: const InputDecoration(
         labelText: 'Demo target (°C)',
-        helperText:
-            'Simulation input only; not an operating limit.',
+        helperText: 'Simulation input only; not an operating limit.',
         border: OutlineInputBorder(),
       ),
       onChanged: (text) {
@@ -258,8 +265,7 @@ class _DeviceControlPanel extends StatelessWidget {
   final ValueChanged<bool> onEnabled;
   final ValueChanged<double> onSpeed;
 
-  String _formatSpeed(double value) =>
-      '$title speed ${value.round()} percent';
+  String _formatSpeed(double value) => '$title speed ${value.round()} percent';
 
   @override
   Widget build(BuildContext context) {
@@ -483,8 +489,7 @@ class _TelemetryMetric extends StatelessWidget {
   }
 }
 
-String _formatPeltierOutput(double value) =>
-    'Peltier output ${value.round()} percent';
+String _formatPeltierOutput(double value) => 'Peltier ${value.round()} percent';
 
 class _SectionHeading extends StatelessWidget {
   const _SectionHeading({required this.title, required this.subtitle});
