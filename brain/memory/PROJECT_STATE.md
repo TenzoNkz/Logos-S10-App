@@ -1,6 +1,6 @@
 # Logos S10 — Project State
 
-Last reconciled: 2026-12-01 (Asia/Jakarta) — failed Flutter implementation removed; structural validation repair in progress; clean rebuild package LOGOS-FLUTTER-REBUILD-001 remains DRAFT pending exact validated base SHA
+Last reconciled: 2026-12-01 (Asia/Jakarta) — failed Flutter implementation removed; structural validation repair in progress; clean rebuild package LOGOS-FLUTTER-REBUILD-001 is READY_FOR_EXECUTION_COMMAND at validated baseline 5ece04b0704725204e85ee96f087ebee3a28fd79
 
 ## Current phase
 
@@ -65,7 +65,7 @@ The historical documentation CI result records 12/12 unit tests, 69 Markdown fil
 | Power | Supply, current capacity, driver, wiring, fuse and protection |
 | Watercooling | External handset contact interface/cold plate, pump, reservoir, radiator/heat exchanger, fans, coolant, flow sensing and plumbing |
 | Instrumentation | Sensor models, placement, calibration and independent cut-outs |
-| Control/software | GPIO map, embedded firmware framework, hardware control algorithm and sensor/actuator interfaces remain open; the approved English-only dark Liquid Glass Flutter App specification is preserved at docs/product/APP_SPECIFICATION.md; no active App implementation exists; LOGOS-FLUTTER-REBUILD-001 is DRAFT pending validated base SHA; BUILD_APP_TASK remains NONE until exact-SHA source closeout; embedded TFT implementation remains separate Firmware work |
+| Control/software | GPIO map, embedded firmware framework, hardware control algorithm and sensor/actuator interfaces remain open; the approved English-only dark Liquid Glass Flutter App specification is preserved at docs/product/APP_SPECIFICATION.md; no active App implementation exists; LOGOS-FLUTTER-REBUILD-001 is READY_FOR_EXECUTION_COMMAND at validated baseline 5ece04b0704725204e85ee96f087ebee3a28fd79; BUILD_APP_TASK remains NONE until exact-SHA source closeout; embedded TFT implementation remains separate Firmware work |
 | Validation | Physical thermal performance, electrical safety, condensation performance and any certification |
 
 ## Next requirements inputs
@@ -317,6 +317,6 @@ Acceptance requires complete Flutter source and tests, formatting/analyzer/test 
 - Structural reset base: UNRESOLVED; verify the live recursive tree remains complete and that no old app/** source, Pub files, Android runner or legacy flutter-android workflow remains.
 - Preserved the authoritative product/UI specification at docs/product/APP_SPECIFICATION.md and preserved historical failed CI/bootstrap provenance at evidence/app/APP_BUILD_REPORT.md. Hardware, requirements, safety and Firmware facts were not deleted.
 - Superseded dispatches: LOGOS-FLUTTER-001 and LOGOS-FLUTTER-CODE-002. Do not resume either.
-- New package LOGOS-FLUTTER-REBUILD-001 is being prepared as DRAFT; promote to READY only after the structural validation commit is recorded as the exact base SHA. BUILD_APP_TASK remains NONE until Code Full successfully completes.
+- New package LOGOS-FLUTTER-REBUILD-001 is READY_FOR_EXECUTION_COMMAND at exact validated base SHA 5ece04b0704725204e85ee96f087ebee3a28fd79. BUILD_APP_TASK remains NONE until Code Full successfully completes.
 - Flutter baseline remains 3.50.1 stable / Dart 3.14.0 / official material_ui 1.11.1. The App is Android-only, English-only, dark Liquid Glass, local simulation; no BLE/network/USB/serial/GPIO/sensor/actuator integration.
 - No successful Android debug APK, checksum, artifact or physical/device validation is claimed. Those gates remain open for the new project.

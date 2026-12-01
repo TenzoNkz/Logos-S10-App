@@ -12,7 +12,7 @@ Load `docs/**` and `hardware/**` recursively, along with relevant `brain/**`, `f
 
 ## Eksekusi Code Full!
 
-Load `app/**` for the complete Flutter project, App implementation and App-owned tests. Load `firmware/**`, `hardware/**`, related engineering requirements/safety/design in `docs/**`, repository config, workflows, tests and applicable skills. Read only `CODE_WORK_PACKAGE` for authorization. Current package: `LOGOS-FLUTTER-REBUILD-001` (DRAFT until reset validation passes and its exact base SHA is recorded).
+Load `app/**` for the complete Flutter project, App implementation and App-owned tests. Load `firmware/**`, `hardware/**`, related engineering requirements/safety/design in `docs/**`, repository config, workflows, tests and applicable skills. Read only `CODE_WORK_PACKAGE` for authorization. Current package: `LOGOS-FLUTTER-REBUILD-001` (READY_FOR_EXECUTION_COMMAND; baseline SHA 5ece04b0704725204e85ee96f087ebee3a28fd79).
 
 ## Eksekusi Build App!
 

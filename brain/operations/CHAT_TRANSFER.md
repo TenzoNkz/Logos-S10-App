@@ -43,7 +43,7 @@ Shared checkpoint for three independent LOGOS subchats: Diskusi!, Eksekusi Code 
 | Other unresolved evidence | 2.8-inch TFT/touch header map and logic/power levels; final decision shared SPI versus independent SPI2/SPI3 buses; ESP32 module suffix/PCB revision; boot strap, Octal-memory, USB/UART/JTAG and onboard LED reservations; complete GPIO count for MOSFET, ADC, temperature/flow sensing, fan tach/PWM and RGB; remaining power/fluid-loop and protection identities. microSD is not used. |
 | Power-path estimate | 28 V × 5 A = 140 W maximum input. At 86–95% assumed main-buck efficiency, calculated output is 120.4–133 W; at 13 V this is 9.26–10.23 A TOTAL shared by all branches. A fixed-resistance illustration from 12 V / 8 A would estimate 13 V / 8.67 A / 112.7 W for the TEC, leaving only 7.7–20.3 W for all other loads and losses; this is NOT a TEC operating-point prediction. 13 V is 8.3% above nominal 12 V for TEC/fans and is NOT APPROVED. Recommended design basis remains 12 V until exact datasheets justify otherwise. |
 | Component-level constraints | 1.8-inch 8-pin header has 6 signals (LED/SCK/SDA-MOSI/A0-D-C/RESET/CS) plus VCC/GND; no MISO on visible header. Its SD pads are unused. Shared bus plus touch/no SD: estimate 10–13 GPIO; separate SPI2/SPI3 per display: estimate 14–15 GPIO after 2.8-inch touch header arrives. ESP32-S3 has independent GP-SPI hosts SPI2 and SPI3; SPI0/1 are internal flash. Keep GPIO0/3/45/46 (straps), 33–37 (Octal memory), 19/20 USB, 43/44 UART0, onboard LED pin (GPIO48 initial / GPIO38 v1.1) reserved; 39–42 for JTAG as required. No GPIO map approved. |
-| Execution state | Active App source removed; CODE_WORK_PACKAGE = DRAFT — LOGOS-FLUTTER-REBUILD-001; BUILD_APP_TASK = NONE |
+| Execution state | Structural validation SUCCESS at 5ece04b0704725204e85ee96f087ebee3a28fd79; CODE_WORK_PACKAGE = READY_FOR_EXECUTION_COMMAND — LOGOS-FLUTTER-REBUILD-001; BUILD_APP_TASK = NONE |
 | Power-path / BOM documentation commits | Earlier power path: `d0de3661` POWER_TREE; `7666b431` COMPONENT_REGISTER; `5ef8e7a3` POWER_THERMAL_DESIGN; `fd58238d` architecture; `93096c81` safety. Owner BOM: `1f87d058` COMPONENT_REGISTER; `b2fadde5` POWER_TREE; `346b4592` POWER_THERMAL_DESIGN; `4f74c18c` safety; `fc5bef40` PROJECT_STATE; `bb0d50c9` HANDOVER; `b5c8d4d7` / `8eaa265e` ESP32-S3 input wording. Latest 13 V/pump/PWM review: `5683ded8` COMPONENT_REGISTER; `6effcd01` POWER_TREE; `06b3db0d` POWER_THERMAL_DESIGN; `c011b1b8` SYSTEM_ARCHITECTURE; `9aae9a46` safety; `ad8a1740` PROJECT_STATE; `d587f15d` HANDOVER; `4decd3c4` checkpoint; `3ad4995b` TEC/fan PWM references; `ef7e7ba1` PROJECT_STATE pump/13 V reconciliation; `939e5fbf` COMPONENT_REGISTER pump clarification; `43084d67` POWER_TREE parallel pump/9 V clarification; `d3bd75b6` POWER_THERMAL_DESIGN pump analysis; `0b27f134` architecture; `b970a91c` RISK-021/022; `08f47d0f` PROJECT_STATE; `0af64339` HANDOVER; pump-voltage/hydraulic-parallel clarification: `939e5fbf` COMPONENT_REGISTER; `43084d67` POWER_TREE; `d3bd75b6` POWER_THERMAL_DESIGN; `0b27f134` SYSTEM_ARCHITECTURE; `b970a91c` RISK-021/022 and exact CI evidence; `08f47d0f` PROJECT_STATE; `0af64339` prior HANDOVER; `e017e451` checkpoint; `eb6034af` CHANGELOG; `3a3fec5f` COMPONENT_REGISTER owner 5 V observation; `3d55eb28` POWER_TREE; `293465e8` POWER_THERMAL_DESIGN; `aa29958e` SYSTEM_ARCHITECTURE; `81171b60` RISK-021 refinement; `4c6ea270` PROJECT_STATE; `5758b853` HANDOVER. |
 | Documentation Validation | SUCCESS — run `46299189350`, job `141459947145`, exact SHA `3630d1858e2a08c529f1391af1a45a948b45657e`; logs confirm checkout of the exact revision, Python 3.12.3, 12/12 checker unit tests, Markdown validation for 69 files and tracked inventory validation for 75 files. This revision includes the 1.8-inch photo-inspected header, no microSD decision, revised 10–13 GPIO shared-bus / 14–15 GPIO separate-SPI estimate, and the final cleanup marking SD inactive. Later PROJECT_STATE/HANDOVER/checkpoint/CHANGELOG/00_WORK_STATUS-only updates are excluded by workflow path filters. |
 | External operation | COMPLETED — Documentation Validation terminal SUCCESS; no build/release/device operation was started |
@@ -66,10 +66,12 @@ Shared checkpoint for three independent LOGOS subchats: Diskusi!, Eksekusi Code 
 
 ### CODE_WORK_PACKAGE — LOGOS-FLUTTER-REBUILD-001 — clean Flutter Android App rebuild
 
-- Status: DRAFT — awaiting exact base SHA from successful structural validation.
+- Status: READY_FOR_EXECUTION_COMMAND — approved for initial Code Full dispatch.
 - Owner authorization: explicit owner instruction dated 2026-12-01 to remove the failed active App implementation and rebuild as a clean Flutter Android project.
 - Target branch: main.
-- Base SHA: PENDING_VALIDATION — replace with the exact successful structural-validation commit before promoting to READY.
+- Validated source baseline SHA: 5ece04b0704725204e85ee96f087ebee3a28fd79.
+- Baseline tree SHA: b8402f876d4ebc7bf2a68d3df85873f3756a7e10.
+- Baseline recursive tree: 134 entries / 83 blobs; truncated=false; app/ is absent.
 - Product authority: docs/product/APP_SPECIFICATION.md.
 - Build/QC authority: dependent BUILD_APP_TASK, issued only after Code Full source-level closeout.
 
@@ -135,11 +137,11 @@ Do not fabricate results when the pinned toolchain is unavailable. Do not dispat
 
 | Slot | Current state | Exact consumer |
 |---|---|---|
-| CODE_WORK_PACKAGE | DRAFT — LOGOS-FLUTTER-REBUILD-001; exact reset-validation base SHA pending. | Eksekusi Code Full! |
+| CODE_WORK_PACKAGE | READY_FOR_EXECUTION_COMMAND — LOGOS-FLUTTER-REBUILD-001; clean Flutter App rebuild from empty app/. | Eksekusi Code Full! |
 | BUILD_APP_TASK | NONE — awaiting successful Code Full closeout. | Eksekusi Build App! |
 | APP_EXECUTION_TASK | RETIRED / SUPERSEDED — old Android/Kotlin alias; not an active authorization slot. | NONE |
 
-READY_FOR_EXECUTION_COMMAND count: 0  
+READY_FOR_EXECUTION_COMMAND count: 1  
 READY_FOR_BUILD_COMMAND count: 0
 
 Each active slot may hold at most one READY task. For new implementation, CODE_WORK_PACKAGE is completed first; after successful exact-SHA Code Full closeout, the linked BUILD_APP_TASK is issued for App build/QC. Build App may repair only explicitly allowlisted App paths. The two subchats never consume the same task or bypass the dependency. Existing IN_PROGRESS tasks remain in their original chats.
@@ -148,7 +150,7 @@ Each active slot may hold at most one READY task. For new implementation, CODE_W
 
 At the end of every Diskusi work thread for new App/Firmware implementation, save the approved source implementation package in CODE_WORK_PACKAGE. Diskusi does not issue BUILD_APP_TASK for new implementation. After Code Full completes that package, verifies source-level acceptance and records the exact SHA, it issues the dependent BUILD_APP_TASK with exact build/QC commands, source SHA, expected artifact and App-only repair allowlist. Keep BUILD_APP_TASK NONE until that closeout. For a pure build rerun, a previously verified source SHA may be used with an explicit task. Synchronize this checkpoint, 00_WORK_STATUS.md, HANDOVER.md and CHANGELOG.md. Never infer a task from another chat's history or verbal dispatch.
 
-Current state: CODE_WORK_PACKAGE = DRAFT — LOGOS-FLUTTER-REBUILD-001 pending exact successful reset-validation SHA. BUILD_APP_TASK = NONE. LOGOS-FLUTTER-001 and LOGOS-FLUTTER-CODE-002 are superseded as active dispatches; historical implementation and failure evidence remain in Git history and evidence/app/APP_BUILD_REPORT.md.
+Current state: CODE_WORK_PACKAGE = READY_FOR_EXECUTION_COMMAND — LOGOS-FLUTTER-REBUILD-001; validated source baseline 5ece04b0704725204e85ee96f087ebee3a28fd79. BUILD_APP_TASK = NONE until Code Full completes source validation. LOGOS-FLUTTER-001 and LOGOS-FLUTTER-CODE-002 are superseded as active dispatches; historical implementation and failure evidence remain in Git history and evidence/app/APP_BUILD_REPORT.md.
 
 
 ### Single-message execution dispatch
@@ -157,7 +159,7 @@ For a new Eksekusi Code Full! or Eksekusi Build App! task, send the entire corre
 
 ### Next exact owner action
 
-The owner directed a clean App reset. Verify the structural-validation commit and set its exact SHA in LOGOS-FLUTTER-REBUILD-001 before promoting the package to READY and sending the Code Full starter. Build App remains NONE until successful Code Full source closeout.
+The structural-validation commit 5ece04b0704725204e85ee96f087ebee3a28fd79 passed exact-SHA Documentation Validation (run 46640922872). Dispatch only the READY CODE_WORK_PACKAGE — LOGOS-FLUTTER-REBUILD-001. Build App remains NONE until successful Code Full source closeout.
 <!-- ACTIVE_CHECKPOINT_END -->
 
 ## Historical checkpoint — LOGOS-FLOW-002 — COMPLETED

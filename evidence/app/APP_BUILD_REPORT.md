@@ -9,12 +9,17 @@ Append-only evidence ledger for Flutter App source validation, Android builds an
 | Active Flutter project | ABSENT — failed implementation and Android runner removed from active tree; no tracked app/ directory |
 | Product specification | PRESERVED at docs/product/APP_SPECIFICATION.md |
 | Flutter baseline for rebuild | Flutter stable 3.50.1 / bundled Dart 3.14.0 / official material_ui 1.11.1 |
-| CODE_WORK_PACKAGE | DRAFT — LOGOS-FLUTTER-REBUILD-001, pending validated reset-base SHA |
+| CODE_WORK_PACKAGE | READY_FOR_EXECUTION_COMMAND — LOGOS-FLUTTER-REBUILD-001; base SHA 5ece04b0704725204e85ee96f087ebee3a28fd79 |
 | BUILD_APP_TASK | NONE — Code Full must close new source package before Build App dispatch |
 | Former tasks | LOGOS-FLUTTER-001 and LOGOS-FLUTTER-CODE-002 superseded as active dispatches; historical source and CI evidence retained |
 | Android debug APK | NOT VERIFIED — no successful APK build exists |
 | APK SHA-256 / Actions artifact | NOT AVAILABLE — no successful artifact upload is recorded |
 | Emulator/device validation | NOT RUN |
+## Structural reset validation — 2026-12-01
+
+- Reset baseline SHA: 5ece04b0704725204e85ee96f087ebee3a28fd79; recursive tree SHA: b8402f876d4ebc7bf2a68d3df85873f3756a7e10; 134 entries / 83 blobs; truncated=false; app/ absent.
+- Documentation Validation run 46640922872: SUCCESS on exact SHA 5ece04b0704725204e85ee96f087ebee3a28fd79; 25/25 checker unit tests, task-slot validation, Markdown links and tracked-file inventory all passed.
+
 ## Historical Flutter source verification evidence
 
 - Flutter Android QC run `46604196289` on source SHA `f17194d9a73535214a55c2e6d775ea9ac06ec3ae`: FAILURE at `flutter analyze --fatal-infos`; the same two `prefer_const_declarations` findings remained in `app/test/simulation/simulator_reducer_test.dart`. Formatter and dependency resolution passed. Unit/widget tests, APK build, checksum and artifact upload were skipped.

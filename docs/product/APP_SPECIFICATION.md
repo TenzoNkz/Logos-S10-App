@@ -5,7 +5,7 @@
 This file is the canonical product/UI specification for the Flutter Android simulator. The owner selected Flutter on 2026-11-30 and directed on 2026-12-01 that new App source implementation/review must pass through Eksekusi Code Full! before the dependent Eksekusi Build App! build/QC task.
 
 - Active source-implementation authority: `CODE_WORK_PACKAGE` in the active section of `CHAT_TRANSFER.md`; the current package is `LOGOS-FLUTTER-REBUILD-001` (DRAFT pending successful structural validation and exact base SHA). The dependent Android build/QC authority is `BUILD_APP_TASK`, issued only after successful Code Full exact-SHA closeout.
-- Current executor state: DRAFT. After promotion to READY, `Eksekusi Code Full!` rebuilds from an empty `app/`; `Eksekusi Build App!` remains NONE until successful source-level closeout.
+- Current executor state: READY_FOR_EXECUTION_COMMAND — `Eksekusi Code Full!` rebuilds from an empty `app/`; `Eksekusi Build App!` remains NONE until successful source-level closeout.
 - Current Flutter source status: NOT PRESENT — failed App implementation and old Android runner were removed from the active tree. The approved product/UI specification remains here. A clean Flutter project must be generated from an empty `app/` directory under LOGOS-FLUTTER-REBUILD-001. No APK/artifact is verified.
 - Legacy source inventory: Kotlin/Jetpack Compose simulator classes, Compose/JUnit tests and the native Android project were present in historical commit `7c2b0502314666354af15459085916096c5506b5`; that implementation is superseded and is not the current Flutter source.
 - This App is a self-contained Android UI simulator and interactive reference for later ESP32-S3 TFT firmware. It does not connect to or control hardware.
