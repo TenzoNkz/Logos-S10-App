@@ -9,7 +9,7 @@ Owner-confirmed App decision (2026-11-30): Flutter Android App is now the only a
 | Field | Value |
 |---|---|
 | Transfer load manifest | REPOSITORY_LOAD_MANIFEST.md — recursive role-based path map adopted |
-| Parent workflow pin | 506b79c6103b28f1f14631dcb5d94bce321fd02d |
+| Parent architecture/transfer pin | ecc80aa5c8d7c18644fb61c485de17e180ba7b86 (DEC-BRAIN-013/014) |
 | Governance / transfer commit | 03ffd1a355c3b68ca140d0aadd61d67449587197 |
 | Inventory register repair commit | a882eeea4dd39ce6db6961d712b86acba0b97300 |
 | Session status | COMPLETED — owner language preference is explicit in policy, Chat Rules and all three starters; Bahasa Indonesia for ChatGPT conversation, technical English for GitHub/repository content, English-only Flutter UI |
@@ -57,7 +57,16 @@ Owner-confirmed App decision (2026-11-30): Flutter Android App is now the only a
 
 ## Parent prompt-budget adoption — 2026-12-01
 
-- Adopted Parent Brain `DEC-BRAIN-012` policy commit: `506b79c6103b28f1f14631dcb5d94bce321fd02d` (see BRAIN_MEMORY.md).
+- Originating Parent Brain `DEC-BRAIN-012` policy commit: `506b79c6103b28f1f14631dcb5d94bce321fd02d`; current full Parent architecture/transfer pin: `ecc80aa5c8d7c18644fb61c485de17e180ba7b86` (see BRAIN_MEMORY.md).
 - Maximum: 10 separately submitted owner/user messages per individual conversation; each project's three subchats count independently.
 - Starter message begins at 1/10. Assistant markers are required on every reply; prompt 8 warns, prompt 9 prepares transfer and prompt 10 closes/hands off.
 - No live Child-chat counter is asserted here because counter state belongs to each actual conversation and must not be inferred from repository status.
+
+
+## Parent architecture and Child role alignment — 2026-12-01
+
+- Adopted Parent revision: `ecc80aa5c8d7c18644fb61c485de17e180ba7b86` (DEC-BRAIN-013/014).
+- Future new-work sequence is Diskusi → CODE_WORK_PACKAGE → Eksekusi Code Full! (App + Firmware implementation) → successful exact-SHA closeout → BUILD_APP_TASK → Eksekusi Build App! (App build/QC and explicitly allowlisted App-only repair).
+- Firmware remains a single .ino sketch for owner-manual ArduinoDroid compilation. No ChatGPT compile/flash/physical-validation claim is made.
+- LOGOS-FLUTTER-001 remains IN_PROGRESS in its original Build App conversation and is explicitly grandfathered. Its task packet, allowlist, source paths and active Flutter workflow are unchanged by this governance adoption.
+- CODE_WORK_PACKAGE remains NONE. BUILD_APP_TASK remains IN_PROGRESS — LOGOS-FLUTTER-001. No parallel executor is authorized.
