@@ -1,6 +1,6 @@
 # Logos S10 — Engineering Skills Index
 
-Last reconciled: 2026-11-30 (Asia/Jakarta). brain/integration/PARENT_BRAIN.md pins the global reusable standards; brain/policy/MASTER_POLICY.md remains the local permission and safety authority.
+Last reconciled: 2026-12-01 (Asia/Jakarta). brain/integration/PARENT_BRAIN.md pins the global reusable standards; brain/policy/MASTER_POLICY.md remains the local permission and safety authority.
 
 ## Canonical skill locations
 - Canonical definitions: .agents/skills/<skill-name>/SKILL.md
@@ -49,7 +49,7 @@ The following common capabilities are aligned with mature JE X FYZ references. L
 
 ## Global tool/plugin registry — local applicability review
 
-Consult [Brain-Memory TOOL_PLUGIN_REGISTRY](https://github.com/TenzoNkz/Brain-Memory/blob/ee115ead17d82d928a803ee32ff543fdce00ab13/TOOLS/TOOL_PLUGIN_REGISTRY.md) before adopting a new tool. This table records LOGOS applicability and evidence, not installation or enablement.
+Consult [Brain-Memory TOOL_PLUGIN_REGISTRY](https://github.com/TenzoNkz/Brain-Memory/blob/1dcadc441a2cb8f1bb7bf6c9099a95ff0bc7b92c/brain/registries/tools/TOOL_PLUGIN_REGISTRY.md) before adopting a new tool. This table records LOGOS applicability and evidence, not installation or enablement.
 
 | Brain registry entry | LOGOS applicability | Current evidence / disposition |
 |---|---|---|

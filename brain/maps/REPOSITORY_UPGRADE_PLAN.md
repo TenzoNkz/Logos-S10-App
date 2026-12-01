@@ -5,7 +5,7 @@
 - `CODE_WORK_PACKAGE` is the sole Firmware/repository-Code task lane for Eksekusi Code Full!; `BUILD_APP_TASK` is the sole Flutter App implementation/test/Android build-QC lane for Eksekusi Build App!. The old `CODE_EXECUTION_TASK` and `APP_EXECUTION_TASK` names are retired, not aliases.
 - `scripts/check_task_slots.py` now validates the first non-empty line inside all three starter payloads and rejects `@Thinking` in the active checkpoint or starter blocks. `scripts/test_check_task_slots.py` adds regression cases for all three prefixed starters and the active checkpoint while preserving existing slot/task-ID/consumer tests.
 - First hosted Documentation Validation attempt after the checker update: run `46470900447`, exact SHA `aef1446e4ac15489504286dbe038aedfb5109bd9`, failed at the task-slot guard after all 25 unit tests passed. The cause was a prose note inside the active checkpoint quoting the retired prefix while saying it was forbidden. The active-marker note was corrected without changing historical records; exact-SHA revalidation is required on the next documentation-content commit.
-- Historical execution snapshot (superseded on 2026-12-01): `BUILD_APP_TASK = IN_PROGRESS — LOGOS-FLUTTER-001`. Current live state is `CODE_WORK_PACKAGE = READY_FOR_EXECUTION_COMMAND — LOGOS-FLUTTER-CODE-002`; `BUILD_APP_TASK = NONE`. The old dispatch is not grandfathered or resumable.
+- Historical execution snapshot (superseded on 2026-12-01): `LOGOS-FLUTTER-001` and `LOGOS-FLUTTER-CODE-002` are no longer active dispatches. The current task is `CODE_WORK_PACKAGE = READY_FOR_EXECUTION_COMMAND — LOGOS-FLUTTER-REBUILD-001`; `BUILD_APP_TASK = NONE`. The current packet and exact execution baseline are in the active Child checkpoint.
 - Flutter is the default framework for Android/mobile companion Apps. LOGOS keeps its local Flutter/Dart/material_ui pins and its own hardware/electrical/thermal/hydraulic/condensation/GPIO/ArduinoDroid requirements. No JE product-specific skill, code, dependency or plugin was copied or installed.
 - The 2026-12-01 Flutter migration supersedes the preceding governance-only snapshots. The Kotlin/Compose source and root native Gradle project are retired; the tracked-file inventory below is updated for the Dart App, tests and pinned Android workflow. Flutter-generated Android runner paths and the lockfile are added by the first CI bootstrap commit.
 
@@ -31,7 +31,7 @@ The inventory is checked against Git's tracked file list by scripts/check_reposi
 | docs/ | Requirements, system architecture, ADRs, research, safety, validation and templates | English technical narrative; link to canonical memory |
 | hardware/ | Exact component records, power distribution and GPIO allocation | Never fill unverified ratings or pins |
 | firmware/ | Firmware contracts, source, build provenance and owner flash handoff | Framework and source remain unselected until design gates pass |
-| app/ | Flutter Android simulator source, Dart unit/widget tests, SDK-generated Android runner, lockfile and App specification | Offline simulator only; no network or hardware bridge; embedded TFT drivers and physical control remain Firmware-owned and excluded |
+| app/ | One standalone Flutter Android simulator project; currently intentionally absent pending LOGOS-FLUTTER-REBUILD-001 | Code Full creates the project from an empty app/ using the approved spec; local-only simulator with no network or hardware bridge |
 | tests/ | Automated host and integration test plans | Separate source tests from physical evidence |
 | scripts/ | Repository consistency checkers and tests | Standard-library-only where practicable |
 | .agents/skills/ | Canonical repeatable engineering skills | Edit canonical first |
@@ -55,7 +55,7 @@ The inventory is checked against Git's tracked file list by scripts/check_reposi
 - Link every new subject document from the appropriate README or MEMORY_INDEX.
 - Do not create placeholder framework files just to make a tree appear complete.
 - Do not archive current truth in place of updating it; preserve only useful superseded history.
-- Keep the repository inventory checker and its tests in scripts/.
+- Keep repository checker scripts in scripts/; their unit tests belong in tests/repository/.
 
 ## Primary reference model
 
@@ -104,7 +104,7 @@ Keep the register in this document and concise work-package records in the bound
 
 ## Minimal-correct and anti-AI-slop gate
 
-Apply the anti-slop quality standard in MASTER_PROMPT.md to source, documentation, skills, requirements and task packets. Reject invented facts/results, boilerplate without a concrete purpose, duplicate sources of truth, placeholder decisions presented as complete, unneeded abstractions/dependencies/tools, cosmetic-only diffs and findings that cannot be tied to the exact content and evidence. Prefer evidence-backed, small, maintainable changes. This is a quality control, not a reason to copy JE-specific product tooling or install third-party plugins.
+Apply the anti-slop quality standard in brain/policy/MASTER_POLICY.md to source, documentation, skills, requirements and task packets. Reject invented facts/results, boilerplate without a concrete purpose, duplicate sources of truth, placeholder decisions presented as complete, unneeded abstractions/dependencies/tools, cosmetic-only diffs and findings that cannot be tied to the exact content and evidence. Prefer evidence-backed, small, maintainable changes. This is a quality control, not a reason to copy JE-specific product tooling or install third-party plugins.
 
 ## Tracked-file inventory
 
@@ -205,7 +205,7 @@ Apply the anti-slop quality standard in MASTER_PROMPT.md to source, documentatio
 | Cooling requirements | OPEN | Cooling target, heat load, temperature and ambient envelope approved |
 | Peltier/power/thermal design | OPEN | Exact module and datasheets, power tree, heat rejection and protection reviewed |
 | Firmware framework and GPIO | NOT STARTED | Board verified, framework selected, pins and safe states approved |
-| Companion application | FLUTTER SOURCE PRESENT / SOURCE FIX READY; APK NOT VERIFIED | Complete LOGOS-FLUTTER-CODE-002 through Code Full; then issue a linked Build App task for exact-SHA format/analyze/tests, debug APK, checksum and artifact evidence |
+| Companion application | FLUTTER SOURCE ABSENT / REBUILD PACKAGE READY; APK NOT VERIFIED | Code Full consumes LOGOS-FLUTTER-REBUILD-001 after confirming app/ remains absent on live main; then issues the dependent Build App task after source-level closeout |
 | Physical validation | NOT STARTED | Owner-approved safe test procedures and actual measurements recorded |
 
 No future roadmap row is standing authorization. Every implementation and build still requires a task selected in the active checkpoint.
@@ -213,7 +213,7 @@ No future roadmap row is standing authorization. Every implementation and build 
 
 ## Shared Brain adoption
 
-- `BRAIN_MEMORY.md` pins the global Brain revision and links global standards, bug and tool/plugin registries.
-- `CHAT_TRANSFER_PROMPTS.md` contains three one-message starters for Diskusi!, Eksekusi Code Full! and Eksekusi Build App!; each loads current role-specific files through `REPOSITORY_LOAD_MANIFEST.md`.
-- `CHAT_TRANSFER.md` contains independent `CODE_WORK_PACKAGE` and `BUILD_APP_TASK` slots. Code Full consumes only READY_FOR_EXECUTION_COMMAND; Build App consumes only READY_FOR_BUILD_COMMAND for a new dispatch and continues only its original IN_PROGRESS conversation. Legacy Kotlin/Compose source and root Gradle files are retired by the Flutter migration.
+- `brain/integration/PARENT_BRAIN.md` pins the adopted global Brain revision and links global standards, bug and tool/plugin registries.
+- `brain/operations/CHAT_TRANSFER_PROMPTS.md` contains three one-message starters for Diskusi!, Eksekusi Code Full! and Eksekusi Build App!; each loads current role-specific files through `brain/maps/REPOSITORY_LOAD_MANIFEST.md`.
+- `brain/operations/CHAT_TRANSFER.md` contains independent `CODE_WORK_PACKAGE` and `BUILD_APP_TASK` slots. Code Full consumes only READY_FOR_EXECUTION_COMMAND; Build App consumes only READY_FOR_BUILD_COMMAND for a new dispatch and continues only its original IN_PROGRESS conversation. Legacy Kotlin/Compose source and root Gradle files are retired by the Flutter migration.
 - LOGOS-specific engineering skills and safety contracts remain local. JE generic workflow patterns are mapped in `SKILLS_INDEX.md`.
