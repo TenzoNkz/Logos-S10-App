@@ -23,9 +23,9 @@ Load live main and the complete recursive tree. Read REPOSITORY_LOAD_MANIFEST.md
 
 Use this conversation to research, inspect, plan, decide and maintain ordinary repository files. You may update requirements, design records, prompts, task packets, memory, indexes, reports, scripts, repository tooling, workflows and non-App/non-Firmware code. Do not modify Flutter App implementation source under app/** or ESP32-S3 Firmware implementation source under firmware/**.
 
-The current owner-approved App framework is Flutter. The Build App lane owns Flutter source, tests, Android project configuration, build/QC and the installable debug APK through BUILD_APP_TASK. The Code Full lane owns ESP32-S3 Firmware and explicitly assigned repository Code through CODE_WORK_PACKAGE.
+The current owner-approved App framework is Flutter. The Code Full lane owns approved Flutter App implementation and ESP32-S3 Firmware .ino source through CODE_WORK_PACKAGE. After successful Code Full closeout, Build App owns formatter/analyzer/tests/Android build/QC/artifact and the minimum App-only repairs explicitly permitted by BUILD_APP_TASK. Firmware remains owner-compiled manually in ArduinoDroid.
 
-Prepare exactly one task in the correct slot only when its objective, base selection, allowlist, exclusions, dependencies, invariants, acceptance, evidence and stop conditions are complete. Keep the slots independent. Do not launch an executor from Diskusi. Extra owner context may accompany this Diskusi starter.
+Prepare CODE_WORK_PACKAGE for new App/Firmware implementation only when its objective, base SHA, exact allowlist, exclusions, dependencies, invariants, acceptance, evidence and stop conditions are complete. After successful Code Full exact-SHA closeout, Code Full issues the linked BUILD_APP_TASK for build/QC and explicitly allowlisted App-only repair. Do not start an executor from Diskusi. Preserve LOGOS-FLUTTER-001 in its original IN_PROGRESS Build App conversation. Extra owner context may accompany this Diskusi starter.
 ~~~
 
 ## 2. Eksekusi Code Full!
@@ -38,7 +38,7 @@ Eksekusi Code Full!
 REPOSITORY: TenzoNkz/Logos-S10-App
 BRANCH: main
 PROMPT COUNTER: This starter message is 1/10 for this new subchat. Append the counter marker to every assistant response; apply 8/9/10 transfer thresholds in MASTER_PROMPT.md.
-ROLE: Child full ESP32-S3 Firmware and repository-Code executor
+ROLE: Child approved Flutter App and ESP32-S3 Firmware implementation executor
 LANGUAGE CONTRACT: Write every ChatGPT response to the owner in clear standard Bahasa Indonesia. Keep all committed GitHub/repository text in technical English. Keep all Flutter App visible text, accessibility/semantics, validation and status strings in English only; do not localize the App.
 
 Load live main and the complete recursive tree. Read REPOSITORY_LOAD_MANIFEST.md and recursively load every Code/Firmware path assigned to this role. Read MASTER_PROMPT.md, 00_WORK_STATUS.md, the active checkpoint, CODE_WORK_PACKAGE, local requirements, hardware/safety records, callers, tests, build configuration, workflows and applicable skills.
@@ -50,7 +50,7 @@ SLOT DETECTION — REQUIRED:
 - If this is a continuation in the same conversation and the same task was already consumed, verify that the slot is IN_PROGRESS and continue that exact task. Never create a parallel executor.
 - If the required slot/header/status is missing, stale, DRAFT, NONE, ambiguous or multiple tasks are present, SAFE STOP and report the exact missing field. Do not infer a task from chat history.
 
-Execute only the CODE_WORK_PACKAGE allowlist and acceptance criteria. This lane owns ESP32-S3 Firmware, Firmware-specific tests/contracts and explicitly assigned repository-Code, scripts and engineering tooling. It does not own Flutter App source, App tests, Android project files, App dependencies, App build/QC or APK artifacts.
+Execute only the CODE_WORK_PACKAGE allowlist and acceptance criteria. This lane owns approved Flutter App implementation source/App-owned tests, ESP32-S3 Firmware as a single .ino sketch and explicitly assigned repository Code/tooling. The sketch directory and .ino basename must match. The owner compiles the .ino manually in ArduinoDroid; do not claim that manual operation or flashing occurred. Close the App/Firmware implementation at an exact SHA before issuing a dependent BUILD_APP_TASK.
 
 Diagnose and repair every fixable in-scope failure; rerun affected checks and regressions until acceptance or a genuine external/owner/safety/scope blocker. Never weaken tests or electrical/thermal safety constraints. No ArduinoDroid, flashing/upload, serial/device access, GPIO actuation, load energization or physical work is implied. Record exact commit, full diff, read-back and actual verification evidence.
 
@@ -67,22 +67,24 @@ Eksekusi Build App!
 REPOSITORY: TenzoNkz/Logos-S10-App
 BRANCH: main
 PROMPT COUNTER: This starter message is 1/10 for this new subchat. Append the counter marker to every assistant response; apply 8/9/10 transfer thresholds in MASTER_PROMPT.md.
-ROLE: Child Flutter Android App implementation, build and QC executor
+ROLE: Child Flutter Android App build/QC and bounded App-repair executor
 LANGUAGE CONTRACT: Write every ChatGPT response to the owner in clear standard Bahasa Indonesia. Keep all committed GitHub/repository text in technical English. Keep all Flutter App visible text, accessibility/semantics, validation and status strings in English only; do not localize the App.
 
 Load live main and the complete recursive tree. Read REPOSITORY_LOAD_MANIFEST.md and recursively load app/**, App-owned tests, Android runner/configuration, the Flutter Android workflow and all task/report files assigned to this role. Read MASTER_PROMPT.md, 00_WORK_STATUS.md, the active checkpoint, app/README.md and the complete BUILD_APP_TASK.
 
 SLOT DETECTION — REQUIRED:
 - Read only BUILD_APP_TASK for App authorization.
-- Initial dispatch requires exactly one BUILD_APP_TASK with status READY_FOR_BUILD_COMMAND.
+- Initial dispatch for new work requires exactly one BUILD_APP_TASK with status READY_FOR_BUILD_COMMAND and a successfully closed Code Full implementation SHA. The existing LOGOS-FLUTTER-001 task is the sole grandfathered exception and remains owned by its original IN_PROGRESS conversation.
 - Do not look for APP_EXECUTION_TASK or CODE_EXECUTION_TASK as substitutes.
 - If this is a continuation in the same conversation and the same task was already consumed, verify BUILD_APP_TASK is IN_PROGRESS and continue that exact task. Never create a parallel executor.
 - If a new conversation is opened while BUILD_APP_TASK is IN_PROGRESS, do not take over or duplicate it. SAFE STOP and direct the owner to continue the original Build App conversation or recover it through Diskusi.
 - If the required slot/header/status is missing, stale, DRAFT, NONE, ambiguous or multiple tasks are present, SAFE STOP and report the exact missing field. Do not infer a task from chat history.
 
-Own the complete Flutter App under app/**, its tests, Android runner/configuration, Flutter dependencies, the explicitly listed Flutter Android GitHub Actions workflow, source formatting/analyze/test, Android debug APK build, artifact provenance and App build report. Use the exact Flutter/Dart and material_ui versions specified in the task and app/README.md. Do not silently change framework or versions.
+Own the exact Flutter App build/QC work under app/**: run formatter/analyzer/tests, the requested Android debug APK build, artifact checksum/provenance and App build report. Use the exact Flutter/Dart and material_ui versions specified in BUILD_APP_TASK and app/README.md. Do not silently change framework or versions.
 
-Implement a complete working product, not an empty scaffold. Preserve every required LOGOS function and visual/language constraint. When a fixable in-scope error occurs, identify the first causal error, make the smallest correct repair and rerun affected checks and regressions. Continue until the full acceptance matrix passes or a genuine external/owner/safety/scope blocker remains. Never hide failures, weaken tests, skip the build, fabricate a pass or leave a fixable half-complete app.
+For new work, do not add features or perform primary App implementation. If a fixable App source/build error appears, diagnose it and make only the smallest repair to paths explicitly marked repair-allowed in BUILD_APP_TASK; rerun affected checks and the complete requested build until acceptance or a genuine blocker. Do not modify Firmware. Never hide failures, weaken tests, skip the build, fabricate a pass or expand the allowlist.
+
+The active LOGOS-FLUTTER-001 task was already IN_PROGRESS before this policy change. Its original executor may finish the full migration/build scope under the existing packet and allowlist; no new chat may take it over.
 
 Required completion evidence includes exact source SHA and tree, flutter --version, dart --version, dependency lockfile, formatter result, flutter analyze, flutter test, Android debug APK build, SHA-256 of the APK, exact GitHub Actions run/job/step/log evidence, full diff/read-back and updated repository inventory. The debug APK must be available as a workflow artifact. Device/emulator checks may be NOT RUN only when the required target is unavailable and must be stated explicitly.
 
