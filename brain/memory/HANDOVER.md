@@ -12,7 +12,7 @@
 | App specification | Preserved at docs/product/APP_SPECIFICATION.md |
 | Repository layout | Governance under brain/, engineering records under docs/, hardware registers under hardware/, checker tests under tests/repository/, build evidence under evidence/app/ |
 | Final structural validation | Baseline 5ece04b0704725204e85ee96f087ebee3a28fd79; Documentation Validation run 46640922872 passed. Follow-up READY-state validation run 46641564491 passed on exact SHA 66af48f76df52f1193d9f47aaefd5f5e16e35e7d. |
-| New Code Full task | LOGOS-FLUTTER-REBUILD-001 — READY_FOR_EXECUTION_COMMAND; source baseline 5ece04b0704725204e85ee96f087ebee3a28fd79; latest reviewed main 859dbe95d2bef223b02b87bada6affd9a7fb6a44 |
+| New Code Full task | LOGOS-FLUTTER-REBUILD-001 — READY_FOR_EXECUTION_COMMAND; structural baseline 5ece04b0704725204e85ee96f087ebee3a28fd79; reconciled main 2b4493707abe7ed13bb8530f0e743040dd48d62b |
 | Build App | NONE — cannot be dispatched until Code Full closes source validation |
 | Former tasks | LOGOS-FLUTTER-001 and LOGOS-FLUTTER-CODE-002 superseded as active dispatches; Git history retained |
 | Flutter stack | Flutter stable 3.50.1 / Dart 3.14.0 / official material_ui 1.11.1 |
@@ -25,6 +25,7 @@
 - Flutter workflow run 46627014358 failed when self-mutating bootstrap tried to dispatch a follow-up run and received HTTP 401. Replacement workflow is manual, exact-source-SHA gated and read-only.
 - Final dispatch-state Documentation Validation run 46641161407 on exact SHA f5b12a945cd62870430fad63b01e92374c2549f6 completed SUCCESS with all steps passing.
 - Final memory/status cleanup commit 959522f0791328d59e85032914739caeaaf3bedb also passed exact-SHA Documentation Validation run 46641375185: 25/25 unit tests, task-slot guard, Markdown links and tracked-file inventory all SUCCESS.
+- Code Full package reconciliation commit 2b4493707abe7ed13bb8530f0e743040dd48d62b passed exact-SHA Documentation Validation run 46674149391 / job 142737197095: 25/25 tests, task-slot validation, 74 Markdown files and 83 tracked files all passed.
 - The earlier failures are historical and resolved. They were not successful App source/build evidence. No APK or artifact exists.
 
 ## Immediate next owner action
