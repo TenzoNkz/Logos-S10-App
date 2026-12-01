@@ -4,22 +4,22 @@ This is the ownership map for durable project information. Update it whenever a 
 
 | File | Authority / role |
 |---|---|
-| [BRAIN_MEMORY.md](BRAIN_MEMORY.md) | Pinned global Shared Brain revision, bug/tool registries and cross-project rules |
-| [MASTER_PROMPT.md](MASTER_PROMPT.md) | Sole workspace, permission, safety and status authority |
-| [00_WORK_STATUS.md](00_WORK_STATUS.md) | Shared current interaction/workspace snapshot |
-| [CHAT_TRANSFER.md](CHAT_TRANSFER.md) | One bounded checkpoint with independent CODE_WORK_PACKAGE and BUILD_APP_TASK slots |
-| [CHAT_TRANSFER_PROMPTS.md](CHAT_TRANSFER_PROMPTS.md) | Three stable Diskusi / Code Full / Build App prompts that load current folders through the manifest |
-| [REPOSITORY_LOAD_MANIFEST.md](REPOSITORY_LOAD_MANIFEST.md) | Canonical recursive folder/file map for every LOGOS subchat |
-| [CHAT_RULES.md](CHAT_RULES.md) | Compatibility pointer to the master policy |
+| [brain/integration/PARENT_BRAIN.md](brain/integration/PARENT_BRAIN.md) | Pinned global Shared Brain revision, bug/tool registries and cross-project rules |
+| [brain/policy/MASTER_POLICY.md](brain/policy/MASTER_POLICY.md) | Sole workspace, permission, safety and status authority |
+| [brain/operations/00_WORK_STATUS.md](brain/operations/00_WORK_STATUS.md) | Shared current interaction/workspace snapshot |
+| [brain/operations/CHAT_TRANSFER.md](brain/operations/CHAT_TRANSFER.md) | One bounded checkpoint with independent CODE_WORK_PACKAGE and BUILD_APP_TASK slots |
+| [brain/operations/CHAT_TRANSFER_PROMPTS.md](brain/operations/CHAT_TRANSFER_PROMPTS.md) | Three stable Diskusi / Code Full / Build App prompts that load current folders through the manifest |
+| [brain/maps/REPOSITORY_LOAD_MANIFEST.md](brain/maps/REPOSITORY_LOAD_MANIFEST.md) | Canonical recursive folder/file map for every LOGOS subchat |
+| [brain/policy/CHAT_RULES.md](brain/policy/CHAT_RULES.md) | Compatibility pointer to the master policy |
 | [AGENTS.md](AGENTS.md) | Lightweight repository/agent startup entrypoint |
-| [REPOSITORY_GUIDE.md](REPOSITORY_GUIDE.md) | Navigation, task flow, copy instructions and maintenance rules |
-| [REPOSITORY_UPGRADE_PLAN.md](REPOSITORY_UPGRADE_PLAN.md) | Exact tracked-file inventory and repository maturity roadmap |
-| [PROJECT_STATE.md](PROJECT_STATE.md) | Current-only verified facts and unresolved questions |
-| [HANDOVER.md](HANDOVER.md) | Immediate next owner action |
-| [CHANGELOG.md](CHANGELOG.md) | Dated notable history |
-| [SKILLS_INDEX.md](SKILLS_INDEX.md) | Canonical repeatable engineering workflows |
-| [BUILD_NOTES.md](BUILD_NOTES.md) | Flutter Android source, build/QC and debug APK procedure for the Eksekusi Build App lane |
-| [APP_BUILD_REPORT.md](APP_BUILD_REPORT.md) | Append-only Flutter/Dart validation, Android debug APK and authorized release evidence |
+| [brain/maps/REPOSITORY_GUIDE.md](brain/maps/REPOSITORY_GUIDE.md) | Navigation, task flow, copy instructions and maintenance rules |
+| [brain/maps/REPOSITORY_UPGRADE_PLAN.md](brain/maps/REPOSITORY_UPGRADE_PLAN.md) | Exact tracked-file inventory and repository maturity roadmap |
+| [brain/memory/PROJECT_STATE.md](brain/memory/PROJECT_STATE.md) | Current-only verified facts and unresolved questions |
+| [brain/memory/HANDOVER.md](brain/memory/HANDOVER.md) | Immediate next owner action |
+| [brain/memory/CHANGELOG.md](brain/memory/CHANGELOG.md) | Dated notable history |
+| [brain/maps/SKILLS_INDEX.md](brain/maps/SKILLS_INDEX.md) | Canonical repeatable engineering workflows |
+| [docs/validation/APP_BUILD_PROCEDURE.md](docs/validation/APP_BUILD_PROCEDURE.md) | Flutter Android source, build/QC and debug APK procedure for the Eksekusi Build App lane |
+| [evidence/app/APP_BUILD_REPORT.md](evidence/app/APP_BUILD_REPORT.md) | Append-only Flutter/Dart validation, Android debug APK and authorized release evidence |
 | [FIRMWARE_NOTES.md](FIRMWARE_NOTES.md) | Root firmware status and canonical link map |
 | [docs/PROJECT_CHARTER.md](docs/PROJECT_CHARTER.md) | Purpose, scope and success principles |
 | [docs/SYSTEM_REQUIREMENTS.md](docs/SYSTEM_REQUIREMENTS.md) | Traceable system requirements |
@@ -43,7 +43,7 @@ This is the ownership map for durable project information. Update it whenever a 
 | [firmware/FIRMWARE_TECHNICAL_REFERENCE.md](firmware/FIRMWARE_TECHNICAL_REFERENCE.md) | Firmware architecture, configuration and build contract |
 | [firmware/ARDUINODROID_FLASH_HANDOFF.md](firmware/ARDUINODROID_FLASH_HANDOFF.md) | Owner-operated manual flash handoff |
 | [firmware/RELEASE_MANIFEST_TEMPLATE.md](firmware/RELEASE_MANIFEST_TEMPLATE.md) | Firmware artifact provenance template |
-| [app/README.md](app/README.md) | Canonical Flutter Android UI design, simulation, language, theme, dependency and SDK specification |
+| [docs/product/APP_SPECIFICATION.md](docs/product/APP_SPECIFICATION.md) | Canonical Flutter Android UI design, simulation, language, theme, dependency and SDK specification |
 | [tests/README.md](tests/README.md) | Test placement and evidence guidance |
 | [archive/README.md](archive/README.md) | Historical snapshot retention policy |
 | [scripts/check_markdown_links.py](scripts/check_markdown_links.py) | Markdown local link and heading checker |
@@ -55,13 +55,13 @@ This is the ownership map for durable project information. Update it whenever a 
 | [.github/workflows/documentation-validation.yml](.github/workflows/documentation-validation.yml) | Read-only documentation validation workflow |
 
 ## Engineering skills
-Canonical skill files live under .agents/skills/; byte-identical GitHub compatibility mirrors live under .github/skills/. See SKILLS_INDEX.md.
+Canonical skill files live under .agents/skills/; byte-identical GitHub compatibility mirrors live under .github/skills/. See brain/maps/SKILLS_INDEX.md.
 
 ## Workspace and task-dispatch ownership
 
-- `MASTER_PROMPT.md` is the sole permission, lifecycle, safety and stop-condition authority.
-- `CHAT_TRANSFER_PROMPTS.md` contains three independent copy-ready starters. Use each in its own subchat; every starter must remain aligned with the Master Prompt and cannot override it.
-- `CHAT_TRANSFER.md` holds one bounded active checkpoint with two independent dispatch slots: `CODE_WORK_PACKAGE` for ESP32-S3 Firmware/repository Code and `BUILD_APP_TASK` for the complete Flutter Android App/build/QC. Code Full requires READY_FOR_EXECUTION_COMMAND; Build App requires READY_FOR_BUILD_COMMAND. APP_EXECUTION_TASK and CODE_EXECUTION_TASK are retired aliases. Work spanning both lanes must be split into linked packages.
-- `00_WORK_STATUS.md` tracks each new interaction separately from the current work item and external CI/build operation.
-- `CHAT_RULES.md` and `AGENTS.md` are lightweight compatibility/startup pointers, not alternate permission sources.
-- `PROJECT_STATE.md` owns current verified facts and unresolved questions; `HANDOVER.md` owns the exact next owner action; `CHANGELOG.md` owns dated notable history.
+- `brain/policy/MASTER_POLICY.md` is the sole permission, lifecycle, safety and stop-condition authority.
+- `brain/operations/CHAT_TRANSFER_PROMPTS.md` contains three independent copy-ready starters. Use each in its own subchat; every starter must remain aligned with the Master Prompt and cannot override it.
+- `brain/operations/CHAT_TRANSFER.md` holds one bounded active checkpoint with two independent dispatch slots: `CODE_WORK_PACKAGE` for ESP32-S3 Firmware/repository Code and `BUILD_APP_TASK` for the complete Flutter Android App/build/QC. Code Full requires READY_FOR_EXECUTION_COMMAND; Build App requires READY_FOR_BUILD_COMMAND. APP_EXECUTION_TASK and CODE_EXECUTION_TASK are retired aliases. Work spanning both lanes must be split into linked packages.
+- `brain/operations/00_WORK_STATUS.md` tracks each new interaction separately from the current work item and external CI/build operation.
+- `brain/policy/CHAT_RULES.md` and `AGENTS.md` are lightweight compatibility/startup pointers, not alternate permission sources.
+- `brain/memory/PROJECT_STATE.md` owns current verified facts and unresolved questions; `brain/memory/HANDOVER.md` owns the exact next owner action; `brain/memory/CHANGELOG.md` owns dated notable history.
