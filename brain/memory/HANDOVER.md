@@ -1,31 +1,32 @@
 # LOGOS S10 — Immediate Handover
 
-> **Current phase:** Flutter App source-level repair routed through Code Full; Android build/QC pending.
-> **Task state:** CODE_WORK_PACKAGE = READY_FOR_EXECUTION_COMMAND — LOGOS-FLUTTER-CODE-002. BUILD_APP_TASK = NONE.
+> **Current phase:** Repository structure reset and fresh Flutter App rebuild.
+> **Task state:** CODE_WORK_PACKAGE = DRAFT — LOGOS-FLUTTER-REBUILD-001. BUILD_APP_TASK = NONE.
+
 
 ## Current execution state
 
 | Topic | Current record |
 |---|---|
 | Repository | TenzoNkz/Logos-S10-App / main |
-| Code Full | READY — LOGOS-FLUTTER-CODE-002 |
+| Code Full | READY — LOGOS-FLUTTER-REBUILD-001 |
 | Build App | NONE — wait for successful Code Full exact-SHA closeout |
-| Previous App task | LOGOS-FLUTTER-001 is SUPERSEDED as a dispatch by the owner's 2026-12-01 Code Full-first instruction; historical evidence is preserved |
+| Previous App task | LOGOS-FLUTTER-001 (SUPERSEDED) is SUPERSEDED as a dispatch by the owner's 2026-12-01 Code Full-first instruction; historical evidence is preserved |
 | Flutter stack | Flutter stable 3.50.1 / Dart 3.14.0 / official material_ui 1.11.1 |
 | App output | Complete local simulator, formatter/analyzer/tests, Android debug APK, SHA-256 and exact-SHA Actions artifact |
-| App visual/language | English-only dark Liquid Glass; gray/charcoal/black with restrained gold; complete UI contract remains in app/README.md |
+| App visual/language | English-only dark Liquid Glass; gray/charcoal/black with restrained gold; complete UI contract remains in docs/product/APP_SPECIFICATION.md |
 | Firmware | No firmware task is READY; all ESP32-S3 source remains Code Full-owned under a future explicit package |
 | Physical operation | Firmware flashing, ArduinoDroid, serial/device access and hardware testing remain owner-operated |
 
 ## Why the previous Build App starter was rejected
 
-The live checkpoint previously had BUILD_APP_TASK = IN_PROGRESS — LOGOS-FLUTTER-001. A new Build App conversation is not allowed to take over that task; its starter correctly requires a new READY_FOR_BUILD_COMMAND task or continuation in the original conversation. The owner has now directed that the remaining App source repair first pass through Code Full, so the old dispatch has been superseded and a new bounded Code Full package is READY.
+The live checkpoint previously had BUILD_APP_TASK = IN_PROGRESS — LOGOS-FLUTTER-001 (SUPERSEDED). A new Build App conversation is not allowed to take over that task; its starter correctly requires a new READY_FOR_BUILD_COMMAND task or continuation in the original conversation. The owner has now directed that the remaining App source repair first pass through Code Full, so the old dispatch has been superseded and a new bounded Code Full package is READY.
 
 ## Immediate next owner action
 
-Send the complete Eksekusi Code Full! starter from CHAT_TRANSFER_PROMPTS.md exactly once as the only message in the dedicated Code Full conversation.
+Send the complete Eksekusi Code Full! starter from brain/operations/CHAT_TRANSFER_PROMPTS.md exactly once as the only message in the dedicated Code Full conversation.
 
-- Task: LOGOS-FLUTTER-CODE-002.
+- Task: LOGOS-FLUTTER-REBUILD-001.
 - App source baseline SHA: e39fe7655743f699782c6d55d93549fce02e25eb.
 - Exact writable path: app/test/simulation/simulator_reducer_test.dart.
 - Objective: replace the two analyzer-flagged final declarations initialized from constant SimulatorState values with const declarations, preserve all test assertions, and close source-level analysis/tests at an exact SHA.
@@ -62,10 +63,15 @@ The dependent Build App task must rerun dependency resolution, Dart formatting, 
 
 ## Canonical references
 
-- Active task and slot state: CHAT_TRANSFER.md
-- Exact command starters: CHAT_TRANSFER_PROMPTS.md
-- Flutter product/technical requirements: app/README.md
-- Flutter build/QC procedure: BUILD_NOTES.md
-- Build evidence ledger: APP_BUILD_REPORT.md
-- Permissions and safety authority: MASTER_PROMPT.md
-- Current verified facts and unknowns: PROJECT_STATE.md
+- Active task and slot state: brain/operations/CHAT_TRANSFER.md
+- Exact command starters: brain/operations/CHAT_TRANSFER_PROMPTS.md
+- Flutter product/technical requirements: docs/product/APP_SPECIFICATION.md
+- Flutter build/QC procedure: docs/validation/APP_BUILD_PROCEDURE.md
+- Build evidence ledger: evidence/app/APP_BUILD_REPORT.md
+- Permissions and safety authority: brain/policy/MASTER_POLICY.md
+- Current verified facts and unknowns: brain/memory/PROJECT_STATE.md
+
+
+## Current owner action
+
+The old Flutter implementation and Android runner are being removed from the active tree. Verify the reset commit, then promote LOGOS-FLUTTER-REBUILD-001 from DRAFT to READY with the exact base SHA. Only then send the Code Full starter. Build App remains NONE until successful Code Full closeout.
