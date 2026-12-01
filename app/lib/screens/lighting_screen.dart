@@ -17,22 +17,23 @@ class LightingScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final selectedColor = _colorForPreset(state.rgbPreset);
-    final glowOpacity = state.rgbEnabled
-        ? state.rgbBrightness / 100 * 0.34
-        : 0.0;
-    final effectCaption = [
+    var glowOpacity = 0.0;
+    var previewTitle = _presetLabel(state.rgbPreset);
+    var previewCaption = [
       '${state.rgbBrightness}%',
       _effectLabel(state.lightingEffect),
     ].join(' · ');
-    final previewTitle = state.rgbEnabled
-        ? _presetLabel(state.rgbPreset)
-        : 'RGB OFF';
-    final previewCaption = state.rgbEnabled
-        ? effectCaption
-        : 'Local preview disabled';
-    final previewTextColor = state.rgbEnabled
-        ? selectedColor
-        : AppColors.secondaryText;
+    var previewTextColor = selectedColor;
+    var previewBorderColor = AppColors.border;
+
+    if (state.rgbEnabled) {
+      glowOpacity = state.rgbBrightness / 100 * 0.34;
+      previewBorderColor = selectedColor.withValues(alpha: 0.78);
+    } else {
+      previewTitle = 'RGB OFF';
+      previewCaption = 'Local preview disabled';
+      previewTextColor = AppColors.secondaryText;
+    }
 
     return SingleChildScrollView(
       padding: const EdgeInsets.fromLTRB(18, 6, 18, 28),
@@ -133,8 +134,7 @@ class LightingScreen extends StatelessWidget {
                   max: 100,
                   divisions: 10,
                   label: '${state.rgbBrightness}%',
-                  semanticFormatterCallback: (value) =>
-                      'RGB brightness ${value.round()} percent',
+                  semanticFormatterCallback: _formatBrightness,
                   onChanged: (value) => onEvent(SetRgbBrightness(value)),
                 ),
               ],
@@ -176,9 +176,7 @@ class LightingScreen extends StatelessWidget {
                     color: AppColors.canvas,
                     borderRadius: BorderRadius.circular(18),
                     border: Border.all(
-                      color: state.rgbEnabled
-                          ? selectedColor.withValues(alpha: 0.78)
-                          : AppColors.border,
+                      color: previewBorderColor,
                     ),
                     boxShadow: [
                       if (glowOpacity > 0)
@@ -245,6 +243,9 @@ String _effectLabel(LightingEffect effect) {
     LightingEffect.spectrum => 'Spectrum',
   };
 }
+
+String _formatBrightness(double value) =>
+    'RGB brightness ${value.round()} percent';
 
 Color _selectedPresetColor(RgbPreset preset) {
   return _colorForPreset(preset).withValues(alpha: 0.24);

@@ -14,11 +14,15 @@ class ControlScreen extends StatelessWidget {
   final SimulatorState state;
   final ValueChanged<SimulatorEvent> onEvent;
 
+  bool get _canAdjustPeltierOutput =>
+      state.peltierEnabled && state.mode == OperatingMode.manual;
+
+  void _handlePeltierOutput(double value) {
+    onEvent(SetPeltierOutput(value));
+  }
+
   @override
   Widget build(BuildContext context) {
-    final canAdjustPeltierOutput = state.peltierEnabled &&
-        state.mode == OperatingMode.manual;
-
     return SingleChildScrollView(
       padding: const EdgeInsets.fromLTRB(18, 6, 18, 28),
       child: Column(
@@ -105,9 +109,7 @@ class ControlScreen extends StatelessWidget {
                     Switch(
                       key: const ValueKey('peltier-master-switch'),
                       value: state.peltierEnabled,
-                      onChanged: (value) => onEvent(
-                        SetPeltierEnabled(value),
-                      ),
+                      onChanged: (value) => onEvent(SetPeltierEnabled(value)),
                     ),
                   ],
                 ),
@@ -135,8 +137,8 @@ class ControlScreen extends StatelessWidget {
                   divisions: 10,
                   label: '${state.peltierOutput}%',
                   semanticFormatterCallback: _formatPeltierOutput,
-                  onChanged: canAdjustPeltierOutput
-                      ? (value) => onEvent(SetPeltierOutput(value))
+                  onChanged: _canAdjustPeltierOutput
+                      ? _handlePeltierOutput
                       : null,
                 ),
                 const SizedBox(height: 4),
