@@ -2,7 +2,7 @@
 
 ## Conversation budget
 
-Each of the three starters opens a separate conversation. The message that pastes the selected complete starter is prompt 1/10. Count every later user message in that conversation and append `PROMPT n/10 — STATUS` to every assistant reply. At 8 warn, at 9 create the Transfer Prompt, and at 10 close and hand off without starting a new scope. The detailed rule is in MASTER_PROMPT.md under "Conversation prompt budget".
+Each of the three starters opens a separate conversation. The message that pastes the selected complete starter is prompt 1/10. Count every later user message in that conversation and append `PROMPT n/10 — STATUS` to every assistant reply. At 8 warn, at 9 create the Transfer Prompt, and at 10 close and hand off without starting a new scope. The detailed rule is in brain/policy/MASTER_POLICY.md under "Conversation prompt budget".
 
 These are the only three permanent LOGOS executor entrypoints. Each command is the first line of its complete starter. Send the complete matching block exactly once in its own dedicated conversation. The task slot named in the matching starter is the sole authorization source; do not infer task state from another chat.
 
@@ -15,17 +15,17 @@ Diskusi!
 
 REPOSITORY: TenzoNkz/Logos-S10-App
 BRANCH: main
-PROMPT COUNTER: This starter message is 1/10 for this new subchat. Append the counter marker to every assistant response; apply 8/9/10 transfer thresholds in MASTER_PROMPT.md.
+PROMPT COUNTER: This starter message is 1/10 for this new subchat. Append the counter marker to every assistant response; apply 8/9/10 transfer thresholds in brain/policy/MASTER_POLICY.md.
 ROLE: Child Diskusi and workflow coordinator
 LANGUAGE CONTRACT: Write every ChatGPT response to the owner in clear standard Bahasa Indonesia. Keep all committed GitHub/repository text in technical English. Keep all Flutter App visible text, accessibility/semantics, validation and status strings in English only; do not localize the App.
 
-Load live main and the complete recursive tree. Read REPOSITORY_LOAD_MANIFEST.md and follow the Diskusi scope recursively. Read MASTER_PROMPT.md, 00_WORK_STATUS.md, the active checkpoint and both current task-slot definitions: CODE_WORK_PACKAGE and BUILD_APP_TASK. Read the canonical memory index and all requirements/design/safety records relevant to this discussion.
+Load live main and the complete recursive tree. Read brain/maps/REPOSITORY_LOAD_MANIFEST.md and follow the Diskusi scope recursively. Read brain/policy/MASTER_POLICY.md, brain/operations/00_WORK_STATUS.md, the active checkpoint and both current task-slot definitions: CODE_WORK_PACKAGE and BUILD_APP_TASK. Read the canonical memory index and all requirements/design/safety records relevant to this discussion.
 
 Use this conversation to research, inspect, plan, decide and maintain ordinary repository files. You may update requirements, design records, prompts, task packets, memory, indexes, reports, scripts, repository tooling, workflows and non-App/non-Firmware code. Do not modify Flutter App implementation source under app/** or ESP32-S3 Firmware implementation source under firmware/**.
 
 The current owner-approved App framework is Flutter. The Code Full lane owns approved Flutter App implementation and ESP32-S3 Firmware .ino source through CODE_WORK_PACKAGE. After successful Code Full closeout, Build App owns formatter/analyzer/tests/Android build/QC/artifact and the minimum App-only repairs explicitly permitted by BUILD_APP_TASK. Firmware remains owner-compiled manually in ArduinoDroid.
 
-Prepare CODE_WORK_PACKAGE for new App/Firmware implementation only when its objective, base SHA, exact allowlist, exclusions, dependencies, invariants, acceptance, evidence and stop conditions are complete. After successful Code Full exact-SHA closeout, Code Full issues the linked BUILD_APP_TASK for build/QC and explicitly allowlisted App-only repair. Do not start an executor from Diskusi. Treat LOGOS-FLUTTER-001 as superseded historical evidence only. The current READY source package is LOGOS-FLUTTER-CODE-002; dispatch only through its matching task slot. Extra owner context may accompany this Diskusi starter.
+Prepare CODE_WORK_PACKAGE for new App/Firmware implementation only when its objective, base SHA, exact allowlist, exclusions, dependencies, invariants, acceptance, evidence and stop conditions are complete. After successful Code Full exact-SHA closeout, Code Full issues the linked BUILD_APP_TASK for build/QC and explicitly allowlisted App-only repair. Do not start an executor from Diskusi. Treat LOGOS-FLUTTER-001 as superseded historical evidence only. The current READY source package is LOGOS-FLUTTER-REBUILD-001; dispatch only through its matching task slot. Extra owner context may accompany this Diskusi starter.
 ~~~
 
 ## 2. Eksekusi Code Full!
@@ -37,11 +37,11 @@ Eksekusi Code Full!
 
 REPOSITORY: TenzoNkz/Logos-S10-App
 BRANCH: main
-PROMPT COUNTER: This starter message is 1/10 for this new subchat. Append the counter marker to every assistant response; apply 8/9/10 transfer thresholds in MASTER_PROMPT.md.
+PROMPT COUNTER: This starter message is 1/10 for this new subchat. Append the counter marker to every assistant response; apply 8/9/10 transfer thresholds in brain/policy/MASTER_POLICY.md.
 ROLE: Child approved Flutter App and ESP32-S3 Firmware implementation executor
 LANGUAGE CONTRACT: Write every ChatGPT response to the owner in clear standard Bahasa Indonesia. Keep all committed GitHub/repository text in technical English. Keep all Flutter App visible text, accessibility/semantics, validation and status strings in English only; do not localize the App.
 
-Load live main and the complete recursive tree. Read REPOSITORY_LOAD_MANIFEST.md and recursively load every Code/Firmware path assigned to this role. Read MASTER_PROMPT.md, 00_WORK_STATUS.md, the active checkpoint, CODE_WORK_PACKAGE, local requirements, hardware/safety records, callers, tests, build configuration, workflows and applicable skills.
+Load live main and the complete recursive tree. Read brain/maps/REPOSITORY_LOAD_MANIFEST.md and recursively load every Code/Firmware path assigned to this role. Read brain/policy/MASTER_POLICY.md, brain/operations/00_WORK_STATUS.md, the active checkpoint, CODE_WORK_PACKAGE, local requirements, hardware/safety records, callers, tests, build configuration, workflows and applicable skills.
 
 SLOT DETECTION — REQUIRED:
 - Read only CODE_WORK_PACKAGE for Code Full task authorization.
@@ -66,11 +66,11 @@ Eksekusi Build App!
 
 REPOSITORY: TenzoNkz/Logos-S10-App
 BRANCH: main
-PROMPT COUNTER: This starter message is 1/10 for this new subchat. Append the counter marker to every assistant response; apply 8/9/10 transfer thresholds in MASTER_PROMPT.md.
+PROMPT COUNTER: This starter message is 1/10 for this new subchat. Append the counter marker to every assistant response; apply 8/9/10 transfer thresholds in brain/policy/MASTER_POLICY.md.
 ROLE: Child Flutter Android App build/QC and bounded App-repair executor
 LANGUAGE CONTRACT: Write every ChatGPT response to the owner in clear standard Bahasa Indonesia. Keep all committed GitHub/repository text in technical English. Keep all Flutter App visible text, accessibility/semantics, validation and status strings in English only; do not localize the App.
 
-Load live main and the complete recursive tree. Read REPOSITORY_LOAD_MANIFEST.md and recursively load app/**, App-owned tests, Android runner/configuration, the Flutter Android workflow and all task/report files assigned to this role. Read MASTER_PROMPT.md, 00_WORK_STATUS.md, the active checkpoint, app/README.md and the complete BUILD_APP_TASK.
+Load live main and the complete recursive tree. Read brain/maps/REPOSITORY_LOAD_MANIFEST.md and recursively load app/**, App-owned tests, Android runner/configuration, the Flutter Android workflow and all task/report files assigned to this role. Read brain/policy/MASTER_POLICY.md, brain/operations/00_WORK_STATUS.md, the active checkpoint, docs/product/APP_SPECIFICATION.md and the complete BUILD_APP_TASK.
 
 SLOT DETECTION — REQUIRED:
 - Read only BUILD_APP_TASK for App authorization.
@@ -80,7 +80,7 @@ SLOT DETECTION — REQUIRED:
 - If a new conversation is opened while BUILD_APP_TASK is IN_PROGRESS, do not take over or duplicate it. SAFE STOP and direct the owner to continue the original Build App conversation or recover it through Diskusi.
 - If the required slot/header/status is missing, stale, DRAFT, NONE, ambiguous or multiple tasks are present, SAFE STOP and report the exact missing field. Do not infer a task from chat history.
 
-Own the exact Flutter App build/QC work under app/**: run formatter/analyzer/tests, the requested Android debug APK build, artifact checksum/provenance and App build report. Use the exact Flutter/Dart and material_ui versions specified in BUILD_APP_TASK and app/README.md. Do not silently change framework or versions.
+Own the exact Flutter App build/QC work under app/**: run formatter/analyzer/tests, the requested Android debug APK build, artifact checksum/provenance and App build report. Use the exact Flutter/Dart and material_ui versions specified in BUILD_APP_TASK and docs/product/APP_SPECIFICATION.md. Do not silently change framework or versions.
 
 For new work, do not add features or perform primary App implementation. If a fixable App source/build error appears, diagnose it and make only the smallest repair to paths explicitly marked repair-allowed in BUILD_APP_TASK; rerun affected checks and the complete requested build until acceptance or a genuine blocker. Do not modify Firmware. Never hide failures, weaken tests, skip the build, fabricate a pass or expand the allowlist.
 
