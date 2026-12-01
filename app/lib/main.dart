@@ -21,9 +21,11 @@ class _LogosS10AppState extends State<LogosS10App> {
   int _destinationIndex = 0;
 
   void _dispatch(SimulatorEvent event) {
-    setState(() {
-      _simulator = reduceSimulatorState(_simulator, event);
-    });
+    setState(() => _simulator = reduceSimulatorState(_simulator, event));
+  }
+
+  void _selectDestination(int index) {
+    setState(() => _destinationIndex = index);
   }
 
   @override
@@ -71,11 +73,7 @@ class _LogosS10AppState extends State<LogosS10App> {
         ),
         bottomNavigationBar: NavigationBar(
           selectedIndex: _destinationIndex,
-          onDestinationSelected: (index) {
-            setState(() {
-              _destinationIndex = index;
-            });
-          },
+          onDestinationSelected: _selectDestination,
           destinations: const [
             NavigationDestination(
               icon: Icon(Icons.tune_outlined),

@@ -221,6 +221,12 @@ class _AdaptiveTargetField extends StatelessWidget {
   final double value;
   final ValueChanged<double> onChanged;
 
+  void _handleTextChanged(String text) {
+    final parsed = double.tryParse(text);
+    if (parsed == null || !parsed.isFinite || parsed <= 0) return;
+    onChanged(parsed);
+  }
+
   @override
   Widget build(BuildContext context) {
     return TextFormField(
@@ -232,12 +238,7 @@ class _AdaptiveTargetField extends StatelessWidget {
         helperText: 'Simulation input only; not an operating limit.',
         border: OutlineInputBorder(),
       ),
-      onChanged: (text) {
-        final parsed = double.tryParse(text);
-        if (parsed != null && parsed.isFinite && parsed > 0) {
-          onChanged(parsed);
-        }
-      },
+      onChanged: _handleTextChanged,
     );
   }
 }

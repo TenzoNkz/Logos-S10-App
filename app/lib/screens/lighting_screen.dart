@@ -115,14 +115,7 @@ class LightingScreen extends StatelessWidget {
                 Wrap(
                   spacing: 9,
                   runSpacing: 8,
-                  children: RgbPreset.values.map((preset) {
-                    return ChoiceChip(
-                      label: Text(_presetLabel(preset)),
-                      selected: state.rgbPreset == preset,
-                      onSelected: (_) => _handleRgbPreset(preset),
-                      selectedColor: _selectedPresetColor(preset),
-                    );
-                  }).toList(),
+                  children: _buildPresetChoices(),
                 ),
                 const SizedBox(height: 18),
                 Row(
@@ -172,13 +165,7 @@ class LightingScreen extends StatelessWidget {
                 Wrap(
                   spacing: 9,
                   runSpacing: 8,
-                  children: LightingEffect.values.map((effect) {
-                    return ChoiceChip(
-                      label: Text(_effectLabel(effect)),
-                      selected: state.lightingEffect == effect,
-                      onSelected: (_) => _handleLightingEffect(effect),
-                    );
-                  }).toList(),
+                  children: _buildEffectChoices(),
                 ),
                 const SizedBox(height: 16),
                 AnimatedContainer(
@@ -235,6 +222,35 @@ class LightingScreen extends StatelessWidget {
         ],
       ),
     );
+  }
+
+  List<Widget> _buildPresetChoices() {
+    final choices = <Widget>[];
+    for (final preset in RgbPreset.values) {
+      choices.add(
+        ChoiceChip(
+          label: Text(_presetLabel(preset)),
+          selected: state.rgbPreset == preset,
+          onSelected: (_) => _handleRgbPreset(preset),
+          selectedColor: _selectedPresetColor(preset),
+        ),
+      );
+    }
+    return choices;
+  }
+
+  List<Widget> _buildEffectChoices() {
+    final choices = <Widget>[];
+    for (final effect in LightingEffect.values) {
+      choices.add(
+        ChoiceChip(
+          label: Text(_effectLabel(effect)),
+          selected: state.lightingEffect == effect,
+          onSelected: (_) => _handleLightingEffect(effect),
+        ),
+      );
+    }
+    return choices;
   }
 }
 
