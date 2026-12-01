@@ -37,7 +37,7 @@ jobs:
         run: |
           set -euo pipefail
           test "$GITHUB_EVENT_NAME" = "issues"
-          case "$GITHUB_EVENT_ACTION" in opened|reopened) ;; *) exit 1 ;; esac
+          # The workflow trigger is already restricted to opened/reopened issues.
           test "$ISSUE_AUTHOR" = "$GITHUB_REPOSITORY_OWNER"
           test "$ISSUE_TITLE" = "LOGOS S10 — CODE FULL BOOTSTRAP"
           printf '%s\n' "$ISSUE_BODY" | grep -Fxq "LOGOS_CODE_FULL_BOOTSTRAP_V1"
@@ -75,8 +75,14 @@ jobs:
           android_sdk="${ANDROID_SDK_ROOT:-${ANDROID_HOME:-}}"
           test -n "$android_sdk"
           test -d "$android_sdk"
-          command -v sdkmanager
-          sdkmanager --version
+          if command -v sdkmanager >/dev/null 2>&1; then
+            sdkmanager --version
+          elif [ -x "$android_sdk/cmdline-tools/latest/bin/sdkmanager" ]; then
+            "$android_sdk/cmdline-tools/latest/bin/sdkmanager" --version
+          else
+            echo "Android SDK command-line tools are missing."
+            exit 1
+          fi
           flutter doctor -v
           probe="$(mktemp -d)"
           cat > "$probe/pubspec.yaml" <<'EOF'
