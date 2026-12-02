@@ -4,15 +4,15 @@
 
 Canonical engineering repository for the LOGOS S10 Peltier watercooling project. LOGOS owns its product requirements, hardware evidence, safety decisions, App specification, Firmware and execution evidence. JE X FYZ is a process reference only.
 
-## Current execution state — 2026-12-02
+## Current execution state — 2026-12-03
 
 | Work item | State |
 |---|---|
 | Repository structure | Canonical governance, docs, hardware, tests and evidence paths committed; exact-SHA Documentation Validation passed |
 | Active Flutter source | PRESENT — existing Android-only Flutter project under `app/`; exact source SHA `8971e6c0da2e45de11ea2b11769c8547a776c83e` passed Source Validation |
-| CODE_WORK_PACKAGE | NONE — no active Child Code Full implementation package |
-| BUILD_APP_TASK | READY_FOR_BUILD_COMMAND — LOGOS-APP-DEBUG-BUILD-001; read-only build/QC task for exact source SHA `8971e6c0da2e45de11ea2b11769c8547a776c83e` |
-| Former App tasks | LOGOS-FLUTTER-001 and LOGOS-FLUTTER-CODE-002 superseded as active dispatches; history preserved |
+| CODE_WORK_PACKAGE | READY_FOR_EXECUTION_COMMAND — LOGOS-APP-REGRESSION-001; source/test hardening on current main base SHA `97972a93bd8cc5ce09867465e4b768394846da6e` |
+| BUILD_APP_TASK | NONE — Code Full will issue a dependent read-only Build App task only after successful exact-SHA closeout and Source Validation |
+| Superseded App tasks | LOGOS-FLUTTER-001, LOGOS-FLUTTER-CODE-002, LOGOS-FLUTTER-REBUILD-001 and standalone LOGOS-APP-DEBUG-BUILD-001; history preserved |
 | Android debug APK | NOT BUILT — Build App has not run; no APK, checksum or Actions artifact is claimed |
 
 ## Start here
@@ -41,7 +41,7 @@ Each workspace is a separate conversation with an independent 10-message counter
 
 ## Product and hardware boundaries
 
-- [The Flutter Android App specification](docs/product/APP_SPECIFICATION.md) is preserved. The existing Android-only Flutter project is present under `app/`; its source passed exact-SHA Source Validation. The separate read-only debug build remains pending.
+- [The Flutter Android App specification](docs/product/APP_SPECIFICATION.md) is preserved. The existing Android-only Flutter project is present under `app/`; its source passed Source Validation on exact SHA `8971e6c0da2e45de11ea2b11769c8547a776c83e`. Code Full is first adding regression coverage for the approved simulator contract; Build App remains pending that source closeout.
 - The App is an offline, local-only simulator. No BLE, Wi-Fi, USB, serial, network, GPIO, sensor or actuator integration is authorized.
 - The ESP32-S3 module suffix and DevKitC-1 PCB revision remain physically unverified.
 - The Peltier 12708 [12 V / 8 A] is owner-selected only; exact manufacturer identity and matching datasheet remain unverified.

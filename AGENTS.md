@@ -14,14 +14,14 @@ Read:
 
 | Task slot | Current state |
 |---|---|
-| CODE_WORK_PACKAGE | NONE — no active Child Code Full implementation package |
-| BUILD_APP_TASK | READY_FOR_BUILD_COMMAND — LOGOS-APP-DEBUG-BUILD-001; exact source SHA `8971e6c0da2e45de11ea2b11769c8547a776c83e`; strictly read-only |
+| CODE_WORK_PACKAGE | READY_FOR_EXECUTION_COMMAND — LOGOS-APP-REGRESSION-001; base `97972a93bd8cc5ce09867465e4b768394846da6e` |
+| BUILD_APP_TASK | NONE — Code Full issues the dependent read-only build/QC task only after exact-SHA source closeout and Source Validation |
 
 ## Current verified application state
 
 - The existing Android-only Flutter project is present under `app/**`; do not bootstrap, delete, recreate or replace it.
 - Source Validation passed on exact source SHA `8971e6c0da2e45de11ea2b11769c8547a776c83e`: run `46879212450`, job `143453503063`; Flutter 3.50.1, Dart 3.14.0, locked dependencies, formatter, analyzer, Flutter tests and inventory passed.
-- The separate Android debug APK task is ready but has not been dispatched or run. No APK, checksum or Actions artifact is claimed.
+- `LOGOS-APP-DEBUG-BUILD-001` was superseded by the owner's 2026-12-03 Code Full-first instruction. A new Build App task is not READY and must be issued by Code Full after its successful closeout. No APK, checksum or Actions artifact is claimed.
 - Firmware has no active `.ino` sketch. Hardware identity, framework, GPIO allocation and physical validation remain open.
 
 ## Three dedicated workspaces

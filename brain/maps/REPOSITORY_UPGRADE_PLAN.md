@@ -13,7 +13,7 @@
 
 # Repository Upgrade Plan and Tracked-File Inventory
 
-Last reconciled: 2026-12-01 (Asia/Jakarta)  
+Last reconciled: 2026-12-03 (Asia/Jakarta)  
 Canonical repository: TenzoNkz/Logos-S10-App  
 Canonical branch: main
 
@@ -31,7 +31,7 @@ The inventory is checked against Git's tracked file list by scripts/check_reposi
 | docs/ | Requirements, system architecture, ADRs, research, safety, validation and templates | English technical narrative; link to canonical memory |
 | hardware/ | Exact component records, power distribution and GPIO allocation | Never fill unverified ratings or pins |
 | firmware/ | Firmware contracts, source, build provenance and owner flash handoff | Framework and source remain unselected until design gates pass |
-| app/ | One standalone Flutter Android simulator project; currently intentionally absent pending LOGOS-FLUTTER-REBUILD-001 | Code Full creates the project from an empty app/ using the approved spec; local-only simulator with no network or hardware bridge |
+| app/ | Existing standalone Android-only Flutter simulator project; source baseline passed exact-SHA Source Validation; current Code Full task hardens simulator regression coverage | Preserve the existing project, Android runner and dependency lock; keep it local-only with no network or hardware bridge |
 | tests/ | Automated host and integration test plans | Separate source tests from physical evidence |
 | scripts/ | Repository consistency checkers and tests | Standard-library-only where practicable |
 | .agents/skills/ | Canonical repeatable engineering skills | Edit canonical first |
@@ -295,7 +295,7 @@ Apply the anti-slop quality standard in brain/policy/MASTER_POLICY.md to source,
 | Cooling requirements | OPEN | Cooling target, heat load, temperature and ambient envelope approved |
 | Peltier/power/thermal design | OPEN | Exact module and datasheets, power tree, heat rejection and protection reviewed |
 | Firmware framework and GPIO | NOT STARTED | Board verified, framework selected, pins and safe states approved |
-| Companion application | FLUTTER SOURCE ABSENT / REBUILD PACKAGE READY; APK NOT VERIFIED | Code Full consumes LOGOS-FLUTTER-REBUILD-001 after confirming app/ remains absent on live main; then issues the dependent Build App task after source-level closeout |
+| Companion application | FLUTTER SOURCE PRESENT / SOURCE BASELINE VALIDATED; REGRESSION COVERAGE PACKAGE READY FOR CODE FULL; APK NOT BUILT | Code Full completes LOGOS-APP-REGRESSION-001, closes at an exact source SHA and passes Source Validation; Code Full then issues the dependent read-only Build App task |
 | Physical validation | NOT STARTED | Owner-approved safe test procedures and actual measurements recorded |
 
 No future roadmap row is standing authorization. Every implementation and build still requires a task selected in the active checkpoint.

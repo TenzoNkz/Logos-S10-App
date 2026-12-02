@@ -1,39 +1,40 @@
 # LOGOS S10 Chat Rules
 
-Canonical workflow and permission authority: MASTER_PROMPT.md.
-Canonical recursive loading map: REPOSITORY_LOAD_MANIFEST.md.
-Current interaction and task authorization: 00_WORK_STATUS.md and the active checkpoint in CHAT_TRANSFER.md.
+Canonical authority and current state:
 
-## Language boundary
+- Operating, authorization, safety and lifecycle authority: [MASTER_POLICY.md](MASTER_POLICY.md).
+- Recursive role-loading map: [REPOSITORY_LOAD_MANIFEST.md](../maps/REPOSITORY_LOAD_MANIFEST.md).
+- Current session/work state: [00_WORK_STATUS.md](../operations/00_WORK_STATUS.md).
+- Active task authorization: the bounded active section of [CHAT_TRANSFER.md](../operations/CHAT_TRANSFER.md).
+- Canonical durable facts and handover: [MEMORY_INDEX.md](../memory/MEMORY_INDEX.md), [PROJECT_STATE.md](../memory/PROJECT_STATE.md) and [HANDOVER.md](../memory/HANDOVER.md).
 
-- All ChatGPT replies to the owner are in clear standard Bahasa Indonesia, including discussion, explanations, progress, decisions and handoffs.
-- All committed GitHub/repository content is in concise technical English, including documentation, engineering records, task packets, prompts, indexes, reports, workflow/configuration comments and commit messages.
-- All visible Flutter App text remains English only, including labels, statuses, tooltips, accessibility/semantics, validation/errors and settings. Do not add Indonesian UI, another locale or language switching.
+## Language contract
 
+- Every owner-facing ChatGPT response is in clear standard Bahasa Indonesia.
+- All committed repository text, including Markdown, requirements, records, prompts, task packets, workflow comments and commit messages, is concise technical English.
+- All Flutter App-visible text, semantics/accessibility labels, validation messages and status strings are English only. Do not add Bahasa Indonesia, another locale or runtime language switching.
 
-LOGOS uses three separate conversations:
-- Diskusi! may directly edit in-scope ordinary repository files and non-App/non-Firmware implementation code, but not App/Firmware implementation source or App-owned implementation/verification tests.
-- Eksekusi Code Full! consumes only CODE_WORK_PACKAGE and owns approved Flutter App implementation/App-owned tests plus ESP32-S3 Firmware .ino source and explicitly assigned repository Code/tooling.
-- After successful exact-SHA Code Full closeout, Code Full issues the dependent BUILD_APP_TASK.
-- Eksekusi Build App! consumes only BUILD_APP_TASK for App formatter/analyzer/tests/Android build/QC and explicitly allowlisted App-only repairs; it repeats repair/verification until acceptance or a genuine blocker.
-- Firmware is delivered as one .ino sketch for manual owner compilation in ArduinoDroid. ChatGPT must not claim manual compilation, flashing or physical verification without owner evidence.
-- Existing IN_PROGRESS LOGOS-FLUTTER-001 remains grandfathered in its original Build App conversation and is not affected by the new sequence.
-- All three starter payloads begin with exact bare tokens Diskusi!, Eksekusi Code Full! and Eksekusi Build App!; no @Thinking prefix is used. CODE_EXECUTION_TASK and APP_EXECUTION_TASK are retired, not aliases.
+## Three independent Child workspaces
 
-Code and App starters are complete single-message prompts. Send the matching prompt once, without a separate command, task title or appended words. Only the Diskusi starter accepts extra owner context.
+- **Diskusi!** may read/write all repository paths except `app/**` and `firmware/**`. It owns requirements, research, design, safety records, ordinary repository maintenance and preparation of complete implementation packages. It never modifies App/Firmware implementation source or App-owned tests.
+- **Eksekusi Code Full!** consumes only one READY `CODE_WORK_PACKAGE`. It owns the approved Flutter App source and App-owned tests, ESP32-S3 Firmware as one `.ino` sketch, and explicitly scoped repository implementation/tooling.
+- **Eksekusi Build App!** consumes only one READY `BUILD_APP_TASK`. It is strictly repository read-only: dependency resolution, formatter check, analyzer, tests, Android debug APK build/QC and artifact/checksum verification only. It must never create, edit, delete, move, format-in-place or commit a repository file. Every file defect returns to Code Full; no repair allowlist or exception exists.
 
-A READY Parent Brain package may authorize exact LOGOS paths without a duplicate local task slot for those exact paths. It never bypasses LOGOS product, hardware, electrical, thermal, safety or evidence requirements. Physical/production/release operations need separate explicit owner authorization.
+## Task sequence and authorization
+
+- New App/Firmware implementation follows `Diskusi → CODE_WORK_PACKAGE → Code Full exact-SHA source closeout → dependent BUILD_APP_TASK → Build App read-only verification`.
+- Diskusi prepares the complete Code Work Package but does not start an executor. Code Full issues the linked Build App task only after source acceptance and exact-SHA closeout.
+- A standalone Parent-authorized Build App rerun is a narrow separate mode and requires distinct owner authorization for the exact task/SHA, a completed Parent package that was READY before closeout, explicit App path/operation allowlist and successful exact-SHA Source Validation. It is not a general shortcut and does not claim Code Full implementation provenance.
+- Each task slot is independent and may contain at most one READY task. A READY slot does not authorize another lane. IN_PROGRESS work remains in its original conversation. Historical or superseded task IDs and prompts are not authorization.
+- `LOGOS-FLUTTER-001`, `LOGOS-FLUTTER-CODE-002` and `LOGOS-FLUTTER-REBUILD-001` are superseded. The former standalone `LOGOS-APP-DEBUG-BUILD-001` was also superseded on 2026-12-03 by the owner's Code Full-first sequence. Do not revive any of them.
+- The retired `CODE_EXECUTION_TASK` and `APP_EXECUTION_TASK` aliases are never active authorization slots.
+
+## Product and physical safety boundaries
+
+- The Flutter App is an offline local simulator, not a hardware controller. No BLE, Bluetooth, Wi-Fi, USB, serial, network, GPIO, sensor, Peltier, pump, fan or actuator interface is authorized.
+- Preserve exact ESP32-S3 module/PCB identity uncertainty, Peltier identity/datasheet uncertainty, electrical/power/thermal/hydraulic/condensation safeguards and fault-safe requirements.
+- The owner manually compiles/flashes Firmware using ArduinoDroid. ChatGPT must not operate ArduinoDroid, flash/upload, access serial/devices, actuate GPIO, energize loads or perform physical testing.
 
 ## Prompt counter
 
-Every project conversation is limited to 10 owner/user messages. Count once per separately sent user message; do not count assistant replies or tool calls. The first message pasting a starter is 1/10. Every assistant response ends with `PROMPT n/10 — STATUS`; warn at 8, prepare transfer at 9, and close/hand off at 10. Each lane has a separate counter. See the final section of MASTER_PROMPT.md for the full protocol.
-
-
-## Owner-mandated permission override — 2026-12-02
-
-This section supersedes older conflicting role descriptions above.
-
-- Diskusi! may read/write all repository files except `app/**` and `firmware/**`.
-- Eksekusi Code Full! has full repository read/write for the approved task, with the task objective and product/safety/evidence invariants binding.
-- Eksekusi Build App! is strictly repository read-only. Commands/build/QC only; never modify or commit any file. Return every file defect to Code Full. No repair allowlist or exception.
-- The only new-work task sequence is `CODE_WORK_PACKAGE` → Code Full closeout at an exact SHA → dependent `BUILD_APP_TASK` → Build App verification.
+Each of the three Child conversations has its own maximum of 10 owner/user messages. Its complete starter is prompt 1/10; assistant replies and tool calls do not count. Append `PROMPT n/10 — STATUS` to every assistant reply. Prompt 8 warns, prompt 9 requires a complete ready-to-paste transfer prompt, and prompt 10 closes only the current bounded request and hands off. See the final section of [MASTER_POLICY.md](MASTER_POLICY.md) for the complete lifecycle.

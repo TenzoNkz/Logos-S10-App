@@ -493,3 +493,14 @@ References:
 - MASTER_POLICY.md now names both mutually exclusive authorization pairs explicitly: DEPENDENT_CODE_FULL_BUILD / CODE_FULL_COMPLETED and STANDALONE_PARENT_AUTHORIZED_BUILD_RERUN / PARENT_AUTHORIZED_SOURCE_CLOSEOUT.
 - Final Documentation Validation: SUCCESS — run 46932542607, job 143645100754, exact tested source SHA 4372624513a60bce8b48db6cdf6d02e45bc8ec41; 46/46 repository unit tests, task-slot/starter validation, 126 Markdown files and 174 tracked-file inventory entries passed.
 - The current standalone task remains LOGOS-APP-DEBUG-BUILD-001 / READY_FOR_BUILD_COMMAND with exact source SHA 8971e6c0da2e45de11ea2b11769c8547a776c83e and Code Full provenance fields NOT APPLICABLE. No APK build, issue creation or workflow trigger was performed.
+
+
+## 2026-12-03 — Owner-directed Code Full-first App regression sequence
+
+- The owner directed that the App be processed through Code Full before a new Build App task. The previous standalone Parent-authorized `LOGOS-APP-DEBUG-BUILD-001` task is superseded and must not be dispatched.
+- Corrected stale current-state documentation that claimed the existing Flutter App was absent, or that the superseded standalone Build App task remained READY.
+- Prepared `LOGOS-APP-REGRESSION-001` as the sole `READY_FOR_EXECUTION_COMMAND` task on base main SHA `97972a93bd8cc5ce09867465e4b768394846da6e`. The objective is automated regression coverage for Adaptive behavior, Peltier/Pump/Fan interlocks and state retention, RGB controls, telemetry mirroring and simulated/read-only labels.
+- The allowlist is limited to the current App test file and test-proven fixes in the Control, Lighting and simulator-state source files. No dependency, Android runner, workflow, Firmware, hardware or physical changes are included.
+- `BUILD_APP_TASK = NONE` until Code Full completes the new package and obtains Source Validation terminal SUCCESS on the exact resulting SHA. Code Full then issues the linked dependent read-only Build App task.
+- The prior Source Validation run `46879212450` / job `143453503063` remains baseline evidence only. No new Source Validation, Android APK build or artifact is claimed by this Diskusi change.
+- No executor, Flutter/Android command, issue trigger, Firmware operation, ArduinoDroid, flashing, serial/device access, load energization or physical test was started.

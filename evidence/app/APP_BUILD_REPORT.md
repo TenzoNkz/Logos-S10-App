@@ -2,7 +2,7 @@
 
 Append-only evidence ledger for Flutter App source validation, Android builds and authorized artifacts. Documentation-only CI is never Android build evidence.
 
-## Current task state — 2026-12-02
+## Current task state — 2026-12-03
 
 | Item | Current state |
 |---|---|
@@ -11,15 +11,15 @@ Append-only evidence ledger for Flutter App source validation, Android builds an
 | Flutter baseline | Flutter stable 3.50.1 / bundled Dart 3.14.0 / official material_ui 1.11.1 |
 | Source SHA | `8971e6c0da2e45de11ea2b11769c8547a776c83e` |
 | Source tree SHA | `a785d88b5e5aba6052a3d22b0ee7642de9f081ff` — 278 entries / 173 blobs, `truncated=false` |
-| Build authorization mode | `STANDALONE_PARENT_AUTHORIZED_BUILD_RERUN` — owner authorization is limited to LOGOS-APP-DEBUG-BUILD-001 and exact source SHA 8971e6c0da2e45de11ea2b11769c8547a776c83e |
-| Source closeout type | `PARENT_AUTHORIZED_SOURCE_CLOSEOUT` — Parent package `BRAIN-LOGOS-GITHUB-ACTIONS-PARITY-001` was owner-approved, explicitly allowlisted App source paths, and is COMPLETED |
-| Parent App-source allowlist | `app/lib/**` and `app/test/**` — conditional MODIFY only; actual changed file `app/lib/screens/control_screen.dart` |
-| Code Full implementation SHA | `NOT APPLICABLE` — no Code Full implementation closeout is claimed or required for this Parent source-closeout class |
+| Current source task | `LOGOS-APP-REGRESSION-001` — READY_FOR_EXECUTION_COMMAND; Code Full adds simulator acceptance regression coverage before the dependent Build App stage |
+| Source closeout baseline | Parent package `BRAIN-LOGOS-GITHUB-ACTIONS-PARITY-001` is COMPLETED and its App source closeout passed Source Validation; this is historical baseline evidence, not closeout for the current Code Full task |
+| Current Code Full allowlist | `app/test/widget_test.dart`; test-proven fixes only in `app/lib/screens/control_screen.dart`, `app/lib/screens/lighting_screen.dart` or `app/lib/simulator/simulator_state.dart` |
+| Code Full implementation SHA | PENDING — Code Full must close the current package at an exact source SHA and recursive source-tree SHA |
 | Source Validation | SUCCESS — run `46879212450`, job `143453503063`, exact source SHA `8971e6c0da2e45de11ea2b11769c8547a776c83e`; locked Pub resolution, formatter, analyzer, Flutter tests and inventory all passed |
 | Source repair | Only `app/lib/screens/control_screen.dart` received two formatter changes; no behavior or feature change |
-| CODE_WORK_PACKAGE | NONE — no active Child Code Full implementation package |
-| BUILD_APP_TASK | READY_FOR_BUILD_COMMAND — `LOGOS-APP-DEBUG-BUILD-001`; strictly read-only for the exact source SHA above |
-| Former App tasks | `LOGOS-FLUTTER-001`, `LOGOS-FLUTTER-CODE-002` and `LOGOS-FLUTTER-REBUILD-001` are superseded as active dispatches; historical evidence is retained |
+| CODE_WORK_PACKAGE | READY_FOR_EXECUTION_COMMAND — `LOGOS-APP-REGRESSION-001` |
+| BUILD_APP_TASK | NONE — Code Full issues a new dependent read-only task only after successful exact-SHA source closeout and Source Validation |
+| Superseded App tasks | `LOGOS-FLUTTER-001`, `LOGOS-FLUTTER-CODE-002`, `LOGOS-FLUTTER-REBUILD-001` and former standalone `LOGOS-APP-DEBUG-BUILD-001`; historical evidence is retained |
 | Android debug APK | NOT BUILT — the Build App workflow has not run |
 | APK SHA-256 / Actions artifact | NOT AVAILABLE — no successful build or artifact upload is recorded |
 | Emulator/device validation | NOT RUN |
@@ -112,3 +112,13 @@ LOGOS-FLUTTER-CODE-002 was superseded by the owner-directed full reset. Its one-
 - Aligned the Flutter project/package name to `logos_s10_ultra` and Android application ID/namespace to `com.horizon.logoss10ultra`.
 - Documentation Validation run `46674149391`, job `142737197095`, completed SUCCESS on the exact commit. Logs confirm 25/25 checker tests, task-slot validation, 74 Markdown files and 83 tracked-file inventory entries.
 - This validation is documentation/task-slot evidence only. Flutter source generation, Pub resolution, Dart formatting/analyzer, App tests, Android APK, checksum, artifact, emulator and physical validation remain NOT RUN.
+
+
+## 2026-12-03 — Owner-directed Code Full-first regression coverage
+
+- Owner requested that Code Full execute before the next Build App task. The prior standalone task `LOGOS-APP-DEBUG-BUILD-001` is superseded; no Build App task is currently READY.
+- New task `LOGOS-APP-REGRESSION-001` is READY for Code Full on base `97972a93bd8cc5ce09867465e4b768394846da6e`. Its objective is to expand tests for Adaptive behavior, Peltier/Pump/Fan interlocks and state retention, RGB interactions, telemetry mirroring and simulated/read-only semantics.
+- Code Full may change `app/test/widget_test.dart` and only test-proven mismatches in the exact Control, Lighting and simulator-state files named in the active package. No dependencies, Android runner, Pub lock, workflow, Firmware or physical operation is authorized.
+- Existing Source Validation run `46879212450` / job `143453503063` on source SHA `8971e6c0da2e45de11ea2b11769c8547a776c83e` remains baseline evidence only. Code Full must obtain a new terminal SUCCESS on its resulting exact source SHA.
+- After successful Code Full closeout, Code Full issues the linked dependent Build App task with `CODE_FULL_COMPLETED` provenance. Build App remains read-only and will perform Android debug APK and artifact round-trip acceptance.
+- No Code Full or Build App executor, Flutter command, Android APK build, issue trigger, artifact, Firmware operation or physical action was started by this Diskusi update.

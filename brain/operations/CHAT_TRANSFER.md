@@ -161,56 +161,136 @@ Use the owner-guarded Code Full Bootstrap GitHub Action to create the Android-on
 
 
 
-### CODE_WORK_PACKAGE — NONE
+### CODE_WORK_PACKAGE — LOGOS-APP-REGRESSION-001 — Simulator acceptance regression coverage
 
-- Status: `NONE` — no active Child Code Full implementation package is open. The Parent-authorized source-validation parity package has closed at the exact evidence above.
-- App source remains under `app/**`; future source/configuration/test changes require a new READY CODE_WORK_PACKAGE and remain Code Full-owned.
-
-### BUILD_APP_TASK — LOGOS-APP-DEBUG-BUILD-001 — Exact-SHA Android debug APK and artifact verification
-
-- Status: `READY_FOR_BUILD_COMMAND` — owner-approved standalone debug-build rerun against an exact source SHA with successful Parent-authorized source closeout and Source Validation evidence.
-- Task ID: `LOGOS-APP-DEBUG-BUILD-001`.
+- Status: `READY_FOR_EXECUTION_COMMAND` — one bounded App test/source-hardening task approved by the owner.
+- Owner decision reference: Owner instruction dated 2026-12-03 — complete Code Full first, then issue the dependent Build App task. This package covers existing approved Flutter simulator behavior only; it does not authorize new product features.
+- Prepared date: 2026-12-03.
 - Target branch: `main`.
-- Build authorization mode: `STANDALONE_PARENT_AUTHORIZED_BUILD_RERUN`.
-- Source closeout type: `PARENT_AUTHORIZED_SOURCE_CLOSEOUT` — this is a standalone Build App rerun, not a new App/Firmware implementation task.
-- Owner authorization reference: Owner instruction dated 2026-12-02 in Parent Diskusi — BUILD APP AUTHORIZATION BLOCKER RECONCILIATION; explicitly authorizes `LOGOS-APP-DEBUG-BUILD-001` at exact source SHA `8971e6c0da2e45de11ea2b11769c8547a776c83e` for read-only Android debug APK and artifact verification only.
-- Parent package ID: `BRAIN-LOGOS-GITHUB-ACTIONS-PARITY-001`.
-- Parent package status: `COMPLETED`.
-- Parent package READY evidence at authorization: Brain-Memory `BRAIN-LOGOS-GITHUB-ACTIONS-PARITY-001`, owner-approved 2026-12-02 and `READY_FOR_PARENT_EKSEKUSI` before its completed closeout.
-- Parent allowlisted App path(s) and operation(s): `app/lib/**` — `MODIFY` only when required by hosted-runner evidence; `app/test/**` — `MODIFY` only when required by hosted-runner evidence. Actual changed App path: `app/lib/screens/control_screen.dart` — `MODIFY` (two formatter-only changes, no behavior or feature change).
-- Code Full task ID: `NOT APPLICABLE` — no Code Full implementation closeout is claimed.
-- Code Full closeout status: `NOT APPLICABLE`.
-- Code Full implementation SHA: `NOT APPLICABLE` — do not fabricate or require this field for the Parent source-closeout class.
-- Code Full recursive source tree SHA: `NOT APPLICABLE`.
-- Source closeout reference: Parent package `BRAIN-LOGOS-GITHUB-ACTIONS-PARITY-001`, completed under its exact App-source allowlist before this Build App task was issued.
-- Exact source SHA: `8971e6c0da2e45de11ea2b11769c8547a776c83e`.
-- Exact recursive source tree SHA: `a785d88b5e5aba6052a3d22b0ee7642de9f081ff` — 278 entries / 173 blobs, `truncated=false`.
-- Source Validation run/job/result: `46879212450` / `143453503063` / `SUCCESS`.
-- Source Validation exact SHA: `8971e6c0da2e45de11ea2b11769c8547a776c83e`.
-- Source closeout evidence: Completed Parent-authorized source package, exact App path allowlist, and terminal Source Validation SUCCESS on the exact source SHA above. Locked Pub resolution, formatter, `flutter analyze --fatal-infos`, `flutter test --reporter expanded`, repository inventory and final enforcement all succeeded. Toolchain: Java 17, Flutter 3.50.1, Dart 3.14.0.
-- Objective: run the owner-authorized GitHub-hosted Build App workflow against that exact immutable source SHA and produce one Android debug APK as a private 14-day Actions artifact. No source implementation or repository file change is authorized.
-- Trigger: owner-authored issue titled exactly `LOGOS S10 — EKSEKUSI BUILD APP TRIGGER`, or controlled `workflow_dispatch`, with body/input `LOGOS_BUILD_APP_TRIGGER_V1` and `EXPECTED_SOURCE_SHA=8971e6c0da2e45de11ea2b11769c8547a776c83e`. The workflow must verify the requested commit is an ancestor of live `main`, then detach-checkout that exact SHA before any Flutter command.
-- Exact build scope: `flutter --version`; `dart --version`; `java -version`; `flutter doctor -v`; `flutter pub get --enforce-lockfile`; `dart format --output=none --set-exit-if-changed lib test`; `flutter analyze --fatal-infos`; `flutter test --reporter expanded`; `flutter build apk --debug`; repository inventory; APK existence, byte size and SHA-256; upload the single `app-debug.apk`; download the artifact again; verify exactly one file and matching original/downloaded size, SHA-256 and bytes.
-- Acceptance: terminal SUCCESS on the exact requested source SHA; every setup/check/build/upload/download/round-trip step verified; summary records exact source SHA, Flutter/Dart versions, APK size and SHA-256; downloaded artifact is byte-identical to the original APK; artifact retention is 14 days.
-- Strict read-only boundary: Build App MUST NOT create, edit, delete, move, format-in-place, generate, repair or commit any repository file. No repair allowlist exists. Any source, test, workflow, configuration, script or documentation defect returns to Code Full with exact diagnostics and is retried only after a corrected exact source closeout and new READY task.
-- Exclusions: Firmware, ArduinoDroid, flashing, serial/device/GPIO, physical hardware, emulator/device claims, production signing, GitHub Release, public distribution and Play Store publication.
-- Stop conditions:
-  1. The task SHA is not a commit, is not an ancestor of live `main`, or the workflow checks out a different SHA.
-  2. The source closeout evidence or committed Pub lock is missing or does not match the task SHA.
-  3. Flutter/Dart/JDK/Android toolchain setup, locked dependency resolution, formatter, analyzer, tests or inventory fails.
-  4. Any file defect, unlisted file operation, missing APK, unexpected artifact file count, size/SHA mismatch or byte-comparison failure occurs.
-  5. A request requires source/configuration/test/workflow/documentation changes, Firmware work or physical operations.
-- Execution state: READY only. Build App has NOT been dispatched or run; no APK, checksum or artifact exists yet. Source Validation is not Android debug-build evidence.
+- Objective: Expand automated reducer and widget regression coverage for the approved Control and Lighting simulator contract, then correct only source defects proven by those tests. The measurable outcome is a passing regression suite that asserts Peltier/Pump/Fan interlocks, state retention, Manual/Adaptive behavior, RGB controls and read-only telemetry mirroring.
+
+## Base source
+
+- Base SHA: `97972a93bd8cc5ce09867465e4b768394846da6e`.
+- Base recursive tree SHA: `ee26b78525b570c88e4b2a43ab27f2762563bca9` — complete live main tree, 279 entries, `truncated=false`.
+- Current App source SHA: `8971e6c0da2e45de11ea2b11769c8547a776c83e`.
+- Current recursive App source tree SHA: `a785d88b5e5aba6052a3d22b0ee7642de9f081ff` — 278 entries / 173 blobs at the validated source snapshot, `truncated=false`.
+- Current App-source evidence: Source Validation run `46879212450`, job `143453503063`, terminal `SUCCESS` on the exact App source SHA above. Flutter 3.50.1 / Dart 3.14.0, locked Pub resolution, formatter, `flutter analyze --fatal-infos`, Flutter tests and repository inventory passed.
+- The current main commit is 67 commits ahead of the App source commit. The verified compare contains no `app/**` path changes; the App source subtree remains the validated subtree. Re-fetch the live base and all target blobs before writing.
+
+## Allowed paths
+
+- `app/test/widget_test.dart` — `MODIFY`; extend the existing App-owned reducer and widget regression suite.
+- `app/lib/screens/control_screen.dart` — `MODIFY` only when an acceptance test proves a direct mismatch with the approved Control contract.
+- `app/lib/screens/lighting_screen.dart` — `MODIFY` only when an acceptance test proves a direct mismatch with the approved Lighting contract.
+- `app/lib/simulator/simulator_state.dart` — `MODIFY` only when an acceptance test proves a direct mismatch with the approved simulator state contract.
+
+No new file is expected. Do not modify an allowed implementation file merely for style, refactoring or testability preference.
+
+## Explicit exclusions
+
+- Every repository path not enumerated in Allowed paths, including all of `firmware/**`.
+- All other `app/**` paths, including `main.dart`, theme/widgets outside the listed files, Android manifests, Kotlin runner, Gradle wrapper/configuration, `pubspec.yaml`, `pubspec.lock`, assets and generated outputs.
+- All `.github/workflows/**`, scripts, repository-level tests, documentation, inventory, policy, checkpoint, memory and task-packet paths.
+- No new dependencies, platform targets, screens, navigation destinations, persistence, backend, network/API, BLE, Bluetooth, Wi-Fi, USB, serial, GPIO, sensor or actuator integration.
+- No Firmware framework selection, GPIO map, .ino creation, hardware design, build/release, signing, ArduinoDroid, flashing or physical operation.
+
+## Invariants
+
+- Preserve the two-screen Android-only Flutter application and current package/application identity.
+- Preserve Flutter stable `3.50.1`, bundled Dart `3.14.0` and standalone `material_ui 1.11.1`; do not change the committed Pub lock or add dependencies.
+- Preserve the single simulator-state owner, typed events and pure reducer; do not add a second state owner or persistence.
+- Peltier OFF means output 0%. Output and speed values remain clamped and quantized to 10-point increments.
+- Peltier ON forces Pump and Fan ON, disables their individual OFF controls, and leaves their speed controls usable. Peltier OFF unlocks independent controls while preserving Pump/Fan state and speed values.
+- Adaptive mode is a bounded demonstration only. No real sensor, approved temperature limit, control algorithm, dew-point guard or physical safety claim may be implied.
+- SIM temperature and power remain unmistakably simulated. The telemetry preview remains read-only and derives from the same simulator state.
+- RGB controls remain local presentation state and are mirrored to the telemetry preview.
+- All App-visible strings, validation, status and accessibility/semantics text remain English only.
+- Preserve the existing dark Liquid Glass design, restrained gold accent and approved two-destination navigation. No product-design refresh is included.
+- Preserve all hardware identity uncertainty and electrical, thermal, hydraulic, condensation and fault-protection restrictions. No hardware operation is authorized.
+
+## Dependencies and preconditions
+
+- Canonical behavior authority: `docs/product/APP_SPECIFICATION.md`.
+- Current source and project identity: existing App under `app/**`; do not bootstrap, regenerate, delete, replace or recreate it.
+- Before implementation, re-fetch live `main`, its complete recursive tree, the four allowed-path blob SHAs and the current App subtree. Require `truncated=false` and reconcile any drift from base SHA `97972a93bd8cc5ce09867465e4b768394846da6e`.
+- Existing successful Source Validation is baseline evidence only. Because this task changes App-owned tests and may change App source, Code Full must obtain a new Source Validation terminal SUCCESS on its exact resulting SHA before issuing Build App.
+- Flutter/Android commands must run on the approved GitHub-hosted workflow/toolchain. Do not install or run Flutter, Dart, Pub, Gradle or Android SDK tooling in the Work container.
+- No additional owner hardware input or datasheet is required because this package is strictly local App simulator behavior.
+
+## Implementation outline
+
+1. Inspect the complete existing simulator reducer, Control and Lighting widgets, current test file, App specification, Pub lock and `.github/workflows/app-code-validation.yml`. Identify only unasserted acceptance behavior; do not assume a source defect.
+2. Extend `app/test/widget_test.dart` with deterministic reducer and widget coverage for:
+   - Adaptive target updates while Adaptive mode is active, bounded/quantized demo output, invalid target rejection and disabled manual Peltier slider in Adaptive mode.
+   - Manual/Adaptive mode transitions and manual Peltier output availability only while Peltier is enabled.
+   - Peltier ON forcing Pump/Fan ON, disabled individual OFF controls, and still-adjustable Pump/Fan speeds.
+   - Peltier OFF forcing output to zero, unlocking Pump/Fan controls and retaining their current enabled states and speed values.
+   - Independent Pump/Fan ON/OFF behavior while Peltier is OFF.
+   - RGB ON/OFF, preset, brightness quantization/clamping and lighting-effect state transitions.
+   - Lighting changes remaining local and their RGB state appearing in the Control telemetry preview.
+   - SIM temperature/power and telemetry values remaining visibly labelled as simulated and read-only.
+3. Run the existing App source-validation workflow on GitHub Actions. Repair only test-proven mismatches in the other explicitly allowed files. If no source mismatch is found, keep the change test-only.
+4. Inspect the complete diff and read back every changed App path. Close this package only at the resulting exact commit and recursive tree SHA after terminal Source Validation success.
+
+## Acceptance criteria
+
+- The existing and expanded reducer/widget regression tests pass; the test suite explicitly covers every behavior listed in Implementation outline.
+- Tests demonstrate that Pump/Fan state and values survive Peltier shutdown and become independently controllable again.
+- Tests demonstrate RGB controls update the shared simulator state and are reflected in the Control telemetry preview.
+- Adaptive behavior remains a bounded simulator demonstration and rejects invalid inputs; no new physical/safety claim is introduced.
+- Peltier, pump/fan, telemetry, lighting, language and local-only invariants above remain unchanged.
+- No unlisted path, dependency, platform, asset or generated repository file changes.
+- On the exact resulting source SHA, the pinned Source Validation workflow succeeds: locked Pub resolution, Dart formatter check, `flutter analyze --fatal-infos`, `flutter test --reporter expanded`, repository inventory and final gate enforcement.
+- The workflow run, job, all step outcomes/logs, Flutter/Dart versions and exact source SHA are inspected and recorded. No acceptance may be inferred from a test file or documentation-only workflow.
+- A successful Android debug APK is not an acceptance criterion for Code Full. It belongs to the subsequent dependent Build App task and remains NOT BUILT until that task succeeds.
+
+## Required evidence
+
+- Exact base and resulting commit SHA; exact base and resulting recursive tree SHA; complete live-tree truncation state.
+- Exact changed paths and blob SHAs; full diff review and GitHub read-back of every changed path.
+- Test names and results, source-validation run/job IDs, terminal conclusion, all required step logs, exact Flutter/Dart versions, and repository inventory outcome.
+- Explicit record of whether any implementation source changed or the task remained test-only.
+- All failed, blocked, skipped or unrun checks and residual limitations.
+- If accepted, the exact resulting source SHA/tree and Source Validation evidence to be used by the subsequent dependent `BUILD_APP_TASK`. Code Full must create that linked task only after successful closeout; Build App remains strictly read-only.
+
+## Stop conditions
+
+1. Live main or any allowed target differs from the package base and the intervening change cannot be safely reconciled without expanding the package.
+2. The specification is ambiguous or a proposed fix would change an owner-approved product behavior.
+3. A test exposes a defect whose safe repair requires a path outside the allowlist, a dependency/version change, an unapproved UI feature or an architecture change.
+4. A test would require physical behavior, real sensor data, hardware access or assumptions about unverified components.
+5. Source Validation fails and the root cause is not safely repairable within the exact allowlist.
+6. Any unlisted file, generated artifact, dependency, platform, Firmware, workflow, documentation or external operation is required.
+
+## Rollback / containment
+
+- This package is limited to App test/source files and has no external side effects. Roll back by reverting only the package commit if its changes are not accepted.
+- Do not revert unrelated commits or modify the Android runner/Pub lock.
+- No Firmware, device, serial, power, load or physical operation is part of this task.
+
+## Dispatch
+
+Diskusi has prepared one READY Code Full package. The owner starts the dedicated Eksekusi Code Full! conversation using the complete starter in `brain/operations/CHAT_TRANSFER_PROMPTS.md`. Code Full consumes only this `CODE_WORK_PACKAGE`, closes it at an exact source/tree SHA after successful Source Validation, then creates the linked `BUILD_APP_TASK` for read-only formatter/analyzer/tests, Android debug APK build/QC and artifact verification. Diskusi does not start an executor.
+
+### BUILD_APP_TASK — NONE
+
+- Status: `NONE` — no Build App task is active or READY.
+- The former standalone task `LOGOS-APP-DEBUG-BUILD-001` was superseded on 2026-12-03 by the owner's explicit Code Full-first instruction. It must not be dispatched or revived.
+- Code Full must issue a new dependent `BUILD_APP_TASK` only after `LOGOS-APP-REGRESSION-001` is COMPLETED, the resulting source/tree SHA is read back, and Source Validation reports terminal SUCCESS on that exact source SHA.
+- The new task must use `DEPENDENT_CODE_FULL_BUILD` / `CODE_FULL_COMPLETED`, link the completed Code Full task ID, and record matching Code Full implementation SHA and recursive source-tree SHA. It must be strictly read-only and must cover pinned formatter/analyzer/tests, Android debug APK, QC, artifact upload/download and SHA-256/byte comparison.
+- No APK, checksum or Actions artifact exists. Build App is not authorized to run yet.
+
 ### Independent local execution task slots
 
 | Slot | Current state | Exact consumer |
 |---|---|---|
-| CODE_WORK_PACKAGE | NONE — no active Child Code Full implementation package. | Eksekusi Code Full! |
-| BUILD_APP_TASK | READY_FOR_BUILD_COMMAND — LOGOS-APP-DEBUG-BUILD-001; exact source SHA 8971e6c0da2e45de11ea2b11769c8547a776c83e. | Eksekusi Build App! |
+| CODE_WORK_PACKAGE | READY_FOR_EXECUTION_COMMAND — LOGOS-APP-REGRESSION-001. | Eksekusi Code Full! |
+| BUILD_APP_TASK | NONE — Code Full issues the dependent task only after exact-SHA closeout. | Eksekusi Build App! |
 | APP_EXECUTION_TASK | RETIRED / SUPERSEDED — old Android/Kotlin alias; not an active authorization slot. | NONE |
 
-READY_FOR_EXECUTION_COMMAND count: 0
-READY_FOR_BUILD_COMMAND count: 1
+READY_FOR_EXECUTION_COMMAND count: 1
+READY_FOR_BUILD_COMMAND count: 0
 
 Each active slot may hold at most one READY task. For new App/Firmware implementation, CODE_WORK_PACKAGE is completed first; after successful exact-SHA Code Full closeout, the linked BUILD_APP_TASK is issued for App build/QC. A standalone rerun is a distinct authorization mode: the owner must authorize that exact task/SHA, the completed Parent READY package must explicitly allowlist the exact App source path(s), and exact source/tree plus successful Source Validation run/job evidence must be recorded in the READY BUILD_APP_TASK. This does not bypass the new-implementation dependency, create a Code Full implementation SHA, or authorize source writes. Build App is strictly read-only; file defects return to Code Full. No retired task is grandfathered. Existing IN_PROGRESS tasks remain in their original chats.
 
@@ -218,7 +298,7 @@ Each active slot may hold at most one READY task. For new App/Firmware implement
 
 At the end of every Diskusi work thread for new App/Firmware implementation, save the approved source implementation package in CODE_WORK_PACKAGE. Diskusi does not issue BUILD_APP_TASK for new implementation. After Code Full completes that package and source-level acceptance at an exact SHA, it issues the dependent BUILD_APP_TASK for read-only checks/build/QC and artifact verification. Build App has no repair allowlist or file-write permission. For a standalone Parent-source rerun, a previously verified source SHA is not sufficient by itself: require separate owner authorization for the exact task/SHA, a completed Parent package whose READY allowlist explicitly covered the App source path(s), exact source/tree identity and successful Source Validation run/job evidence. Code Full provenance fields must be recorded as NOT APPLICABLE for this closeout class. Synchronize this checkpoint, 00_WORK_STATUS.md, HANDOVER.md and CHANGELOG.md. Never infer a task from another chat's history or verbal dispatch.
 
-Current state: CODE_WORK_PACKAGE = NONE; BUILD_APP_TASK = READY_FOR_BUILD_COMMAND — LOGOS-APP-DEBUG-BUILD-001 for exact source SHA 8971e6c0da2e45de11ea2b11769c8547a776c83e. The old app-absent bootstrap is superseded. LOGOS-FLUTTER-001 and LOGOS-FLUTTER-CODE-002 are superseded as active dispatches; historical implementation and failure evidence remain in Git history and evidence/app/APP_BUILD_REPORT.md.
+Current state: CODE_WORK_PACKAGE = READY_FOR_EXECUTION_COMMAND — LOGOS-APP-REGRESSION-001; BUILD_APP_TASK = NONE. The former standalone LOGOS-APP-DEBUG-BUILD-001 task is SUPERSEDED and must not be revived. The app-absent bootstrap and LOGOS-FLUTTER-REBUILD-001 remain superseded. Historical source, Parent authorization and prior task evidence remain in Git history and evidence/app/APP_BUILD_REPORT.md.
 
 
 ### Single-message execution dispatch
@@ -227,7 +307,7 @@ For a new Eksekusi Code Full! or Eksekusi Build App! task, send the entire corre
 
 ### Next exact owner action
 
-Parent-authorized source closeout and exact-SHA Source Validation are complete on App source SHA 8971e6c0da2e45de11ea2b11769c8547a776c83e; no Code Full implementation closeout is claimed. The next owner action is to paste the updated complete Eksekusi Build App! starter into its dedicated conversation and consume only LOGOS-APP-DEBUG-BUILD-001 under STANDALONE_PARENT_AUTHORIZED_BUILD_RERUN. The workflow verifies that the exact requested source revision is an ancestor of main and checks out that immutable SHA. Do not dispatch or run any superseded bootstrap/task.
+The next owner action is to paste the complete Eksekusi Code Full! starter from brain/operations/CHAT_TRANSFER_PROMPTS.md into its dedicated conversation. It must consume only CODE_WORK_PACKAGE — LOGOS-APP-REGRESSION-001. After successful exact-SHA Code Full source closeout and Source Validation, Code Full issues a new linked BUILD_APP_TASK for read-only Build App checks and APK artifact verification. Do not dispatch Build App now, and do not revive LOGOS-APP-DEBUG-BUILD-001 or any superseded bootstrap/task.
 <!-- ACTIVE_CHECKPOINT_END -->
 
 ## Historical checkpoint — LOGOS-FLOW-002 — COMPLETED

@@ -1,12 +1,12 @@
 # Logos S10 — Project State
 
-Last reconciled: 2026-12-02 (Asia/Jakarta) — existing Flutter App preserved; exact-SHA source formatter, analyzer, tests and inventory passed; read-only Build App task staged; hardware design remains open
+Last reconciled: 2026-12-03 (Asia/Jakarta) — existing Flutter App preserved; prior exact-SHA Source Validation passed; simulator regression-coverage package READY for Code Full; Build App pending; hardware design remains open
 
 ## Current phase
 
-**FLUTTER ANDROID SOURCE VALIDATED — READ-ONLY DEBUG BUILD PENDING; HANDSET WTC REQUIREMENTS OPEN**
+**FLUTTER ANDROID SOURCE BASELINE VALIDATED — REGRESSION COVERAGE READY FOR CODE FULL; BUILD APP PENDING; HANDSET WTC REQUIREMENTS OPEN**
 
-The repository structure follows the shared Brain/JE governance layout. The existing Android-only Flutter App remains present under app/ and has passed exact-source formatter, analyzer, unit/widget test and inventory checks on Flutter 3.50.1 / Dart 3.14.0. The debug APK build is staged for the separate strictly read-only Build App task. Product requirements, electrical/thermal design, Firmware architecture and physical test procedures remain open.
+The repository structure follows the shared Brain/JE governance layout. The existing Android-only Flutter App remains present under app/ and its current source baseline passed exact-SHA formatter, analyzer, unit/widget tests and inventory on Flutter 3.50.1 / Dart 3.14.0. The owner has directed a Code Full-first regression-coverage pass; a new read-only Build App task will be issued only after successful exact-SHA Code Full closeout and Source Validation. Product requirements, electrical/thermal design, Firmware architecture and physical test procedures remain open.
 
 ## Owner-provided inputs
 
@@ -331,3 +331,14 @@ Acceptance requires complete Flutter source and tests, formatting/analyzer/test 
 - Current lane ownership is: Diskusi maintains ordinary files except `app/**` and `firmware/**`; Code Full owns approved App/Firmware implementation; Build App is repository read-only and returns every file defect to Code Full.
 - Historical sections above retain their original dated task states and evidence; they are not current dispatch authorization.
 - No Firmware `.ino`, ArduinoDroid compilation, flashing, device/serial access, load energization or physical validation is claimed.
+
+
+## Owner-directed Code Full-first App regression coverage — 2026-12-03
+
+- Current main base: `97972a93bd8cc5ce09867465e4b768394846da6e`; recursive root tree: `ee26b78525b570c88e4b2a43ab27f2762563bca9`, complete with 279 entries and `truncated=false`.
+- The existing Android-only Flutter source remains present and its prior exact source baseline `8971e6c0da2e45de11ea2b11769c8547a776c83e` passed Source Validation (run `46879212450`, job `143453503063`). This baseline pass does not establish an APK build or replace the new package's required exact-SHA validation.
+- Owner instruction 2026-12-03 changes the execution order: Code Full first, Build App second. The former standalone `LOGOS-APP-DEBUG-BUILD-001` is SUPERSEDED and must not be dispatched.
+- `CODE_WORK_PACKAGE = READY_FOR_EXECUTION_COMMAND — LOGOS-APP-REGRESSION-001`. Its objective is to expand reducer/widget tests for Adaptive behavior, Peltier/Pump/Fan interlocks and state retention, RGB controls, telemetry mirroring and simulated/read-only labels. Source changes are permitted only for test-proven mismatches in the exact allowed files.
+- `BUILD_APP_TASK = NONE` until Code Full completes the package, reads back the exact commit/tree, and obtains Source Validation terminal SUCCESS on the same exact source SHA. Code Full then issues a new dependent Build App task; Build App remains strictly read-only.
+- The App remains English-only, offline, local-only and simulation-only. No BLE/network/USB/serial/GPIO/sensor/actuator/hardware integration is authorized.
+- No Firmware sketch, ArduinoDroid compilation, flashing, device/serial access, load energization or physical validation is claimed.

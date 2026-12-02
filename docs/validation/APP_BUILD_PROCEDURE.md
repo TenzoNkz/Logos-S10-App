@@ -6,8 +6,10 @@ This document defines the read-only Build App procedure. It is not an implementa
 
 - App implementation source and App-owned tests belong to Eksekusi Code Full! through CODE_WORK_PACKAGE.
 - New implementation follows Diskusi CODE_WORK_PACKAGE → Code Full implementation and exact-SHA source closeout → dependent BUILD_APP_TASK.
-- A standalone build rerun may use a previously source-validated exact SHA only when the READY task records the source-closeout type, exact source SHA/tree and successful source-validation evidence.
-- Current READY task: LOGOS-APP-DEBUG-BUILD-001, source SHA 8971e6c0da2e45de11ea2b11769c8547a776c83e, source tree a785d88b5e5aba6052a3d22b0ee7642de9f081ff. Its source closeout is the exact App-source scope of Parent package BRAIN-LOGOS-GITHUB-ACTIONS-PARITY-001, followed by Source Validation run 46879212450, job 143453503063, SUCCESS.
+- A standalone Parent-source rerun remains a narrow policy mode, but the former active standalone task is superseded and must not be revived.
+- Current sequence (2026-12-03): CODE_WORK_PACKAGE = READY_FOR_EXECUTION_COMMAND — LOGOS-APP-REGRESSION-001. BUILD_APP_TASK = NONE. Code Full must complete its package, close at an exact source/tree SHA and obtain Source Validation SUCCESS on that same SHA before issuing the dependent Build App task.
+- Prior Source Validation baseline: run 46879212450, job 143453503063, SUCCESS on source SHA 8971e6c0da2e45de11ea2b11769c8547a776c83e and source tree a785d88b5e5aba6052a3d22b0ee7642de9f081ff. This is not the closeout evidence for the current Code Full task.
+- Former standalone task LOGOS-APP-DEBUG-BUILD-001 is SUPERSEDED by the owner's Code Full-first instruction dated 2026-12-03. Do not create an issue or dispatch a Build App workflow for that task.
 - The current App source exists under app/**. Do not bootstrap, regenerate, delete, replace or recreate it.
 - Build App is strictly repository read-only. All source, test, configuration, workflow, script or documentation defects return to Code Full. No repair allowlist or exception exists.
 

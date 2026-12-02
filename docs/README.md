@@ -22,6 +22,6 @@ This folder owns LOGOS product and engineering contracts. Current project facts 
 | [Evidence Records](records/README.md) | Inspection, measurement and completed validation records |
 | [Templates](templates/README.md) | Reusable copy-ready engineering templates |
 
-The Android App source is currently absent pending the READY Code Full rebuild package. The App remains simulation-only and does not interface with hardware. Firmware and physical-system implementation remain governed by their separate requirements and safety gates.
+The Android App source is present under `app/` as an Android-only Flutter project. Its current source baseline passed exact-SHA Source Validation; the active Code Full package adds regression coverage for the approved simulator interactions. Build App remains pending successful Code Full closeout and a dependent exact-SHA task. The App remains simulation-only and does not interface with hardware. Firmware and physical-system implementation remain governed by their separate requirements and safety gates.
 
 Use templates as starting points, not as proof that a decision, build or test has been completed.

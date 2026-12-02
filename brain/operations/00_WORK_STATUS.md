@@ -1,34 +1,31 @@
 # LOGOS S10 — Current Work Status
 
-Last updated: 2026-12-02 (Asia/Jakarta)
+Last updated: 2026-12-03 (Asia/Jakarta)
 
 > Event-driven interaction snapshot; not a background heartbeat or lock.
 
 | Field | Value |
 |---|---|
-| Session status | Parent Diskusi reconciled the Child Build App authorization contract into two explicit source-closeout classes; repository read-only boundary preserved; no executor started |
-| Work status | Existing Flutter App source remains validated; CODE_WORK_PACKAGE = NONE; BUILD_APP_TASK = READY_FOR_BUILD_COMMAND — LOGOS-APP-DEBUG-BUILD-001 under narrowly owner-authorized Parent-source standalone mode |
-| Workspace | Parent Diskusi governance/reconciliation acting on the named Child repository; no Code Full or Build App executor started or consumed |
-| LOGOS child-chat counter | PROMPT 2/10 — NORMAL (starter message plus this second owner message) |
+| Session status | Diskusi reconciled stale App-state documentation and prepared one READY App regression-coverage Code Work Package; previous standalone Build App task superseded; no executor started |
+| Work status | Existing Flutter App source baseline remains Source-Validated; CODE_WORK_PACKAGE = READY_FOR_EXECUTION_COMMAND — LOGOS-APP-REGRESSION-001; BUILD_APP_TASK = NONE pending Code Full exact-SHA closeout |
+| Workspace | Child Diskusi — requirements, task preparation and ordinary-file maintenance |
+| LOGOS child-chat counter | PROMPT 2/10 — NORMAL |
 | Language contract | Owner-facing conversation: standard Bahasa Indonesia. Committed repository text: technical English. App-visible, accessibility, validation and status strings: English only. |
 | Canonical repository | TenzoNkz/Logos-S10-App, branch main |
-| Existing App | Android-only Flutter project is present under app/; preserve existing source, Pub lock, package identity and Android runner |
-| Source Validation | SUCCESS — run 46879212450, job 143453503063, exact App source SHA 8971e6c0da2e45de11ea2b11769c8547a776c83e |
-| Source gates | Locked Pub resolution, formatter, fatal analyzer, Flutter tests, repository inventory and final enforcement all SUCCESS; analyzer reported no issues and all Flutter tests passed |
-| Source repair | Only app/lib/screens/control_screen.dart formatter output was applied; two formatting changes, no behavior/feature change |
-| Workflow contract suite | Task-slot checker enforces mutually exclusive Code Full and Parent-source Build App modes, exact active task ID/source-SHA owner binding, Parent readiness/allowlist provenance and explicit Code Full NOT APPLICABLE fields. Documentation Validation passed all 46 repository unit tests on governance SHA 4372624513a60bce8b48db6cdf6d02e45bc8ec41. |
-| Last confirmed Documentation Validation | SUCCESS — run 46932542607, job 143645100754, exact tested governance SHA 4372624513a60bce8b48db6cdf6d02e45bc8ec41. All 46 repository unit tests passed; task-slot/starter validation passed; Markdown links validated for 126 files; tracked-file inventory passed for 174 files. This run validates the two authorization modes, exact owner task/SHA binding, active packet, starter, template, checker and regression tests on the exact SHA. |
-| CODE_WORK_PACKAGE | NONE — superseded app-absent bootstrap package is retired; no Child Code Full source implementation task is open |
-| BUILD_APP_TASK | READY_FOR_BUILD_COMMAND — LOGOS-APP-DEBUG-BUILD-001; mode STANDALONE_PARENT_AUTHORIZED_BUILD_RERUN; exact source SHA 8971e6c0da2e45de11ea2b11769c8547a776c83e; Code Full implementation SHA NOT APPLICABLE; strictly read-only |
-| Android debug APK | NOT BUILT — Build App was not dispatched or run; no APK, checksum or artifact is claimed |
-| App specification | docs/product/APP_SPECIFICATION.md; Flutter 3.50.1 / Dart 3.14.0 / standalone material_ui 1.11.1; project logos_s10_ultra; application ID/namespace com.horizon.logoss10ultra |
-| Workflow boundary | app-code-validation.yml runs independent source checks and fails closed; app-validation.yml checks exact requested source SHA ancestry, detaches to that SHA, builds debug APK only and verifies artifact re-download/byte identity |
-| Build App permissions | Strict repository read-only. No source/config/test/workflow/documentation repairs, no write/format-in-place/commit. Any defect returns to Code Full. |
-| Firmware source state | No .ino sketch exists under firmware/. Exact module/PCB identity, framework and GPIO allocation remain open; ArduinoDroid compilation/flashing remains owner-operated |
-| Safety boundary | App remains local simulation only; no BLE, Wi-Fi, USB, serial, GPIO, sensor, actuator, hardware or physical integration. No ChatGPT flashing, device/serial access, load energization or physical operation. |
-| Key commits | Source formatter fix 8971e6c0da2e45de11ea2b11769c8547a776c83e; Source Validation workflow b0b1e7a5869cc99e483080fa93fa586dc7b2a376; Build workflow exact-SHA checkout 09247aec821e6b93e70085e21d380a5ab08d4a43; task checkpoint bf2488267e0086b0a7474fe171a5f74f3afade19 |
-| Next owner action | Open the dedicated Child Eksekusi Build App! conversation with the updated complete starter and consume only LOGOS-APP-DEBUG-BUILD-001 under the recorded Parent-source standalone authorization. Code Full remains idle until a new complete CODE_WORK_PACKAGE is approved. |
-
+| Main base for Code Full package | `97972a93bd8cc5ce09867465e4b768394846da6e`; root tree `ee26b78525b570c88e4b2a43ab27f2762563bca9`, 279 entries, `truncated=false` |
+| Existing App | Android-only Flutter project is present under `app/`; preserve source, Pub lock, package identity and Android runner |
+| Existing Source Validation baseline | SUCCESS — run `46879212450`, job `143453503063`, exact App source SHA `8971e6c0da2e45de11ea2b11769c8547a776c83e`; this is baseline evidence, not closeout evidence for the new Code Full task |
+| Current App task | LOGOS-APP-REGRESSION-001 — add reducer/widget regression coverage for approved simulator interactions and repair only test-proven mismatches |
+| CODE_WORK_PACKAGE | READY_FOR_EXECUTION_COMMAND — LOGOS-APP-REGRESSION-001; exact paths and acceptance are in the active checkpoint |
+| BUILD_APP_TASK | NONE — Code Full issues a new dependent read-only task only after successful exact-SHA source closeout and Source Validation |
+| Superseded standalone task | LOGOS-APP-DEBUG-BUILD-001 — SUPERSEDED by owner instruction 2026-12-03; do not dispatch or revive |
+| Android debug APK | NOT BUILT — no APK, checksum or Actions artifact is claimed |
+| App baseline | Flutter 3.50.1 / Dart 3.14.0 / standalone material_ui 1.11.1; project `logos_s10_ultra`; application ID/namespace `com.horizon.logoss10ultra` |
+| Validation workflow | `.github/workflows/app-code-validation.yml` runs locked Pub, formatter, analyzer, App tests and inventory on App changes; Code Full must inspect exact-SHA terminal result |
+| Build App permissions | Strict repository read-only; no write/format-in-place/repair/commit. File defects return to Code Full. |
+| Firmware source state | No `.ino` sketch exists under `firmware/`. Framework/GPIO allocation and physical identity remain open; ArduinoDroid compilation/flashing remains owner-operated |
+| Safety boundary | App remains local simulation only; no BLE, Wi-Fi, USB, serial, GPIO, sensor, actuator, hardware or physical integration. No ChatGPT flashing, device/serial access, load energization or physical operation |
+| Next owner action | Start the separate Eksekusi Code Full! conversation with its complete starter and consume only LOGOS-APP-REGRESSION-001. Build App remains NONE until Code Full closeout. |
 ## Parent Child-lane, prefix-free starter and Flutter policy adoption — verified 2026-11-30
 
 - Adopted Parent policy revision: `ee115ead17d82d928a803ee32ff543fdce00ab13` (see `BRAIN_MEMORY.md`).
@@ -79,3 +76,11 @@ Last updated: 2026-12-02 (Asia/Jakarta)
 - App source validation is read-only and runs only on `app/**` changes. Build App now accepts the guarded owner-authored exact-SHA issue and accepts Android SDK licenses on the hosted runner before building Debug APK, verifying SHA-256 and uploading the Actions artifact.
 - No App source or scaffold, APK, artifact, Firmware, signing, production release, hardware or physical operation was created/performed by this infrastructure verification.
 - `CODE_WORK_PACKAGE = READY_FOR_EXECUTION_COMMAND — LOGOS-FLUTTER-REBUILD-001`; `BUILD_APP_TASK = NONE`.
+
+
+## Owner-directed Code Full-first App regression task — 2026-12-03
+
+- Prepared `LOGOS-APP-REGRESSION-001` as the sole READY `CODE_WORK_PACKAGE` at base main SHA `97972a93bd8cc5ce09867465e4b768394846da6e`.
+- Scope is limited to `app/test/widget_test.dart` and test-proven behavior mismatches in the Control, Lighting and simulator-state files named by the package.
+- The previous standalone `LOGOS-APP-DEBUG-BUILD-001` task is superseded. `BUILD_APP_TASK = NONE` until Code Full closes the new package and Source Validation succeeds on the exact resulting SHA.
+- No executor, Flutter command, Android build, issue trigger, APK artifact, Firmware operation or physical action was started in Diskusi.
