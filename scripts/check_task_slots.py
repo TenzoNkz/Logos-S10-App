@@ -133,7 +133,7 @@ def _packet_field(packet: str, field: str) -> str:
     """Return the first Markdown code value, or the raw value when it is plain text."""
     raw = _packet_raw_field(packet, field)
     code_value = re.match(r"^`([^`]+)`", raw)
-    return code_value.group(1) if code_value else raw
+    return code_value.group(1) if code_value else raw.rstrip(".").strip()
 
 
 def _ready_packet_errors(slot: str, packet: str) -> list[str]:
@@ -149,7 +149,7 @@ def _ready_packet_errors(slot: str, packet: str) -> list[str]:
         tree_sha = _packet_field(packet, "Exact recursive source tree SHA:")
         validation_sha = _packet_field(packet, "Source Validation exact SHA:")
         if not re.fullmatch(r"[0-9a-f]{40}", source_sha):
-            errors.append("BUILD_APP_TASK: exact source SHA field must contain exactly one 40-character commit SHA.")
+            errors.append("BUILD_APP_TASK: exact source SHA field must contain a 40-character commit SHA (exactly one).")
         if not re.fullmatch(r"[0-9a-f]{40}", tree_sha):
             errors.append("BUILD_APP_TASK: source tree SHA field must contain exactly one 40-character tree SHA.")
         if validation_sha != source_sha or not re.fullmatch(r"[0-9a-f]{40}", validation_sha):
