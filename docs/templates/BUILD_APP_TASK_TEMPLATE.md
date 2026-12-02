@@ -22,7 +22,10 @@
 - Code Full closeout status: COMPLETED
 - Code Full implementation SHA: [40-character SHA; must equal Exact source commit SHA]
 - Code Full recursive source tree SHA: [40-character tree SHA; must equal Exact source tree SHA]
-- Parent package ID/status/allowlist: NOT APPLICABLE unless separately relevant
+- Parent package ID: NOT APPLICABLE.
+- Parent package status: NOT APPLICABLE.
+- Parent package READY evidence at authorization: NOT APPLICABLE.
+- Parent allowlisted App path(s) and operation(s): NOT APPLICABLE.
 
 **STANDALONE_PARENT_AUTHORIZED_BUILD_RERUN / PARENT_AUTHORIZED_SOURCE_CLOSEOUT:**
 
