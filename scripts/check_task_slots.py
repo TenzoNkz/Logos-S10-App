@@ -177,8 +177,11 @@ def _ready_packet_errors(slot: str, packet: str) -> list[str]:
         elif mode == "STANDALONE_PARENT_AUTHORIZED_BUILD_RERUN":
             if closeout_type != "PARENT_AUTHORIZED_SOURCE_CLOSEOUT":
                 errors.append("BUILD_APP_TASK: standalone Parent rerun requires source closeout type PARENT_AUTHORIZED_SOURCE_CLOSEOUT.")
-            if not _packet_field(packet, "Owner authorization reference:"):
+            owner_reference = _packet_raw_field(packet, "Owner authorization reference:")
+            if not owner_reference:
                 errors.append("BUILD_APP_TASK: standalone Parent rerun requires a separate owner authorization reference.")
+            elif source_sha not in owner_reference or not re.search(r"\bLOGOS-[A-Z0-9-]+\b", owner_reference):
+                errors.append("BUILD_APP_TASK: owner authorization reference must name the exact LOGOS task ID and exact source SHA.")
             if not _packet_field(packet, "Parent package ID:"):
                 errors.append("BUILD_APP_TASK: standalone Parent rerun requires a Parent package ID.")
             if not _packet_field(packet, "Parent package status:").startswith("COMPLETED"):
