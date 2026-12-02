@@ -28,7 +28,8 @@
 
 - Owner authorization reference: [explicit owner instruction authorizing this exact BUILD_APP_TASK ID and source SHA]
 - Parent package ID: [BRAIN package ID]
-- Parent package status: COMPLETED; record that it was READY when authorized
+- Parent package status: COMPLETED
+- Parent package READY evidence at authorization: [exact Parent checkpoint and owner approval reference]
 - Parent allowlisted App path(s) and operation(s): [exact repository paths and ADD/MODIFY operations from the Parent READY package]
 - Code Full task ID: NOT APPLICABLE — no Code Full implementation closeout is claimed.
 - Code Full closeout status: NOT APPLICABLE.
