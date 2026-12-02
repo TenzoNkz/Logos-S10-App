@@ -1,0 +1,139 @@
+"""Contract tests for the LOGOS Flutter source and debug-build workflows."""
+
+from pathlib import Path
+import re
+import unittest
+
+
+ROOT = Path(__file__).resolve().parents[2]
+SOURCE_WORKFLOW = ROOT / ".github/workflows/app-code-validation.yml"
+BUILD_WORKFLOW = ROOT / ".github/workflows/app-validation.yml"
+BOOTSTRAP_WORKFLOW = ROOT / ".github/workflows/code-full-bootstrap.yml"
+
+
+def read(path: Path) -> str:
+    if not path.is_file():
+        raise AssertionError(f"Required workflow is missing: {path.relative_to(ROOT)}")
+    return path.read_text(encoding="utf-8")
+
+
+class AppWorkflowContractTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.source = read(SOURCE_WORKFLOW)
+        cls.build = read(BUILD_WORKFLOW)
+        cls.bootstrap = read(BOOTSTRAP_WORKFLOW)
+
+    def test_source_validation_triggers_for_app_and_its_own_workflow(self):
+        push = self.source.split("  pull_request:", 1)[0]
+        pull_request = self.source.split("  pull_request:", 1)[1]
+        for section in (push, pull_request):
+            self.assertIn('"app/**"', section)
+            self.assertIn('".github/workflows/app-code-validation.yml"', section)
+
+    def test_source_validation_is_read_only_and_uses_pinned_toolchain(self):
+        self.assertRegex(self.source, r"(?m)^permissions:\n  contents: read$")
+        self.assertIn(
+            "actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+            self.source,
+        )
+        self.assertIn("persist-credentials: false", self.source)
+        self.assertIn(
+            "subosito/flutter-action@44ac965b96f18d999802d4b807e3256d5a3f9fa1",
+            self.source,
+        )
+        self.assertIn("flutter-version: '3.50.1'", self.source)
+        self.assertIn('grep -Fq "Dart SDK version: 3.14.0"', self.source)
+        self.assertIn("flutter pub get --enforce-lockfile", self.source)
+
+    def test_source_quality_gates_are_independent_and_fail_closed(self):
+        steps = (
+            ("formatting", "Check Dart formatting"),
+            ("analysis", "Analyze Flutter application"),
+            ("tests", "Run unit and widget tests"),
+            ("inventory", "Validate tracked-file inventory"),
+        )
+        for step_id, step_name in steps:
+            pattern = (
+                rf"- name: {re.escape(step_name)}\n"
+                rf"\s+id: {step_id}\n"
+                rf"\s+continue-on-error: true"
+            )
+            self.assertRegex(self.source, pattern)
+
+        self.assertIn(
+            "Diagnose Dart formatter output without modifying source",
+            self.source,
+        )
+        self.assertIn(
+            "dart format --output=show lib/screens/control_screen.dart",
+            self.source,
+        )
+        self.assertIn(
+            "dart format --output=none --set-exit-if-changed lib test",
+            self.source,
+        )
+        self.assertIn("Publish source validation summary", self.source)
+        self.assertIn("Enforce all source validation gates", self.source)
+        self.assertIn("if: always()", self.source)
+        self.assertNotIn("dart format -w", self.source)
+        self.assertNotIn("dart format lib test", self.source)
+
+    def test_build_workflow_has_owner_and_exact_main_sha_guards(self):
+        self.assertIn("workflow_dispatch:", self.build)
+        self.assertIn("expected_source_sha:", self.build)
+        self.assertIn(
+            "github.event.issue.user.login == github.repository_owner",
+            self.build,
+        )
+        self.assertIn("LOGOS S10 — EKSEKUSI BUILD APP TRIGGER", self.build)
+        self.assertIn("LOGOS_BUILD_APP_TRIGGER_V1", self.build)
+        self.assertIn('test "$GITHUB_REF" = "refs/heads/main"', self.build)
+        self.assertIn('expected" =~ ^[0-9a-f]{40}$', self.build)
+        self.assertIn('test "$GITHUB_SHA" = "$expected"', self.build)
+        self.assertIn("persist-credentials: false", self.build)
+        self.assertRegex(
+            self.build,
+            r"(?m)^permissions:\n  contents: read\n  issues: write$",
+        )
+
+    def test_build_workflow_only_builds_debug_apk_and_is_read_only(self):
+        self.assertIn("flutter build apk --debug", self.build)
+        self.assertNotIn("flutter build appbundle", self.build)
+        self.assertNotIn("signingConfigs", self.build)
+        self.assertNotIn("flutter create", self.build)
+        self.assertNotIn("git push", self.build)
+        self.assertNotRegex(self.build, r"(?m)^\s*contents:\s*write$")
+
+    def test_debug_artifact_is_downloaded_and_byte_verified_before_issue_close(self):
+        upload = self.build.index("- name: Upload Android debug APK")
+        download = self.build.index(
+            "- name: Download uploaded debug APK for round-trip verification"
+        )
+        verify = self.build.index(
+            "- name: Verify artifact contents and byte-for-byte round trip"
+        )
+        close = self.build.index("- name: Close successful Build App issue")
+        self.assertLess(upload, download)
+        self.assertLess(download, verify)
+        self.assertLess(verify, close)
+        self.assertRegex(self.build, r"actions/upload-artifact@[0-9a-f]{40}")
+        self.assertRegex(self.build, r"actions/download-artifact@[0-9a-f]{40}")
+        self.assertIn("retention-days: 14", self.build)
+        self.assertIn("artifact_files[@]", self.build)
+        self.assertIn("sha256sum", self.build)
+        self.assertIn('cmp --silent "$original" "$downloaded"', self.build)
+        self.assertIn("ARTIFACT_ROUND_TRIP=PASS", self.build)
+        self.assertIn("GITHUB_STEP_SUMMARY", self.build)
+
+    def test_bootstrap_remains_guarded_by_absence_of_app(self):
+        self.assertIn("test ! -e app", self.bootstrap)
+        self.assertIn(
+            "if: steps.request.outputs.mode == 'bootstrap'",
+            self.bootstrap,
+        )
+        self.assertNotIn("code-full-bootstrap.yml", self.build)
+
+
+if __name__ == "__main__":
+    unittest.main()
