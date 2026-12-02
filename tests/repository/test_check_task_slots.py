@@ -28,7 +28,7 @@ DEFAULT_BUILD_PACKET = """- Objective: Build one Android debug APK from the exac
 - Strict read-only boundary: No repository file may be created, edited, deleted, moved, formatted in-place or committed.
 - Exclusions: No source edits, Firmware, flashing, device access, signing or release.
 - Stop conditions: Source SHA mismatch, failed checks, file defects or artifact mismatch.
-NaN
+"""
 
 
 def make_checkpoint(
