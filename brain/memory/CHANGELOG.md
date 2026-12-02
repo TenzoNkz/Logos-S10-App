@@ -7,6 +7,7 @@
 - Strengthened scripts/check_task_slots.py to reject incomplete READY packets, including missing source/base SHA, exact path boundaries, source-closeout evidence, read-only boundary or stop conditions. Added regression tests for incomplete Code and Build App packets.
 - No current Code Full implementation task was invented: CODE_WORK_PACKAGE = NONE remains truthful because no App feature defect is open and Firmware framework, exact board identity, GPIO map and safety design remain unresolved. Build App remains the only currently READY executor task.
 - No App/Firmware implementation source, dependency, hardware design, build, APK, artifact, flashing or physical operation was changed or performed by Diskusi.
+- Exact-SHA Documentation Validation lookup for final reconciliation HEAD `3f07c0ae110f78ad212812f0c73edb56412f9ebe` returned no workflow run; combined commit status also contained no checks. Do not claim CI success for this HEAD. The last confirmed Documentation Validation remains run `46921138564`, job `143602604327`, exact commit `3b5a7cdeb09738f99aca10b9024a5804c13f1ec8` (32/32 tests, task-slot guard, 126 Markdown files, 174 tracked files); it predates the latest task-readiness checker/template commits.
 
 ## 2026-12-02 — Diskusi repository-state and lane-contract reconciliation
 

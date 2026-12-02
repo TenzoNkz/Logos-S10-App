@@ -16,8 +16,8 @@ Last updated: 2026-12-02 (Asia/Jakarta)
 | Source Validation | SUCCESS — run 46879212450, job 143453503063, exact App source SHA 8971e6c0da2e45de11ea2b11769c8547a776c83e |
 | Source gates | Locked Pub resolution, formatter, fatal analyzer, Flutter tests, repository inventory and final enforcement all SUCCESS; analyzer reported no issues and all Flutter tests passed |
 | Source repair | Only app/lib/screens/control_screen.dart formatter output was applied; two formatting changes, no behavior/feature change |
-| Workflow contract suite | tests/repository/test_app_workflows.py added; 7 regression tests included in the 32-test repository checker suite |
-| Final Documentation Validation | SUCCESS — run 46880773858, job 143458928722, exact SHA 2f015b956f0f09e18ab383824e8ee2f6cc389729; 32/32 repository tests, task-slot check, 126 Markdown files and 174 tracked-file inventory entries passed; every workflow step succeeded. |
+| Workflow contract suite | tests/repository/test_app_workflows.py includes 7 workflow contract tests; 3 additional READY-packet completeness regression tests have been added. Expected suite size is 35 tests; the new suite has not yet been CI-verified. |
+| Last confirmed Documentation Validation | SUCCESS — run 46921138564, job 143602604327, exact SHA 3b5a7cdeb09738f99aca10b9024a5804c13f1ec8; 32/32 tests, task-slot check, 126 Markdown files and 174 tracked-file inventory entries passed. This predates current executor-readiness changes. No workflow run was returned for current HEAD 3f07c0ae110f78ad212812f0c73edb56412f9ebe; current CI status is NOT VERIFIED. |
 | CODE_WORK_PACKAGE | NONE — superseded app-absent bootstrap package is retired; no Child Code Full source implementation task is open |
 | BUILD_APP_TASK | READY_FOR_BUILD_COMMAND — LOGOS-APP-DEBUG-BUILD-001; exact source SHA 8971e6c0da2e45de11ea2b11769c8547a776c83e; task is strictly read-only |
 | Android debug APK | NOT BUILT — Build App was not dispatched or run; no APK, checksum or artifact is claimed |
