@@ -1,7 +1,7 @@
 # BUILD_APP_TASK — [TASK-ID] — [SHORT TITLE]
 
-- Status: DRAFT — DISKUSI / CODE FULL DECISION REQUIRED
-- Owner decision reference: [exact owner decision; mandatory for standalone Parent-authorized reruns]
+- Status: DRAFT — OWNER AUTHORIZATION / SOURCE-CLOSEOUT REVIEW REQUIRED
+- Owner authorization reference: [explicit authorization/decision for this exact BUILD_APP_TASK ID and source SHA]
 - Target workspace: Eksekusi Build App!
 
 ## Authorization mode and source closeout
