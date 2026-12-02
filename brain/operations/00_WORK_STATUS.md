@@ -6,25 +6,28 @@ Last updated: 2026-12-02 (Asia/Jakarta)
 
 | Field | Value |
 |---|---|
-| Session status | COMPLETED — Parent PHASE-04 structural rebuild, validation and LOGOS Code Full handoff reconciliation recorded |
-| Work status | GitHub Actions execution infrastructure verified; CODE_WORK_PACKAGE = SUPERSEDED — LOGOS-FLUTTER-REBUILD-001; BUILD_APP_TASK = NONE |
-| Workspace | DISKUSI! — LOGOS S10 Child; no current source task is authorized; the stale bootstrap package is superseded |
-| LOGOS child-chat counter | PROMPT 2/10 — NORMAL (counter belongs to the Child Diskusi conversation; Parent counter is independent) |
-| Language contract | ChatGPT owner-facing conversation: standard Bahasa Indonesia. Committed GitHub/repository text: technical English. Flutter App visible/accessibility/validation/status text: English only. |
+| Session status | Parent-authorized GitHub Actions parity implementation completed; source-level evidence passed; final repository reconciliation is being closed |
+| Work status | Existing Flutter App retained and source-validated; CODE_WORK_PACKAGE = NONE; BUILD_APP_TASK = READY_FOR_BUILD_COMMAND — LOGOS-APP-DEBUG-BUILD-001 |
+| Workspace | Parent-authorized repository execution; no Child executor conversation was started or consumed |
+| LOGOS child-chat counter | PROMPT 2/10 — NORMAL (unchanged Child Diskusi counter; Parent execution has an independent counter) |
+| Language contract | Owner-facing conversation: standard Bahasa Indonesia. Committed repository text: technical English. App-visible, accessibility, validation and status strings: English only. |
 | Canonical repository | TenzoNkz/Logos-S10-App, branch main |
-| Repository state before this status-only update | HEAD 70dcfd0f98ce767693405b99821d70f838c43d54; tree 0011e55a8b7b1a634b505ebd9407ab6d88e8cecc; recursive tree 134 entries / 83 blobs; truncated=false |
-| CODE_WORK_PACKAGE | SUPERSEDED — app/** already exists; the old app-absent bootstrap precondition is false |
-| Baseline comparison | Parent Phase-04 baseline bf5a0afd3ae5651e614443e8ae11ad188656457e to structural baseline 5ece04b0704725204e85ee96f087ebee3a28fd79: 18 commits. Full comparison to 90e2bc5ad611e9790e5b85546cbe80a9942f03fa: 27 commits / 86 changed paths, all within the Phase-04 allowlist. Post-package navigation correction changed exactly five additional authorized Markdown paths. App implementation exists under app/**; no Firmware .ino sketch exists. |
-| Latest Documentation Validation | SUCCESS — run 46682606477, job 142767814365, exact SHA 70dcfd0f98ce767693405b99821d70f838c43d54; 25/25 checker tests; task-slot, Markdown-link and tracked-file inventory checks all passed; every workflow step succeeded |
-| Flutter Android validation | SOURCE VALIDATION FAILED — run #46728627595; formatter reports app/lib/screens/control_screen.dart requires formatting. Analyzer/tests were skipped on that SHA. No current APK/build artifact is claimed. |
-| BUILD_APP_TASK | NONE — Build App waits for successful Code Full source closeout and linked READY task |
-| Superseded work | LOGOS-FLUTTER-001 and LOGOS-FLUTTER-CODE-002 remain superseded as active dispatches; their source/CI history stays preserved |
-| App specification | docs/product/APP_SPECIFICATION.md is canonical; Flutter 3.50.1 / Dart 3.14.0 / material_ui 1.11.1; project name logos_s10_ultra; application ID/namespace com.horizon.logoss10ultra |
-| Workflow boundary | code-full-bootstrap.yml provisions Flutter 3.50.1/Dart 3.14.0 and Pub; app-code-validation.yml runs source gates on App pushes/PRs; app-validation.yml accepts guarded issue triggers and produces debug APK artifacts |
+| Existing App | Android-only Flutter project is present under app/; preserve existing source, Pub lock, package identity and Android runner |
+| Source Validation | SUCCESS — run 46879212450, job 143453503063, exact App source SHA 8971e6c0da2e45de11ea2b11769c8547a776c83e |
+| Source gates | Locked Pub resolution, formatter, fatal analyzer, Flutter tests, repository inventory and final enforcement all SUCCESS; analyzer reported no issues and all Flutter tests passed |
+| Source repair | Only app/lib/screens/control_screen.dart formatter output was applied; two formatting changes, no behavior/feature change |
+| Workflow contract suite | tests/repository/test_app_workflows.py added; 7 regression tests included in the 32-test repository checker suite |
+| Latest recorded Documentation Validation | SUCCESS — run 46879344783, job 143453908473, exact SHA 2b10db4f72f41123766ace1721a88631691fded4; 32/32 repository tests, task-slot check, 126 Markdown files and 174 tracked-file inventory entries passed. A newer final reconciliation validation is expected after the current documentation edits. |
+| CODE_WORK_PACKAGE | NONE — superseded app-absent bootstrap package is retired; no Child Code Full source implementation task is open |
+| BUILD_APP_TASK | READY_FOR_BUILD_COMMAND — LOGOS-APP-DEBUG-BUILD-001; exact source SHA 8971e6c0da2e45de11ea2b11769c8547a776c83e; task is strictly read-only |
+| Android debug APK | NOT BUILT — Build App was not dispatched or run; no APK, checksum or artifact is claimed |
+| App specification | docs/product/APP_SPECIFICATION.md; Flutter 3.50.1 / Dart 3.14.0 / standalone material_ui 1.11.1; project logos_s10_ultra; application ID/namespace com.horizon.logoss10ultra |
+| Workflow boundary | app-code-validation.yml runs independent source checks and fails closed; app-validation.yml checks exact requested source SHA ancestry, detaches to that SHA, builds debug APK only and verifies artifact re-download/byte identity |
+| Build App permissions | Strict repository read-only. No source/config/test/workflow/documentation repairs, no write/format-in-place/commit. Any defect returns to Code Full. |
 | Firmware source state | No .ino sketch exists under firmware/. Exact module/PCB identity, framework and GPIO allocation remain open; ArduinoDroid compilation/flashing remains owner-operated |
-| Safety boundary | App is local simulation only; no BLE, Wi-Fi, USB, serial, GPIO, sensor, actuator, hardware or physical integration. No ChatGPT ArduinoDroid, flashing, device/serial, load or physical operation. |
-| Canonical update commits | 2b4493707abe7ed13bb8530f0e743040dd48d62b reconciled the App package; 339ee63ee4bba52c46e18eaa92d1388a3c870742 recorded the Code Full handoff; 70dcfd0f98ce767693405b99821d70f838c43d54 reconciled navigation/entrypoints and passed Documentation Validation. |
-| Next owner action | Do not dispatch the superseded bootstrap package. A new Code Full task must be approved against the live existing App tree and formatter failure. Build App remains NONE and read-only. |
+| Safety boundary | App remains local simulation only; no BLE, Wi-Fi, USB, serial, GPIO, sensor, actuator, hardware or physical integration. No ChatGPT flashing, device/serial access, load energization or physical operation. |
+| Key commits | Source formatter fix 8971e6c0da2e45de11ea2b11769c8547a776c83e; Source Validation workflow b0b1e7a5869cc99e483080fa93fa586dc7b2a376; Build workflow exact-SHA checkout 09247aec821e6b93e70085e21d380a5ab08d4a43; task checkpoint bf2488267e0086b0a7474fe171a5f74f3afade19 |
+| Next owner action | When ready, use the dedicated Child Eksekusi Build App! starter and consume only LOGOS-APP-DEBUG-BUILD-001. Build App is not part of this source closeout. |
 
 ## Parent Child-lane, prefix-free starter and Flutter policy adoption — verified 2026-11-30
 
