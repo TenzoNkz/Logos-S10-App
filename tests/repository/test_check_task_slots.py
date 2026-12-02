@@ -227,17 +227,17 @@ Implement one explicitly approved App/Firmware source requirement.
         self.assertEqual(errors, [])
 
     def test_parent_authorized_packet_requires_owner_authorization(self):
-        packet = DEFAULT_BUILD_PACKET.replace("- Owner authorization reference: Owner instruction authorizes this exact standalone task ID and source SHA.\\n", "")
+        packet = DEFAULT_BUILD_PACKET.replace("- Owner authorization reference: Owner instruction authorizes this exact standalone task ID and source SHA.\n", "")
         errors = validate_task_slots(make_checkpoint(build_packet_body=packet), make_prompts())
         self.assertTrue(any("separate owner authorization reference" in error for error in errors))
 
     def test_parent_authorized_packet_requires_parent_ready_evidence(self):
-        packet = DEFAULT_BUILD_PACKET.replace("- Parent package READY evidence at authorization: Owner-approved Parent package was READY_FOR_PARENT_EKSEKUSI before completion.\\n", "")
+        packet = DEFAULT_BUILD_PACKET.replace("- Parent package READY evidence at authorization: Owner-approved Parent package was READY_FOR_PARENT_EKSEKUSI before completion.\n", "")
         errors = validate_task_slots(make_checkpoint(build_packet_body=packet), make_prompts())
         self.assertTrue(any("was READY when owner-authorized" in error for error in errors))
 
     def test_parent_authorized_packet_requires_explicit_app_allowlist(self):
-        packet = DEFAULT_BUILD_PACKET.replace("- Parent allowlisted App path(s) and operation(s): app/lib/** MODIFY; app/test/** MODIFY; actual changed path app/lib/screens/control_screen.dart MODIFY.\\n", "- Parent allowlisted App path(s) and operation(s): NOT APPLICABLE.\\n")
+        packet = DEFAULT_BUILD_PACKET.replace("- Parent allowlisted App path(s) and operation(s): app/lib/** MODIFY; app/test/** MODIFY; actual changed path app/lib/screens/control_screen.dart MODIFY.\n", "- Parent allowlisted App path(s) and operation(s): NOT APPLICABLE.\n")
         errors = validate_task_slots(make_checkpoint(build_packet_body=packet), make_prompts())
         self.assertTrue(any("explicit App paths and ADD/MODIFY operations" in error for error in errors))
 
