@@ -6,43 +6,56 @@
 - Target branch: main
 
 ## Objective
-[One measurable implementation outcome for approved App and/or Firmware source implementation. Code Full is the primary implementation owner for both lanes.]
+[One measurable implementation outcome for approved App, Firmware or repository-Code work. Do not combine unrelated objectives.]
 
-## Context and current evidence
-[Live source state, exact commit SHA, relevant requirements, hardware/toolchain prerequisites and evidence class.]
+## Base source
+- Base SHA: [40-character commit SHA]
+- Base recursive tree SHA: [tree SHA]
+- Current source/evidence state: [exact paths, CI/build/test provenance and evidence class]
 
 ## Allowed paths
-- [Exact path]
-- [Exact path]
+- [Exact path or bounded glob]
 
 ## Explicit exclusions
-- [Paths, behavior or operations outside this package.]
+- [Exact paths, behaviors, generated artifacts, external effects or operations outside this package.]
 
 ## Invariants
-- [Existing behavior or safety property that must not regress.]
-- Firmware deliverable is a single .ino source sketch. Its parent sketch directory and .ino basename must match.
-- The owner compiles the .ino manually in ArduinoDroid; that operation is not claimed or authorized by a source package.
-- Firmware flashing and physical hardware operation remain owner-operated and are not authorized by this package.
+- [Existing App/source/API/behavior or safety property that must not regress.]
+- Firmware deliverable is exactly one .ino source sketch at firmware/sketches/<SketchName>/<SketchName>.ino; the directory and filename basename must match.
+- The owner compiles/flashes Firmware manually in ArduinoDroid. This package does not authorize ChatGPT to operate ArduinoDroid, upload, flash, access serial/devices, actuate GPIO, energize loads or perform physical testing.
+- Preserve exact hardware identity uncertainty and approved electrical, power, thermal, hydraulic, condensation and fault-protection constraints.
 
 ## Dependencies and preconditions
-- [Datasheet, decision, prior commit, framework/toolchain or owner input.]
+- [Owner decision, requirement ID, datasheet/board identity, prior commit, framework/toolchain, dependency or external input.]
+- [State what is verified, owner-reported, not verified or blocked.]
 
 ## Implementation outline
-1. [Bounded step.]
-2. [Bounded step.]
+1. [Bounded implementation step.]
+2. [Bounded implementation step.]
 
 ## Acceptance criteria
-- [Observable App and/or Firmware source behavior or contract requirement.]
+- [Observable source behavior or contract requirement and expected result.]
+- [Required regression/unit/widget/host tests and expected pass result.]
+- [Required formatter/analyzer/source validation checks and exact workflow.]
 - [For Firmware, confirm the single .ino output and matching sketch directory/file basename.]
-- [Observable source behavior or artifact requirement.]
-- [Required tests and expected result.]
-- [Required formatter/analyzer/build checks.]
+- [Explicitly identify checks that remain NOT RUN / NOT APPLICABLE and why.]
 
 ## Required evidence
-- Exact resulting commit SHA.
-- Changed paths and complete diff review.
-- Exact test/analysis/build commands and outcomes.
-- Unrun checks and residual risks.
+- Exact resulting commit SHA and recursive tree SHA.
+- Exact changed paths and complete diff/read-back.
+- Exact test/analysis/build commands, tool versions, run/job/step IDs and outcomes.
+- All failed, blocked or unrun checks and residual risks.
+- Exact dependent Build App source SHA and source-closeout reference, when an App source change is included.
+
+## Stop conditions
+- Base SHA or relevant source paths do not match the inspected live repository.
+- A required owner decision, exact part identity, datasheet, interface or safety invariant is missing.
+- Implementation requires an unlisted path, dependency, behavior, electrical assumption or external operation.
+- Any acceptance gate fails and cannot be repaired within the exact package scope.
+- A physical operation, flash/upload, serial/device access, load energization, signing or release is requested without separate authorization and gate.
+
+## Rollback / containment
+[Describe reversible source rollback or safe containment. For documentation-only code, identify the last known-good commit. No Firmware physical operation is authorized by this package.]
 
 ## Dispatch and dependent App build handoff
-Only after Diskusi review, change status to READY_FOR_EXECUTION_COMMAND and publish the complete package in the bounded active checkpoint of CHAT_TRANSFER.md. Exactly one Code package may be ready at a time. After successful implementation, source-level checks, exact diff review and read-back, Code Full closes the package at an exact SHA and prepares the dependent BUILD_APP_TASK. Do not claim Android App build success from source-level checks alone.
+Diskusi may mark this package READY_FOR_EXECUTION_COMMAND only after every section is complete, the base SHA is current, paths are exact, dependencies and invariants are verified, and acceptance/evidence/stop conditions are objectively testable. Publish the complete packet in the bounded active checkpoint and keep exactly one Code Full task READY. Code Full implements only this packet and closes it at an exact SHA after source-level validation, full diff review and read-back. Only then does Code Full issue the linked BUILD_APP_TASK for App build/QC. Build App remains strictly repository read-only.
