@@ -309,7 +309,7 @@ For a new Eksekusi Code Full! or Eksekusi Build App! task, send the entire corre
 
 ### Next exact owner action
 
-The next owner action is to obtain exact-SHA Documentation Validation SUCCESS for current main `57f6d0841ca7e312ea215c1330e38d11629f7a42`, including the task-slot checker, Markdown links and tracked inventory. That run has not yet been found in GitHub Actions; do not dispatch Code Full until it is verified. After the gate passes, paste the complete Eksekusi Code Full! starter from brain/operations/CHAT_TRANSFER_PROMPTS.md into its dedicated conversation and consume only CODE_WORK_PACKAGE — LOGOS-APP-REGRESSION-001. After successful exact-SHA Code Full source closeout and Source Validation, Code Full issues a new linked BUILD_APP_TASK. Do not dispatch Build App now, and do not revive LOGOS-APP-DEBUG-BUILD-001 or any superseded bootstrap/task.
+The next owner action is to obtain exact-SHA Documentation Validation SUCCESS for the current governance commit on live `main`, including the task-slot checker, Markdown links and tracked inventory. No terminal run/job record has been found; do not dispatch Code Full until the exact current-main result is verified. After the gate passes, paste the complete Eksekusi Code Full! starter from brain/operations/CHAT_TRANSFER_PROMPTS.md into its dedicated conversation and consume only CODE_WORK_PACKAGE — LOGOS-APP-REGRESSION-001. After successful exact-SHA Code Full source closeout and Source Validation, Code Full issues a new linked BUILD_APP_TASK. Do not dispatch Build App now, and do not revive LOGOS-APP-DEBUG-BUILD-001 or any superseded bootstrap/task.
 <!-- ACTIVE_CHECKPOINT_END -->
 
 ## Historical checkpoint — LOGOS-FLOW-002 — COMPLETED
