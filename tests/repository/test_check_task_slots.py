@@ -5,13 +5,29 @@ import unittest
 from check_task_slots import validate_task_slots
 
 
+DEFAULT_BUILD_PACKET = """- Objective: Build one Android debug APK from the exact verified Flutter source SHA.
+- Source closeout type: PARENT_AUTHORIZED_SOURCE_CLOSEOUT.
+- Exact source SHA: 1111111111111111111111111111111111111111
+- Exact recursive source tree SHA: 2222222222222222222222222222222222222222
+- Source closeout evidence: Parent-authorized source closeout and Source Validation SUCCESS, exact SHA above.
+- Trigger: Owner-authored issue or controlled workflow_dispatch with exact source SHA.
+- Exact build scope: Locked Pub, formatter check, analyzer, Flutter tests, debug APK, checksum and artifact round-trip.
+- Acceptance: Exact-SHA workflow SUCCESS and byte-identical artifact verification.
+- Strict read-only boundary: No repository file may be created, edited, deleted, moved, formatted in-place or committed.
+- Exclusions: No source edits, Firmware, flashing, device access, signing or release.
+- Stop conditions: Source SHA mismatch, failed checks, file defects or artifact mismatch.
+"""
+
+
 def make_checkpoint(
     code_state="NONE",
     code_heading="### CODE_WORK_PACKAGE — NONE",
     code_packet_status="NONE",
+    code_packet_body="",
     build_state="READY_FOR_BUILD_COMMAND",
     build_heading="### BUILD_APP_TASK — LOGOS-FLUTTER-001 — TEST APP",
     build_packet_status="READY_FOR_BUILD_COMMAND",
+    build_packet_body=DEFAULT_BUILD_PACKET,
     aliases=True,
 ):
     alias_row = (
@@ -22,10 +38,12 @@ def make_checkpoint(
     return f"""# Checkpoint
 <!-- ACTIVE_CHECKPOINT_START -->
 {code_heading}
-- Status: `{code_packet_status}` — code packet state.
+- Status: {code_packet_status} — code packet state.
+{code_packet_body}
 
 {build_heading}
-- Status: `{build_packet_status}` — build packet state.
+- Status: {build_packet_status} — build packet state.
+{build_packet_body}
 
 | Slot | Current state | Exact consumer |
 |---|---|---|
@@ -124,15 +142,73 @@ class TaskSlotCheckerTests(unittest.TestCase):
 
     def test_active_legacy_alias_fails(self):
         checkpoint = make_checkpoint(aliases=False).replace(
-            "| BUILD_APP_TASK | READY_FOR_BUILD_COMMAND — LOGOS-FLUTTER-001 is the App task. |",
-            "| BUILD_APP_TASK | READY_FOR_BUILD_COMMAND — LOGOS-FLUTTER-001 is the App task. |",
-        )
-        checkpoint = checkpoint.replace(
             "| CODE_WORK_PACKAGE | NONE — Code state. |",
             "| CODE_WORK_PACKAGE | NONE — Code state. |\n| APP_EXECUTION_TASK | READY_FOR_EXECUTION — stale | NONE |",
         )
         errors = validate_task_slots(checkpoint, make_prompts())
         self.assertTrue(any("APP_EXECUTION_TASK" in error and "retired alias" in error for error in errors))
+
+    def test_ready_build_packet_requires_exact_source_sha(self):
+        packet = DEFAULT_BUILD_PACKET.replace(
+            "- Exact source SHA: 1111111111111111111111111111111111111111",
+            "- Exact source SHA: TBD",
+        )
+        errors = validate_task_slots(
+            make_checkpoint(build_packet_body=packet),
+            make_prompts(),
+        )
+        self.assertTrue(any("exact source SHA field must contain a 40-character" in error for error in errors))
+
+    def test_ready_build_packet_requires_stop_conditions(self):
+        packet = DEFAULT_BUILD_PACKET.replace(
+            "- Stop conditions: Source SHA mismatch, failed checks, file defects or artifact mismatch.\n",
+            "",
+        )
+        errors = validate_task_slots(
+            make_checkpoint(build_packet_body=packet),
+            make_prompts(),
+        )
+        self.assertTrue(any("missing stop conditions" in error for error in errors))
+
+    def test_ready_code_packet_requires_stop_conditions(self):
+        code_body = """## Objective
+
+Implement one explicitly approved App/Firmware source requirement.
+
+- Base SHA: 3333333333333333333333333333333333333333
+
+## Allowed paths
+- app/lib/example.dart
+
+## Explicit exclusions
+- All unlisted paths.
+
+## Invariants
+- Preserve existing behavior and safety controls.
+
+## Dependencies and preconditions
+- Owner decision and required technical inputs are verified.
+
+## Implementation outline
+1. Implement the approved behavior.
+
+## Acceptance criteria
+- Required behavior and tests pass.
+
+## Required evidence
+- Exact source SHA, tree, tests and full diff.
+
+"""
+        errors = validate_task_slots(
+            make_checkpoint(
+                code_state="READY_FOR_EXECUTION_COMMAND — LOGOS-TEST-001",
+                code_heading="### CODE_WORK_PACKAGE — LOGOS-TEST-001 — TEST CODE",
+                code_packet_status="READY_FOR_EXECUTION_COMMAND",
+                code_packet_body=code_body,
+            ),
+            make_prompts(),
+        )
+        self.assertTrue(any("missing stop conditions" in error for error in errors))
 
     def test_master_or_readme_role_mismatch_fails(self):
         errors = validate_task_slots(make_checkpoint(), make_prompts(), "Eksekusi Code Full!", "Eksekusi Build App!")

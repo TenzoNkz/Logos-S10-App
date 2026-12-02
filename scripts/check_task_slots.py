@@ -123,6 +123,55 @@ def _single_task_id(value: str) -> str | None:
     return unique[0] if len(unique) == 1 else None
 
 
+def _ready_packet_errors(slot: str, packet: str) -> list[str]:
+    """Require objective, source identity, boundaries and evidence before READY dispatch."""
+    errors: list[str] = []
+    if slot == "CODE_WORK_PACKAGE":
+        required = (
+            ("objective", "## Objective"),
+            ("base SHA", "Base SHA:"),
+            ("allowed paths", "## Allowed paths"),
+            ("explicit exclusions", "## Explicit exclusions"),
+            ("invariants", "## Invariants"),
+            ("dependencies", "## Dependencies and preconditions"),
+            ("implementation outline", "## Implementation outline"),
+            ("acceptance", "## Acceptance criteria"),
+            ("required evidence", "## Required evidence"),
+            ("stop conditions", "## Stop conditions"),
+        )
+        if not re.search(r"(?<![0-9a-f])[0-9a-f]{40}(?![0-9a-f])", packet):
+            errors.append("CODE_WORK_PACKAGE: READY packet must include a 40-character base commit SHA.")
+    elif slot == "BUILD_APP_TASK":
+        required = (
+            ("objective", "Objective:"),
+            ("source closeout type", "Source closeout type:"),
+            ("exact source SHA", "Exact source SHA:"),
+            ("source tree SHA", "Exact recursive source tree SHA:"),
+            ("source closeout evidence", "Source closeout evidence:"),
+            ("trigger", "Trigger:"),
+            ("exact build scope", "Exact build scope:"),
+            ("acceptance", "Acceptance:"),
+            ("strict read-only boundary", "Strict read-only boundary:"),
+            ("exclusions", "Exclusions:"),
+            ("stop conditions", "Stop conditions:"),
+        )
+        if not re.search(r"(?<![0-9a-f])[0-9a-f]{40}(?![0-9a-f])", packet):
+            errors.append("BUILD_APP_TASK: READY packet must include a 40-character exact source SHA.")
+        source_field = packet.split("Exact source SHA:", 1)[1] if "Exact source SHA:" in packet else ""
+        if not re.search(r"(?<![0-9a-f])[0-9a-f]{40}(?![0-9a-f])", source_field):
+            errors.append("BUILD_APP_TASK: exact source SHA field must contain a 40-character commit SHA.")
+        tree_field = packet.split("Exact recursive source tree SHA:", 1)[1] if "Exact recursive source tree SHA:" in packet else ""
+        if not re.search(r"(?<![0-9a-f])[0-9a-f]{40}(?![0-9a-f])", tree_field):
+            errors.append("BUILD_APP_TASK: source tree SHA field must contain a 40-character tree SHA.")
+    else:
+        return errors
+
+    for label, phrase in required:
+        if phrase not in packet:
+            errors.append(f"{slot}: READY packet is missing {label} ({phrase!r}).")
+    return errors
+
+
 def validate_task_slots(
     checkpoint: str,
     prompts: str,
@@ -198,6 +247,8 @@ def validate_task_slots(
 
         if packet_state == config["ready_status"] and packet_state != row_state:
             errors.append(f"{slot}: READY status is not synchronized between packet and slot row.")
+        if packet_state == config["ready_status"]:
+            errors.extend(_ready_packet_errors(slot, packet))
 
         section = extract_prompt_section(prompts, config["prompt_start"], config["prompt_end"])
         if not section:
