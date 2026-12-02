@@ -234,10 +234,10 @@ Implement one explicitly approved App/Firmware source requirement.
     def test_parent_authorized_packet_owner_reference_must_bind_task_id_and_source_sha(self):
         packet = DEFAULT_BUILD_PACKET.replace(
             "- Owner authorization reference: Owner instruction explicitly authorizes LOGOS-APP-DEBUG-BUILD-001 at exact source SHA 1111111111111111111111111111111111111111.",
-            "- Owner authorization reference: Owner instruction generically authorizes a standalone rerun.",
+            "- Owner authorization reference: Owner instruction authorizes LOGOS-APP-OTHER-BUILD-999 at exact source SHA 1111111111111111111111111111111111111111.",
         )
         errors = validate_task_slots(make_checkpoint(build_packet_body=packet), make_prompts())
-        self.assertTrue(any("owner authorization reference must name the exact LOGOS task ID and exact source SHA" in error for error in errors))
+        self.assertTrue(any("owner authorization reference must name the exact active task ID and exact source SHA" in error for error in errors))
 
     def test_parent_authorized_packet_requires_parent_ready_evidence(self):
         packet = DEFAULT_BUILD_PACKET.replace("- Parent package READY evidence at authorization: Owner-approved Parent package was READY_FOR_PARENT_EKSEKUSI before completion.\n", "")
