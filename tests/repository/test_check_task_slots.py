@@ -8,7 +8,7 @@ from check_task_slots import validate_task_slots
 DEFAULT_BUILD_PACKET = """- Objective: Build one Android debug APK from the exact verified Flutter source SHA.
 - Build authorization mode: STANDALONE_PARENT_AUTHORIZED_BUILD_RERUN.
 - Source closeout type: PARENT_AUTHORIZED_SOURCE_CLOSEOUT.
-- Owner authorization reference: Owner instruction authorizes this exact standalone task ID and source SHA.
+- Owner authorization reference: Owner instruction explicitly authorizes LOGOS-APP-DEBUG-BUILD-001 at exact source SHA 1111111111111111111111111111111111111111.
 - Parent package ID: BRAIN-LOGOS-GITHUB-ACTIONS-PARITY-001.
 - Parent package status: COMPLETED
 - Parent package READY evidence at authorization: Owner-approved Parent package was READY_FOR_PARENT_EKSEKUSI before completion.
@@ -227,9 +227,17 @@ Implement one explicitly approved App/Firmware source requirement.
         self.assertEqual(errors, [])
 
     def test_parent_authorized_packet_requires_owner_authorization(self):
-        packet = DEFAULT_BUILD_PACKET.replace("- Owner authorization reference: Owner instruction authorizes this exact standalone task ID and source SHA.\n", "")
+        packet = DEFAULT_BUILD_PACKET.replace("- Owner authorization reference: Owner instruction explicitly authorizes LOGOS-APP-DEBUG-BUILD-001 at exact source SHA 1111111111111111111111111111111111111111.\n", "")
         errors = validate_task_slots(make_checkpoint(build_packet_body=packet), make_prompts())
         self.assertTrue(any("separate owner authorization reference" in error for error in errors))
+
+    def test_parent_authorized_packet_owner_reference_must_bind_task_id_and_source_sha(self):
+        packet = DEFAULT_BUILD_PACKET.replace(
+            "- Owner authorization reference: Owner instruction explicitly authorizes LOGOS-APP-DEBUG-BUILD-001 at exact source SHA 1111111111111111111111111111111111111111.",
+            "- Owner authorization reference: Owner instruction generically authorizes a standalone rerun.",
+        )
+        errors = validate_task_slots(make_checkpoint(build_packet_body=packet), make_prompts())
+        self.assertTrue(any("owner authorization reference must name the exact LOGOS task ID and exact source SHA" in error for error in errors))
 
     def test_parent_authorized_packet_requires_parent_ready_evidence(self):
         packet = DEFAULT_BUILD_PACKET.replace("- Parent package READY evidence at authorization: Owner-approved Parent package was READY_FOR_PARENT_EKSEKUSI before completion.\n", "")
