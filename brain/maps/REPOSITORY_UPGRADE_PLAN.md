@@ -284,6 +284,9 @@ Apply the anti-slop quality standard in brain/policy/MASTER_POLICY.md to source,
 
 | [brain/policy/OPERATING_MODEL.md](../../brain/policy/OPERATING_MODEL.md) | Child role permission and sequential task execution contract. | TRACKED |
 
+| [brain/operations/SYNC_PROTOCOL.md](../../brain/operations/SYNC_PROTOCOL.md) | Canonical shared-path index and validation provenance guidance. | TRACKED |
+| [evidence/app/README.md](../../evidence/app/README.md) | Canonical shared-path index and validation provenance guidance. | TRACKED |
+
 ## Current maturity and upgrade roadmap
 
 | Workstream | Status | Exit condition |
