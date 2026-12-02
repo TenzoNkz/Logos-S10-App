@@ -466,3 +466,12 @@ References:
 - For future work, Code Full owns App/Firmware implementation; Build App owns actual App build/QC and minimum App-only repairs expressly listed in its task. Firmware remains one .ino deliverable for manual owner ArduinoDroid compilation.
 - Preserved LOGOS-FLUTTER-001 as the sole grandfathered IN_PROGRESS task in its original Build App conversation. Its packet, allowlist, app/** source and flutter-android workflow were not changed.
 - CODE_WORK_PACKAGE remains NONE; BUILD_APP_TASK remains IN_PROGRESS. No new executor was dispatched. No hardware/electrical/thermal/safety/physical operation was performed.
+
+## 2026-12-02 — Build App standalone Parent-source authorization reconciled
+
+- Reconciled the conflicting universal Code Full → Build App wording with two mutually exclusive, explicit source-closeout classes.
+- New App/Firmware implementation remains strictly sequential: CODE_WORK_PACKAGE → Code Full implementation exact-SHA closeout → linked BUILD_APP_TASK.
+- A standalone debug-build rerun is permitted only under STANDALONE_PARENT_AUTHORIZED_BUILD_RERUN / PARENT_AUTHORIZED_SOURCE_CLOSEOUT when the owner authorizes the exact task ID and source SHA, the completed Parent READY package explicitly allowlisted the exact App source path/operation, and exact source/tree plus Source Validation run/job SUCCESS evidence are recorded.
+- The Parent route explicitly marks Code Full task, status, implementation SHA and Code Full tree SHA as NOT APPLICABLE. No Code Full evidence is fabricated, no historical task is grandfathered, and no generic previously validated SHA bypass is created.
+- Build App remains strictly repository read-only; all file defects return to Code Full. The single READY task is LOGOS-APP-DEBUG-BUILD-001 at source SHA 8971e6c0da2e45de11ea2b11769c8547a776c83e.
+- No Flutter/Dart/APK command, issue creation, workflow dispatch, artifact operation, Firmware or physical operation was performed in this reconciliation. Governance/checker CI status remains pending until Documentation Validation succeeds on the exact resulting commit.
