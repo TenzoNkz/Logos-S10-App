@@ -6,17 +6,29 @@ from check_task_slots import validate_task_slots
 
 
 DEFAULT_BUILD_PACKET = """- Objective: Build one Android debug APK from the exact verified Flutter source SHA.
+- Build authorization mode: STANDALONE_PARENT_AUTHORIZED_BUILD_RERUN.
 - Source closeout type: PARENT_AUTHORIZED_SOURCE_CLOSEOUT.
+- Owner authorization reference: Owner instruction authorizes this exact standalone task ID and source SHA.
+- Parent package ID: BRAIN-LOGOS-GITHUB-ACTIONS-PARITY-001.
+- Parent package status: COMPLETED
+- Parent package READY evidence at authorization: Owner-approved Parent package was READY_FOR_PARENT_EKSEKUSI before completion.
+- Parent allowlisted App path(s) and operation(s): app/lib/** MODIFY; app/test/** MODIFY; actual changed path app/lib/screens/control_screen.dart MODIFY.
+- Code Full task ID: NOT APPLICABLE.
+- Code Full closeout status: NOT APPLICABLE.
+- Code Full implementation SHA: NOT APPLICABLE.
+- Code Full recursive source tree SHA: NOT APPLICABLE.
 - Exact source SHA: 1111111111111111111111111111111111111111
 - Exact recursive source tree SHA: 2222222222222222222222222222222222222222
-- Source closeout evidence: Parent-authorized source closeout and Source Validation SUCCESS, exact SHA above.
+- Source Validation run/job/result: 12345678901 / 12345678902 / SUCCESS.
+- Source Validation exact SHA: 1111111111111111111111111111111111111111
+- Source closeout evidence: Parent-authorized source closeout and Source Validation SUCCESS on exact source SHA above.
 - Trigger: Owner-authored issue or controlled workflow_dispatch with exact source SHA.
 - Exact build scope: Locked Pub, formatter check, analyzer, Flutter tests, debug APK, checksum and artifact round-trip.
 - Acceptance: Exact-SHA workflow SUCCESS and byte-identical artifact verification.
 - Strict read-only boundary: No repository file may be created, edited, deleted, moved, formatted in-place or committed.
 - Exclusions: No source edits, Firmware, flashing, device access, signing or release.
 - Stop conditions: Source SHA mismatch, failed checks, file defects or artifact mismatch.
-"""
+NaN
 
 
 def make_checkpoint(
@@ -25,7 +37,7 @@ def make_checkpoint(
     code_packet_status="NONE",
     code_packet_body="",
     build_state="READY_FOR_BUILD_COMMAND",
-    build_heading="### BUILD_APP_TASK — LOGOS-FLUTTER-001 — TEST APP",
+    build_heading="### BUILD_APP_TASK — LOGOS-APP-DEBUG-BUILD-001 — TEST APP",
     build_packet_status="READY_FOR_BUILD_COMMAND",
     build_packet_body=DEFAULT_BUILD_PACKET,
     aliases=True,
@@ -48,7 +60,7 @@ def make_checkpoint(
 | Slot | Current state | Exact consumer |
 |---|---|---|
 | CODE_WORK_PACKAGE | {code_state} — Code state. | Eksekusi Code Full! |
-| BUILD_APP_TASK | {build_state} — LOGOS-FLUTTER-001 is the App task. | Eksekusi Build App! |
+| BUILD_APP_TASK | {build_state} — LOGOS-APP-DEBUG-BUILD-001 is the App task. | Eksekusi Build App! |
 {alias_row}<!-- ACTIVE_CHECKPOINT_END -->
 """
 
@@ -74,7 +86,7 @@ Read only {code_slot} for task authorization. Initial dispatch requires exactly 
 ## 3. Eksekusi Build App!
 ~~~text
 {build_command}
-Read only {build_slot} for App authorization. Initial dispatch requires exactly one BUILD_APP_TASK with status READY_FOR_BUILD_COMMAND.
+Read only {build_slot} for App authorization. Initial dispatch requires exactly one BUILD_APP_TASK with status READY_FOR_BUILD_COMMAND. Accepted modes: DEPENDENT_CODE_FULL_BUILD + CODE_FULL_COMPLETED, or STANDALONE_PARENT_AUTHORIZED_BUILD_RERUN + PARENT_AUTHORIZED_SOURCE_CLOSEOUT. Do not demand, infer or fabricate a Code Full implementation SHA for the Parent class. No grandfathered executor exception is recognized.
 ~~~
 """
 
@@ -209,6 +221,45 @@ Implement one explicitly approved App/Firmware source requirement.
             make_prompts(),
         )
         self.assertTrue(any("missing stop conditions" in error for error in errors))
+
+    def test_parent_authorized_standalone_packet_does_not_require_code_full_sha(self):
+        errors = validate_task_slots(make_checkpoint(), make_prompts(), "Eksekusi Code Full! Eksekusi Build App!", "Eksekusi Code Full! Eksekusi Build App!")
+        self.assertEqual(errors, [])
+
+    def test_parent_authorized_packet_requires_owner_authorization(self):
+        packet = DEFAULT_BUILD_PACKET.replace("- Owner authorization reference: Owner instruction authorizes this exact standalone task ID and source SHA.\\n", "")
+        errors = validate_task_slots(make_checkpoint(build_packet_body=packet), make_prompts())
+        self.assertTrue(any("separate owner authorization reference" in error for error in errors))
+
+    def test_parent_authorized_packet_requires_parent_ready_evidence(self):
+        packet = DEFAULT_BUILD_PACKET.replace("- Parent package READY evidence at authorization: Owner-approved Parent package was READY_FOR_PARENT_EKSEKUSI before completion.\\n", "")
+        errors = validate_task_slots(make_checkpoint(build_packet_body=packet), make_prompts())
+        self.assertTrue(any("was READY when owner-authorized" in error for error in errors))
+
+    def test_parent_authorized_packet_requires_explicit_app_allowlist(self):
+        packet = DEFAULT_BUILD_PACKET.replace("- Parent allowlisted App path(s) and operation(s): app/lib/** MODIFY; app/test/** MODIFY; actual changed path app/lib/screens/control_screen.dart MODIFY.\\n", "- Parent allowlisted App path(s) and operation(s): NOT APPLICABLE.\\n")
+        errors = validate_task_slots(make_checkpoint(build_packet_body=packet), make_prompts())
+        self.assertTrue(any("explicit App paths and ADD/MODIFY operations" in error for error in errors))
+
+    def test_parent_authorized_packet_source_validation_sha_must_match(self):
+        packet = DEFAULT_BUILD_PACKET.replace("- Source Validation exact SHA: 1111111111111111111111111111111111111111", "- Source Validation exact SHA: 3333333333333333333333333333333333333333")
+        errors = validate_task_slots(make_checkpoint(build_packet_body=packet), make_prompts())
+        self.assertTrue(any("Source Validation exact SHA must equal" in error for error in errors))
+
+    def test_parent_authorized_packet_must_mark_code_full_fields_not_applicable(self):
+        packet = DEFAULT_BUILD_PACKET.replace("- Code Full implementation SHA: NOT APPLICABLE.", "- Code Full implementation SHA: 4444444444444444444444444444444444444444.")
+        errors = validate_task_slots(make_checkpoint(build_packet_body=packet), make_prompts())
+        self.assertTrue(any("mark every Code Full provenance field NOT APPLICABLE" in error for error in errors))
+
+    def test_authorization_mode_and_closeout_type_must_match(self):
+        packet = DEFAULT_BUILD_PACKET.replace("- Source closeout type: PARENT_AUTHORIZED_SOURCE_CLOSEOUT.", "- Source closeout type: CODE_FULL_COMPLETED.")
+        errors = validate_task_slots(make_checkpoint(build_packet_body=packet), make_prompts())
+        self.assertTrue(any("standalone Parent rerun requires source closeout type" in error for error in errors))
+
+    def test_parent_authorized_starter_must_explain_conditional_sha_rule(self):
+        prompts = make_prompts().replace("Do not demand, infer or fabricate a Code Full implementation SHA", "Require Code Full SHA unconditionally")
+        errors = validate_task_slots(make_checkpoint(), prompts)
+        self.assertTrue(any("starter is missing exact detection phrase" in error and "Do not demand" in error for error in errors))
 
     def test_master_or_readme_role_mismatch_fails(self):
         errors = validate_task_slots(make_checkpoint(), make_prompts(), "Eksekusi Code Full!", "Eksekusi Build App!")
