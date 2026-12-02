@@ -21,7 +21,7 @@ Shared checkpoint for three independent LOGOS subchats: Diskusi!, Eksekusi Code 
 - Repository common-path skeleton adopted from Parent Brain. LOGOS App remains under `app/**`; no bootstrap or replacement project is permitted.
 - `LOGOS-FLUTTER-REBUILD-001` is SUPERSEDED: its required `app/`-absent precondition is false because Flutter source already exists. It must not be dispatched or bootstrapped again.
 - Previous Source Validation run #46728627595 failed only because `app/lib/screens/control_screen.dart` needed formatter output. The current App source repair and exact-SHA Source Validation closeout are recorded immediately above.
-- `CODE_WORK_PACKAGE = NONE` after the completed Parent-authorized source-validation package. This does not represent a Code Full implementation closeout. The separate standalone Build App task below is owner-authorized only for its named task ID and exact source SHA.
+- At that checkpoint stage, `CODE_WORK_PACKAGE = NONE` after the completed Parent-authorized source-validation package; this did not represent a Code Full implementation closeout. The standalone Build App task below was owner-authorized at that time for its named task ID and source SHA, but it was superseded by the owner's 2026-12-03 Code Full-first instruction and is no longer current authorization.
 - Child Diskusi excludes only `app/**` and `firmware/**`; Code Full has task-scoped full-repository writes; Build App is repository read-only with no repair exception.
 - No firmware sketch is created; unresolved hardware, thermal, electrical and physical safety items remain open.
 ## Workflow alignment addendum — 2026-11-30
@@ -167,7 +167,9 @@ Use the owner-guarded Code Full Bootstrap GitHub Action to create the Android-on
 - Owner decision reference: Owner instruction dated 2026-12-03 — complete Code Full first, then issue the dependent Build App task. This package covers existing approved Flutter simulator behavior only; it does not authorize new product features.
 - Prepared date: 2026-12-03.
 - Target branch: `main`.
-- Objective: Expand automated reducer and widget regression coverage for the approved Control and Lighting simulator contract, then correct only source defects proven by those tests. The measurable outcome is a passing regression suite that asserts Peltier/Pump/Fan interlocks, state retention, Manual/Adaptive behavior, RGB controls and read-only telemetry mirroring.
+## Objective
+
+Expand automated reducer and widget regression coverage for the approved Control and Lighting simulator contract, then correct only source defects proven by those tests. The measurable outcome is a passing regression suite that asserts Peltier/Pump/Fan interlocks, state retention, Manual/Adaptive behavior, RGB controls and read-only telemetry mirroring.
 
 ## Base source
 
