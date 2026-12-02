@@ -2,48 +2,51 @@
 
 - Status: DRAFT — DISKUSI DECISION REQUIRED
 - Owner decision reference: [decision]
-- Target workspace: BUILD_APP
+- Target workspace: Eksekusi Build App!
 
 ## Source selection
 - Repository: TenzoNkz/Logos-S10-App
-- Code Full implementation task ID and closeout status: [ID / COMPLETED]
-- Exact Code Full source commit SHA: [40-character SHA]
-- Application framework/version: [exact version]
+- Linked Code Full implementation task ID and closeout status: [ID / COMPLETED]
+- Exact source commit SHA: [40-character SHA]
+- Recursive source tree SHA: [tree SHA]
+- Application framework/version: [exact Flutter/Dart/package versions]
 - Target platform and build profile: [target/profile]
-- Code Full implementation acceptance evidence: [exact checks and links]
+- Code Full source-level acceptance evidence: [exact checks, run/job IDs and links]
 
 ## Environment and dependencies
-[Runner/toolchain, lockfile and required non-secret environment configuration.]
+[Hosted runner, Java/Android SDK, pinned Flutter/Dart toolchain, committed lockfile and required non-secret environment configuration.]
 
-## Authorized build and QC steps
+## Authorized read-only build and QC steps
 1. [Locked dependency check and exact toolchain versions.]
-2. [Formatter/analyzer/test commands.]
-3. [Exact Android build/package command.]
-4. [Artifact existence, checksum and workflow evidence read-back.]
+2. [Formatter check, analyzer and unit/widget test commands.]
+3. [Exact Android debug build/package command.]
+4. [Repository inventory, APK existence/size/SHA-256 and artifact round-trip verification.]
 
 ## Artifact and provenance
 - Expected artifact name/type: [name/type]
 - Required checksum/provenance: [requirements]
-- Storage/release destination: [destination, only if approved]
+- Storage/retention: [approved private artifact destination and retention]
+- Exact source SHA and workflow run/job/step evidence: [required records]
 
-## Repair-allowed App paths
-Default: NONE. List each exact App path that may be edited only to repair a formatter, analyzer, test or build failure. A repair must be minimal, preserve approved behavior and be followed by affected tests plus the complete requested build.
-- [Exact App path or NONE]
-
-## Explicit release permission
-- Signing: [NOT AUTHORIZED / explicitly authorized scope]
-- Publishing/GitHub Release: [NOT AUTHORIZED / explicitly authorized scope]
-- Credentials must never be included in the repository or report.
+## Strict repository read-only boundary
+Build App may execute only the explicitly listed dependency, formatter-check, analyzer, test, build, QC and artifact-verification commands. It MUST NOT create, edit, delete, move, format-in-place, generate, repair or commit any repository file. No repair allowlist exists. If any source, test, workflow, configuration, script or documentation defect is found, stop the affected validation, preserve exact diagnostics and return the defect to Code Full. Retry only after Code Full provides a corrected exact source SHA and a new READY task.
 
 ## Exclusions
-- No new App feature or product-requirement implementation in Build App.
-- App source/build/configuration edits are permitted only for minimum repair within the exact repair-allowed path list above.
-- No Firmware source edits or Firmware compilation in Build App.
-- No firmware compile, package, flash or device operation.
+- No App feature or product-requirement implementation.
+- No repository file changes of any kind, including source, test, workflow, configuration, script, documentation or inventory edits.
+- No Firmware source edits or Firmware compilation.
+- No ArduinoDroid, flash/upload, serial/device access, GPIO actuation, load energization or physical operation.
+- No production signing, GitHub Release, public distribution or Play Store publication unless separately owner-authorized.
 - [Other exact exclusions.]
 
+## Stop conditions
+- Requested source SHA is not a commit or is not an ancestor of main.
+- The workflow checks out a different SHA or any required toolchain/lockfile check fails.
+- Any source/configuration/test/workflow/documentation defect, missing evidence or artifact mismatch occurs.
+- A requested operation falls outside the strict read-only build/QC scope.
+
 ## Acceptance criteria
-[Exact pass/fail conditions, source SHA and artifact requirements.]
+[Exact terminal workflow result, all required jobs/steps, source SHA, tool versions, tests/build result, artifact size/checksum, byte-for-byte artifact verification and explicit NOT-RUN/BLOCKED outcomes.]
 
 ## Dispatch
-For new App/Firmware implementation, Code Full issues this dependent task only after its implementation is COMPLETED and exact source SHA/evidence are recorded. Set one task to READY_FOR_BUILD_COMMAND in CHAT_TRANSFER.md and include the source SHA, exact commands, expected artifact, repair-allowed paths and stop conditions. A standalone build rerun may target a previously verified source SHA. Exactly one Build App task may be ready at a time.
+For new App/Firmware implementation, Code Full issues this linked BUILD_APP_TASK only after successful exact-SHA source closeout. Set exactly one task to READY_FOR_BUILD_COMMAND in `brain/operations/CHAT_TRANSFER.md` and identify the exact source SHA, commands, expected artifact, evidence and stop conditions. A standalone build rerun may target a previously verified source SHA that remains an ancestor of main and is explicitly named in the READY task. The owner starts the separate Eksekusi Build App! conversation; Diskusi does not start an executor.

@@ -1,3 +1,12 @@
+## 2026-12-02 — Diskusi repository-state and lane-contract reconciliation
+
+- Reconciled the stale root navigation and Agent entry with the live Flutter project under `app/**`, `CODE_WORK_PACKAGE = NONE`, and the READY read-only task `LOGOS-APP-DEBUG-BUILD-001` at exact source SHA `8971e6c0da2e45de11ea2b11769c8547a776c83e`.
+- Updated the Parent Brain integration pointer to live Parent policy revision `3f5475f8dbae03cb5bbc560ea8ec9db2034f56f1`; adopted the current exact-path Parent authorization boundary without importing Parent-only conversation topology into LOGOS.
+- Removed app-absent bootstrap dispatch instructions from the Code Full starter. The historical bootstrap workflow remains guarded by its app-absence precondition and must not be dispatched while the current App exists.
+- Aligned the Repository Guide and BUILD_APP_TASK template with strict repository read-only Build App ownership. All file defects return to Code Full; no repair allowlist applies.
+- Updated current status, handover navigation and evidence summaries. No App/Firmware implementation source, task slot, dependency, hardware design, workflow or physical operation was modified by this reconciliation.
+- Documentation Validation for commit `ef1b98cefb9ca295fae885ab28f337d02e3ed70e` was not returned by the available workflow-run lookup; do not treat it as a CI pass. The latest previously recorded successful Documentation Validation remains run `46880773858` on its exact recorded SHA, not on the later reconciliation commit.
+
 ## 2026-12-02 — LOGOS Flutter source validation and Build App parity — Parent package BRAIN-LOGOS-GITHUB-ACTIONS-PARITY-001
 
 - Preserved the existing Android-only Flutter project under `app/`; the app-absent bootstrap/rebuild package remains superseded.

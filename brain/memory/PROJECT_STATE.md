@@ -320,3 +320,14 @@ Acceptance requires complete Flutter source and tests, formatting/analyzer/test 
 - Historical note: LOGOS-FLUTTER-REBUILD-001 was superseded after discovery that app/ already existed; it must not be dispatched. The current source closeout and dependent read-only Build App task are recorded in the active checkpoint and current Handover.
 - Flutter baseline remains 3.50.1 stable / Dart 3.14.0 / official material_ui 1.11.1. The App is Android-only, English-only, dark Liquid Glass, local simulation; no BLE/network/USB/serial/GPIO/sensor/actuator integration.
 - No successful Android debug APK, checksum, artifact or physical/device validation is claimed. Those gates remain open for the new project.
+
+
+
+## Current App source and executor reconciliation — 2026-12-02
+
+- Existing Flutter project `app/**` is present and preserved. Source Validation passed on exact SHA `8971e6c0da2e45de11ea2b11769c8547a776c83e` (run `46879212450`, job `143453503063`); this does not establish an Android APK build.
+- Current local task slots: `CODE_WORK_PACKAGE = NONE`; `BUILD_APP_TASK = READY_FOR_BUILD_COMMAND — LOGOS-APP-DEBUG-BUILD-001`, a strict read-only Android debug build/QC and artifact-verification task targeting the verified source SHA. The task has not been dispatched or run; no APK, checksum or artifact exists.
+- The former app-absence bootstrap/rebuild workflow and `LOGOS-FLUTTER-REBUILD-001` packet are superseded. Do not dispatch `.github/workflows/code-full-bootstrap.yml` or run `flutter create` against the existing App.
+- Current lane ownership is: Diskusi maintains ordinary files except `app/**` and `firmware/**`; Code Full owns approved App/Firmware implementation; Build App is repository read-only and returns every file defect to Code Full.
+- Historical sections above retain their original dated task states and evidence; they are not current dispatch authorization.
+- No Firmware `.ino`, ArduinoDroid compilation, flashing, device/serial access, load energization or physical validation is claimed.

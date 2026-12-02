@@ -23,7 +23,7 @@ This guide explains where project information belongs and how LOGOS consumes the
 | GPIO and peripheral decisions | `hardware/pinout/PINOUT_REGISTER.md` |
 | Firmware source and owner flash handoff | `firmware/README.md` and `firmware/ARDUINODROID_FLASH_HANDOFF.md` |
 | App build evidence | `evidence/app/APP_BUILD_REPORT.md` |
-| Code Full Flutter bootstrap | `.github/workflows/code-full-bootstrap.yml` |
+| Historical Flutter bootstrap | `.github/workflows/code-full-bootstrap.yml` | SUPERSEDED for the current repository: its app-absent guard fails because `app/**` exists. Do not dispatch it or recreate the App. |
 | App source validation | `.github/workflows/app-code-validation.yml` |
 | Build App debug APK and artifact | `.github/workflows/app-validation.yml` |
 
@@ -35,7 +35,7 @@ LOGOS uses three separate conversations. Paste only the matching complete starte
 |---|---|---|
 | `Diskusi!` | Prepares and reviews future packages | Requirements, research, architecture, safety and ordinary non-App/non-Firmware files. It must not modify App implementation source, App-owned implementation/verification tests or Firmware source. |
 | `Eksekusi Code Full!` | `CODE_WORK_PACKAGE` | Approved Flutter App implementation and App-owned tests, ESP32-S3 Firmware source as one `.ino` sketch, and explicitly allowlisted repository Code/tooling. |
-| `Eksekusi Build App!` | `BUILD_APP_TASK` | App formatter/analyzer/tests re-check, Android debug APK build/QC and artifact evidence after Code Full closeout; only minimum App-only repairs expressly allowlisted by the task. |
+| `Eksekusi Build App!` | `BUILD_APP_TASK` | Strictly repository read-only dependency/formatter/analyzer/test checks, Android debug APK build/QC and artifact evidence after source closeout. All file defects return to Code Full; no repairs are allowed. |
 
 Each slot may contain at most one READY task. Code Full requires `READY_FOR_EXECUTION_COMMAND`; Build App requires `READY_FOR_BUILD_COMMAND`. An IN_PROGRESS task belongs only to its original conversation. Legacy `CODE_EXECUTION_TASK` and `APP_EXECUTION_TASK` are retired.
 
@@ -47,7 +47,7 @@ Brain-Memory is the Parent Repository and has its own one-chat/two-mode model (`
 |---|---|
 | `brain/operations/CHAT_TRANSFER_PROMPTS.md` | Three complete role-specific starters for the dedicated LOGOS conversations |
 | `docs/templates/CODE_WORK_PACKAGE_TEMPLATE.md` | Scope an App, Firmware or repository-Code implementation package |
-| `docs/templates/BUILD_APP_TASK_TEMPLATE.md` | Scope the dependent App build/QC and bounded repair package |
+| `docs/templates/BUILD_APP_TASK_TEMPLATE.md` | Scope the dependent repository-read-only App build/QC and artifact-verification task |
 | `docs/templates/ADR_TEMPLATE.md` | Preserve an owner-approved architecture decision |
 | `docs/templates/HARDWARE_COMPONENT_TEMPLATE.md` | Record exact part identity, ratings and datasheet evidence |
 | `docs/templates/REQUIREMENT_TEMPLATE.md` | Define a testable system requirement |
@@ -92,8 +92,8 @@ A proposal is not an approval. A build is not a flash. A source test is not a ph
 ## 7. GitHub-hosted Flutter execution
 
 LOGOS does not require Flutter, Dart, Android SDK or Pub network access in the Work container. The hosted-runner chain is:
-1. `code-full-bootstrap.yml` — owner/title/body-token and exact-main-SHA guarded Flutter 3.50.1 / Dart 3.14.0 bootstrap. MODE=verify is read-only; MODE=bootstrap creates the Android-only runner and exact App inventory.
+1. `code-full-bootstrap.yml` — historical app-absence-only bootstrap. The current Flutter project already exists under `app/**`; this workflow is superseded for the current repository state and must not be dispatched.
 2. `app-code-validation.yml` — read-only locked Pub, formatter, fatal analyzer, unit/widget tests and inventory on App pushes/PRs.
-3. `app-validation.yml` — owner-issue or controlled manual-dispatch Build App; exact-SHA checks, Android Debug APK, SHA-256 and Actions artifact.
+3. `app-validation.yml` — owner-issue or controlled manual-dispatch Build App; exact-SHA checks, Android Debug APK, SHA-256 and Actions artifact. The Build App lane is repository read-only and does not repair files.
 
 The App remains a local simulator. This pipeline does not authorize production signing/release, hardware connectivity, Firmware compile or physical operations.
