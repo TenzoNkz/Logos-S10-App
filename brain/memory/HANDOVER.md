@@ -1,43 +1,43 @@
 # LOGOS S10 — Immediate Handover
 
-> Current phase: Clean Flutter Android source rebuild prepared; canonical documentation aligned for Code Full dispatch.
-> Task state: CODE_WORK_PACKAGE = READY_FOR_EXECUTION_COMMAND — LOGOS-FLUTTER-REBUILD-001. BUILD_APP_TASK = NONE.
+> Current phase: Existing Flutter Android App source validated; read-only debug APK build is staged.
+> Task state: CODE_WORK_PACKAGE = NONE. BUILD_APP_TASK = READY_FOR_BUILD_COMMAND — LOGOS-APP-DEBUG-BUILD-001.
 
-## Verified reset outcome
+## Verified source closeout
 
-| Topic | Current record |
+| Topic | Verified state |
 |---|---|
 | Repository | TenzoNkz/Logos-S10-App / main |
-| Active App directory | ABSENT — all former Flutter implementation and generated Android runner files removed from active tree |
-| App specification | Preserved at docs/product/APP_SPECIFICATION.md |
-| Repository layout | Governance under brain/, engineering records under docs/, hardware registers under hardware/, checker tests under tests/repository/, build evidence under evidence/app/ |
-| Final structural validation | Baseline 5ece04b0704725204e85ee96f087ebee3a28fd79; Documentation Validation run 46640922872 passed. Follow-up READY-state validation run 46641564491 passed on exact SHA 66af48f76df52f1193d9f47aaefd5f5e16e35e7d. |
-| New Code Full task | LOGOS-FLUTTER-REBUILD-001 — READY_FOR_EXECUTION_COMMAND; structural baseline 5ece04b0704725204e85ee96f087ebee3a28fd79; reconciled main 2b4493707abe7ed13bb8530f0e743040dd48d62b |
-| Build App | NONE — cannot be dispatched until Code Full closes source validation |
-| Former tasks | LOGOS-FLUTTER-001 and LOGOS-FLUTTER-CODE-002 superseded as active dispatches; Git history retained |
-| Flutter stack | Flutter stable 3.50.1 / Dart 3.14.0 / official material_ui 1.11.1 |
-| Physical operation | ArduinoDroid flashing, serial/device access and hardware testing remain owner-operated |
+| Existing App | Preserved under app/; no bootstrap, deletion, replacement or runner regeneration |
+| Source commit | 8971e6c0da2e45de11ea2b11769c8547a776c83e |
+| Source Validation | SUCCESS — run 46879212450, job 143453503063; exact source SHA above |
+| Toolchain | Java 17; Flutter 3.50.1 stable; bundled Dart 3.14.0; standalone material_ui 1.11.1 |
+| Source checks | Locked Pub resolution, Dart formatter, flutter analyze --fatal-infos, flutter test and repository inventory all SUCCESS |
+| Analyzer/tests | Analyzer reported no issues; all Flutter tests passed |
+| Source changes | Only app/lib/screens/control_screen.dart received two pinned formatter changes; no product behavior or feature work |
+| New workflow contract tests | tests/repository/test_app_workflows.py added; 7 regression tests included in the 32-test repository suite |
+| Build App | READY — exact source SHA 8971e6c0da2e45de11ea2b11769c8547a776c83e; not dispatched or run |
+| APK/artifact | NOT BUILT — no APK, checksum or Actions artifact is claimed |
 
-## CI findings
+## Workflow and permission alignment
 
-- Documentation Validation run 46627294722 failed because workflow discovery still searched scripts/ after tests moved to tests/repository/.
-- Run 46639986052 on bac4675532ebc18f7e46eb7e51557dbf6f4dc81c discovered and ran 25 tests; 24 passed. The remaining task-slot assertion expected the old MASTER_PROMPT.md label.
-- Flutter workflow run 46627014358 failed when self-mutating bootstrap tried to dispatch a follow-up run and received HTTP 401. Replacement workflow is manual, exact-source-SHA gated and read-only.
-- Final dispatch-state Documentation Validation run 46641161407 on exact SHA f5b12a945cd62870430fad63b01e92374c2549f6 completed SUCCESS with all steps passing.
-- Final memory/status cleanup commit 959522f0791328d59e85032914739caeaaf3bedb also passed exact-SHA Documentation Validation run 46641375185: 25/25 unit tests, task-slot guard, Markdown links and tracked-file inventory all SUCCESS.
-- Code Full package reconciliation commit 2b4493707abe7ed13bb8530f0e743040dd48d62b passed exact-SHA Documentation Validation run 46674149391 / job 142737197095: 25/25 tests, task-slot validation, 74 Markdown files and 83 tracked files all passed.
-- The earlier failures are historical and resolved. They were not successful App source/build evidence. No APK or artifact exists.
+- app-code-validation.yml runs formatter, analyzer, Flutter tests and inventory independently after locked Pub resolution, publishes a run summary, then fails closed if any required gate fails.
+- app-validation.yml accepts the owner-guarded issue trigger or a controlled workflow_dispatch. It verifies the exact requested source SHA is an ancestor of main, checks out that immutable revision, and runs only the authorized debug APK checks/build.
+- The debug APK is uploaded as a 14-day Actions artifact, downloaded again in the same run, checked for exactly one expected file, and verified by size, SHA-256 and byte-for-byte comparison before successful issue closure.
+- Both workflows remain read-only with respect to repository contents. Action references are pinned to immutable commit SHAs.
+- Eksekusi Build App! is strictly repository read-only. It must never create, edit, delete, move, format-in-place or commit any file. All source, test, workflow, configuration or documentation defects return to Code Full. No repair allowlist exists.
+- LOGOS-FLUTTER-REBUILD-001 is superseded because app/ already exists. Never run the app-absent bootstrap against this repository state.
 
 ## Immediate next owner action
 
-Diskusi has reconciled the product status, project/package name, Code Full implementation ownership and dependent Build App procedure. Send the full Eksekusi Code Full! starter from brain/operations/CHAT_TRANSFER_PROMPTS.md exactly once as one message in its dedicated conversation. It consumes LOGOS-FLUTTER-REBUILD-001 from the latest live main after confirming the validated structural baseline 5ece04b0704725204e85ee96f087ebee3a28fd79 remains free of App/Firmware implementation drift. Do not send Build App until Code Full closes source verification and issues the linked BUILD_APP_TASK.
+When the owner opens the dedicated Child Build App conversation, paste the complete Eksekusi Build App! starter from brain/operations/CHAT_TRANSFER_PROMPTS.md as its first and only starter message. It must consume only BUILD_APP_TASK — LOGOS-APP-DEBUG-BUILD-001 and the exact source SHA recorded above. Run the guarded GitHub-hosted workflow, inspect every job and step, retrieve the debug APK artifact, and verify the checksum and byte-for-byte round trip. Do not run Build App from Diskusi or infer permission from another conversation.
 
-The new package rebuilds a complete Android-only Flutter project under an empty app/, generates the runner with Flutter 3.50.1, implements the approved specification and adds tests. Build App remains NONE until Code Full closes source validation.
+## Product, firmware and physical-operation boundaries
 
-## Build and physical boundaries
-
-- Code Full owns approved Flutter App source/App-owned tests and ESP32-S3 Firmware .ino implementation under separate packages.
-- Build App owns the dependent Android debug APK build/QC, checksum and Actions artifact.
-- No BLE, Wi-Fi, USB, serial, GPIO, sensor or physical actuator interface is authorized for the App.
-- No production signing, Play publication, physical device test or emulator acceptance is claimed.
-- Firmware flashing remains owner-operated through ArduinoDroid. No subchat flashes, accesses serial/device, energizes loads or performs physical testing.
+- The Android App is a local simulator/reference for the later ESP32-S3 two-TFT interface. No BLE, Bluetooth, Wi-Fi, network, USB, serial, GPIO, sensor, actuator or hardware interface is authorized.
+- No fake physical measurements, thermal-performance claims or safety approval may be inferred from simulator telemetry.
+- No Firmware .ino source exists in the active repository. Firmware architecture and implementation remain separate work.
+- The ESP32-S3 module suffix and DevKitC-1 PCB revision remain physically unverified.
+- The owner-selected Peltier 12708 [12 V / 8 A] exact manufacturer identity and matching datasheet remain unverified.
+- No GPIO allocation, power budget, driver, fuse, wiring, coolant loop, thermal setpoint or component protection is approved by a product title alone.
+- ArduinoDroid compilation/flashing, serial/device access, energizing loads, physical tests, production signing and publication remain outside this execution. No physical operation is claimed.
