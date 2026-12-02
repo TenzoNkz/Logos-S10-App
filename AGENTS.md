@@ -15,7 +15,7 @@ Read:
 | Task slot | Current state |
 |---|---|
 | CODE_WORK_PACKAGE | NONE — LOGOS-FLUTTER-REBUILD-001 is superseded; the existing app/ must be preserved |
-| BUILD_APP_TASK | NONE — issued by Code Full only after successful exact-SHA source closeout |
+| BUILD_APP_TASK | READY_FOR_BUILD_COMMAND — LOGOS-APP-DEBUG-BUILD-001; exact verified source SHA 8971e6c0da2e45de11ea2b11769c8547a776c83e; Build App has not run |
 
 ## Three dedicated workspaces
 
