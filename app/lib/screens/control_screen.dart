@@ -53,9 +53,8 @@ class ControlScreen extends StatelessWidget {
                     ChoiceChip(
                       label: const Text('Manual'),
                       selected: state.mode == OperatingMode.manual,
-                      onSelected: (_) => onEvent(
-                        const SetOperatingMode(OperatingMode.manual),
-                      ),
+                      onSelected: (_) =>
+                          onEvent(const SetOperatingMode(OperatingMode.manual)),
                     ),
                     ChoiceChip(
                       label: const Text('Adaptive'),
@@ -424,10 +423,7 @@ class _TelemetryPreview extends StatelessWidget {
                 label: 'PUMP SPEED',
                 value: '${state.pumpSpeed}%',
               ),
-              _TelemetryMetric(
-                label: 'FAN SPEED',
-                value: '${state.fanSpeed}%',
-              ),
+              _TelemetryMetric(label: 'FAN SPEED', value: '${state.fanSpeed}%'),
               _TelemetryMetric(
                 label: 'RGB STATE',
                 value: state.rgbEnabled ? 'ON' : 'OFF',
