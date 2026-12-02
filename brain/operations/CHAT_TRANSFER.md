@@ -4,16 +4,27 @@ Shared checkpoint for three independent LOGOS subchats: Diskusi!, Eksekusi Code 
 
 <!-- ACTIVE_CHECKPOINT_START -->
 
+<!-- ACTIVE_CHECKPOINT_START -->
+
+## Parent GitHub Actions parity closeout — 2026-12-02
+
+- Parent package: `BRAIN-LOGOS-GITHUB-ACTIONS-PARITY-001`; implementation completed within its exact allowlist.
+- Existing Flutter project preserved under `app/**`; no bootstrap, project recreation, dependency upgrade, package identity change, Android runner regeneration, Firmware, hardware, production signing or release operation occurred.
+- Source repair: only `app/lib/screens/control_screen.dart` was changed for the two formatting adjustments reported by pinned Dart formatter 3.14.0. No source behavior or UI feature was changed.
+- Source Validation: SUCCESS — run `46879212450`, job `143453503063`, exact App source SHA `8971e6c0da2e45de11ea2b11769c8547a776c83e`; dependency lock, formatter, analyzer, Flutter tests, inventory and the final enforcement gate all succeeded. Flutter analyzer reported no issues; all Flutter tests passed. Toolchain: Java 17, Flutter 3.50.1, Dart 3.14.0.
+- Workflow contract regression suite added at `tests/repository/test_app_workflows.py`; its 7 tests run within the repository checker suite. Documentation Validation run `46879344783`, job `143453908473`, exact SHA `2b10db4f72f41123766ace1721a88631691fded4`: all 32 repository checker tests, task-slot validation, Markdown links (126 files), and tracked inventory (174 files) passed.
+- Source Validation now runs its quality gates independently and publishes a summary; Build App workflow checks out the exact requested source SHA only after proving it is an ancestor of main, then performs debug-APK-only build and artifact round-trip verification. Build App itself has NOT RUN; no APK/artifact is claimed.
+- Download artifact action pin `actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333` is the verified immutable v8.0.2 release commit.
+- Build App remains strictly read-only: any source/configuration/test/workflow/documentation defect returns to Code Full. The obsolete app-absent bootstrap package remains superseded.
+
 ## Owner alignment execution addendum — 2026-12-02
 
 - Repository common-path skeleton adopted from Parent Brain. LOGOS App remains under `app/**`; no bootstrap or replacement project is permitted.
 - `LOGOS-FLUTTER-REBUILD-001` is SUPERSEDED: its required `app/`-absent precondition is false because Flutter source already exists. It must not be dispatched or bootstrapped again.
-- Current App evidence remains honest: Source Validation run #46728627595 failed at formatter for `app/lib/screens/control_screen.dart`; analyzer and Flutter tests did not run on that SHA.
-- `CODE_WORK_PACKAGE = SUPERSEDED`; `BUILD_APP_TASK = NONE`. No App source repair or Build App dispatch is authorized by this repository-structure task.
+- Previous Source Validation run #46728627595 failed only because `app/lib/screens/control_screen.dart` needed formatter output. The current App source repair and exact-SHA Source Validation closeout are recorded immediately above.
+- `CODE_WORK_PACKAGE = NONE` after Parent-authorized source-validation closeout. A separate read-only Build App task is READY below for the later dedicated Child Build App conversation.
 - Child Diskusi excludes only `app/**` and `firmware/**`; Code Full has task-scoped full-repository writes; Build App is repository read-only with no repair exception.
 - No firmware sketch is created; unresolved hardware, thermal, electrical and physical safety items remain open.
-
-
 ## Workflow alignment addendum — 2026-11-30
 
 - **Prefix-free command adoption — 2026-11-30:** active dispatch values are now the bare exact tokens `Diskusi!`, `Eksekusi Code Full!` and `Eksekusi Build App!`. No command prefix is used in any active command or starter. Historical checkpoint records below the active markers remain unchanged.
@@ -74,7 +85,7 @@ Shared checkpoint for three independent LOGOS subchats: Diskusi!, Eksekusi Code 
 - `docs/HARDWARE_BASELINE.md`: records DevKitC-1 board revision dependence and provisional GPIO availability; N16R8 module suffix and PCB remain physically unverified.
 - `hardware/COMPONENT_REGISTER.md` and `docs/HARDWARE_BASELINE.md`: record owner no-SD decision and source-inspected 1.8-inch TFT header; voltage/logic/backlight details remain unverified.
 
-### CODE_WORK_PACKAGE — LOGOS-FLUTTER-REBUILD-001 — GitHub-hosted Flutter Android App rebuild
+#### Historical superseded package — LOGOS-FLUTTER-REBUILD-001 — GitHub-hosted Flutter Android App rebuild
 
 - Status: SUPERSEDED — stale bootstrap package; the Flutter App already exists under app/ and the absent-app precondition is false.
 - Owner authorization: explicit owner instruction dated 2026-12-01 to rebuild the failed Flutter App and move network-dependent Flutter/Android commands to GitHub-hosted Actions.
@@ -151,35 +162,44 @@ Use the owner-guarded Code Full Bootstrap GitHub Action to create the Android-on
 
 
 
-### BUILD_APP_TASK — NONE
+### CODE_WORK_PACKAGE — NONE
 
-- Status: `NONE` — no Build App task is ready. Wait for successful exact-SHA closeout of the active Code Full package.
-- Owner decision reference: 2026-12-01 owner-directed sequential workflow; Build App follows Code Full and does not perform primary App implementation.
-- Target workspace: BUILD_APP
-- Predecessor: one completed CODE_WORK_PACKAGE with exact source SHA and source-level acceptance evidence.
-- Dispatch: DO NOT send the Eksekusi Build App! starter while this slot is NONE. Code Full must create the linked BUILD_APP_TASK after its successful closeout.
-- Intended scope for the dependent task: Flutter formatter/analyzer/tests re-check, Android debug APK build, APK existence/size/SHA-256, exact-SHA GitHub Actions run/log verification and artifact upload. Any App-only repair must name exact repair-allowed paths; default repair allowlist is NONE until evidence justifies it.
-- Exclusions: Firmware source/compile, ArduinoDroid, flashing, device/serial/GPIO operations, physical hardware, production signing and publication.
+- Status: `NONE` — no active Child Code Full implementation package is open. The Parent-authorized source-validation parity package has closed at the exact evidence above.
+- App source remains under `app/**`; future source/configuration/test changes require a new READY CODE_WORK_PACKAGE and remain Code Full-owned.
 
+### BUILD_APP_TASK — LOGOS-APP-DEBUG-BUILD-001 — Exact-SHA Android debug APK and artifact verification
+
+- Status: `READY_FOR_BUILD_COMMAND` — dependent read-only Build App task issued after exact-SHA source validation closeout.
+- Task ID: `LOGOS-APP-DEBUG-BUILD-001`.
+- Target branch: `main`.
+- Exact source SHA: `8971e6c0da2e45de11ea2b11769c8547a776c83e` (verified App source commit; this commit remains an ancestor of live main).
+- Predecessor source evidence: Source Validation run `46879212450`, job `143453503063`, terminal SUCCESS; pinned Flutter 3.50.1 / Dart 3.14.0; locked Pub resolution, formatter, fatal analyzer, Flutter tests and inventory all SUCCESS.
+- Objective: run the owner-authorized GitHub-hosted Build App workflow against that exact immutable source SHA and produce one Android debug APK as a private 14-day Actions artifact.
+- Trigger: owner-authored issue titled exactly `LOGOS S10 — EKSEKUSI BUILD APP TRIGGER`, or controlled `workflow_dispatch`, with body/input `LOGOS_BUILD_APP_TRIGGER_V1` and `EXPECTED_SOURCE_SHA=8971e6c0da2e45de11ea2b11769c8547a776c83e`. The workflow must verify the requested commit is an ancestor of main, then detach-checkout that exact SHA before running any App command.
+- Exact build scope: `flutter pub get --enforce-lockfile`; `dart format --output=none --set-exit-if-changed lib test`; `flutter analyze --fatal-infos`; `flutter test --reporter expanded`; `flutter build apk --debug`; repository inventory; APK existence, byte size and SHA-256; upload the single `app-debug.apk`; download the artifact again; verify it contains exactly one file and that original/downloaded file sizes, SHA-256 values and bytes match.
+- Acceptance: terminal SUCCESS on the exact requested source SHA; every setup/check/build/upload/download/round-trip step verified; summary records exact source SHA, Flutter/Dart versions, APK size and SHA-256; downloaded artifact is byte-identical to the original APK; artifact retention is 14 days.
+- Strict read-only boundary: Build App MUST NOT create, edit, delete, move, format-in-place or commit any repository file. No repair allowlist exists. Any defect returns to Code Full with exact logs and is retried only after a new corrected source SHA and new READY task.
+- Exclusions: Firmware, ArduinoDroid, flashing, serial/device/GPIO, physical hardware, emulator/device claims, production signing, GitHub Release, public distribution and Play Store publication.
+- Execution state: READY only. Build App has NOT been dispatched or run; no APK or artifact exists yet. Do not infer a successful build from Source Validation.
 
 ### Independent local execution task slots
 
 | Slot | Current state | Exact consumer |
 |---|---|---|
-| CODE_WORK_PACKAGE | SUPERSEDED — LOGOS-FLUTTER-REBUILD-001; the old app-absent bootstrap precondition is false. | Eksekusi Code Full! |
-| BUILD_APP_TASK | NONE — awaiting successful Code Full closeout. | Eksekusi Build App! |
+| CODE_WORK_PACKAGE | NONE — no active Child Code Full implementation package. | Eksekusi Code Full! |
+| BUILD_APP_TASK | READY_FOR_BUILD_COMMAND — LOGOS-APP-DEBUG-BUILD-001; exact source SHA 8971e6c0da2e45de11ea2b11769c8547a776c83e. | Eksekusi Build App! |
 | APP_EXECUTION_TASK | RETIRED / SUPERSEDED — old Android/Kotlin alias; not an active authorization slot. | NONE |
 
 READY_FOR_EXECUTION_COMMAND count: 0  
-READY_FOR_BUILD_COMMAND count: 0
+READY_FOR_BUILD_COMMAND count: 1
 
 Each active slot may hold at most one READY task. For new implementation, CODE_WORK_PACKAGE is completed first; after successful exact-SHA Code Full closeout, the linked BUILD_APP_TASK is issued for App build/QC. Build App is strictly read-only; file defects return to Code Full. The two subchats never consume the same task or bypass the dependency. Existing IN_PROGRESS tasks remain in their original chats.
 
 ### Mandatory automatic Diskusi handoff persistence
 
-At the end of every Diskusi work thread for new App/Firmware implementation, save the approved source implementation package in CODE_WORK_PACKAGE. Diskusi does not issue BUILD_APP_TASK for new implementation. After Code Full completes that package, verifies source-level acceptance and records the exact SHA, it issues the dependent BUILD_APP_TASK with exact build/QC commands, source SHA, expected artifact and App-only repair allowlist. Keep BUILD_APP_TASK NONE until that closeout. For a pure build rerun, a previously verified source SHA may be used with an explicit task. Synchronize this checkpoint, 00_WORK_STATUS.md, HANDOVER.md and CHANGELOG.md. Never infer a task from another chat's history or verbal dispatch.
+At the end of every Diskusi work thread for new App/Firmware implementation, save the approved source implementation package in CODE_WORK_PACKAGE. Diskusi does not issue BUILD_APP_TASK for new implementation. After Code Full completes that package and source-level acceptance at an exact SHA, it issues the dependent BUILD_APP_TASK for read-only checks/build/QC and artifact verification. Build App has no repair allowlist or file-write permission. For a pure build rerun, a previously verified source SHA may be used only when it remains an ancestor of main and is named in the READY task. Synchronize this checkpoint, 00_WORK_STATUS.md, HANDOVER.md and CHANGELOG.md. Never infer a task from another chat's history or verbal dispatch.
 
-Current state: CODE_WORK_PACKAGE = READY_FOR_EXECUTION_COMMAND — LOGOS-FLUTTER-REBUILD-001; initial app/ absence is checked before the owner-guarded GitHub bootstrap; Code Full uses hosted Actions for Flutter/Pub/analysis/tests. BUILD_APP_TASK = NONE until Code Full completes source validation. LOGOS-FLUTTER-001 and LOGOS-FLUTTER-CODE-002 are superseded as active dispatches; historical implementation and failure evidence remain in Git history and evidence/app/APP_BUILD_REPORT.md.
+Current state: CODE_WORK_PACKAGE = NONE; BUILD_APP_TASK = READY_FOR_BUILD_COMMAND — LOGOS-APP-DEBUG-BUILD-001 for exact source SHA 8971e6c0da2e45de11ea2b11769c8547a776c83e. The old app-absent bootstrap is superseded. LOGOS-FLUTTER-001 and LOGOS-FLUTTER-CODE-002 are superseded as active dispatches; historical implementation and failure evidence remain in Git history and evidence/app/APP_BUILD_REPORT.md.
 
 
 ### Single-message execution dispatch
@@ -188,7 +208,7 @@ For a new Eksekusi Code Full! or Eksekusi Build App! task, send the entire corre
 
 ### Next exact owner action
 
-The structural-validation commit 5ece04b0704725204e85ee96f087ebee3a28fd79 passed exact-SHA Documentation Validation (run 46640922872). Dispatch only the READY CODE_WORK_PACKAGE — LOGOS-FLUTTER-REBUILD-001. First use the guarded GitHub bootstrap; do not install Flutter in Work. Build App remains NONE until successful Code Full source closeout.
+Source-level closeout is complete on exact App source SHA 8971e6c0da2e45de11ea2b11769c8547a776c83e. The next optional Child action is to paste the complete Eksekusi Build App! starter into its dedicated conversation and consume only LOGOS-APP-DEBUG-BUILD-001. The App workflow verifies that the exact requested source revision is an ancestor of main. Do not dispatch or run the superseded bootstrap.
 <!-- ACTIVE_CHECKPOINT_END -->
 
 ## Historical checkpoint — LOGOS-FLOW-002 — COMPLETED
