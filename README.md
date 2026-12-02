@@ -4,14 +4,14 @@
 
 Canonical engineering repository for the LOGOS S10 Peltier watercooling project. LOGOS owns its product requirements, hardware evidence, safety decisions, App specification, Firmware and execution evidence. JE X FYZ is a process reference only.
 
-## Current execution state — 2026-12-01
+## Current execution state — 2026-12-02
 
 | Work item | State |
 |---|---|
 | Repository structure | Canonical governance, docs, hardware, tests and evidence paths committed; exact-SHA Documentation Validation passed |
-| Active Flutter source | ABSENT — old failed implementation removed; fresh source not yet created |
-| CODE_WORK_PACKAGE | READY_FOR_EXECUTION_COMMAND — LOGOS-FLUTTER-REBUILD-001; baseline SHA 5ece04b0704725204e85ee96f087ebee3a28fd79 |
-| BUILD_APP_TASK | NONE — available only after successful Code Full source closeout |
+| Active Flutter source | PRESENT — existing Android-only Flutter project retained under app/; Dart formatter repair is under exact-SHA validation |
+| CODE_WORK_PACKAGE | NONE — superseded app-absent bootstrap package is retired; Parent-authorized source-quality repair is being validated |
+| BUILD_APP_TASK | NONE until current exact-SHA source validation closes; Build App remains read-only |
 | Former App tasks | LOGOS-FLUTTER-001 and LOGOS-FLUTTER-CODE-002 superseded as active dispatches; history preserved |
 | Android debug APK | NOT VERIFIED — no successful APK or Actions artifact recorded |
 
@@ -35,13 +35,13 @@ Canonical engineering repository for the LOGOS S10 Peltier watercooling project.
 |---|---|---|
 | Diskusi! | Planning / ordinary-file maintenance | Requirements, research, design and non-App/non-Firmware repository records |
 | Eksekusi Code Full! | CODE_WORK_PACKAGE | Approved Flutter App source/App-owned tests, ESP32-S3 Firmware .ino source and explicitly scoped repository code |
-| Eksekusi Build App! | BUILD_APP_TASK | App formatter/analyzer/tests re-check, Android debug APK build/QC, checksum/artifact evidence and explicitly allowlisted App-only repairs |
+| Eksekusi Build App! | BUILD_APP_TASK | Read-only formatter/analyzer/tests re-check, Android debug APK build/QC, checksum and artifact round-trip evidence; all file defects return to Code Full |
 
-Each workspace is a separate conversation with an independent 10-message counter. A command does not override its matching task slot. New App work follows Diskusi → READY CODE_WORK_PACKAGE → Code Full source closeout → READY BUILD_APP_TASK → Build App.
+Each workspace is a separate conversation with an independent 10-message counter. A command does not override its matching task slot. New App work follows Diskusi → READY CODE_WORK_PACKAGE → Code Full source closeout → READY BUILD_APP_TASK → read-only Build App.
 
 ## Product and hardware boundaries
 
-- [The Flutter Android App specification](docs/product/APP_SPECIFICATION.md) is preserved. The active App project is currently absent and will be rebuilt under app/.
+- [The Flutter Android App specification](docs/product/APP_SPECIFICATION.md) is canonical. The existing App is present under app/ and must not be bootstrapped, deleted or recreated.
 - The App is an offline, local-only simulator. No BLE, Wi-Fi, USB, serial, network, GPIO, sensor or actuator integration is authorized.
 - The ESP32-S3 module suffix and DevKitC-1 PCB revision remain physically unverified.
 - The Peltier 12708 [12 V / 8 A] is owner-selected only; exact manufacturer identity and matching datasheet remain unverified.
@@ -54,7 +54,7 @@ Each workspace is a separate conversation with an independent 10-message counter
 |---|---|
 | brain/ | Local policy, checkpoint, durable memory, integrations and repository maps |
 | docs/ | Product, requirements, architecture, decisions, research, safety, validation and templates |
-| app/ | Fresh standalone Flutter Android project; currently absent pending Code Full rebuild |
+| app/ | Existing standalone Flutter Android project; preserve the current source, Pub lock and Android runner |
 | firmware/ | Firmware source workspace and owner-operated ArduinoDroid handoff |
 | hardware/ | Component, power and pinout records |
 | scripts/ | Repository validation and maintainer tools |
