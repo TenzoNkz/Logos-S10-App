@@ -485,3 +485,11 @@ References:
 - Active task remains exactly one READY task: LOGOS-APP-DEBUG-BUILD-001; source SHA 8971e6c0da2e45de11ea2b11769c8547a776c83e; source tree SHA a785d88b5e5aba6052a3d22b0ee7642de9f081ff; Source Validation run/job 46879212450 / 143453503063 SUCCESS. CODE_WORK_PACKAGE remains NONE.
 - Documentation Validation: SUCCESS — run 46931679382, job 143641716033, exact tested SHA deb70e8483d26bc875c8cb7a2794072f784fdd0f; 45/45 repository unit tests, task-slot/starter gate, 126 Markdown files and 174 tracked-file inventory entries passed.
 - No App/Firmware source changed, no issue was created, and no Flutter, Dart, Android APK build, workflow trigger, artifact, flashing or physical operation was performed. Android debug APK remains NOT BUILT.
+
+## 2026-12-02 — Final Build App authorization contract validation
+
+- Added fail-closed owner-reference binding: for the standalone Parent-source mode, the owner authorization reference must contain the exact active BUILD_APP_TASK ID parsed from its checkpoint heading and the exact source commit SHA.
+- The reusable template now uses the exact owner authorization field required by the checker and defines four distinct Parent provenance fields; Code Full mode marks those Parent-only fields NOT APPLICABLE.
+- MASTER_POLICY.md now names both mutually exclusive authorization pairs explicitly: DEPENDENT_CODE_FULL_BUILD / CODE_FULL_COMPLETED and STANDALONE_PARENT_AUTHORIZED_BUILD_RERUN / PARENT_AUTHORIZED_SOURCE_CLOSEOUT.
+- Final Documentation Validation: SUCCESS — run 46932542607, job 143645100754, exact tested source SHA 4372624513a60bce8b48db6cdf6d02e45bc8ec41; 46/46 repository unit tests, task-slot/starter validation, 126 Markdown files and 174 tracked-file inventory entries passed.
+- The current standalone task remains LOGOS-APP-DEBUG-BUILD-001 / READY_FOR_BUILD_COMMAND with exact source SHA 8971e6c0da2e45de11ea2b11769c8547a776c83e and Code Full provenance fields NOT APPLICABLE. No APK build, issue creation or workflow trigger was performed.
