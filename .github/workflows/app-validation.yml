@@ -93,7 +93,6 @@ jobs:
           set -e
           test "$license_status" -eq 0
           echo "ANDROID_SDK_LICENSES_ACCEPTED=PASS"
-
       - name: Record SDK and Android toolchain diagnosis
         shell: bash
         run: |
@@ -118,13 +117,23 @@ jobs:
         working-directory: app
         run: flutter build apk --debug
       - name: Verify APK and record SHA-256
+        id: apk
         working-directory: app
+        shell: bash
         run: |
           set -euo pipefail
           apk="build/app/outputs/flutter-apk/app-debug.apk"
           test -s "$apk"
-          stat --printf='APK_SIZE_BYTES=%s\n' "$apk"
-          sha256sum "$apk"
+          apk_size="$(stat --printf='%s' "$apk")"
+          apk_sha256="$(sha256sum "$apk" | awk '{print $1}')"
+          flutter_version="$(flutter --version | sed -n '1p')"
+          dart_version="$(dart --version 2>&1)"
+          echo "size_bytes=$apk_size" >> "$GITHUB_OUTPUT"
+          echo "sha256=$apk_sha256" >> "$GITHUB_OUTPUT"
+          echo "flutter_version=$flutter_version" >> "$GITHUB_OUTPUT"
+          echo "dart_version=$dart_version" >> "$GITHUB_OUTPUT"
+          echo "APK_SIZE_BYTES=$apk_size"
+          echo "APK_SHA256=$apk_sha256"
       - name: Validate repository inventory
         run: python3 scripts/check_repository_inventory.py
       - name: Upload Android debug APK
@@ -134,6 +143,52 @@ jobs:
           path: app/build/app/outputs/flutter-apk/app-debug.apk
           if-no-files-found: error
           retention-days: 14
+      - name: Download uploaded debug APK for round-trip verification
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2, verified release commit
+        with:
+          name: logos-s10-ultra-debug-apk
+          path: ${{ runner.temp }}/logos-s10-ultra-debug-apk
+      - name: Verify artifact contents and byte-for-byte round trip
+        shell: bash
+        env:
+          EXPECTED_APK_SHA256: ${{ steps.apk.outputs.sha256 }}
+          EXPECTED_APK_SIZE: ${{ steps.apk.outputs.size_bytes }}
+          FLUTTER_VERSION: ${{ steps.apk.outputs.flutter_version }}
+          DART_VERSION: ${{ steps.apk.outputs.dart_version }}
+        run: |
+          set -euo pipefail
+          original="app/build/app/outputs/flutter-apk/app-debug.apk"
+          artifact_dir="$RUNNER_TEMP/logos-s10-ultra-debug-apk"
+          downloaded="$artifact_dir/app-debug.apk"
+          test -s "$original"
+          test -s "$downloaded"
+          mapfile -t artifact_files < <(find "$artifact_dir" -type f -print | sort)
+          test "${#artifact_files[@]}" -eq 1
+          test "${artifact_files[0]}" = "$downloaded"
+          original_sha="$(sha256sum "$original" | awk '{print $1}')"
+          downloaded_sha="$(sha256sum "$downloaded" | awk '{print $1}')"
+          original_size="$(stat --printf='%s' "$original")"
+          downloaded_size="$(stat --printf='%s' "$downloaded")"
+          test "$original_sha" = "$EXPECTED_APK_SHA256"
+          test "$downloaded_sha" = "$EXPECTED_APK_SHA256"
+          test "$original_size" = "$EXPECTED_APK_SIZE"
+          test "$downloaded_size" = "$EXPECTED_APK_SIZE"
+          cmp --silent "$original" "$downloaded"
+          {
+            echo "# LOGOS S10 Android Debug APK — Verified Artifact"
+            echo
+            echo "- Exact source SHA: `$GITHUB_SHA`"
+            echo "- Flutter: $FLUTTER_VERSION"
+            echo "- Dart: $DART_VERSION"
+            echo "- APK size: $original_size bytes"
+            echo "- APK SHA-256: `$original_sha`"
+            echo "- Artifact contents: exactly one file (`app-debug.apk`)"
+            echo "- Re-download SHA-256: `$downloaded_sha`"
+            echo "- Byte-for-byte comparison: PASS"
+          } >> "$GITHUB_STEP_SUMMARY"
+          echo "ARTIFACT_ROUND_TRIP=PASS"
+          echo "ARTIFACT_FILE_COUNT=1"
+          echo "APK_SHA256=$original_sha"
       - name: Close successful Build App issue
         if: success() && github.event_name == 'issues'
         shell: bash
@@ -141,4 +196,4 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          gh issue close "$ISSUE_NUMBER" --repo "$GITHUB_REPOSITORY" --comment "LOGOS Android debug APK build, SHA-256 verification and Actions artifact upload succeeded for exact source SHA $GITHUB_SHA."
+          gh issue close "$ISSUE_NUMBER" --repo "$GITHUB_REPOSITORY" --comment "LOGOS Android debug APK build, SHA-256 verification, artifact re-download and byte-for-byte comparison succeeded for exact source SHA $GITHUB_SHA."
