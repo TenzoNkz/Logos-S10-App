@@ -281,6 +281,7 @@ Apply the anti-slop quality standard in brain/policy/MASTER_POLICY.md to source,
 | [tests/integration/README.md](../../tests/integration/README.md) | Shared layout index or validation support added for the three-repository alignment; project source retained in its owner. | TRACKED |
 | [tests/repository/test_check_repository_layout.py](../../tests/repository/test_check_repository_layout.py) | Shared layout index or validation support added for the three-repository alignment; project source retained in its owner. | TRACKED |
 
+| [brain/policy/OPERATING_MODEL.md](../../brain/policy/OPERATING_MODEL.md) | Child role permission and sequential task execution contract. | TRACKED |
 
 ## Current maturity and upgrade roadmap
 

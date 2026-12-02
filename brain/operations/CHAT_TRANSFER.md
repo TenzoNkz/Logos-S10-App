@@ -166,7 +166,7 @@ Use the owner-guarded Code Full Bootstrap GitHub Action to create the Android-on
 
 | Slot | Current state | Exact consumer |
 |---|---|---|
-| CODE_WORK_PACKAGE | READY_FOR_EXECUTION_COMMAND — LOGOS-FLUTTER-REBUILD-001; GitHub-hosted Flutter bootstrap and local-only App rebuild. | Eksekusi Code Full! |
+| CODE_WORK_PACKAGE | SUPERSEDED — LOGOS-FLUTTER-REBUILD-001; the old app-absent bootstrap precondition is false. | Eksekusi Code Full! |
 | BUILD_APP_TASK | NONE — awaiting successful Code Full closeout. | Eksekusi Build App! |
 | APP_EXECUTION_TASK | RETIRED / SUPERSEDED — old Android/Kotlin alias; not an active authorization slot. | NONE |
 
