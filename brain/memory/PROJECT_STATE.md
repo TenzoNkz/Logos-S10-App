@@ -43,7 +43,7 @@ JE-specific product, application, Flutter, ESP32-C3, BLE/P1, OTA, electrical, GP
 | Physical operations | Firmware flashing and hardware operation remain owner-operated |
 | Skills | Nine canonical engineering skills and nine byte-identical compatibility mirrors |
 | Reusable templates | Three subchat starters; CODE_WORK_PACKAGE and BUILD_APP_TASK slots; ADR, requirement, component, research and test templates |
-| Inventory | Live recursive tree at 40c7d226648c03200218be36095d372b01921de8 contains 173 entries; inventory acceptance must be re-run on the current structural rework commit |
+| Inventory | Live main tree SHA `a696bdcb5bba83123bce4e4c62f3e59d79248221`: 279 entries / 174 blobs, `truncated=false`. Latest exact inventory validation: Documentation Validation run `46880773858`, exact SHA `2f015b956f0f09e18ab383824e8ee2f6cc389729`, 174 tracked files; current tree was independently reloaded after the final status commit. |
 | Documentation CI | Latest governance/content validation: run 46310288786, job 141494908126, exact commit a6067125a9495eef0bf5e426d8bb19146bfecd5a; 12/12 checker tests, 70 Markdown files and 76 tracked-file inventory entries passed |
 
 The historical documentation CI result records 12/12 unit tests, 69 Markdown files scanned, 75/75 inventory entries and nine identical skill mirror pairs. It does not compile App/Firmware or validate physical hardware.

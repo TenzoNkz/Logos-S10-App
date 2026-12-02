@@ -14,14 +14,21 @@ Read:
 
 | Task slot | Current state |
 |---|---|
-| CODE_WORK_PACKAGE | READY_FOR_EXECUTION_COMMAND — LOGOS-FLUTTER-REBUILD-001; baseline SHA 5ece04b0704725204e85ee96f087ebee3a28fd79; re-fetch main and confirm app/ remains absent before writing |
-| BUILD_APP_TASK | NONE — issued by Code Full only after successful exact-SHA source closeout |
+| CODE_WORK_PACKAGE | NONE — no active Child Code Full implementation package |
+| BUILD_APP_TASK | READY_FOR_BUILD_COMMAND — LOGOS-APP-DEBUG-BUILD-001; exact source SHA `8971e6c0da2e45de11ea2b11769c8547a776c83e`; strictly read-only |
+
+## Current verified application state
+
+- The existing Android-only Flutter project is present under `app/**`; do not bootstrap, delete, recreate or replace it.
+- Source Validation passed on exact source SHA `8971e6c0da2e45de11ea2b11769c8547a776c83e`: run `46879212450`, job `143453503063`; Flutter 3.50.1, Dart 3.14.0, locked dependencies, formatter, analyzer, Flutter tests and inventory passed.
+- The separate Android debug APK task is ready but has not been dispatched or run. No APK, checksum or Actions artifact is claimed.
+- Firmware has no active `.ino` sketch. Hardware identity, framework, GPIO allocation and physical validation remain open.
 
 ## Three dedicated workspaces
 
-- **Diskusi!** — requirements, research, design, decisions and ordinary non-App/non-Firmware repository maintenance. App implementation, App-owned implementation/verification tests and Firmware source are protected.
-- **Eksekusi Code Full!** — consumes only a READY `CODE_WORK_PACKAGE`; owns approved Flutter App source/App-owned tests, ESP32-S3 Firmware as one `.ino` sketch, and explicitly scoped repository code/tooling.
-- **Eksekusi Build App!** — starts only after successful Code Full closeout and consumes only a READY `BUILD_APP_TASK`; owns formatter/analyzer/tests re-check, Android debug build/QC, artifact evidence and minimum App-only repairs expressly allowlisted by that task.
+- **Diskusi!** — research, requirements, design, planning and ordinary repository maintenance. It may edit repository paths except `app/**` and `firmware/**`; App-owned implementation/verification tests remain Code Full work.
+- **Eksekusi Code Full!** — consumes only a READY `CODE_WORK_PACKAGE`; owns approved Flutter App implementation/App-owned tests, ESP32-S3 Firmware as one `.ino` sketch, and explicitly scoped repository implementation/tooling.
+- **Eksekusi Build App!** — consumes only a READY `BUILD_APP_TASK` after its required source closeout. It is strictly repository read-only: dependency resolution, formatter check, analyzer, tests, Android debug build/QC and artifact verification only. It must not create, edit, delete, move, format-in-place or commit any repository file. Every file defect returns to Code Full.
 
 Each workspace is a separate conversation with its own starter and 10-message counter. A task already IN_PROGRESS belongs only to its original executor conversation. Never infer authorization from history or an old prompt.
 

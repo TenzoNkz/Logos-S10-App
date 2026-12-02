@@ -2,7 +2,28 @@
 
 Append-only evidence ledger for Flutter App source validation, Android builds and authorized artifacts. Documentation-only CI is never Android build evidence.
 
-## Current task state — 2026-12-01
+## Current task state — 2026-12-02
+
+| Item | Current state |
+|---|---|
+| Active Flutter project | PRESENT — existing Android-only Flutter project under `app/**`; no bootstrap, deletion, replacement or runner regeneration |
+| Product specification | PRESERVED at `docs/product/APP_SPECIFICATION.md` |
+| Flutter baseline | Flutter stable 3.50.1 / bundled Dart 3.14.0 / official material_ui 1.11.1 |
+| Source SHA | `8971e6c0da2e45de11ea2b11769c8547a776c83e` |
+| Source Validation | SUCCESS — run `46879212450`, job `143453503063`; locked Pub resolution, formatter, analyzer, Flutter tests and inventory all passed |
+| Source repair | Only `app/lib/screens/control_screen.dart` received two formatter changes; no behavior or feature change |
+| CODE_WORK_PACKAGE | NONE — no active Child Code Full implementation package |
+| BUILD_APP_TASK | READY_FOR_BUILD_COMMAND — `LOGOS-APP-DEBUG-BUILD-001`; strictly read-only for the exact source SHA above |
+| Former App tasks | `LOGOS-FLUTTER-001`, `LOGOS-FLUTTER-CODE-002` and `LOGOS-FLUTTER-REBUILD-001` are superseded as active dispatches; historical evidence is retained |
+| Android debug APK | NOT BUILT — the Build App workflow has not run |
+| APK SHA-256 / Actions artifact | NOT AVAILABLE — no successful build or artifact upload is recorded |
+| Emulator/device validation | NOT RUN |
+
+## Historical task snapshot — 2026-12-01 (superseded)
+
+> The following table records the app-absent rebuild state at that date. It is historical evidence only; use the 2026-12-02 task-state table above and the active checkpoint for current authorization.
+
+
 
 | Item | Current state |
 |---|---|
@@ -28,17 +49,18 @@ Append-only evidence ledger for Flutter App source validation, Android builds an
 
 No successful APK, checksum, emulator launch, production signature, firmware compile, flash or physical validation is claimed.
 
-## Required evidence for the dependent Build App task
+## Current Build App acceptance contract — LOGOS-APP-DEBUG-BUILD-001
 
-After Code Full closes LOGOS-FLUTTER-REBUILD-001, the linked BUILD_APP_TASK must identify:
-- Exact resulting source commit and recursive tree SHA.
-- Flutter/Dart/JDK/Android SDK versions and locked dependency state.
-- Formatter, analyzer and complete unit/widget test results.
-- `flutter build apk --debug` result and generated APK path.
-- APK byte size and SHA-256.
-- Exact-SHA GitHub Actions run, job, steps, terminal conclusion and artifact identity.
-- Full diff review, exact changed paths, blob read-back and repository inventory result.
-- Emulator/device result or explicit NOT RUN reason.
+The active READY packet is in `brain/operations/CHAT_TRANSFER.md`. It targets exact source SHA `8971e6c0da2e45de11ea2b11769c8547a776c83e`, already verified by Source Validation run `46879212450` (job `143453503063`).
+
+Acceptance requires:
+- The owner-gated workflow verifies that the requested SHA is an ancestor of `main` and checks out that exact immutable commit.
+- Java 17, Flutter 3.50.1 / Dart 3.14.0, locked Pub resolution, formatter check, fatal analyzer, full Flutter tests and repository inventory all succeed.
+- `flutter build apk --debug` succeeds and produces a non-empty debug APK.
+- The workflow records the APK byte size and SHA-256, uploads exactly one `app-debug.apk` as a private 14-day Actions artifact, downloads it again, and verifies size, SHA-256 and byte-for-byte equality.
+- The exact source SHA, run/job/step outcomes and artifact evidence are recorded. Until terminal workflow success and artifact round-trip evidence exist, the APK remains NOT BUILT / NOT VERIFIED.
+- Build App is strictly repository read-only. It must not create, edit, delete, move, format-in-place or commit any repository file. Every file defect returns to Code Full.
+
 
 ## Artifact and safety policy
 
@@ -54,7 +76,7 @@ LOGOS-APP-001 was a native Kotlin/Compose simulator proposal superseded by the o
 
 The original task began from source base `27d15c6734b6b626babd4281ba870fce769df756`. Its first workflow generated the Flutter Android runner and lockfile. Later CI runs confirmed two const-lint findings. On 2026-12-01 the owner directed that remaining App source repair be routed through Code Full before a new Build App task is issued. The former Build App dispatch is therefore SUPERSEDED; this does not mean that App acceptance passed.
 
-### LOGOS-FLUTTER-CODE-002 — current source package
+### LOGOS-FLUTTER-CODE-002 — superseded source package
 
 LOGOS-FLUTTER-CODE-002 was superseded by the owner-directed full reset. Its one-file test repair is not active and must not be executed against the empty App tree.
 

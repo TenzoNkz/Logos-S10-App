@@ -1,16 +1,18 @@
 # Brain-Memory Integration — LOGOS S10
 
 - Parent Brain: [TenzoNkz/Brain-Memory](https://github.com/TenzoNkz/Brain-Memory)
-- Adopted Parent policy commit: `1dcadc441a2cb8f1bb7bf6c9099a95ff0bc7b92c`
+- Adopted Parent policy commit: `3f5475f8dbae03cb5bbc560ea8ec9db2034f56f1`
 - Canonical branch: `main`
-- Parent authority: [brain/policy/MASTER_POLICY.md](https://github.com/TenzoNkz/Brain-Memory/blob/1dcadc441a2cb8f1bb7bf6c9099a95ff0bc7b92c/brain/policy/MASTER_POLICY.md)
-- Parent operating model: [brain/policy/OPERATING_MODEL.md](https://github.com/TenzoNkz/Brain-Memory/blob/1dcadc441a2cb8f1bb7bf6c9099a95ff0bc7b92c/brain/policy/OPERATING_MODEL.md)
-- Parent sync protocol: [brain/operations/SYNC_PROTOCOL.md](https://github.com/TenzoNkz/Brain-Memory/blob/1dcadc441a2cb8f1bb7bf6c9099a95ff0bc7b92c/brain/operations/SYNC_PROTOCOL.md)
-- Shared standards: [SHARED_ENGINEERING_STANDARDS.md](https://github.com/TenzoNkz/Brain-Memory/blob/1dcadc441a2cb8f1bb7bf6c9099a95ff0bc7b92c/brain/registries/standards/SHARED_ENGINEERING_STANDARDS.md)
-- Shared bugs: [SHARED_BUG_REGISTER.md](https://github.com/TenzoNkz/Brain-Memory/blob/1dcadc441a2cb8f1bb7bf6c9099a95ff0bc7b92c/brain/registries/bugs/SHARED_BUG_REGISTER.md)
-- Shared tools/plugins: [TOOL_PLUGIN_REGISTRY.md](https://github.com/TenzoNkz/Brain-Memory/blob/1dcadc441a2cb8f1bb7bf6c9099a95ff0bc7b92c/brain/registries/tools/TOOL_PLUGIN_REGISTRY.md)
-- Adoption matrix: [ADOPTION_MATRIX.md](https://github.com/TenzoNkz/Brain-Memory/blob/1dcadc441a2cb8f1bb7bf6c9099a95ff0bc7b92c/brain/registries/projects/ADOPTION_MATRIX.md)
-- Last reconciled: 2026-12-01 (Asia/Jakarta)
+- Parent authority: [MASTER_POLICY.md](https://github.com/TenzoNkz/Brain-Memory/blob/3f5475f8dbae03cb5bbc560ea8ec9db2034f56f1/brain/policy/MASTER_POLICY.md)
+- Parent operating model: [OPERATING_MODEL.md](https://github.com/TenzoNkz/Brain-Memory/blob/3f5475f8dbae03cb5bbc560ea8ec9db2034f56f1/brain/policy/OPERATING_MODEL.md)
+- Parent architecture standard: [REPOSITORY_ARCHITECTURE_STANDARD.md](https://github.com/TenzoNkz/Brain-Memory/blob/3f5475f8dbae03cb5bbc560ea8ec9db2034f56f1/docs/architecture/REPOSITORY_ARCHITECTURE_STANDARD.md)
+- Parent decision log: [DECISION_LOG.md](https://github.com/TenzoNkz/Brain-Memory/blob/3f5475f8dbae03cb5bbc560ea8ec9db2034f56f1/brain/registries/decisions/DECISION_LOG.md)
+- Parent sync protocol: [SYNC_PROTOCOL.md](https://github.com/TenzoNkz/Brain-Memory/blob/3f5475f8dbae03cb5bbc560ea8ec9db2034f56f1/brain/operations/SYNC_PROTOCOL.md)
+- Shared standards: [SHARED_ENGINEERING_STANDARDS.md](https://github.com/TenzoNkz/Brain-Memory/blob/3f5475f8dbae03cb5bbc560ea8ec9db2034f56f1/brain/registries/standards/SHARED_ENGINEERING_STANDARDS.md)
+- Shared bugs: [SHARED_BUG_REGISTER.md](https://github.com/TenzoNkz/Brain-Memory/blob/3f5475f8dbae03cb5bbc560ea8ec9db2034f56f1/brain/registries/bugs/SHARED_BUG_REGISTER.md)
+- Shared tools/plugins: [TOOL_PLUGIN_REGISTRY.md](https://github.com/TenzoNkz/Brain-Memory/blob/3f5475f8dbae03cb5bbc560ea8ec9db2034f56f1/brain/registries/tools/TOOL_PLUGIN_REGISTRY.md)
+- Adoption matrix: [ADOPTION_MATRIX.md](https://github.com/TenzoNkz/Brain-Memory/blob/3f5475f8dbae03cb5bbc560ea8ec9db2034f56f1/brain/registries/projects/ADOPTION_MATRIX.md)
+- Last reconciled: 2026-12-02 (Asia/Jakarta)
 
 ## Parent–Child authority and shared intelligence
 
@@ -26,11 +28,21 @@ At every substantive project task, inspect live Brain main and evaluate relevant
 
 ## Parent-led cross-repository execution
 
-A single READY work package in Brain's active `brain/operations/CHAT_TRANSFER.md` may authorize exact enumerated documentation/tooling paths across LOGOS and other named children. For those exact paths, the parent checkpoint is the single global task authorization; do not require a duplicate local READY slot or second owner prompt. LOGOS's local checkpoint remains authoritative for LOGOS-only work, requirements and product facts. Parent scope never authorizes unlisted paths, App/Firmware source, hardware design, GPIO changes, dependencies, builds, flashing, ArduinoDroid, device access, load actuation or physical operation. Stop and report any conflict with newer LOGOS evidence or stricter safety authority.
+A single READY Brain-Memory parent work package may authorize exact paths and operations in LOGOS and other named child repositories when the package explicitly identifies the repository, base SHA, paths, allowed changes, exclusions, local invariants, acceptance evidence and stop conditions. The package may include App/Firmware source only when those exact paths and operations are explicitly authorized and compatible with current Child role rules, product requirements and safety controls. For those exact paths, the parent checkpoint is the global task authorization; do not invent additional scope or require a duplicate local task slot for the same parent-authorized paths. LOGOS remains authoritative for product facts, local task slots outside that exact Parent package, implementation evidence and stricter project-specific safety constraints. Parent authorization never implies hardware design, GPIO changes, dependencies, builds, flashing, ArduinoDroid, device access, load actuation, signing, release or physical operation unless separately and explicitly authorized with the applicable gates.
 
 ## Synchronization and evidence boundary
 
 Git repositories remain separate. A Brain commit does not automatically modify LOGOS. The pin above identifies the global policy revision actually adopted; later metadata-only Brain commits do not change that policy. Every adoption must be committed, fetched again and read-back verified. Never claim synchronization, tests, CI, runtime, build or physical validation without exact evidence.
+
+## Parent global policy and architecture review — 2026-12-02
+
+- Live Brain-Memory main: `3f5475f8dbae03cb5bbc560ea8ec9db2034f56f1`; the recursive tree is complete. The current Parent policy, operating model, shared standards and architecture standard were reviewed against the LOGOS local authorities.
+- The two-conversation Parent topology from DEC-BRAIN-015 is Parent-only. LOGOS retains its three distinct Child conversations and independent prompt counters.
+- The current global Child role model is adopted locally: Diskusi excludes `app/**` and `firmware/**`; Code Full owns approved App/Firmware implementation; Build App is strictly repository read-only and every file defect returns to Code Full.
+- The exact shared root/layout standard is already represented by LOGOS's `REPOSITORY_LAYOUT_PROFILE.md` and the adopted repository-harmonization evidence. Product payload and safety records remain local.
+- Parent cross-repository packages may include exact Child App/Firmware paths only when those paths and operations are expressly allowlisted. The previous absolute prohibition in this pointer was stale and is superseded by the current Parent policy; local technical and safety constraints remain binding.
+- Parent `SHARED_BUG_REGISTER.md`, `TOOL_PLUGIN_REGISTRY.md` and `SYNC_PROTOCOL.md` have no content delta from the prior adopted policy baseline. The shared engineering standard's new Parent response-memory section is Parent-specific. `FIND-BRAIN-010` remains open as recommended security-tooling evaluation; LOGOS has not installed or run actionlint, zizmor, OSV-Scanner or related optional tools as part of this review.
+- DEC-BRAIN-015 changes Parent conversation topology only; no Child topology change is adopted.
 
 ## Parent Child-lane and Flutter default adoption — 2026-11-30
 
