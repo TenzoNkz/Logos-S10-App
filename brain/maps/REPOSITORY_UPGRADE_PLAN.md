@@ -108,8 +108,10 @@ Apply the anti-slop quality standard in brain/policy/MASTER_POLICY.md to source,
 
 ## Tracked-file inventory
 
-| Path | Purpose | Retention |
+| Repository path | Purpose / disposition | State |
 |---|---|---|
+| [.agents/README.md](../../.agents/README.md) | Shared layout index or validation support added for the three-repository alignment; project source retained in its owner. | TRACKED |
+| [.agents/skills/README.md](../../.agents/skills/README.md) | Shared layout index or validation support added for the three-repository alignment; project source retained in its owner. | TRACKED |
 | [.agents/skills/code-review-and-verification/SKILL.md](../../.agents/skills/code-review-and-verification/SKILL.md) | Canonical engineering skill: code-review-and-verification | TRACKED |
 | [.agents/skills/documentation-memory-governance/SKILL.md](../../.agents/skills/documentation-memory-governance/SKILL.md) | Canonical engineering skill: documentation-memory-governance | TRACKED |
 | [.agents/skills/esp32-s3-firmware-engineering/SKILL.md](../../.agents/skills/esp32-s3-firmware-engineering/SKILL.md) | Canonical engineering skill: esp32-s3-firmware-engineering | TRACKED |
@@ -118,7 +120,11 @@ Apply the anti-slop quality standard in brain/policy/MASTER_POLICY.md to source,
 | [.agents/skills/hardware-power-thermal-analysis/SKILL.md](../../.agents/skills/hardware-power-thermal-analysis/SKILL.md) | Canonical engineering skill: hardware-power-thermal-analysis | TRACKED |
 | [.agents/skills/peltier-watercooling-safety/SKILL.md](../../.agents/skills/peltier-watercooling-safety/SKILL.md) | Canonical engineering skill: peltier-watercooling-safety | TRACKED |
 | [.agents/skills/repository-forensics/SKILL.md](../../.agents/skills/repository-forensics/SKILL.md) | Canonical engineering skill: repository-forensics | TRACKED |
+| [.agents/skills/repository-hygiene/README.md](../../.agents/skills/repository-hygiene/README.md) | Shared layout index or validation support added for the three-repository alignment; project source retained in its owner. | TRACKED |
+| [.agents/skills/repository-hygiene/SKILL.md](../../.agents/skills/repository-hygiene/SKILL.md) | Shared layout index or validation support added for the three-repository alignment; project source retained in its owner. | TRACKED |
 | [.agents/skills/technical-research-and-datasheet-review/SKILL.md](../../.agents/skills/technical-research-and-datasheet-review/SKILL.md) | Canonical engineering skill: technical-research-and-datasheet-review | TRACKED |
+| [.github/README.md](../../.github/README.md) | Shared layout index or validation support added for the three-repository alignment; project source retained in its owner. | TRACKED |
+| [.github/skills/README.md](../../.github/skills/README.md) | Shared layout index or validation support added for the three-repository alignment; project source retained in its owner. | TRACKED |
 | [.github/skills/code-review-and-verification/SKILL.md](../../.github/skills/code-review-and-verification/SKILL.md) | Byte-identical GitHub skill mirror: code-review-and-verification | TRACKED |
 | [.github/skills/documentation-memory-governance/SKILL.md](../../.github/skills/documentation-memory-governance/SKILL.md) | Byte-identical GitHub skill mirror: documentation-memory-governance | TRACKED |
 | [.github/skills/esp32-s3-firmware-engineering/SKILL.md](../../.github/skills/esp32-s3-firmware-engineering/SKILL.md) | Byte-identical GitHub skill mirror: esp32-s3-firmware-engineering | TRACKED |
@@ -127,7 +133,10 @@ Apply the anti-slop quality standard in brain/policy/MASTER_POLICY.md to source,
 | [.github/skills/hardware-power-thermal-analysis/SKILL.md](../../.github/skills/hardware-power-thermal-analysis/SKILL.md) | Byte-identical GitHub skill mirror: hardware-power-thermal-analysis | TRACKED |
 | [.github/skills/peltier-watercooling-safety/SKILL.md](../../.github/skills/peltier-watercooling-safety/SKILL.md) | Byte-identical GitHub skill mirror: peltier-watercooling-safety | TRACKED |
 | [.github/skills/repository-forensics/SKILL.md](../../.github/skills/repository-forensics/SKILL.md) | Byte-identical GitHub skill mirror: repository-forensics | TRACKED |
+| [.github/skills/repository-hygiene/README.md](../../.github/skills/repository-hygiene/README.md) | Shared layout index or validation support added for the three-repository alignment; project source retained in its owner. | TRACKED |
+| [.github/skills/repository-hygiene/SKILL.md](../../.github/skills/repository-hygiene/SKILL.md) | Shared layout index or validation support added for the three-repository alignment; project source retained in its owner. | TRACKED |
 | [.github/skills/technical-research-and-datasheet-review/SKILL.md](../../.github/skills/technical-research-and-datasheet-review/SKILL.md) | Byte-identical GitHub skill mirror: technical-research-and-datasheet-review | TRACKED |
+| [.github/workflows/README.md](../../.github/workflows/README.md) | Shared layout index or validation support added for the three-repository alignment; project source retained in its owner. | TRACKED |
 | [.github/workflows/app-code-validation.yml](../../.github/workflows/app-code-validation.yml) | Read-only hosted Flutter source validation for App pushes and pull requests | TRACKED |
 | [.github/workflows/app-validation.yml](../../.github/workflows/app-validation.yml) | Pinned Flutter 3.50.1 Android analyze, test, debug APK, checksum and artifact workflow | TRACKED |
 | [.github/workflows/code-full-bootstrap.yml](../../.github/workflows/code-full-bootstrap.yml) | Owner- and exact-SHA-guarded hosted Flutter SDK, Android runner and Pub bootstrap | TRACKED |
@@ -135,67 +144,6 @@ Apply the anti-slop quality standard in brain/policy/MASTER_POLICY.md to source,
 | [.gitignore](../../.gitignore) | Local secrets, generated output and build-file ignore policy | TRACKED |
 | [AGENTS.md](../../AGENTS.md) | Agent startup and workspace entrypoint | TRACKED |
 | [README.md](../../README.md) | Repository landing page and navigation | TRACKED |
-| [archive/README.md](../../archive/README.md) | Immutable historical snapshot policy | TRACKED |
-| [brain/README.md](../README.md) | LOGOS-local governance and brain navigation index | TRACKED |
-| [brain/integration/PARENT_BRAIN.md](../integration/PARENT_BRAIN.md) | Pinned global Shared Brain, bug/tool registries and cross-project rules | TRACKED |
-| [brain/maps/REPOSITORY_GUIDE.md](REPOSITORY_GUIDE.md) | How to navigate, copy and maintain the repository | TRACKED |
-| [brain/maps/REPOSITORY_LOAD_MANIFEST.md](REPOSITORY_LOAD_MANIFEST.md) | Recursive role-based source/document loading map for Diskusi, Code and App subchats | TRACKED |
-| [brain/maps/REPOSITORY_UPGRADE_PLAN.md](REPOSITORY_UPGRADE_PLAN.md) | Exact tracked-file inventory and maintenance register | TRACKED |
-| [brain/maps/SKILLS_INDEX.md](SKILLS_INDEX.md) | Canonical engineering skill catalogue | TRACKED |
-| [brain/memory/CHANGELOG.md](../memory/CHANGELOG.md) | Dated repository history | TRACKED |
-| [brain/memory/HANDOVER.md](../memory/HANDOVER.md) | Immediate owner action | TRACKED |
-| [brain/memory/MEMORY_INDEX.md](../memory/MEMORY_INDEX.md) | Canonical document ownership index | TRACKED |
-| [brain/memory/PROJECT_STATE.md](../memory/PROJECT_STATE.md) | Current-only project truth | TRACKED |
-| [brain/operations/00_WORK_STATUS.md](../operations/00_WORK_STATUS.md) | Shared current interaction status | TRACKED |
-| [brain/operations/CHAT_TRANSFER.md](../operations/CHAT_TRANSFER.md) | Bounded shared checkpoint and task dispatch | TRACKED |
-| [brain/operations/CHAT_TRANSFER_PROMPTS.md](../operations/CHAT_TRANSFER_PROMPTS.md) | Three copy-ready dedicated chat starters | TRACKED |
-| [brain/policy/CHAT_RULES.md](../policy/CHAT_RULES.md) | Compatibility pointer to master policy | TRACKED |
-| [brain/policy/MASTER_POLICY.md](../policy/MASTER_POLICY.md) | Sole operating, authorization and safety policy | TRACKED |
-| [docs/README.md](../../docs/README.md) | Engineering document index | TRACKED |
-| [docs/architecture/FIRMWARE_PLAN.md](../../docs/architecture/FIRMWARE_PLAN.md) | Firmware platform and architecture plan | TRACKED |
-| [docs/architecture/FIRMWARE_TECHNICAL_REFERENCE.md](../../docs/architecture/FIRMWARE_TECHNICAL_REFERENCE.md) | Canonical firmware architecture and build contract | TRACKED |
-| [docs/architecture/POWER_THERMAL_DESIGN.md](../../docs/architecture/POWER_THERMAL_DESIGN.md) | Electrical budget, Peltier and heat rejection | TRACKED |
-| [docs/architecture/SYSTEM_ARCHITECTURE.md](../../docs/architecture/SYSTEM_ARCHITECTURE.md) | System decomposition and interfaces | TRACKED |
-| [docs/decisions/ADR-0001-controller-platform.md](../../docs/decisions/ADR-0001-controller-platform.md) | Initial controller decision record | TRACKED |
-| [docs/decisions/README.md](../../docs/decisions/README.md) | ADR lifecycle and governance | TRACKED |
-| [docs/glossary/ENGINEERING_GLOSSARY.md](../../docs/glossary/ENGINEERING_GLOSSARY.md) | Project engineering terminology | TRACKED |
-| [docs/product/APP_SPECIFICATION.md](../../docs/product/APP_SPECIFICATION.md) | Canonical Flutter Android UI, simulation, language, theme, dependency and SDK specification | TRACKED |
-| [docs/product/PROJECT_CHARTER.md](../../docs/product/PROJECT_CHARTER.md) | Project purpose, boundaries and success criteria | TRACKED |
-| [docs/records/README.md](../../docs/records/README.md) | Measurement and validation evidence record policy | TRACKED |
-| [docs/requirements/HARDWARE_BASELINE.md](../../docs/requirements/HARDWARE_BASELINE.md) | Controller identity and hardware evidence | TRACKED |
-| [docs/requirements/REQUIREMENTS_TRACEABILITY.md](../../docs/requirements/REQUIREMENTS_TRACEABILITY.md) | Requirement-to-design-to-test traceability | TRACKED |
-| [docs/requirements/SYSTEM_REQUIREMENTS.md](../../docs/requirements/SYSTEM_REQUIREMENTS.md) | Traceable system requirements | TRACKED |
-| [docs/research/README.md](../../docs/research/README.md) | Research record policy | TRACKED |
-| [docs/safety/SAFETY_AND_RISK_REGISTER.md](../../docs/safety/SAFETY_AND_RISK_REGISTER.md) | Hazards, mitigations and safety design constraints | TRACKED |
-| [docs/templates/ADR_TEMPLATE.md](../../docs/templates/ADR_TEMPLATE.md) | Copy-ready architecture decision record | TRACKED |
-| [docs/templates/BUILD_APP_TASK_TEMPLATE.md](../../docs/templates/BUILD_APP_TASK_TEMPLATE.md) | Copy-ready application build task | TRACKED |
-| [docs/templates/CODE_WORK_PACKAGE_TEMPLATE.md](../../docs/templates/CODE_WORK_PACKAGE_TEMPLATE.md) | Copy-ready source implementation work package | TRACKED |
-| [docs/templates/HARDWARE_COMPONENT_TEMPLATE.md](../../docs/templates/HARDWARE_COMPONENT_TEMPLATE.md) | Copy-ready hardware component record | TRACKED |
-| [docs/templates/README.md](../../docs/templates/README.md) | Reusable document template index | TRACKED |
-| [docs/templates/RELEASE_MANIFEST_TEMPLATE.md](../../docs/templates/RELEASE_MANIFEST_TEMPLATE.md) | Firmware binary provenance template | TRACKED |
-| [docs/templates/REQUIREMENT_TEMPLATE.md](../../docs/templates/REQUIREMENT_TEMPLATE.md) | Copy-ready requirement definition | TRACKED |
-| [docs/templates/RESEARCH_NOTE_TEMPLATE.md](../../docs/templates/RESEARCH_NOTE_TEMPLATE.md) | Copy-ready technical research note | TRACKED |
-| [docs/templates/TEST_RECORD_TEMPLATE.md](../../docs/templates/TEST_RECORD_TEMPLATE.md) | Copy-ready verification and bench record | TRACKED |
-| [docs/validation/APP_BUILD_PROCEDURE.md](../../docs/validation/APP_BUILD_PROCEDURE.md) | Conditional companion-app build procedure | TRACKED |
-| [docs/validation/VALIDATION_PLAN.md](../../docs/validation/VALIDATION_PLAN.md) | Verification stages and acceptance gates | TRACKED |
-| [evidence/README.md](../../evidence/README.md) | Evidence classification, retention and domain navigation | TRACKED |
-| [evidence/app/APP_BUILD_REPORT.md](../../evidence/app/APP_BUILD_REPORT.md) | Append-only application build evidence ledger | TRACKED |
-| [firmware/ARDUINODROID_FLASH_HANDOFF.md](../../firmware/ARDUINODROID_FLASH_HANDOFF.md) | Owner-operated firmware artifact handoff | TRACKED |
-| [firmware/README.md](../../firmware/README.md) | Firmware source workspace entrypoint | TRACKED |
-| [hardware/README.md](../../hardware/README.md) | Hardware evidence workspace index | TRACKED |
-| [hardware/components/COMPONENT_REGISTER.md](../../hardware/components/COMPONENT_REGISTER.md) | Exact component, rating and datasheet register | TRACKED |
-| [hardware/pinout/PINOUT_REGISTER.md](../../hardware/pinout/PINOUT_REGISTER.md) | GPIO and peripheral allocation register | TRACKED |
-| [hardware/power/POWER_TREE.md](../../hardware/power/POWER_TREE.md) | Source-to-load distribution design record | TRACKED |
-| [scripts/README.md](../../scripts/README.md) | Maintainer script index and test invocation | TRACKED |
-| [scripts/check_markdown_links.py](../../scripts/check_markdown_links.py) | Local Markdown link and heading checker | TRACKED |
-| [scripts/check_repository_inventory.py](../../scripts/check_repository_inventory.py) | Tracked-file inventory consistency checker | TRACKED |
-| [scripts/check_task_slots.py](../../scripts/check_task_slots.py) | Fail-closed validator for active Code/App slots, task packets, consumer names and single-message starter detection | TRACKED |
-| [tests/README.md](../../tests/README.md) | Automated test placement and evidence rules | TRACKED |
-| [tests/repository/README.md](../../tests/repository/README.md) | Repository checker unit-test placement and execution rules | TRACKED |
-| [tests/repository/test_check_markdown_links.py](../../tests/repository/test_check_markdown_links.py) | Unit tests for Markdown link checker | TRACKED |
-| [tests/repository/test_check_repository_inventory.py](../../tests/repository/test_check_repository_inventory.py) | Unit tests for inventory checker | TRACKED |
-| [tests/repository/test_check_task_slots.py](../../tests/repository/test_check_task_slots.py) | Unit tests for missing/mismatched task headers, states, IDs, aliases and starter prompts | TRACKED |
-
 | [app/.gitignore](../../app/.gitignore) | Flutter Android project file generated by the pinned Code Full bootstrap | TRACKED |
 | [app/.metadata](../../app/.metadata) | Flutter Android project file generated by the pinned Code Full bootstrap | TRACKED |
 | [app/README.md](../../app/README.md) | Flutter Android project file generated by the pinned Code Full bootstrap | TRACKED |
@@ -217,34 +165,43 @@ Apply the anti-slop quality standard in brain/policy/MASTER_POLICY.md to source,
 | [app/android/app/src/profile/AndroidManifest.xml](../../app/android/app/src/profile/AndroidManifest.xml) | Flutter Android project file generated by the pinned Code Full bootstrap | TRACKED |
 | [app/android/build.gradle.kts](../../app/android/build.gradle.kts) | Flutter Android project file generated by the pinned Code Full bootstrap | TRACKED |
 | [app/android/gradle.properties](../../app/android/gradle.properties) | Flutter Android project file generated by the pinned Code Full bootstrap | TRACKED |
+| [app/android/gradle/wrapper/gradle-wrapper.jar](../../app/android/gradle/wrapper/gradle-wrapper.jar) | Official Gradle 9.5.0 Wrapper bootstrap JAR | TRACKED |
 | [app/android/gradle/wrapper/gradle-wrapper.properties](../../app/android/gradle/wrapper/gradle-wrapper.properties) | Flutter Android project file generated by the pinned Code Full bootstrap | TRACKED |
+| [app/android/gradlew](../../app/android/gradlew) | Official Gradle 9.5.0 POSIX Wrapper launch script | TRACKED |
+| [app/android/gradlew.bat](../../app/android/gradlew.bat) | Official Gradle 9.5.0 Windows Wrapper launch script | TRACKED |
 | [app/android/settings.gradle.kts](../../app/android/settings.gradle.kts) | Flutter Android project file generated by the pinned Code Full bootstrap | TRACKED |
 | [app/lib/main.dart](../../app/lib/main.dart) | Flutter Android project file generated by the pinned Code Full bootstrap | TRACKED |
-| [app/pubspec.lock](../../app/pubspec.lock) | Flutter Android project file generated by the pinned Code Full bootstrap | TRACKED |
-| [app/pubspec.yaml](../../app/pubspec.yaml) | Flutter Android project file generated by the pinned Code Full bootstrap | TRACKED |
-| [app/test/widget_test.dart](../../app/test/widget_test.dart) | Flutter Android project file generated by the pinned Code Full bootstrap | TRACKED |
 | [app/lib/screens/control_screen.dart](../../app/lib/screens/control_screen.dart) | Control dashboard, interlocks and simulated telemetry preview | TRACKED |
 | [app/lib/screens/lighting_screen.dart](../../app/lib/screens/lighting_screen.dart) | Local RGB preset, brightness and effect controls | TRACKED |
 | [app/lib/simulator/simulator_state.dart](../../app/lib/simulator/simulator_state.dart) | Immutable simulator state, typed events and pure reducer | TRACKED |
 | [app/lib/theme/app_colors.dart](../../app/lib/theme/app_colors.dart) | Dark visual-system color tokens and restrained gold accent | TRACKED |
 | [app/lib/widgets/glass_panel.dart](../../app/lib/widgets/glass_panel.dart) | Reusable translucent App panel component | TRACKED |
-| [app/android/gradlew](../../app/android/gradlew) | Official Gradle 9.5.0 POSIX Wrapper launch script | TRACKED |
-| [app/android/gradlew.bat](../../app/android/gradlew.bat) | Official Gradle 9.5.0 Windows Wrapper launch script | TRACKED |
-| [app/android/gradle/wrapper/gradle-wrapper.jar](../../app/android/gradle/wrapper/gradle-wrapper.jar) | Official Gradle 9.5.0 Wrapper bootstrap JAR | TRACKED |
-| [.agents/README.md](../../.agents/README.md) | Shared layout index or validation support added for the three-repository alignment; project source retained in its owner. | TRACKED |
-| [.agents/skills/README.md](../../.agents/skills/README.md) | Shared layout index or validation support added for the three-repository alignment; project source retained in its owner. | TRACKED |
-| [.agents/skills/repository-hygiene/README.md](../../.agents/skills/repository-hygiene/README.md) | Shared layout index or validation support added for the three-repository alignment; project source retained in its owner. | TRACKED |
-| [.agents/skills/repository-hygiene/SKILL.md](../../.agents/skills/repository-hygiene/SKILL.md) | Shared layout index or validation support added for the three-repository alignment; project source retained in its owner. | TRACKED |
-| [.github/README.md](../../.github/README.md) | Shared layout index or validation support added for the three-repository alignment; project source retained in its owner. | TRACKED |
-| [.github/skills/README.md](../../.github/skills/README.md) | Shared layout index or validation support added for the three-repository alignment; project source retained in its owner. | TRACKED |
-| [.github/skills/repository-hygiene/README.md](../../.github/skills/repository-hygiene/README.md) | Shared layout index or validation support added for the three-repository alignment; project source retained in its owner. | TRACKED |
-| [.github/skills/repository-hygiene/SKILL.md](../../.github/skills/repository-hygiene/SKILL.md) | Shared layout index or validation support added for the three-repository alignment; project source retained in its owner. | TRACKED |
-| [.github/workflows/README.md](../../.github/workflows/README.md) | Shared layout index or validation support added for the three-repository alignment; project source retained in its owner. | TRACKED |
+| [app/pubspec.lock](../../app/pubspec.lock) | Flutter Android project file generated by the pinned Code Full bootstrap | TRACKED |
+| [app/pubspec.yaml](../../app/pubspec.yaml) | Flutter Android project file generated by the pinned Code Full bootstrap | TRACKED |
+| [app/test/widget_test.dart](../../app/test/widget_test.dart) | Flutter Android project file generated by the pinned Code Full bootstrap | TRACKED |
+| [archive/README.md](../../archive/README.md) | Immutable historical snapshot policy | TRACKED |
+| [brain/README.md](../../brain/README.md) | LOGOS-local governance and brain navigation index | TRACKED |
+| [brain/integration/PARENT_BRAIN.md](../../brain/integration/PARENT_BRAIN.md) | Pinned global Shared Brain, bug/tool registries and cross-project rules | TRACKED |
 | [brain/integration/README.md](../../brain/integration/README.md) | Shared layout index or validation support added for the three-repository alignment; project source retained in its owner. | TRACKED |
 | [brain/maps/README.md](../../brain/maps/README.md) | Shared layout index or validation support added for the three-repository alignment; project source retained in its owner. | TRACKED |
+| [brain/maps/REPOSITORY_GUIDE.md](../../brain/maps/REPOSITORY_GUIDE.md) | How to navigate, copy and maintain the repository | TRACKED |
 | [brain/maps/REPOSITORY_LAYOUT_PROFILE.md](../../brain/maps/REPOSITORY_LAYOUT_PROFILE.md) | Shared layout index or validation support added for the three-repository alignment; project source retained in its owner. | TRACKED |
+| [brain/maps/REPOSITORY_LOAD_MANIFEST.md](../../brain/maps/REPOSITORY_LOAD_MANIFEST.md) | Recursive role-based source/document loading map for Diskusi, Code and App subchats | TRACKED |
+| [brain/maps/REPOSITORY_UPGRADE_PLAN.md](../../brain/maps/REPOSITORY_UPGRADE_PLAN.md) | Exact tracked-file inventory and maintenance register | TRACKED |
+| [brain/maps/SKILLS_INDEX.md](../../brain/maps/SKILLS_INDEX.md) | Canonical engineering skill catalogue | TRACKED |
+| [brain/memory/CHANGELOG.md](../../brain/memory/CHANGELOG.md) | Dated repository history | TRACKED |
+| [brain/memory/HANDOVER.md](../../brain/memory/HANDOVER.md) | Immediate owner action | TRACKED |
+| [brain/memory/MEMORY_INDEX.md](../../brain/memory/MEMORY_INDEX.md) | Canonical document ownership index | TRACKED |
+| [brain/memory/PROJECT_STATE.md](../../brain/memory/PROJECT_STATE.md) | Current-only project truth | TRACKED |
 | [brain/memory/README.md](../../brain/memory/README.md) | Shared layout index or validation support added for the three-repository alignment; project source retained in its owner. | TRACKED |
+| [brain/operations/00_WORK_STATUS.md](../../brain/operations/00_WORK_STATUS.md) | Shared current interaction status | TRACKED |
+| [brain/operations/CHAT_TRANSFER.md](../../brain/operations/CHAT_TRANSFER.md) | Bounded shared checkpoint and task dispatch | TRACKED |
+| [brain/operations/CHAT_TRANSFER_PROMPTS.md](../../brain/operations/CHAT_TRANSFER_PROMPTS.md) | Three copy-ready dedicated chat starters | TRACKED |
 | [brain/operations/README.md](../../brain/operations/README.md) | Shared layout index or validation support added for the three-repository alignment; project source retained in its owner. | TRACKED |
+| [brain/operations/SYNC_PROTOCOL.md](../../brain/operations/SYNC_PROTOCOL.md) | Canonical shared-path index and validation provenance guidance. | TRACKED |
+| [brain/policy/CHAT_RULES.md](../../brain/policy/CHAT_RULES.md) | Compatibility pointer to master policy | TRACKED |
+| [brain/policy/MASTER_POLICY.md](../../brain/policy/MASTER_POLICY.md) | Sole operating, authorization and safety policy | TRACKED |
+| [brain/policy/OPERATING_MODEL.md](../../brain/policy/OPERATING_MODEL.md) | Child role permission and sequential task execution contract. | TRACKED |
 | [brain/policy/README.md](../../brain/policy/README.md) | Shared layout index or validation support added for the three-repository alignment; project source retained in its owner. | TRACKED |
 | [brain/registries/README.md](../../brain/registries/README.md) | Shared layout index or validation support added for the three-repository alignment; project source retained in its owner. | TRACKED |
 | [brain/registries/bugs/README.md](../../brain/registries/bugs/README.md) | Shared layout index or validation support added for the three-repository alignment; project source retained in its owner. | TRACKED |
@@ -254,39 +211,78 @@ Apply the anti-slop quality standard in brain/policy/MASTER_POLICY.md to source,
 | [brain/registries/standards/README.md](../../brain/registries/standards/README.md) | Shared layout index or validation support added for the three-repository alignment; project source retained in its owner. | TRACKED |
 | [brain/registries/templates/README.md](../../brain/registries/templates/README.md) | Shared layout index or validation support added for the three-repository alignment; project source retained in its owner. | TRACKED |
 | [brain/registries/tools/README.md](../../brain/registries/tools/README.md) | Shared layout index or validation support added for the three-repository alignment; project source retained in its owner. | TRACKED |
+| [docs/README.md](../../docs/README.md) | Engineering document index | TRACKED |
+| [docs/architecture/FIRMWARE_PLAN.md](../../docs/architecture/FIRMWARE_PLAN.md) | Firmware platform and architecture plan | TRACKED |
+| [docs/architecture/FIRMWARE_TECHNICAL_REFERENCE.md](../../docs/architecture/FIRMWARE_TECHNICAL_REFERENCE.md) | Canonical firmware architecture and build contract | TRACKED |
+| [docs/architecture/POWER_THERMAL_DESIGN.md](../../docs/architecture/POWER_THERMAL_DESIGN.md) | Electrical budget, Peltier and heat rejection | TRACKED |
 | [docs/architecture/README.md](../../docs/architecture/README.md) | Shared layout index or validation support added for the three-repository alignment; project source retained in its owner. | TRACKED |
 | [docs/architecture/REPOSITORY_ARCHITECTURE_STANDARD.md](../../docs/architecture/REPOSITORY_ARCHITECTURE_STANDARD.md) | Shared layout index or validation support added for the three-repository alignment; project source retained in its owner. | TRACKED |
+| [docs/architecture/SYSTEM_ARCHITECTURE.md](../../docs/architecture/SYSTEM_ARCHITECTURE.md) | System decomposition and interfaces | TRACKED |
+| [docs/decisions/ADR-0001-controller-platform.md](../../docs/decisions/ADR-0001-controller-platform.md) | Initial controller decision record | TRACKED |
+| [docs/decisions/README.md](../../docs/decisions/README.md) | ADR lifecycle and governance | TRACKED |
 | [docs/design/README.md](../../docs/design/README.md) | Shared layout index or validation support added for the three-repository alignment; project source retained in its owner. | TRACKED |
 | [docs/engineering/README.md](../../docs/engineering/README.md) | Shared layout index or validation support added for the three-repository alignment; project source retained in its owner. | TRACKED |
+| [docs/glossary/ENGINEERING_GLOSSARY.md](../../docs/glossary/ENGINEERING_GLOSSARY.md) | Project engineering terminology | TRACKED |
 | [docs/glossary/README.md](../../docs/glossary/README.md) | Shared layout index or validation support added for the three-repository alignment; project source retained in its owner. | TRACKED |
 | [docs/interfaces/README.md](../../docs/interfaces/README.md) | Shared layout index or validation support added for the three-repository alignment; project source retained in its owner. | TRACKED |
 | [docs/legal/README.md](../../docs/legal/README.md) | Shared layout index or validation support added for the three-repository alignment; project source retained in its owner. | TRACKED |
+| [docs/product/APP_SPECIFICATION.md](../../docs/product/APP_SPECIFICATION.md) | Canonical Flutter Android UI, simulation, language, theme, dependency and SDK specification | TRACKED |
+| [docs/product/PROJECT_CHARTER.md](../../docs/product/PROJECT_CHARTER.md) | Project purpose, boundaries and success criteria | TRACKED |
 | [docs/product/README.md](../../docs/product/README.md) | Shared layout index or validation support added for the three-repository alignment; project source retained in its owner. | TRACKED |
+| [docs/records/README.md](../../docs/records/README.md) | Measurement and validation evidence record policy | TRACKED |
+| [docs/requirements/HARDWARE_BASELINE.md](../../docs/requirements/HARDWARE_BASELINE.md) | Controller identity and hardware evidence | TRACKED |
 | [docs/requirements/README.md](../../docs/requirements/README.md) | Shared layout index or validation support added for the three-repository alignment; project source retained in its owner. | TRACKED |
+| [docs/requirements/REQUIREMENTS_TRACEABILITY.md](../../docs/requirements/REQUIREMENTS_TRACEABILITY.md) | Requirement-to-design-to-test traceability | TRACKED |
+| [docs/requirements/SYSTEM_REQUIREMENTS.md](../../docs/requirements/SYSTEM_REQUIREMENTS.md) | Traceable system requirements | TRACKED |
+| [docs/research/README.md](../../docs/research/README.md) | Research record policy | TRACKED |
 | [docs/safety/README.md](../../docs/safety/README.md) | Shared layout index or validation support added for the three-repository alignment; project source retained in its owner. | TRACKED |
+| [docs/safety/SAFETY_AND_RISK_REGISTER.md](../../docs/safety/SAFETY_AND_RISK_REGISTER.md) | Hazards, mitigations and safety design constraints | TRACKED |
+| [docs/templates/ADR_TEMPLATE.md](../../docs/templates/ADR_TEMPLATE.md) | Copy-ready architecture decision record | TRACKED |
+| [docs/templates/BUILD_APP_TASK_TEMPLATE.md](../../docs/templates/BUILD_APP_TASK_TEMPLATE.md) | Copy-ready application build task | TRACKED |
+| [docs/templates/CODE_WORK_PACKAGE_TEMPLATE.md](../../docs/templates/CODE_WORK_PACKAGE_TEMPLATE.md) | Copy-ready source implementation work package | TRACKED |
+| [docs/templates/HARDWARE_COMPONENT_TEMPLATE.md](../../docs/templates/HARDWARE_COMPONENT_TEMPLATE.md) | Copy-ready hardware component record | TRACKED |
+| [docs/templates/README.md](../../docs/templates/README.md) | Reusable document template index | TRACKED |
+| [docs/templates/RELEASE_MANIFEST_TEMPLATE.md](../../docs/templates/RELEASE_MANIFEST_TEMPLATE.md) | Firmware binary provenance template | TRACKED |
+| [docs/templates/REQUIREMENT_TEMPLATE.md](../../docs/templates/REQUIREMENT_TEMPLATE.md) | Copy-ready requirement definition | TRACKED |
+| [docs/templates/RESEARCH_NOTE_TEMPLATE.md](../../docs/templates/RESEARCH_NOTE_TEMPLATE.md) | Copy-ready technical research note | TRACKED |
+| [docs/templates/TEST_RECORD_TEMPLATE.md](../../docs/templates/TEST_RECORD_TEMPLATE.md) | Copy-ready verification and bench record | TRACKED |
+| [docs/validation/APP_BUILD_PROCEDURE.md](../../docs/validation/APP_BUILD_PROCEDURE.md) | Conditional companion-app build procedure | TRACKED |
 | [docs/validation/README.md](../../docs/validation/README.md) | Shared layout index or validation support added for the three-repository alignment; project source retained in its owner. | TRACKED |
+| [docs/validation/VALIDATION_PLAN.md](../../docs/validation/VALIDATION_PLAN.md) | Verification stages and acceptance gates | TRACKED |
+| [evidence/README.md](../../evidence/README.md) | Evidence classification, retention and domain navigation | TRACKED |
+| [evidence/app/APP_BUILD_REPORT.md](../../evidence/app/APP_BUILD_REPORT.md) | Append-only application build evidence ledger | TRACKED |
+| [evidence/app/README.md](../../evidence/app/README.md) | Canonical shared-path index and validation provenance guidance. | TRACKED |
 | [evidence/firmware/README.md](../../evidence/firmware/README.md) | Shared layout index or validation support added for the three-repository alignment; project source retained in its owner. | TRACKED |
 | [evidence/hardware/README.md](../../evidence/hardware/README.md) | Shared layout index or validation support added for the three-repository alignment; project source retained in its owner. | TRACKED |
 | [evidence/repository/README.md](../../evidence/repository/README.md) | Shared layout index or validation support added for the three-repository alignment; project source retained in its owner. | TRACKED |
+| [firmware/ARDUINODROID_FLASH_HANDOFF.md](../../firmware/ARDUINODROID_FLASH_HANDOFF.md) | Owner-operated firmware artifact handoff | TRACKED |
+| [firmware/README.md](../../firmware/README.md) | Firmware source workspace entrypoint | TRACKED |
 | [firmware/sketches/README.md](../../firmware/sketches/README.md) | Shared layout index or validation support added for the three-repository alignment; project source retained in its owner. | TRACKED |
+| [hardware/README.md](../../hardware/README.md) | Hardware evidence workspace index | TRACKED |
+| [hardware/components/COMPONENT_REGISTER.md](../../hardware/components/COMPONENT_REGISTER.md) | Exact component, rating and datasheet register | TRACKED |
 | [hardware/components/README.md](../../hardware/components/README.md) | Shared layout index or validation support added for the three-repository alignment; project source retained in its owner. | TRACKED |
 | [hardware/datasheets/README.md](../../hardware/datasheets/README.md) | Shared layout index or validation support added for the three-repository alignment; project source retained in its owner. | TRACKED |
 | [hardware/hydraulic/README.md](../../hardware/hydraulic/README.md) | Shared layout index or validation support added for the three-repository alignment; project source retained in its owner. | TRACKED |
 | [hardware/interfaces/README.md](../../hardware/interfaces/README.md) | Shared layout index or validation support added for the three-repository alignment; project source retained in its owner. | TRACKED |
+| [hardware/pinout/PINOUT_REGISTER.md](../../hardware/pinout/PINOUT_REGISTER.md) | GPIO and peripheral allocation register | TRACKED |
 | [hardware/pinout/README.md](../../hardware/pinout/README.md) | Shared layout index or validation support added for the three-repository alignment; project source retained in its owner. | TRACKED |
+| [hardware/power/POWER_TREE.md](../../hardware/power/POWER_TREE.md) | Source-to-load distribution design record | TRACKED |
 | [hardware/power/README.md](../../hardware/power/README.md) | Shared layout index or validation support added for the three-repository alignment; project source retained in its owner. | TRACKED |
 | [hardware/thermal/README.md](../../hardware/thermal/README.md) | Shared layout index or validation support added for the three-repository alignment; project source retained in its owner. | TRACKED |
+| [scripts/README.md](../../scripts/README.md) | Maintainer script index and test invocation | TRACKED |
+| [scripts/check_markdown_links.py](../../scripts/check_markdown_links.py) | Local Markdown link and heading checker | TRACKED |
+| [scripts/check_repository_inventory.py](../../scripts/check_repository_inventory.py) | Tracked-file inventory consistency checker | TRACKED |
 | [scripts/check_repository_layout.py](../../scripts/check_repository_layout.py) | Shared layout index or validation support added for the three-repository alignment; project source retained in its owner. | TRACKED |
+| [scripts/check_task_slots.py](../../scripts/check_task_slots.py) | Fail-closed validator for active Code/App slots, task packets, consumer names and single-message starter detection | TRACKED |
+| [tests/README.md](../../tests/README.md) | Automated test placement and evidence rules | TRACKED |
 | [tests/app/README.md](../../tests/app/README.md) | Shared layout index or validation support added for the three-repository alignment; project source retained in its owner. | TRACKED |
 | [tests/firmware/README.md](../../tests/firmware/README.md) | Shared layout index or validation support added for the three-repository alignment; project source retained in its owner. | TRACKED |
 | [tests/integration/README.md](../../tests/integration/README.md) | Shared layout index or validation support added for the three-repository alignment; project source retained in its owner. | TRACKED |
+| [tests/repository/README.md](../../tests/repository/README.md) | Repository checker unit-test placement and execution rules | TRACKED |
+| [tests/repository/test_check_markdown_links.py](../../tests/repository/test_check_markdown_links.py) | Unit tests for Markdown link checker | TRACKED |
+| [tests/repository/test_check_repository_inventory.py](../../tests/repository/test_check_repository_inventory.py) | Unit tests for inventory checker | TRACKED |
 | [tests/repository/test_check_repository_layout.py](../../tests/repository/test_check_repository_layout.py) | Shared layout index or validation support added for the three-repository alignment; project source retained in its owner. | TRACKED |
-
-| [brain/policy/OPERATING_MODEL.md](../../brain/policy/OPERATING_MODEL.md) | Child role permission and sequential task execution contract. | TRACKED |
-
-| [brain/operations/SYNC_PROTOCOL.md](../../brain/operations/SYNC_PROTOCOL.md) | Canonical shared-path index and validation provenance guidance. | TRACKED |
-| [evidence/app/README.md](../../evidence/app/README.md) | Canonical shared-path index and validation provenance guidance. | TRACKED |
-
+| [tests/repository/test_check_task_slots.py](../../tests/repository/test_check_task_slots.py) | Unit tests for missing/mismatched task headers, states, IDs, aliases and starter prompts | TRACKED |
 ## Current maturity and upgrade roadmap
 
 | Workstream | Status | Exit condition |
