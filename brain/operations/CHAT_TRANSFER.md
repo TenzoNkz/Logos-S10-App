@@ -173,7 +173,7 @@ Use the owner-guarded Code Full Bootstrap GitHub Action to create the Android-on
 - Target branch: `main`.
 - Build authorization mode: `STANDALONE_PARENT_AUTHORIZED_BUILD_RERUN`.
 - Source closeout type: `PARENT_AUTHORIZED_SOURCE_CLOSEOUT` — this is a standalone Build App rerun, not a new App/Firmware implementation task.
-- Owner authorization reference: Owner instruction dated 2026-12-02 in Parent Diskusi — BUILD APP AUTHORIZATION BLOCKER RECONCILIATION; limited to this task ID, repository, exact source SHA and read-only Android debug APK/artifact verification.
+- Owner authorization reference: Owner instruction dated 2026-12-02 in Parent Diskusi — BUILD APP AUTHORIZATION BLOCKER RECONCILIATION; explicitly authorizes `LOGOS-APP-DEBUG-BUILD-001` at exact source SHA `8971e6c0da2e45de11ea2b11769c8547a776c83e` for read-only Android debug APK and artifact verification only.
 - Parent package ID: `BRAIN-LOGOS-GITHUB-ACTIONS-PARITY-001`.
 - Parent package status: `COMPLETED`.
 - Parent package READY evidence at authorization: Brain-Memory `BRAIN-LOGOS-GITHUB-ACTIONS-PARITY-001`, owner-approved 2026-12-02 and `READY_FOR_PARENT_EKSEKUSI` before its completed closeout.
