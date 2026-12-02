@@ -31,10 +31,11 @@ jobs:
     env:
       ISSUE_NUMBER: ${{ github.event.issue.number }}
     steps:
-      - name: Checkout exact event revision
+      - name: Checkout complete main history
         uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
-          ref: ${{ github.sha }}
+          ref: main
+          fetch-depth: 0
           persist-credentials: false
       - name: Verify authorized owner trigger and exact main source SHA
         shell: bash
@@ -56,8 +57,13 @@ jobs:
             expected="$(printf '%s\n' "$ISSUE_BODY" | sed -n 's/^EXPECTED_SOURCE_SHA=//p')"
           fi
           [[ "$expected" =~ ^[0-9a-f]{40}$ ]]
-          test "$GITHUB_SHA" = "$expected"
-          echo "VERIFIED_SOURCE_SHA=$GITHUB_SHA"
+          git fetch --no-tags origin main
+          git cat-file -e "$expected^{commit}"
+          git merge-base --is-ancestor "$expected" origin/main
+          git checkout --detach "$expected"
+          test "$(git rev-parse HEAD)" = "$expected"
+          echo "SOURCE_SHA=$expected" >> "$GITHUB_ENV"
+          echo "VERIFIED_SOURCE_SHA=$expected"
       - name: Verify complete Flutter project
         shell: bash
         run: |
@@ -177,7 +183,7 @@ jobs:
           {
             echo "# LOGOS S10 Android Debug APK — Verified Artifact"
             echo
-            echo "- Exact source SHA: `$GITHUB_SHA`"
+            echo "- Exact source SHA: `$SOURCE_SHA`"
             echo "- Flutter: $FLUTTER_VERSION"
             echo "- Dart: $DART_VERSION"
             echo "- APK size: $original_size bytes"
@@ -196,4 +202,4 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          gh issue close "$ISSUE_NUMBER" --repo "$GITHUB_REPOSITORY" --comment "LOGOS Android debug APK build, SHA-256 verification, artifact re-download and byte-for-byte comparison succeeded for exact source SHA $GITHUB_SHA."
+          gh issue close "$ISSUE_NUMBER" --repo "$GITHUB_REPOSITORY" --comment "LOGOS Android debug APK build, SHA-256 verification, artifact re-download and byte-for-byte comparison succeeded for exact source SHA $SOURCE_SHA."
