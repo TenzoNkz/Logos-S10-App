@@ -1,3 +1,13 @@
+## 2026-12-02 — Executor readiness and fail-closed task packet repair
+
+- Reconciled the active Build App task as an explicitly documented standalone debug-build rerun on source SHA 8971e6c0da2e45de11ea2b11769c8547a776c83e / tree a785d88b5e5aba6052a3d22b0ee7642de9f081ff. Source closeout provenance is Parent package BRAIN-LOGOS-GITHUB-ACTIONS-PARITY-001 plus Source Validation run 46879212450, job 143453503063, SUCCESS.
+- Aligned the Build App starter and local authority with the documented standalone-rerun path. New App/Firmware implementation remains Code Full-first; a verified standalone build rerun does not manufacture a new implementation task.
+- Updated the canonical App specification and Build App procedure to the existing Flutter project and current two-slot state. Build App remains repository read-only with zero repair allowance.
+- Expanded Code Work Package and Build App templates with source identity, closeout provenance, acceptance evidence and explicit stop conditions.
+- Strengthened scripts/check_task_slots.py to reject incomplete READY packets, including missing source/base SHA, exact path boundaries, source-closeout evidence, read-only boundary or stop conditions. Added regression tests for incomplete Code and Build App packets.
+- No current Code Full implementation task was invented: CODE_WORK_PACKAGE = NONE remains truthful because no App feature defect is open and Firmware framework, exact board identity, GPIO map and safety design remain unresolved. Build App remains the only currently READY executor task.
+- No App/Firmware implementation source, dependency, hardware design, build, APK, artifact, flashing or physical operation was changed or performed by Diskusi.
+
 ## 2026-12-02 — Diskusi repository-state and lane-contract reconciliation
 
 - Reconciled the stale root navigation and Agent entry with the live Flutter project under `app/**`, `CODE_WORK_PACKAGE = NONE`, and the READY read-only task `LOGOS-APP-DEBUG-BUILD-001` at exact source SHA `8971e6c0da2e45de11ea2b11769c8547a776c83e`.

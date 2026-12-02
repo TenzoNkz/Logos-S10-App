@@ -30,7 +30,7 @@
 
 ## Immediate next owner action
 
-When the owner opens the dedicated Child Build App conversation, paste the complete Eksekusi Build App! starter from brain/operations/CHAT_TRANSFER_PROMPTS.md as its first and only starter message. It must consume only BUILD_APP_TASK — LOGOS-APP-DEBUG-BUILD-001 and the exact source SHA recorded above. Run the guarded GitHub-hosted workflow, inspect every job and step, retrieve the debug APK artifact, and verify the checksum and byte-for-byte round trip. Do not run Build App from Diskusi or infer permission from another conversation.
+When the owner opens the dedicated Child Build App conversation, paste the complete Eksekusi Build App! starter from brain/operations/CHAT_TRANSFER_PROMPTS.md as its first and only starter message. It must consume only BUILD_APP_TASK — LOGOS-APP-DEBUG-BUILD-001 and exact source SHA 8971e6c0da2e45de11ea2b11769c8547a776c83e. This is a standalone build rerun supported by Parent-authorized source closeout BRAIN-LOGOS-GITHUB-ACTIONS-PARITY-001 and Source Validation run 46879212450 / job 143453503063. Run the guarded GitHub-hosted workflow, inspect every job and step, retrieve the debug APK artifact, and verify the checksum and byte-for-byte round trip. Do not run Build App from Diskusi or infer permission from another conversation. Code Full currently has no READY CODE_WORK_PACKAGE and must remain idle until a complete new implementation package is approved.
 
 ## Product, firmware and physical-operation boundaries
 

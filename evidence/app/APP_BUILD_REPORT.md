@@ -10,6 +10,8 @@ Append-only evidence ledger for Flutter App source validation, Android builds an
 | Product specification | PRESERVED at `docs/product/APP_SPECIFICATION.md` |
 | Flutter baseline | Flutter stable 3.50.1 / bundled Dart 3.14.0 / official material_ui 1.11.1 |
 | Source SHA | `8971e6c0da2e45de11ea2b11769c8547a776c83e` |
+| Source tree SHA | `a785d88b5e5aba6052a3d22b0ee7642de9f081ff` — 278 entries / 173 blobs, `truncated=false` |
+| Source closeout type | `PARENT_AUTHORIZED_SOURCE_CLOSEOUT` — Parent package `BRAIN-LOGOS-GITHUB-ACTIONS-PARITY-001` explicitly covered the exact App source path; exact-SHA Source Validation passed before the standalone Build App task was staged |
 | Source Validation | SUCCESS — run `46879212450`, job `143453503063`; locked Pub resolution, formatter, analyzer, Flutter tests and inventory all passed |
 | Source repair | Only `app/lib/screens/control_screen.dart` received two formatter changes; no behavior or feature change |
 | CODE_WORK_PACKAGE | NONE — no active Child Code Full implementation package |
