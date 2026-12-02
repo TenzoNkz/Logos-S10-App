@@ -4,7 +4,6 @@ Shared checkpoint for three independent LOGOS subchats: Diskusi!, Eksekusi Code 
 
 <!-- ACTIVE_CHECKPOINT_START -->
 
-<!-- ACTIVE_CHECKPOINT_START -->
 
 ## Parent GitHub Actions parity closeout — 2026-12-02
 
