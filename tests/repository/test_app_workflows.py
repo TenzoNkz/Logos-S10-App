@@ -90,7 +90,9 @@ class AppWorkflowContractTests(unittest.TestCase):
         self.assertIn("LOGOS_BUILD_APP_TRIGGER_V1", self.build)
         self.assertIn('test "$GITHUB_REF" = "refs/heads/main"', self.build)
         self.assertIn('expected" =~ ^[0-9a-f]{40}$', self.build)
-        self.assertIn('test "$GITHUB_SHA" = "$expected"', self.build)
+        self.assertIn('git merge-base --is-ancestor "$expected" origin/main', self.build)
+        self.assertIn('git checkout --detach "$expected"', self.build)
+        self.assertIn('test "$(git rev-parse HEAD)" = "$expected"', self.build)
         self.assertIn("persist-credentials: false", self.build)
         self.assertRegex(
             self.build,
