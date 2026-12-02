@@ -279,6 +279,7 @@ Apply the anti-slop quality standard in brain/policy/MASTER_POLICY.md to source,
 | [tests/firmware/README.md](../../tests/firmware/README.md) | Shared layout index or validation support added for the three-repository alignment; project source retained in its owner. | TRACKED |
 | [tests/integration/README.md](../../tests/integration/README.md) | Shared layout index or validation support added for the three-repository alignment; project source retained in its owner. | TRACKED |
 | [tests/repository/README.md](../../tests/repository/README.md) | Repository checker unit-test placement and execution rules | TRACKED |
+| [tests/repository/test_app_workflows.py](../../tests/repository/test_app_workflows.py) | Regression tests for Flutter source and debug-build workflow safety contracts | TRACKED |
 | [tests/repository/test_check_markdown_links.py](../../tests/repository/test_check_markdown_links.py) | Unit tests for Markdown link checker | TRACKED |
 | [tests/repository/test_check_repository_inventory.py](../../tests/repository/test_check_repository_inventory.py) | Unit tests for inventory checker | TRACKED |
 | [tests/repository/test_check_repository_layout.py](../../tests/repository/test_check_repository_layout.py) | Shared layout index or validation support added for the three-repository alignment; project source retained in its owner. | TRACKED |
