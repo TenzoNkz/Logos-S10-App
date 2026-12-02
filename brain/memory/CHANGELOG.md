@@ -6,6 +6,7 @@
 - Aligned the Repository Guide and BUILD_APP_TASK template with strict repository read-only Build App ownership. All file defects return to Code Full; no repair allowlist applies.
 - Updated current status, handover navigation and evidence summaries. No App/Firmware implementation source, task slot, dependency, hardware design, workflow or physical operation was modified by this reconciliation.
 - Documentation Validation for commit `ef1b98cefb9ca295fae885ab28f337d02e3ed70e` was not returned by the available workflow-run lookup; do not treat it as a CI pass. The latest previously recorded successful Documentation Validation remains run `46880773858` on its exact recorded SHA, not on the later reconciliation commit.
+- Follow-up Documentation Validation: SUCCESS — run `46921138564`, job `143602604327`, exact SHA `3b5a7cdeb09738f99aca10b9024a5804c13f1ec8`; Python 3.12.3; 32/32 repository tests; task-slot validation passed; Markdown links validated for 126 files; tracked-file inventory passed for 174 files. Every executed job step succeeded.
 
 ## 2026-12-02 — LOGOS Flutter source validation and Build App parity — Parent package BRAIN-LOGOS-GITHUB-ACTIONS-PARITY-001
 
