@@ -120,3 +120,13 @@ This task is a local simulator. Do not add BLE, Wi-Fi, USB, serial, network, GPI
 
 Send this complete starter as the sole message. Do not append a task title, separate command or extra words.
 ~~~
+
+
+## Owner alignment override — 2026-12-02
+
+This latest role contract supersedes conflicting instructions inside older starter wording above.
+
+- Diskusi! may edit all repository files except `app/**` and `firmware/**`.
+- Eksekusi Code Full! has full repository read/write access for the approved CODE_WORK_PACKAGE; the task objective, product requirements, safety and evidence controls remain binding.
+- Eksekusi Build App! is strictly repository read-only: run dependency resolution, formatter check, analyzer, tests, build, QC and artifact/checksum inspection only. It must never create, edit, delete, move, format-in-place or commit any file. Return defects to Code Full; no repair allowlist applies.
+- `LOGOS-FLUTTER-REBUILD-001` is SUPERSEDED because the Flutter project already exists under `app/`; do not run bootstrap again. A future source task must be separately approved against the live App tree and current failure evidence.

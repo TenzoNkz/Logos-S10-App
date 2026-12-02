@@ -27,3 +27,13 @@ A READY Parent Brain package may authorize exact LOGOS paths without a duplicate
 ## Prompt counter
 
 Every project conversation is limited to 10 owner/user messages. Count once per separately sent user message; do not count assistant replies or tool calls. The first message pasting a starter is 1/10. Every assistant response ends with `PROMPT n/10 — STATUS`; warn at 8, prepare transfer at 9, and close/hand off at 10. Each lane has a separate counter. See the final section of MASTER_PROMPT.md for the full protocol.
+
+
+## Owner-mandated permission override — 2026-12-02
+
+This section supersedes older conflicting role descriptions above.
+
+- Diskusi! may read/write all repository files except `app/**` and `firmware/**`.
+- Eksekusi Code Full! has full repository read/write for the approved task, with the task objective and product/safety/evidence invariants binding.
+- Eksekusi Build App! is strictly repository read-only. Commands/build/QC only; never modify or commit any file. Return every file defect to Code Full. No repair allowlist or exception.
+- The only new-work task sequence is `CODE_WORK_PACKAGE` → Code Full closeout at an exact SHA → dependent `BUILD_APP_TASK` → Build App verification.

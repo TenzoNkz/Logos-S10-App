@@ -64,3 +64,13 @@ Each workspace is a separate conversation with an independent 10-message counter
 | .github/skills/ | Byte-identical compatibility mirrors |
 | .github/workflows/ | Documentation validation and manually dispatched Build App validation |
 | archive/ | Preserved historical records |
+
+
+## Owner-approved repository roles and structure
+
+Canonical shared layout: `docs/architecture/REPOSITORY_ARCHITECTURE_STANDARD.md`. Recursive load map: `brain/maps/REPOSITORY_LOAD_MANIFEST.md`. Status and task slots: `brain/operations/00_WORK_STATUS.md` and `brain/operations/CHAT_TRANSFER.md`.
+
+- Diskusi! may edit all repository paths except `app/**` and `firmware/**`.
+- Eksekusi Code Full! has full repository read/write for its approved task.
+- Eksekusi Build App! is strictly repository read-only for commands/build/QC; all file repairs return to Code Full.
+- LOGOS Flutter source already lives under `app/`. The older app-absent bootstrap packet is superseded and must not be run.

@@ -1,34 +1,34 @@
 # Repository Load Manifest — LOGOS S10
 
-This file is the stable recursive loading map for the live repository. A folder scope is not an edit permission.
+This file is the recursive loading map for live `main`. A folder's load scope is not an edit permission.
 
 ## Mandatory load
 
-Fetch live main and the full recursive Git tree; require `truncated=false`. Read `brain/policy/MASTER_POLICY.md`, `brain/operations/00_WORK_STATUS.md`, `brain/operations/CHAT_TRANSFER.md`, `brain/operations/CHAT_TRANSFER_PROMPTS.md`, `brain/memory/MEMORY_INDEX.md`, `brain/memory/PROJECT_STATE.md`, `brain/memory/HANDOVER.md`, `brain/integration/PARENT_BRAIN.md` and this manifest.
+Fetch live `main` and the complete recursive Git tree; require `truncated=false`. Read `brain/policy/MASTER_POLICY.md`, `brain/policy/OPERATING_MODEL.md`, `brain/policy/CHAT_RULES.md`, status, active checkpoint, starters, memory index, project state, handover, Parent integration pointer, layout profile and this manifest.
 
 ## Diskusi!
 
-Load `docs/**` and `hardware/**` recursively, along with relevant `brain/**`, `firmware/**`, `scripts/**`, `tests/repository/**`, skills and workflows. Diskusi may maintain ordinary files but may not alter App implementation source, App-owned verification tests or Firmware source.
+Load all repository areas recursively, including `brain/**`, `docs/**`, `evidence/**`, `hardware/**`, `.agents/**`, `.github/**`, `scripts/**` and `tests/**`. Diskusi may edit all paths EXCEPT `app/**` and `firmware/**`.
 
 ## Eksekusi Code Full!
 
-Load `app/**` for the complete Flutter project, App implementation and App-owned tests. Load `firmware/**`, `hardware/**`, related requirements/safety/design in `docs/**`, repository config, `.github/workflows/code-full-bootstrap.yml`, `.github/workflows/app-code-validation.yml`, tests and applicable skills. Read only `CODE_WORK_PACKAGE` for authorization. Current package: `LOGOS-FLUTTER-REBUILD-001` (READY_FOR_EXECUTION_COMMAND). Do not install Flutter or run Flutter commands in Work; bootstrap and source checks run on GitHub-hosted Actions.
+Load the full repository tree and every path relevant to the approved `CODE_WORK_PACKAGE`, including App/Firmware, tests, configs, workflows, scripts, docs, hardware/safety requirements and applicable skills. This role has full repository read/write for the approved task; task objective and product/safety/evidence invariants remain binding. Run Flutter/network-dependent commands only on GitHub-hosted Actions.
 
 ## Eksekusi Build App!
 
-Load `app/**`, including Pub files, `lib/`, `test/`, analyzer configuration and the complete Android runner/Gradle wrapper. Read only `BUILD_APP_TASK` for authorization, plus `.github/workflows/app-validation.yml`, `.github/workflows/app-code-validation.yml`, `docs/product/APP_SPECIFICATION.md`, `docs/validation/APP_BUILD_PROCEDURE.md` and `evidence/app/APP_BUILD_REPORT.md`. Dispatch the guarded Build App issue with the exact READY source SHA; repair only paths allowed by that task. All Flutter/Android commands run on the GitHub-hosted runner.
+Load `app/**`, Android runner/Gradle files, Pub files, test sources, source validation workflow, build workflow and the exact `BUILD_APP_TASK`. Repository access is strictly read-only. Run dependency resolution, formatter in check mode, analyzer, tests, Android build/QC and artifact/checksum verification only. Never fix/format/commit a file. Return any repair need to Code Full.
 
-## Folder ownership
+## Canonical folder ownership
 
-- `brain/**` — local policy, operations, memory, Parent integration and maps.
-- `docs/**` — product, requirements, architecture, design, interfaces, safety, validation, decisions, research, records, glossary and templates.
-- `app/**` — one complete standalone Flutter Android project; Flutter unit/widget tests stay in `app/test/`.
-- `firmware/**` — one Arduino sketch and owner handoff; source directory and `.ino` basename match.
-- `hardware/**` — components, pinout and power records.
-- `scripts/**` — repository maintainer tools only.
-- `tests/**` — repository, Firmware-host and integration tests; never a second Flutter test root.
-- `evidence/**` — completed source-linked App, Firmware, hardware and repository evidence.
-- `archive/**` — historical records; read-only.
-- `.agents/skills/**` is canonical; `.github/skills/**` must remain byte-identical mirrors.
+- `brain/**`: governance, operations, memory, Parent integration and maps; Parent owns global registries.
+- `docs/**`: canonical product, requirements, architecture, design, interface, safety, validation and research documents.
+- `app/**`: complete standalone Flutter project; Flutter unit/widget tests stay in `app/test/`.
+- `firmware/**`: owner-operated Firmware source/handoff; any primary sketch is `sketches/<SketchName>/<SketchName>.ino`.
+- `hardware/**`: components, datasheets, interfaces, pinout, power, thermal and hydraulic records.
+- `evidence/**`: exact-SHA App/Firmware/hardware/repository execution evidence.
+- `scripts/**`: repository maintainer tools.
+- `tests/**`: repository, firmware-host and integration tests.
+- `.agents/skills/**`: canonical skills; `.github/skills/**`: byte-identical mirrors.
+- `archive/**`: immutable historical records.
 
-Before every write, re-fetch main and target blob SHA. After writing, inspect full diff, complete recursive tree, links and exact read-back.
+Before every write, fetch current `main` and target blob SHA. After every write, inspect full diff, read back exact content, validate links/inventory and inspect the complete tree.

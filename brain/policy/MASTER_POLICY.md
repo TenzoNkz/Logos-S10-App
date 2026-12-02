@@ -267,3 +267,16 @@ This project follows Parent decision `DEC-BRAIN-012` from Brain-Memory policy co
 - This is a workflow limit intended to control context growth, not a platform-enforced quota or a guarantee against lag, stalls or force-close.
 
 This rule does not change the project's three-lane topology, task slots, source ownership or stricter product/safety requirements.
+
+
+## Owner-mandated repository alignment and strict role model — 2026-12-02
+
+This current owner-approved addendum supersedes any older conflicting instructions in this file, chat rules, prompts, manifests or task packets.
+
+- Parent, JE X FYZ and LOGOS S10 use exactly the shared root skeleton, category folders and equivalent relative paths defined in `docs/architecture/REPOSITORY_ARCHITECTURE_STANDARD.md`.
+- Child Diskusi may edit every repository path EXCEPT `app/**` and `firmware/**`. It may edit ordinary tests/tooling/config/workflows and docs when task scope allows.
+- Child Eksekusi Code Full has full repository read/write capability for the approved task, not a narrow path-only allowlist. The task objective, product invariants, local requirements, safety and evidence gates remain binding.
+- Child Eksekusi Build App is strictly repository read-only. It may execute dependency resolution, formatter in check mode, analyzer, tests, Android build, QC and artifact/checksum inspection. It MUST NOT create, edit, delete, move, format-in-place, or commit any repository file.
+- Any source, configuration, workflow, script or documentation defect that needs a file change returns to Code Full. Build App reruns only after a new exact-SHA source closeout. No Build App repair allowlist or exception exists.
+- `CODE_WORK_PACKAGE` must close before the dependent `BUILD_APP_TASK` is issued.
+- Layout and text cleanliness are mechanically checked: exact root sequence and common paths; UTF-8 without BOM; LF; one final newline; consistent heading/list/table indentation; no trailing whitespace; exact skill mirrors.

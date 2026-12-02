@@ -230,7 +230,58 @@ Apply the anti-slop quality standard in brain/policy/MASTER_POLICY.md to source,
 | [app/lib/widgets/glass_panel.dart](../../app/lib/widgets/glass_panel.dart) | Reusable translucent App panel component | TRACKED |
 | [app/android/gradlew](../../app/android/gradlew) | Official Gradle 9.5.0 POSIX Wrapper launch script | TRACKED |
 | [app/android/gradlew.bat](../../app/android/gradlew.bat) | Official Gradle 9.5.0 Windows Wrapper launch script | TRACKED |
-| [app/android/gradle/wrapper/gradle-wrapper.jar](../../app/android/gradle/wrapper/gradle-wrapper.jar) | Official Gradle 9.5.0 Wrapper bootstrap JAR | TRACKED |
+| [app/android/gradle/wrapper/gradle-wrapper.jar](../../app/android/gradle/wrapper/gradle-wrapper.jar) | Official Gradle 9.5.0 Wrapper bootstrap JAR | TRACKED || [.agents/README.md](../../.agents/README.md) | Shared layout index or validation support added for the three-repository alignment; project source retained in its owner. | TRACKED |
+| [.agents/skills/README.md](../../.agents/skills/README.md) | Shared layout index or validation support added for the three-repository alignment; project source retained in its owner. | TRACKED |
+| [.agents/skills/repository-hygiene/README.md](../../.agents/skills/repository-hygiene/README.md) | Shared layout index or validation support added for the three-repository alignment; project source retained in its owner. | TRACKED |
+| [.agents/skills/repository-hygiene/SKILL.md](../../.agents/skills/repository-hygiene/SKILL.md) | Shared layout index or validation support added for the three-repository alignment; project source retained in its owner. | TRACKED |
+| [.github/README.md](../../.github/README.md) | Shared layout index or validation support added for the three-repository alignment; project source retained in its owner. | TRACKED |
+| [.github/skills/README.md](../../.github/skills/README.md) | Shared layout index or validation support added for the three-repository alignment; project source retained in its owner. | TRACKED |
+| [.github/skills/repository-hygiene/README.md](../../.github/skills/repository-hygiene/README.md) | Shared layout index or validation support added for the three-repository alignment; project source retained in its owner. | TRACKED |
+| [.github/skills/repository-hygiene/SKILL.md](../../.github/skills/repository-hygiene/SKILL.md) | Shared layout index or validation support added for the three-repository alignment; project source retained in its owner. | TRACKED |
+| [.github/workflows/README.md](../../.github/workflows/README.md) | Shared layout index or validation support added for the three-repository alignment; project source retained in its owner. | TRACKED |
+| [brain/integration/README.md](../../brain/integration/README.md) | Shared layout index or validation support added for the three-repository alignment; project source retained in its owner. | TRACKED |
+| [brain/maps/README.md](../../brain/maps/README.md) | Shared layout index or validation support added for the three-repository alignment; project source retained in its owner. | TRACKED |
+| [brain/maps/REPOSITORY_LAYOUT_PROFILE.md](../../brain/maps/REPOSITORY_LAYOUT_PROFILE.md) | Shared layout index or validation support added for the three-repository alignment; project source retained in its owner. | TRACKED |
+| [brain/memory/README.md](../../brain/memory/README.md) | Shared layout index or validation support added for the three-repository alignment; project source retained in its owner. | TRACKED |
+| [brain/operations/README.md](../../brain/operations/README.md) | Shared layout index or validation support added for the three-repository alignment; project source retained in its owner. | TRACKED |
+| [brain/policy/README.md](../../brain/policy/README.md) | Shared layout index or validation support added for the three-repository alignment; project source retained in its owner. | TRACKED |
+| [brain/registries/README.md](../../brain/registries/README.md) | Shared layout index or validation support added for the three-repository alignment; project source retained in its owner. | TRACKED |
+| [brain/registries/bugs/README.md](../../brain/registries/bugs/README.md) | Shared layout index or validation support added for the three-repository alignment; project source retained in its owner. | TRACKED |
+| [brain/registries/decisions/README.md](../../brain/registries/decisions/README.md) | Shared layout index or validation support added for the three-repository alignment; project source retained in its owner. | TRACKED |
+| [brain/registries/discoveries/README.md](../../brain/registries/discoveries/README.md) | Shared layout index or validation support added for the three-repository alignment; project source retained in its owner. | TRACKED |
+| [brain/registries/projects/README.md](../../brain/registries/projects/README.md) | Shared layout index or validation support added for the three-repository alignment; project source retained in its owner. | TRACKED |
+| [brain/registries/standards/README.md](../../brain/registries/standards/README.md) | Shared layout index or validation support added for the three-repository alignment; project source retained in its owner. | TRACKED |
+| [brain/registries/templates/README.md](../../brain/registries/templates/README.md) | Shared layout index or validation support added for the three-repository alignment; project source retained in its owner. | TRACKED |
+| [brain/registries/tools/README.md](../../brain/registries/tools/README.md) | Shared layout index or validation support added for the three-repository alignment; project source retained in its owner. | TRACKED |
+| [docs/architecture/README.md](../../docs/architecture/README.md) | Shared layout index or validation support added for the three-repository alignment; project source retained in its owner. | TRACKED |
+| [docs/architecture/REPOSITORY_ARCHITECTURE_STANDARD.md](../../docs/architecture/REPOSITORY_ARCHITECTURE_STANDARD.md) | Shared layout index or validation support added for the three-repository alignment; project source retained in its owner. | TRACKED |
+| [docs/design/README.md](../../docs/design/README.md) | Shared layout index or validation support added for the three-repository alignment; project source retained in its owner. | TRACKED |
+| [docs/engineering/README.md](../../docs/engineering/README.md) | Shared layout index or validation support added for the three-repository alignment; project source retained in its owner. | TRACKED |
+| [docs/glossary/README.md](../../docs/glossary/README.md) | Shared layout index or validation support added for the three-repository alignment; project source retained in its owner. | TRACKED |
+| [docs/interfaces/README.md](../../docs/interfaces/README.md) | Shared layout index or validation support added for the three-repository alignment; project source retained in its owner. | TRACKED |
+| [docs/legal/README.md](../../docs/legal/README.md) | Shared layout index or validation support added for the three-repository alignment; project source retained in its owner. | TRACKED |
+| [docs/product/README.md](../../docs/product/README.md) | Shared layout index or validation support added for the three-repository alignment; project source retained in its owner. | TRACKED |
+| [docs/requirements/README.md](../../docs/requirements/README.md) | Shared layout index or validation support added for the three-repository alignment; project source retained in its owner. | TRACKED |
+| [docs/safety/README.md](../../docs/safety/README.md) | Shared layout index or validation support added for the three-repository alignment; project source retained in its owner. | TRACKED |
+| [docs/validation/README.md](../../docs/validation/README.md) | Shared layout index or validation support added for the three-repository alignment; project source retained in its owner. | TRACKED |
+| [evidence/firmware/README.md](../../evidence/firmware/README.md) | Shared layout index or validation support added for the three-repository alignment; project source retained in its owner. | TRACKED |
+| [evidence/hardware/README.md](../../evidence/hardware/README.md) | Shared layout index or validation support added for the three-repository alignment; project source retained in its owner. | TRACKED |
+| [evidence/repository/README.md](../../evidence/repository/README.md) | Shared layout index or validation support added for the three-repository alignment; project source retained in its owner. | TRACKED |
+| [firmware/sketches/README.md](../../firmware/sketches/README.md) | Shared layout index or validation support added for the three-repository alignment; project source retained in its owner. | TRACKED |
+| [hardware/components/README.md](../../hardware/components/README.md) | Shared layout index or validation support added for the three-repository alignment; project source retained in its owner. | TRACKED |
+| [hardware/datasheets/README.md](../../hardware/datasheets/README.md) | Shared layout index or validation support added for the three-repository alignment; project source retained in its owner. | TRACKED |
+| [hardware/hydraulic/README.md](../../hardware/hydraulic/README.md) | Shared layout index or validation support added for the three-repository alignment; project source retained in its owner. | TRACKED |
+| [hardware/interfaces/README.md](../../hardware/interfaces/README.md) | Shared layout index or validation support added for the three-repository alignment; project source retained in its owner. | TRACKED |
+| [hardware/pinout/README.md](../../hardware/pinout/README.md) | Shared layout index or validation support added for the three-repository alignment; project source retained in its owner. | TRACKED |
+| [hardware/power/README.md](../../hardware/power/README.md) | Shared layout index or validation support added for the three-repository alignment; project source retained in its owner. | TRACKED |
+| [hardware/thermal/README.md](../../hardware/thermal/README.md) | Shared layout index or validation support added for the three-repository alignment; project source retained in its owner. | TRACKED |
+| [scripts/check_repository_layout.py](../../scripts/check_repository_layout.py) | Shared layout index or validation support added for the three-repository alignment; project source retained in its owner. | TRACKED |
+| [tests/app/README.md](../../tests/app/README.md) | Shared layout index or validation support added for the three-repository alignment; project source retained in its owner. | TRACKED |
+| [tests/firmware/README.md](../../tests/firmware/README.md) | Shared layout index or validation support added for the three-repository alignment; project source retained in its owner. | TRACKED |
+| [tests/integration/README.md](../../tests/integration/README.md) | Shared layout index or validation support added for the three-repository alignment; project source retained in its owner. | TRACKED |
+| [tests/repository/test_check_repository_layout.py](../../tests/repository/test_check_repository_layout.py) | Shared layout index or validation support added for the three-repository alignment; project source retained in its owner. | TRACKED |
+
+
 ## Current maturity and upgrade roadmap
 
 | Workstream | Status | Exit condition |
