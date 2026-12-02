@@ -17,7 +17,7 @@ Last updated: 2026-12-02 (Asia/Jakarta)
 | Source gates | Locked Pub resolution, formatter, fatal analyzer, Flutter tests, repository inventory and final enforcement all SUCCESS; analyzer reported no issues and all Flutter tests passed |
 | Source repair | Only app/lib/screens/control_screen.dart formatter output was applied; two formatting changes, no behavior/feature change |
 | Workflow contract suite | tests/repository/test_app_workflows.py added; 7 regression tests included in the 32-test repository checker suite |
-| Latest recorded Documentation Validation | SUCCESS — run 46879344783, job 143453908473, exact SHA 2b10db4f72f41123766ace1721a88631691fded4; 32/32 repository tests, task-slot check, 126 Markdown files and 174 tracked-file inventory entries passed. A newer final reconciliation validation is expected after the current documentation edits. |
+| Final Documentation Validation | SUCCESS — run 46880773858, job 143458928722, exact SHA 2f015b956f0f09e18ab383824e8ee2f6cc389729; 32/32 repository tests, task-slot check, 126 Markdown files and 174 tracked-file inventory entries passed; every workflow step succeeded. |
 | CODE_WORK_PACKAGE | NONE — superseded app-absent bootstrap package is retired; no Child Code Full source implementation task is open |
 | BUILD_APP_TASK | READY_FOR_BUILD_COMMAND — LOGOS-APP-DEBUG-BUILD-001; exact source SHA 8971e6c0da2e45de11ea2b11769c8547a776c83e; task is strictly read-only |
 | Android debug APK | NOT BUILT — Build App was not dispatched or run; no APK, checksum or artifact is claimed |
