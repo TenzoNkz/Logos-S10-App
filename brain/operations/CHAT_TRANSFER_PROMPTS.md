@@ -106,14 +106,14 @@ The former LOGOS-FLUTTER-001 and LOGOS-FLUTTER-REBUILD-001 dispatches are supers
 Required completion evidence includes exact source SHA and tree, flutter --version, dart --version, dependency lockfile, formatter result, flutter analyze, flutter test, Android debug APK build, SHA-256 of the APK, exact GitHub Actions run/job/step/log evidence, full diff/read-back and updated repository inventory. The debug APK must be available as a workflow artifact. Device/emulator checks may be NOT RUN only when the required target is unavailable and must be stated explicitly.
 
 Build App dispatch is GitHub-issue-triggered after the exact BUILD_APP_TASK is READY:
-- Re-fetch main and confirm it equals the task's exact source SHA.
+- Re-fetch main and verify the task's exact source SHA remains an ancestor of main; the workflow checks out that immutable commit before any Flutter command.
 - Create an owner-authored issue titled exactly `LOGOS S10 — EKSEKUSI BUILD APP TRIGGER`.
 - Issue body:
   ```text
   LOGOS_BUILD_APP_TRIGGER_V1
   EXPECTED_SOURCE_SHA=<exact READY source SHA>
   ```
-- The guarded app-validation.yml checks owner, title, marker, main ref and SHA equality before Flutter setup, checks, Android Debug build and artifact upload.
+- The guarded app-validation.yml checks owner, title, marker and main ref, verifies the exact requested commit is an ancestor of main, and checks out that exact SHA before Flutter setup, checks, Android debug build and artifact upload.
 - Wait for terminal SUCCESS. Verify artifact metadata, APK size and SHA-256 against the job log. Manual workflow_dispatch with expected_source_sha remains a controlled rerun path only.
 
 This task is a local simulator. Do not add BLE, Wi-Fi, USB, serial, network, GPIO, sensor or physical actuator control. Do not modify Firmware source. Production signing, Play publication and physical-device/hardware operation remain outside this task unless separately authorized.
