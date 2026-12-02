@@ -123,54 +123,72 @@ def _single_task_id(value: str) -> str | None:
     return unique[0] if len(unique) == 1 else None
 
 
+def _packet_field(packet: str, field: str) -> str:
+    """Return one single-line task field; empty means missing or duplicated."""
+    matches = re.findall(rf"(?m)^\s*-\s*{re.escape(field)}\s*(.*?)\s*$", packet)
+    return matches[0].strip().strip("`") if len(matches) == 1 else ""
+
+
 def _ready_packet_errors(slot: str, packet: str) -> list[str]:
-    """Require objective, source identity, boundaries and evidence before READY dispatch."""
+    """Require objective, source identity, conditional provenance and boundaries before READY dispatch."""
     errors: list[str] = []
     if slot == "CODE_WORK_PACKAGE":
-        required = (
-            ("objective", "## Objective"),
-            ("base SHA", "Base SHA:"),
-            ("allowed paths", "## Allowed paths"),
-            ("explicit exclusions", "## Explicit exclusions"),
-            ("invariants", "## Invariants"),
-            ("dependencies", "## Dependencies and preconditions"),
-            ("implementation outline", "## Implementation outline"),
-            ("acceptance", "## Acceptance criteria"),
-            ("required evidence", "## Required evidence"),
-            ("stop conditions", "## Stop conditions"),
-        )
+        required = (("objective", "## Objective"), ("base SHA", "Base SHA:"), ("allowed paths", "## Allowed paths"), ("explicit exclusions", "## Explicit exclusions"), ("invariants", "## Invariants"), ("dependencies", "## Dependencies and preconditions"), ("implementation outline", "## Implementation outline"), ("acceptance", "## Acceptance criteria"), ("required evidence", "## Required evidence"), ("stop conditions", "## Stop conditions"))
         if not re.search(r"(?<![0-9a-f])[0-9a-f]{40}(?![0-9a-f])", packet):
             errors.append("CODE_WORK_PACKAGE: READY packet must include a 40-character base commit SHA.")
     elif slot == "BUILD_APP_TASK":
-        required = (
-            ("objective", "Objective:"),
-            ("source closeout type", "Source closeout type:"),
-            ("exact source SHA", "Exact source SHA:"),
-            ("source tree SHA", "Exact recursive source tree SHA:"),
-            ("source closeout evidence", "Source closeout evidence:"),
-            ("trigger", "Trigger:"),
-            ("exact build scope", "Exact build scope:"),
-            ("acceptance", "Acceptance:"),
-            ("strict read-only boundary", "Strict read-only boundary:"),
-            ("exclusions", "Exclusions:"),
-            ("stop conditions", "Stop conditions:"),
-        )
-        if not re.search(r"(?<![0-9a-f])[0-9a-f]{40}(?![0-9a-f])", packet):
-            errors.append("BUILD_APP_TASK: READY packet must include a 40-character exact source SHA.")
-        source_field = packet.split("Exact source SHA:", 1)[1] if "Exact source SHA:" in packet else ""
-        if not re.search(r"(?<![0-9a-f])[0-9a-f]{40}(?![0-9a-f])", source_field):
-            errors.append("BUILD_APP_TASK: exact source SHA field must contain a 40-character commit SHA.")
-        tree_field = packet.split("Exact recursive source tree SHA:", 1)[1] if "Exact recursive source tree SHA:" in packet else ""
-        if not re.search(r"(?<![0-9a-f])[0-9a-f]{40}(?![0-9a-f])", tree_field):
-            errors.append("BUILD_APP_TASK: source tree SHA field must contain a 40-character tree SHA.")
+        required = (("objective", "Objective:"), ("build authorization mode", "Build authorization mode:"), ("source closeout type", "Source closeout type:"), ("owner authorization reference", "Owner authorization reference:"), ("Parent package ID", "Parent package ID:"), ("Parent package status", "Parent package status:"), ("Parent READY evidence at authorization", "Parent package READY evidence at authorization:"), ("Parent App-path allowlist", "Parent allowlisted App path(s) and operation(s):"), ("Code Full task ID disposition", "Code Full task ID:"), ("Code Full closeout status disposition", "Code Full closeout status:"), ("Code Full implementation SHA disposition", "Code Full implementation SHA:"), ("Code Full source-tree SHA disposition", "Code Full recursive source tree SHA:"), ("exact source SHA", "Exact source SHA:"), ("source tree SHA", "Exact recursive source tree SHA:"), ("Source Validation run/job/result", "Source Validation run/job/result:"), ("Source Validation exact SHA", "Source Validation exact SHA:"), ("source closeout evidence", "Source closeout evidence:"), ("trigger", "Trigger:"), ("exact build scope", "Exact build scope:"), ("acceptance", "Acceptance:"), ("strict read-only boundary", "Strict read-only boundary:"), ("exclusions", "Exclusions:"), ("stop conditions", "Stop conditions:"))
+        source_sha = _packet_field(packet, "Exact source SHA:")
+        tree_sha = _packet_field(packet, "Exact recursive source tree SHA:")
+        validation_sha = _packet_field(packet, "Source Validation exact SHA:")
+        if not re.fullmatch(r"[0-9a-f]{40}", source_sha):
+            errors.append("BUILD_APP_TASK: exact source SHA field must contain exactly one 40-character commit SHA.")
+        if not re.fullmatch(r"[0-9a-f]{40}", tree_sha):
+            errors.append("BUILD_APP_TASK: source tree SHA field must contain exactly one 40-character tree SHA.")
+        if validation_sha != source_sha or not re.fullmatch(r"[0-9a-f]{40}", validation_sha):
+            errors.append("BUILD_APP_TASK: Source Validation exact SHA must equal the exact source SHA field.")
+        run_job = _packet_field(packet, "Source Validation run/job/result:")
+        if len(re.findall(r"\b\d{8,}\b", run_job)) < 2 or "SUCCESS" not in run_job:
+            errors.append("BUILD_APP_TASK: Source Validation run/job/result must identify run ID, job ID and SUCCESS.")
+        mode = _packet_field(packet, "Build authorization mode:")
+        closeout_type = _packet_field(packet, "Source closeout type:")
+        if mode == "DEPENDENT_CODE_FULL_BUILD":
+            if closeout_type != "CODE_FULL_COMPLETED":
+                errors.append("BUILD_APP_TASK: DEPENDENT_CODE_FULL_BUILD requires source closeout type CODE_FULL_COMPLETED.")
+            if _packet_field(packet, "Code Full closeout status:") != "COMPLETED":
+                errors.append("BUILD_APP_TASK: CODE_FULL_COMPLETED requires Code Full closeout status COMPLETED.")
+            code_task = _packet_field(packet, "Code Full task ID:")
+            if not code_task or code_task.startswith("NOT APPLICABLE"):
+                errors.append("BUILD_APP_TASK: CODE_FULL_COMPLETED requires one linked Code Full task ID.")
+            if _packet_field(packet, "Code Full implementation SHA:") != source_sha:
+                errors.append("BUILD_APP_TASK: Code Full implementation SHA must equal Exact source SHA.")
+            if _packet_field(packet, "Code Full recursive source tree SHA:") != tree_sha:
+                errors.append("BUILD_APP_TASK: Code Full recursive source tree SHA must equal Exact source tree SHA.")
+        elif mode == "STANDALONE_PARENT_AUTHORIZED_BUILD_RERUN":
+            if closeout_type != "PARENT_AUTHORIZED_SOURCE_CLOSEOUT":
+                errors.append("BUILD_APP_TASK: standalone Parent rerun requires source closeout type PARENT_AUTHORIZED_SOURCE_CLOSEOUT.")
+            if not _packet_field(packet, "Owner authorization reference:"):
+                errors.append("BUILD_APP_TASK: standalone Parent rerun requires a separate owner authorization reference.")
+            if not _packet_field(packet, "Parent package ID:"):
+                errors.append("BUILD_APP_TASK: standalone Parent rerun requires a Parent package ID.")
+            if not _packet_field(packet, "Parent package status:").startswith("COMPLETED"):
+                errors.append("BUILD_APP_TASK: standalone Parent rerun requires a COMPLETED Parent package.")
+            if not _packet_field(packet, "Parent package READY evidence at authorization:"):
+                errors.append("BUILD_APP_TASK: standalone Parent rerun requires evidence that the Parent package was READY when owner-authorized.")
+            parent_paths = _packet_field(packet, "Parent allowlisted App path(s) and operation(s):")
+            if "app/" not in parent_paths or not any(op in parent_paths for op in ("MODIFY", "ADD")):
+                errors.append("BUILD_APP_TASK: standalone Parent rerun must identify explicit App paths and ADD/MODIFY operations.")
+            code_fields = ("Code Full task ID:", "Code Full closeout status:", "Code Full implementation SHA:", "Code Full recursive source tree SHA:")
+            if not all(_packet_field(packet, field).startswith("NOT APPLICABLE") for field in code_fields):
+                errors.append("BUILD_APP_TASK: Parent source-closeout mode must mark every Code Full provenance field NOT APPLICABLE; do not fabricate a Code Full implementation SHA.")
+        else:
+            errors.append("BUILD_APP_TASK: build authorization mode must be exactly DEPENDENT_CODE_FULL_BUILD or STANDALONE_PARENT_AUTHORIZED_BUILD_RERUN.")
     else:
         return errors
-
     for label, phrase in required:
         if phrase not in packet:
             errors.append(f"{slot}: READY packet is missing {label} ({phrase!r}).")
     return errors
-
 
 def validate_task_slots(
     checkpoint: str,
@@ -259,6 +277,15 @@ def validate_task_slots(
                 f"Read only {slot}",
                 f"status {config['ready_status']}",
             ]
+            if slot == "BUILD_APP_TASK":
+                required.extend([
+                    "DEPENDENT_CODE_FULL_BUILD",
+                    "CODE_FULL_COMPLETED",
+                    "STANDALONE_PARENT_AUTHORIZED_BUILD_RERUN",
+                    "PARENT_AUTHORIZED_SOURCE_CLOSEOUT",
+                    "Do not demand, infer or fabricate a Code Full implementation SHA",
+                    "No grandfathered executor exception is recognized",
+                ])
             for phrase in required:
                 if phrase not in section:
                     errors.append(f"{slot}: matching starter is missing exact detection phrase {phrase!r}.")
