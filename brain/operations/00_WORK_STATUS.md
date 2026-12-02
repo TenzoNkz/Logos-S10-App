@@ -6,9 +6,9 @@ Last updated: 2026-12-02 (Asia/Jakarta)
 
 | Field | Value |
 |---|---|
-| Session status | Child Diskusi audited both executor lanes; Build App source-closeout provenance reconciled; READY packet validation strengthened; no executor started |
-| Work status | Existing Flutter App retained and source-validated; CODE_WORK_PACKAGE = NONE; BUILD_APP_TASK = READY_FOR_BUILD_COMMAND — LOGOS-APP-DEBUG-BUILD-001 |
-| Workspace | Dedicated Child Diskusi! — research/planning and ordinary-file maintenance; no Code Full or Build App executor started or consumed |
+| Session status | Parent Diskusi reconciled the Child Build App authorization contract into two explicit source-closeout classes; repository read-only boundary preserved; no executor started |
+| Work status | Existing Flutter App source remains validated; CODE_WORK_PACKAGE = NONE; BUILD_APP_TASK = READY_FOR_BUILD_COMMAND — LOGOS-APP-DEBUG-BUILD-001 under narrowly owner-authorized Parent-source standalone mode |
+| Workspace | Parent Diskusi governance/reconciliation acting on the named Child repository; no Code Full or Build App executor started or consumed |
 | LOGOS child-chat counter | PROMPT 2/10 — NORMAL (starter message plus this second owner message) |
 | Language contract | Owner-facing conversation: standard Bahasa Indonesia. Committed repository text: technical English. App-visible, accessibility, validation and status strings: English only. |
 | Canonical repository | TenzoNkz/Logos-S10-App, branch main |
@@ -19,7 +19,7 @@ Last updated: 2026-12-02 (Asia/Jakarta)
 | Workflow contract suite | tests/repository/test_app_workflows.py includes 7 workflow contract tests; 3 additional READY-packet completeness regression tests have been added. Expected suite size is 35 tests; the new suite has not yet been CI-verified. |
 | Last confirmed Documentation Validation | SUCCESS — run 46921138564, job 143602604327, exact SHA 3b5a7cdeb09738f99aca10b9024a5804c13f1ec8; 32/32 tests, task-slot check, 126 Markdown files and 174 tracked-file inventory entries passed. This predates current executor-readiness changes.  No workflow run was returned for executor-readiness content commit 3f07c0ae110f78ad212812f0c73edb56412f9ebe; the subsequent metadata-only status/Changelog commit is excluded from the Documentation Validation path filter. Current executor-readiness CI status is NOT VERIFIED. |
 | CODE_WORK_PACKAGE | NONE — superseded app-absent bootstrap package is retired; no Child Code Full source implementation task is open |
-| BUILD_APP_TASK | READY_FOR_BUILD_COMMAND — LOGOS-APP-DEBUG-BUILD-001; exact source SHA 8971e6c0da2e45de11ea2b11769c8547a776c83e; task is strictly read-only |
+| BUILD_APP_TASK | READY_FOR_BUILD_COMMAND — LOGOS-APP-DEBUG-BUILD-001; mode STANDALONE_PARENT_AUTHORIZED_BUILD_RERUN; exact source SHA 8971e6c0da2e45de11ea2b11769c8547a776c83e; Code Full implementation SHA NOT APPLICABLE; strictly read-only |
 | Android debug APK | NOT BUILT — Build App was not dispatched or run; no APK, checksum or artifact is claimed |
 | App specification | docs/product/APP_SPECIFICATION.md; Flutter 3.50.1 / Dart 3.14.0 / standalone material_ui 1.11.1; project logos_s10_ultra; application ID/namespace com.horizon.logoss10ultra |
 | Workflow boundary | app-code-validation.yml runs independent source checks and fails closed; app-validation.yml checks exact requested source SHA ancestry, detaches to that SHA, builds debug APK only and verifies artifact re-download/byte identity |
@@ -27,7 +27,7 @@ Last updated: 2026-12-02 (Asia/Jakarta)
 | Firmware source state | No .ino sketch exists under firmware/. Exact module/PCB identity, framework and GPIO allocation remain open; ArduinoDroid compilation/flashing remains owner-operated |
 | Safety boundary | App remains local simulation only; no BLE, Wi-Fi, USB, serial, GPIO, sensor, actuator, hardware or physical integration. No ChatGPT flashing, device/serial access, load energization or physical operation. |
 | Key commits | Source formatter fix 8971e6c0da2e45de11ea2b11769c8547a776c83e; Source Validation workflow b0b1e7a5869cc99e483080fa93fa586dc7b2a376; Build workflow exact-SHA checkout 09247aec821e6b93e70085e21d380a5ab08d4a43; task checkpoint bf2488267e0086b0a7474fe171a5f74f3afade19 |
-| Next owner action | Open the dedicated Child Eksekusi Build App! conversation with its complete starter and consume only LOGOS-APP-DEBUG-BUILD-001. Code Full remains idle until a new complete CODE_WORK_PACKAGE is approved. |
+| Next owner action | Open the dedicated Child Eksekusi Build App! conversation with the updated complete starter and consume only LOGOS-APP-DEBUG-BUILD-001 under the recorded Parent-source standalone authorization. Code Full remains idle until a new complete CODE_WORK_PACKAGE is approved. |
 
 ## Parent Child-lane, prefix-free starter and Flutter policy adoption — verified 2026-11-30
 
