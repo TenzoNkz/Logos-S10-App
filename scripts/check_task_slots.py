@@ -123,10 +123,17 @@ def _single_task_id(value: str) -> str | None:
     return unique[0] if len(unique) == 1 else None
 
 
-def _packet_field(packet: str, field: str) -> str:
-    """Return one single-line task field; empty means missing or duplicated."""
+def _packet_raw_field(packet: str, field: str) -> str:
+    """Return one raw single-line task field; empty means missing or duplicated."""
     matches = re.findall(rf"(?m)^\s*-\s*{re.escape(field)}\s*(.*?)\s*$", packet)
-    return matches[0].strip().strip("`") if len(matches) == 1 else ""
+    return matches[0].strip() if len(matches) == 1 else ""
+
+
+def _packet_field(packet: str, field: str) -> str:
+    """Return the first Markdown code value, or the raw value when it is plain text."""
+    raw = _packet_raw_field(packet, field)
+    code_value = re.match(r"^`([^`]+)`", raw)
+    return code_value.group(1) if code_value else raw
 
 
 def _ready_packet_errors(slot: str, packet: str) -> list[str]:
@@ -147,7 +154,7 @@ def _ready_packet_errors(slot: str, packet: str) -> list[str]:
             errors.append("BUILD_APP_TASK: source tree SHA field must contain exactly one 40-character tree SHA.")
         if validation_sha != source_sha or not re.fullmatch(r"[0-9a-f]{40}", validation_sha):
             errors.append("BUILD_APP_TASK: Source Validation exact SHA must equal the exact source SHA field.")
-        run_job = _packet_field(packet, "Source Validation run/job/result:")
+        run_job = _packet_raw_field(packet, "Source Validation run/job/result:")
         if len(re.findall(r"\b\d{8,}\b", run_job)) < 2 or "SUCCESS" not in run_job:
             errors.append("BUILD_APP_TASK: Source Validation run/job/result must identify run ID, job ID and SUCCESS.")
         mode = _packet_field(packet, "Build authorization mode:")
@@ -160,6 +167,9 @@ def _ready_packet_errors(slot: str, packet: str) -> list[str]:
             code_task = _packet_field(packet, "Code Full task ID:")
             if not code_task or code_task.startswith("NOT APPLICABLE"):
                 errors.append("BUILD_APP_TASK: CODE_FULL_COMPLETED requires one linked Code Full task ID.")
+            parent_fields = ("Parent package ID:", "Parent package status:", "Parent package READY evidence at authorization:", "Parent allowlisted App path(s) and operation(s):")
+            if not all(_packet_field(packet, field).startswith("NOT APPLICABLE") for field in parent_fields):
+                errors.append("BUILD_APP_TASK: Code Full mode must mark all Parent-source provenance fields NOT APPLICABLE.")
             if _packet_field(packet, "Code Full implementation SHA:") != source_sha:
                 errors.append("BUILD_APP_TASK: Code Full implementation SHA must equal Exact source SHA.")
             if _packet_field(packet, "Code Full recursive source tree SHA:") != tree_sha:
@@ -175,7 +185,7 @@ def _ready_packet_errors(slot: str, packet: str) -> list[str]:
                 errors.append("BUILD_APP_TASK: standalone Parent rerun requires a COMPLETED Parent package.")
             if not _packet_field(packet, "Parent package READY evidence at authorization:"):
                 errors.append("BUILD_APP_TASK: standalone Parent rerun requires evidence that the Parent package was READY when owner-authorized.")
-            parent_paths = _packet_field(packet, "Parent allowlisted App path(s) and operation(s):")
+            parent_paths = _packet_raw_field(packet, "Parent allowlisted App path(s) and operation(s):")
             if "app/" not in parent_paths or not any(op in parent_paths for op in ("MODIFY", "ADD")):
                 errors.append("BUILD_APP_TASK: standalone Parent rerun must identify explicit App paths and ADD/MODIFY operations.")
             code_fields = ("Code Full task ID:", "Code Full closeout status:", "Code Full implementation SHA:", "Code Full recursive source tree SHA:")
