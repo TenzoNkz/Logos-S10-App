@@ -264,16 +264,16 @@ Implement one explicitly approved App/Firmware source requirement.
     def test_dependent_code_full_mode_remains_valid_and_sequential(self):
         packet = DEFAULT_BUILD_PACKET
         replacements = (
-            ("- Build authorization mode: STANDALONE_PARENT_AUTHORIZED_BUILD_RERUN.", "- Build authorization mode: DEPENDENT_CODE_FULL_BUILD."),
-            ("- Source closeout type: PARENT_AUTHORIZED_SOURCE_CLOSEOUT.", "- Source closeout type: CODE_FULL_COMPLETED."),
+            ("- Build authorization mode: STANDALONE_PARENT_AUTHORIZED_BUILD_RERUN.", "- Build authorization mode: `DEPENDENT_CODE_FULL_BUILD`."),
+            ("- Source closeout type: PARENT_AUTHORIZED_SOURCE_CLOSEOUT.", "- Source closeout type: `CODE_FULL_COMPLETED`."),
             ("- Parent package ID: BRAIN-LOGOS-GITHUB-ACTIONS-PARITY-001.", "- Parent package ID: NOT APPLICABLE."),
             ("- Parent package status: COMPLETED", "- Parent package status: NOT APPLICABLE"),
             ("- Parent package READY evidence at authorization: Owner-approved Parent package was READY_FOR_PARENT_EKSEKUSI before completion.", "- Parent package READY evidence at authorization: NOT APPLICABLE"),
             ("- Parent allowlisted App path(s) and operation(s): app/lib/** MODIFY; app/test/** MODIFY; actual changed path app/lib/screens/control_screen.dart MODIFY.", "- Parent allowlisted App path(s) and operation(s): NOT APPLICABLE"),
             ("- Code Full task ID: NOT APPLICABLE.", "- Code Full task ID: LOGOS-CODE-APP-NEW-001."),
-            ("- Code Full closeout status: NOT APPLICABLE.", "- Code Full closeout status: COMPLETED."),
-            ("- Code Full implementation SHA: NOT APPLICABLE.", "- Code Full implementation SHA: 1111111111111111111111111111111111111111."),
-            ("- Code Full recursive source tree SHA: NOT APPLICABLE.", "- Code Full recursive source tree SHA: 2222222222222222222222222222222222222222."),
+            ("- Code Full closeout status: NOT APPLICABLE.", "- Code Full closeout status: COMPLETED"),
+            ("- Code Full implementation SHA: NOT APPLICABLE.", "- Code Full implementation SHA: `1111111111111111111111111111111111111111`"),
+            ("- Code Full recursive source tree SHA: NOT APPLICABLE.", "- Code Full recursive source tree SHA: `2222222222222222222222222222222222222222`"),
         )
         for old, new in replacements:
             packet = packet.replace(old, new)
