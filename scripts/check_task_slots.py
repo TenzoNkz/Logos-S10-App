@@ -136,7 +136,9 @@ def _packet_field(packet: str, field: str) -> str:
     return code_value.group(1) if code_value else raw.rstrip(".").strip()
 
 
-def _ready_packet_errors(slot: str, packet: str) -> list[str]:
+def _ready_packet_errors(
+    slot: str, packet: str, task_id: str | None = None
+) -> list[str]:
     """Require objective, source identity, conditional provenance and boundaries before READY dispatch."""
     errors: list[str] = []
     if slot == "CODE_WORK_PACKAGE":
@@ -180,8 +182,8 @@ def _ready_packet_errors(slot: str, packet: str) -> list[str]:
             owner_reference = _packet_raw_field(packet, "Owner authorization reference:")
             if not owner_reference:
                 errors.append("BUILD_APP_TASK: standalone Parent rerun requires a separate owner authorization reference.")
-            elif source_sha not in owner_reference or not re.search(r"\bLOGOS-[A-Z0-9-]+\b", owner_reference):
-                errors.append("BUILD_APP_TASK: owner authorization reference must name the exact LOGOS task ID and exact source SHA.")
+            elif task_id is None or task_id not in owner_reference or source_sha not in owner_reference:
+                errors.append("BUILD_APP_TASK: owner authorization reference must name the exact active task ID and exact source SHA.")
             if not _packet_field(packet, "Parent package ID:"):
                 errors.append("BUILD_APP_TASK: standalone Parent rerun requires a Parent package ID.")
             if not _packet_field(packet, "Parent package status:").startswith("COMPLETED"):
@@ -279,7 +281,7 @@ def validate_task_slots(
         if packet_state == config["ready_status"] and packet_state != row_state:
             errors.append(f"{slot}: READY status is not synchronized between packet and slot row.")
         if packet_state == config["ready_status"]:
-            errors.extend(_ready_packet_errors(slot, packet))
+            errors.extend(_ready_packet_errors(slot, packet, heading_id))
 
         section = extract_prompt_section(prompts, config["prompt_start"], config["prompt_end"])
         if not section:
