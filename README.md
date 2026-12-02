@@ -9,11 +9,11 @@ Canonical engineering repository for the LOGOS S10 Peltier watercooling project.
 | Work item | State |
 |---|---|
 | Repository structure | Canonical governance, docs, hardware, tests and evidence paths committed; exact-SHA Documentation Validation passed |
-| Active Flutter source | PRESENT — existing Android-only Flutter project retained under app/; Dart formatter repair is under exact-SHA validation |
-| CODE_WORK_PACKAGE | NONE — superseded app-absent bootstrap package is retired; Parent-authorized source-quality repair is being validated |
-| BUILD_APP_TASK | NONE until current exact-SHA source validation closes; Build App remains read-only |
+| Active Flutter source | PRESENT — existing Android-only Flutter project preserved; exact-SHA formatter, analyzer, tests and source inventory all passed |
+| CODE_WORK_PACKAGE | NONE — the superseded app-absent bootstrap package is retired; no Child Code Full implementation task is open |
+| BUILD_APP_TASK | READY_FOR_BUILD_COMMAND — LOGOS-APP-DEBUG-BUILD-001; exact source SHA 8971e6c0da2e45de11ea2b11769c8547a776c83e; Build App remains read-only and has not been run |
 | Former App tasks | LOGOS-FLUTTER-001 and LOGOS-FLUTTER-CODE-002 superseded as active dispatches; history preserved |
-| Android debug APK | NOT VERIFIED — no successful APK or Actions artifact recorded |
+| Android debug APK | NOT RUN — source validation passed; debug APK and artifact round-trip remain pending the separate Build App executor |
 
 ## Start here
 
@@ -41,7 +41,7 @@ Each workspace is a separate conversation with an independent 10-message counter
 
 ## Product and hardware boundaries
 
-- [The Flutter Android App specification](docs/product/APP_SPECIFICATION.md) is canonical. The existing App is present under app/ and must not be bootstrapped, deleted or recreated.
+- [The Flutter Android App specification](docs/product/APP_SPECIFICATION.md) is canonical. The existing App is present under app/ and must not be bootstrapped, deleted or recreated. Source Validation passed exact App source SHA `8971e6c0da2e45de11ea2b11769c8547a776c83e` (run `46879212450`).
 - The App is an offline, local-only simulator. No BLE, Wi-Fi, USB, serial, network, GPIO, sensor or actuator integration is authorized.
 - The ESP32-S3 module suffix and DevKitC-1 PCB revision remain physically unverified.
 - The Peltier 12708 [12 V / 8 A] is owner-selected only; exact manufacturer identity and matching datasheet remain unverified.
