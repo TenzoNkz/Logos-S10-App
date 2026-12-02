@@ -2,13 +2,13 @@
 
 ## Authority and implementation state
 
-This file is the canonical product/UI specification for the existing Flutter Android simulator. The owner selected Flutter on 2026-11-30. New App source implementation and App-owned tests are Code Full work through `CODE_WORK_PACKAGE`; the dependent Android debug build/QC is Build App work through `BUILD_APP_TASK`.
+This file is the canonical product/UI specification for the existing Flutter Android simulator. The owner selected Flutter on 2026-11-30. New App source implementation and App-owned tests are Code Full work through `CODE_WORK_PACKAGE`; its dependent Android debug build/QC is Build App work through `BUILD_APP_TASK`. A separately owner-authorized standalone rerun may instead use the narrow `PARENT_AUTHORIZED_SOURCE_CLOSEOUT` provenance class, without claiming a Code Full implementation closeout.
 
 - Current source state: PRESENT under `app/**`. The exact validated source SHA is `8971e6c0da2e45de11ea2b11769c8547a776c83e`; its recursive tree SHA is `a785d88b5e5aba6052a3d22b0ee7642de9f081ff`.
 - Current source evidence: Parent-authorized source closeout package `BRAIN-LOGOS-GITHUB-ACTIONS-PARITY-001`; Source Validation run `46879212450`, job `143453503063`, SUCCESS on that exact SHA. Locked Pub resolution, formatter, fatal analyzer, Flutter tests and inventory passed.
 - Current Child task slots: `CODE_WORK_PACKAGE = NONE`; `BUILD_APP_TASK = READY_FOR_BUILD_COMMAND — LOGOS-APP-DEBUG-BUILD-001`. The Build App task is a standalone debug-build rerun against the exact validated SHA above; it has not run and no APK/artifact is claimed.
 - `LOGOS-FLUTTER-001`, `LOGOS-FLUTTER-CODE-002` and `LOGOS-FLUTTER-REBUILD-001` are superseded historical records. The app-absence bootstrap must not be run; do not generate, delete or recreate the existing App project.
-- For new implementation work, Diskusi prepares a complete `CODE_WORK_PACKAGE`, Code Full implements and closes it at an exact SHA, and Code Full then issues the linked `BUILD_APP_TASK`. A standalone Build App rerun is allowed only when its READY packet identifies a previously source-validated exact SHA or an exact Parent-authorized source closeout, with supporting run/job evidence.
+- For new implementation work, Diskusi prepares a complete `CODE_WORK_PACKAGE`, Code Full implements and closes it at an exact SHA, and Code Full then issues the linked `BUILD_APP_TASK`. A standalone Build App rerun is a separate owner-authorized mode: its READY packet must identify a completed Parent package whose READY allowlist explicitly covered the exact App source path(s), the exact source/tree SHA, and a successful Source Validation run/job on that SHA. A bare previously validated SHA is not authorization; this Parent mode does not claim or require a Code Full implementation SHA.
 - This App is a self-contained Android UI simulator and interactive reference for later ESP32-S3 TFT firmware. It does not connect to or control hardware.
 - The superseded Kotlin/Jetpack Compose plan is retained only as history. Do not create Kotlin/Compose source.
 
@@ -109,7 +109,7 @@ All lighting controls affect only local presentation state. Do not add a hardwar
 
 ## Source validation and Android debug artifact
 
-Code Full owns approved App implementation and App-owned tests through `CODE_WORK_PACKAGE`. Its source closeout must identify the exact source commit/tree and pass the source-validation workflow: locked Pub resolution, formatter, `flutter analyze --fatal-infos`, `flutter test --reporter expanded` and repository inventory. Parent-authorized App source work may serve as a source closeout only when the exact App paths were explicitly authorized and the local READY Build App packet records the Parent package and successful exact-SHA evidence.
+Code Full owns approved App implementation and App-owned tests through `CODE_WORK_PACKAGE`. Its source closeout must identify the exact source commit/tree and pass the source-validation workflow: locked Pub resolution, formatter, `flutter analyze --fatal-infos`, `flutter test --reporter expanded` and repository inventory. Parent-authorized App source work may serve as provenance for a standalone Build App rerun only when the Parent package was owner-authorized, its READY allowlist explicitly named the exact App paths/operations, the Parent package is closed, and the local READY Build App packet records separate owner authorization, Parent package, exact source/tree SHA, successful Source Validation run/job and explicit Code Full SHA NOT APPLICABLE. This is not a Code Full implementation closeout.
 
 Build App owns only the dependent or explicitly authorized standalone debug-build rerun. Against the exact source SHA named by `BUILD_APP_TASK`, the hosted workflow must:
 
