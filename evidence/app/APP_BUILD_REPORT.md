@@ -11,8 +11,11 @@ Append-only evidence ledger for Flutter App source validation, Android builds an
 | Flutter baseline | Flutter stable 3.50.1 / bundled Dart 3.14.0 / official material_ui 1.11.1 |
 | Source SHA | `8971e6c0da2e45de11ea2b11769c8547a776c83e` |
 | Source tree SHA | `a785d88b5e5aba6052a3d22b0ee7642de9f081ff` — 278 entries / 173 blobs, `truncated=false` |
-| Source closeout type | `PARENT_AUTHORIZED_SOURCE_CLOSEOUT` — Parent package `BRAIN-LOGOS-GITHUB-ACTIONS-PARITY-001` explicitly covered the exact App source path; exact-SHA Source Validation passed before the standalone Build App task was staged |
-| Source Validation | SUCCESS — run `46879212450`, job `143453503063`; locked Pub resolution, formatter, analyzer, Flutter tests and inventory all passed |
+| Build authorization mode | `STANDALONE_PARENT_AUTHORIZED_BUILD_RERUN` — owner authorization is limited to LOGOS-APP-DEBUG-BUILD-001 and exact source SHA 8971e6c0da2e45de11ea2b11769c8547a776c83e |
+| Source closeout type | `PARENT_AUTHORIZED_SOURCE_CLOSEOUT` — Parent package `BRAIN-LOGOS-GITHUB-ACTIONS-PARITY-001` was owner-approved, explicitly allowlisted App source paths, and is COMPLETED |
+| Parent App-source allowlist | `app/lib/**` and `app/test/**` — conditional MODIFY only; actual changed file `app/lib/screens/control_screen.dart` |
+| Code Full implementation SHA | `NOT APPLICABLE` — no Code Full implementation closeout is claimed or required for this Parent source-closeout class |
+| Source Validation | SUCCESS — run `46879212450`, job `143453503063`, exact source SHA `8971e6c0da2e45de11ea2b11769c8547a776c83e`; locked Pub resolution, formatter, analyzer, Flutter tests and inventory all passed |
 | Source repair | Only `app/lib/screens/control_screen.dart` received two formatter changes; no behavior or feature change |
 | CODE_WORK_PACKAGE | NONE — no active Child Code Full implementation package |
 | BUILD_APP_TASK | READY_FOR_BUILD_COMMAND — `LOGOS-APP-DEBUG-BUILD-001`; strictly read-only for the exact source SHA above |
@@ -53,7 +56,9 @@ No successful APK, checksum, emulator launch, production signature, firmware com
 
 ## Current Build App acceptance contract — LOGOS-APP-DEBUG-BUILD-001
 
-The active READY packet is in `brain/operations/CHAT_TRANSFER.md`. It targets exact source SHA `8971e6c0da2e45de11ea2b11769c8547a776c83e`, already verified by Source Validation run `46879212450` (job `143453503063`).
+The active READY packet is in `brain/operations/CHAT_TRANSFER.md`. It targets exact source SHA `8971e6c0da2e45de11ea2b11769c8547a776c83e`, already verified by Source Validation run `46879212450` (job `143453503063`). This is the explicitly owner-authorized standalone Parent-source mode; no Code Full implementation SHA is claimed.
+
+Authorization precondition: The PARENT_AUTHORIZED_SOURCE_CLOSEOUT class is backed by the completed Parent package, exact App path allowlist, recorded owner authorization and exact-SHA Source Validation SUCCESS. This authorizes only the named standalone debug build; it does not authorize App edits or revive a historical task.
 
 Acceptance requires:
 - The owner-gated workflow verifies that the requested SHA is an ancestor of `main` and checks out that exact immutable commit.
