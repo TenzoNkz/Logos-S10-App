@@ -1,3 +1,14 @@
+## 2026-12-02 — LOGOS Flutter source validation and Build App parity — Parent package BRAIN-LOGOS-GITHUB-ACTIONS-PARITY-001
+
+- Preserved the existing Android-only Flutter project under `app/`; the app-absent bootstrap/rebuild package remains superseded.
+- Applied only the pinned Dart 3.14.0 formatter output to `app/lib/screens/control_screen.dart`. No feature, simulator behavior, dependency, product, hardware or Firmware change was made.
+- Source Validation: SUCCESS — run `46879212450`, job `143453503063`, exact App source SHA `8971e6c0da2e45de11ea2b11769c8547a776c83e`; locked Pub resolution, formatter, fatal analyzer, Flutter tests, inventory and final gate all passed. Analyzer reported no issues; Flutter tests passed.
+- Hardened `app-code-validation.yml` so quality gates run independently, diagnostics are retained, the run summary is readable and the final gate fails closed.
+- Hardened `app-validation.yml` to check out an exact requested source commit after verifying it is an ancestor of main; it builds a debug APK only, uploads and downloads the artifact, then compares file count, size, SHA-256 and bytes before closing the owner issue.
+- Added `tests/repository/test_app_workflows.py` with seven workflow security/trigger/artifact contract tests; the repository checker suite passed 32/32 tests in Documentation Validation run `46879344783` / job `143453908473` at exact commit `2b10db4f72f41123766ace1721a88631691fded4`. Task slots, Markdown links (126 files) and tracked inventory (174 files) also passed on that run.
+- Updated policy, three-role starters, README, AGENTS, inventory, active task checkpoint, Project State, Handover and current work status. Child Build App is staged as `READY_FOR_BUILD_COMMAND — LOGOS-APP-DEBUG-BUILD-001`, exact source SHA `8971e6c0da2e45de11ea2b11769c8547a776c83e`; it has not been dispatched or run.
+- No APK, production signature/release, emulator/device test, Firmware compilation, ArduinoDroid operation, physical testing or hardware action is claimed.
+
 ## 2026-12-01 — GitHub-hosted execution verified — Parent package BRAIN-LOGOS-GITHUB-ACTIONS-EXECUTION-001
 
 - Final infrastructure main: `9c5994ec8d9589f064c67810efb97dad7bd9b573`.
