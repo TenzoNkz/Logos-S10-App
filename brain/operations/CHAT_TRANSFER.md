@@ -1,6 +1,6 @@
 # Logos S10 — Active Chat Transfer Checkpoint
 
-Shared checkpoint for three independent LOGOS subchats: Diskusi!, Eksekusi Code Full! and Eksekusi Build App!. For new work, Child Diskusi prepares CODE_WORK_PACKAGE; Code Full has task-scoped full-repository writes; Build App is strictly repository read-only for checks/build/QC. Only the section between the active markers authorizes current work; superseded records below are historical context.
+Shared checkpoint for three independent LOGOS subchats: Diskusi!, Eksekusi Code Full! and Eksekusi Build App!. New App/Firmware implementation follows CODE_WORK_PACKAGE → Code Full exact-SHA closeout → BUILD_APP_TASK. A standalone Parent-authorized source rerun is a separate, owner-authorized Build App mode with exact provenance fields. Build App remains strictly repository read-only. Only the section between the active markers authorizes current work; superseded records below are historical context.
 
 <!-- ACTIVE_CHECKPOINT_START -->
 
@@ -21,7 +21,7 @@ Shared checkpoint for three independent LOGOS subchats: Diskusi!, Eksekusi Code 
 - Repository common-path skeleton adopted from Parent Brain. LOGOS App remains under `app/**`; no bootstrap or replacement project is permitted.
 - `LOGOS-FLUTTER-REBUILD-001` is SUPERSEDED: its required `app/`-absent precondition is false because Flutter source already exists. It must not be dispatched or bootstrapped again.
 - Previous Source Validation run #46728627595 failed only because `app/lib/screens/control_screen.dart` needed formatter output. The current App source repair and exact-SHA Source Validation closeout are recorded immediately above.
-- `CODE_WORK_PACKAGE = NONE` after Parent-authorized source-validation closeout. A separate read-only Build App task is READY below for the later dedicated Child Build App conversation.
+- `CODE_WORK_PACKAGE = NONE` after the completed Parent-authorized source-validation package. This does not represent a Code Full implementation closeout. The separate standalone Build App task below is owner-authorized only for its named task ID and exact source SHA.
 - Child Diskusi excludes only `app/**` and `firmware/**`; Code Full has task-scoped full-repository writes; Build App is repository read-only with no repair exception.
 - No firmware sketch is created; unresolved hardware, thermal, electrical and physical safety items remain open.
 ## Workflow alignment addendum — 2026-11-30
@@ -171,11 +171,22 @@ Use the owner-guarded Code Full Bootstrap GitHub Action to create the Android-on
 - Status: `READY_FOR_BUILD_COMMAND` — owner-approved standalone debug-build rerun against an exact source SHA with successful Parent-authorized source closeout and Source Validation evidence.
 - Task ID: `LOGOS-APP-DEBUG-BUILD-001`.
 - Target branch: `main`.
+- Build authorization mode: `STANDALONE_PARENT_AUTHORIZED_BUILD_RERUN`.
 - Source closeout type: `PARENT_AUTHORIZED_SOURCE_CLOSEOUT` — this is a standalone Build App rerun, not a new App/Firmware implementation task.
+- Owner authorization reference: Owner instruction dated 2026-12-02 in Parent Diskusi — BUILD APP AUTHORIZATION BLOCKER RECONCILIATION; limited to this task ID, repository, exact source SHA and read-only Android debug APK/artifact verification.
+- Parent package ID: `BRAIN-LOGOS-GITHUB-ACTIONS-PARITY-001`.
+- Parent package status: `COMPLETED` — the package was owner-approved and READY before execution.
+- Parent allowlisted App path(s) and operation(s): `app/lib/**` — `MODIFY` only when required by hosted-runner evidence; `app/test/**` — `MODIFY` only when required by hosted-runner evidence. Actual changed App path: `app/lib/screens/control_screen.dart` — `MODIFY` (two formatter-only changes, no behavior or feature change).
+- Code Full task ID: `NOT APPLICABLE` — no Code Full implementation closeout is claimed.
+- Code Full closeout status: `NOT APPLICABLE`.
+- Code Full implementation SHA: `NOT APPLICABLE` — do not fabricate or require this field for the Parent source-closeout class.
+- Code Full recursive source tree SHA: `NOT APPLICABLE`.
 - Source closeout reference: Parent package `BRAIN-LOGOS-GITHUB-ACTIONS-PARITY-001`, completed under its exact App-source allowlist before this Build App task was issued.
 - Exact source SHA: `8971e6c0da2e45de11ea2b11769c8547a776c83e`.
 - Exact recursive source tree SHA: `a785d88b5e5aba6052a3d22b0ee7642de9f081ff` — 278 entries / 173 blobs, `truncated=false`.
-- Source closeout evidence: Source Validation run `46879212450`, job `143453503063`, terminal SUCCESS on the exact source SHA above. Locked Pub resolution, formatter, `flutter analyze --fatal-infos`, `flutter test --reporter expanded`, repository inventory and final enforcement all succeeded. Toolchain: Java 17, Flutter 3.50.1, Dart 3.14.0.
+- Source Validation run/job/result: `46879212450` / `143453503063` / `SUCCESS`.
+- Source Validation exact SHA: `8971e6c0da2e45de11ea2b11769c8547a776c83e`.
+- Source closeout evidence: Completed Parent-authorized source package, exact App path allowlist, and terminal Source Validation SUCCESS on the exact source SHA above. Locked Pub resolution, formatter, `flutter analyze --fatal-infos`, `flutter test --reporter expanded`, repository inventory and final enforcement all succeeded. Toolchain: Java 17, Flutter 3.50.1, Dart 3.14.0.
 - Objective: run the owner-authorized GitHub-hosted Build App workflow against that exact immutable source SHA and produce one Android debug APK as a private 14-day Actions artifact. No source implementation or repository file change is authorized.
 - Trigger: owner-authored issue titled exactly `LOGOS S10 — EKSEKUSI BUILD APP TRIGGER`, or controlled `workflow_dispatch`, with body/input `LOGOS_BUILD_APP_TRIGGER_V1` and `EXPECTED_SOURCE_SHA=8971e6c0da2e45de11ea2b11769c8547a776c83e`. The workflow must verify the requested commit is an ancestor of live `main`, then detach-checkout that exact SHA before any Flutter command.
 - Exact build scope: `flutter --version`; `dart --version`; `java -version`; `flutter doctor -v`; `flutter pub get --enforce-lockfile`; `dart format --output=none --set-exit-if-changed lib test`; `flutter analyze --fatal-infos`; `flutter test --reporter expanded`; `flutter build apk --debug`; repository inventory; APK existence, byte size and SHA-256; upload the single `app-debug.apk`; download the artifact again; verify exactly one file and matching original/downloaded size, SHA-256 and bytes.
@@ -200,11 +211,11 @@ Use the owner-guarded Code Full Bootstrap GitHub Action to create the Android-on
 READY_FOR_EXECUTION_COMMAND count: 0
 READY_FOR_BUILD_COMMAND count: 1
 
-Each active slot may hold at most one READY task. For new implementation, CODE_WORK_PACKAGE is completed first; after successful exact-SHA Code Full closeout, the linked BUILD_APP_TASK is issued for App build/QC. Build App is strictly read-only; file defects return to Code Full. The two subchats never consume the same task or bypass the dependency. Existing IN_PROGRESS tasks remain in their original chats.
+Each active slot may hold at most one READY task. For new App/Firmware implementation, CODE_WORK_PACKAGE is completed first; after successful exact-SHA Code Full closeout, the linked BUILD_APP_TASK is issued for App build/QC. A standalone rerun is a distinct authorization mode: the owner must authorize that exact task/SHA, the completed Parent READY package must explicitly allowlist the exact App source path(s), and exact source/tree plus successful Source Validation run/job evidence must be recorded in the READY BUILD_APP_TASK. This does not bypass the new-implementation dependency, create a Code Full implementation SHA, or authorize source writes. Build App is strictly read-only; file defects return to Code Full. No retired task is grandfathered. Existing IN_PROGRESS tasks remain in their original chats.
 
 ### Mandatory automatic Diskusi handoff persistence
 
-At the end of every Diskusi work thread for new App/Firmware implementation, save the approved source implementation package in CODE_WORK_PACKAGE. Diskusi does not issue BUILD_APP_TASK for new implementation. After Code Full completes that package and source-level acceptance at an exact SHA, it issues the dependent BUILD_APP_TASK for read-only checks/build/QC and artifact verification. Build App has no repair allowlist or file-write permission. For a pure build rerun, a previously verified source SHA may be used only when it remains an ancestor of main and is named in the READY task. Synchronize this checkpoint, 00_WORK_STATUS.md, HANDOVER.md and CHANGELOG.md. Never infer a task from another chat's history or verbal dispatch.
+At the end of every Diskusi work thread for new App/Firmware implementation, save the approved source implementation package in CODE_WORK_PACKAGE. Diskusi does not issue BUILD_APP_TASK for new implementation. After Code Full completes that package and source-level acceptance at an exact SHA, it issues the dependent BUILD_APP_TASK for read-only checks/build/QC and artifact verification. Build App has no repair allowlist or file-write permission. For a standalone Parent-source rerun, a previously verified source SHA is not sufficient by itself: require separate owner authorization for the exact task/SHA, a completed Parent package whose READY allowlist explicitly covered the App source path(s), exact source/tree identity and successful Source Validation run/job evidence. Code Full provenance fields must be recorded as NOT APPLICABLE for this closeout class. Synchronize this checkpoint, 00_WORK_STATUS.md, HANDOVER.md and CHANGELOG.md. Never infer a task from another chat's history or verbal dispatch.
 
 Current state: CODE_WORK_PACKAGE = NONE; BUILD_APP_TASK = READY_FOR_BUILD_COMMAND — LOGOS-APP-DEBUG-BUILD-001 for exact source SHA 8971e6c0da2e45de11ea2b11769c8547a776c83e. The old app-absent bootstrap is superseded. LOGOS-FLUTTER-001 and LOGOS-FLUTTER-CODE-002 are superseded as active dispatches; historical implementation and failure evidence remain in Git history and evidence/app/APP_BUILD_REPORT.md.
 
@@ -215,7 +226,7 @@ For a new Eksekusi Code Full! or Eksekusi Build App! task, send the entire corre
 
 ### Next exact owner action
 
-Source-level closeout is complete on exact App source SHA 8971e6c0da2e45de11ea2b11769c8547a776c83e. The next optional Child action is to paste the complete Eksekusi Build App! starter into its dedicated conversation and consume only LOGOS-APP-DEBUG-BUILD-001. The App workflow verifies that the exact requested source revision is an ancestor of main. Do not dispatch or run the superseded bootstrap.
+Parent-authorized source closeout and exact-SHA Source Validation are complete on App source SHA 8971e6c0da2e45de11ea2b11769c8547a776c83e; no Code Full implementation closeout is claimed. The next owner action is to paste the updated complete Eksekusi Build App! starter into its dedicated conversation and consume only LOGOS-APP-DEBUG-BUILD-001 under STANDALONE_PARENT_AUTHORIZED_BUILD_RERUN. The workflow verifies that the exact requested source revision is an ancestor of main and checks out that immutable SHA. Do not dispatch or run any superseded bootstrap/task.
 <!-- ACTIVE_CHECKPOINT_END -->
 
 ## Historical checkpoint — LOGOS-FLOW-002 — COMPLETED
