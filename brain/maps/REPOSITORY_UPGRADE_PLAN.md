@@ -230,7 +230,8 @@ Apply the anti-slop quality standard in brain/policy/MASTER_POLICY.md to source,
 | [app/lib/widgets/glass_panel.dart](../../app/lib/widgets/glass_panel.dart) | Reusable translucent App panel component | TRACKED |
 | [app/android/gradlew](../../app/android/gradlew) | Official Gradle 9.5.0 POSIX Wrapper launch script | TRACKED |
 | [app/android/gradlew.bat](../../app/android/gradlew.bat) | Official Gradle 9.5.0 Windows Wrapper launch script | TRACKED |
-| [app/android/gradle/wrapper/gradle-wrapper.jar](../../app/android/gradle/wrapper/gradle-wrapper.jar) | Official Gradle 9.5.0 Wrapper bootstrap JAR | TRACKED || [.agents/README.md](../../.agents/README.md) | Shared layout index or validation support added for the three-repository alignment; project source retained in its owner. | TRACKED |
+| [app/android/gradle/wrapper/gradle-wrapper.jar](../../app/android/gradle/wrapper/gradle-wrapper.jar) | Official Gradle 9.5.0 Wrapper bootstrap JAR | TRACKED |
+| [.agents/README.md](../../.agents/README.md) | Shared layout index or validation support added for the three-repository alignment; project source retained in its owner. | TRACKED |
 | [.agents/skills/README.md](../../.agents/skills/README.md) | Shared layout index or validation support added for the three-repository alignment; project source retained in its owner. | TRACKED |
 | [.agents/skills/repository-hygiene/README.md](../../.agents/skills/repository-hygiene/README.md) | Shared layout index or validation support added for the three-repository alignment; project source retained in its owner. | TRACKED |
 | [.agents/skills/repository-hygiene/SKILL.md](../../.agents/skills/repository-hygiene/SKILL.md) | Shared layout index or validation support added for the three-repository alignment; project source retained in its owner. | TRACKED |
