@@ -1,7 +1,7 @@
 # BUILD_APP_TASK — [TASK-ID] — [SHORT TITLE]
 
 - Status: DRAFT — OWNER AUTHORIZATION / SOURCE-CLOSEOUT REVIEW REQUIRED
-- Owner authorization reference: [explicit authorization/decision for this exact BUILD_APP_TASK ID and source SHA]
+- Owner authorization reference: [explicit owner authorization naming this exact LOGOS task ID and its exact 40-character source SHA]
 - Target workspace: Eksekusi Build App!
 
 ## Authorization mode and source closeout
