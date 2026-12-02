@@ -2,14 +2,15 @@
 
 ## Authority and implementation state
 
-This file is the canonical product/UI specification for the Flutter Android simulator. The owner selected Flutter on 2026-11-30 and directed on 2026-12-01 that new App source implementation/review must pass through Eksekusi Code Full! before the dependent Eksekusi Build App! build/QC task.
+This file is the canonical product/UI specification for the existing Flutter Android simulator. The owner selected Flutter on 2026-11-30. New App source implementation and App-owned tests are Code Full work through `CODE_WORK_PACKAGE`; the dependent Android debug build/QC is Build App work through `BUILD_APP_TASK`.
 
-- Active source-implementation authority: `CODE_WORK_PACKAGE` in the active section of `CHAT_TRANSFER.md`; `LOGOS-FLUTTER-REBUILD-001` is `READY_FOR_EXECUTION_COMMAND` at validated structural baseline `5ece04b0704725204e85ee96f087ebee3a28fd79`. The dependent Android build/QC authority is `BUILD_APP_TASK`, issued only after successful Code Full exact-SHA closeout.
-- Current executor state: READY_FOR_EXECUTION_COMMAND — `Eksekusi Code Full!` rebuilds from an empty `app/`; `Eksekusi Build App!` remains NONE until successful source-level closeout.
-- Current Flutter source status: NOT PRESENT — failed App implementation and old Android runner were removed from the active tree. The approved product/UI specification remains here. A clean Flutter project must be generated from an empty `app/` directory under LOGOS-FLUTTER-REBUILD-001. No APK/artifact is verified.
-- Legacy source inventory: Kotlin/Jetpack Compose simulator classes, Compose/JUnit tests and the native Android project were present in historical commit `7c2b0502314666354af15459085916096c5506b5`; that implementation is superseded and is not the current Flutter source.
+- Current source state: PRESENT under `app/**`. The exact validated source SHA is `8971e6c0da2e45de11ea2b11769c8547a776c83e`; its recursive tree SHA is `a785d88b5e5aba6052a3d22b0ee7642de9f081ff`.
+- Current source evidence: Parent-authorized source closeout package `BRAIN-LOGOS-GITHUB-ACTIONS-PARITY-001`; Source Validation run `46879212450`, job `143453503063`, SUCCESS on that exact SHA. Locked Pub resolution, formatter, fatal analyzer, Flutter tests and inventory passed.
+- Current Child task slots: `CODE_WORK_PACKAGE = NONE`; `BUILD_APP_TASK = READY_FOR_BUILD_COMMAND — LOGOS-APP-DEBUG-BUILD-001`. The Build App task is a standalone debug-build rerun against the exact validated SHA above; it has not run and no APK/artifact is claimed.
+- `LOGOS-FLUTTER-001`, `LOGOS-FLUTTER-CODE-002` and `LOGOS-FLUTTER-REBUILD-001` are superseded historical records. The app-absence bootstrap must not be run; do not generate, delete or recreate the existing App project.
+- For new implementation work, Diskusi prepares a complete `CODE_WORK_PACKAGE`, Code Full implements and closes it at an exact SHA, and Code Full then issues the linked `BUILD_APP_TASK`. A standalone Build App rerun is allowed only when its READY packet identifies a previously source-validated exact SHA or an exact Parent-authorized source closeout, with supporting run/job evidence.
 - This App is a self-contained Android UI simulator and interactive reference for later ESP32-S3 TFT firmware. It does not connect to or control hardware.
-- The superseded Kotlin/Jetpack Compose plan is retained only as history. Do not create Kotlin/Compose source for this task.
+- The superseded Kotlin/Jetpack Compose plan is retained only as history. Do not create Kotlin/Compose source.
 
 ## Product identity
 
@@ -106,21 +107,24 @@ All lighting controls affect only local presentation state. Do not add a hardwar
 - Do not add iOS, web or desktop platform scaffolds unless a later owner request authorizes them. The current deliverable is Android only.
 - Review the Flutter 3.50 material-library migration guidance before implementation; the in-SDK Material/Cupertino libraries are deprecated in Flutter 3.50 and the standalone `material_ui` package is the intended import.
 
-## Required source verification and Android artifact
+## Source validation and Android debug artifact
 
-The Build App task must complete all of the following, not merely create a scaffold:
+Code Full owns approved App implementation and App-owned tests through `CODE_WORK_PACKAGE`. Its source closeout must identify the exact source commit/tree and pass the source-validation workflow: locked Pub resolution, formatter, `flutter analyze --fatal-infos`, `flutter test --reporter expanded` and repository inventory. Parent-authorized App source work may serve as a source closeout only when the exact App paths were explicitly authorized and the local READY Build App packet records the Parent package and successful exact-SHA evidence.
 
-1. `flutter --version` and `dart --version` — record exact versions.
-2. `flutter pub get --enforce-lockfile` — dependency resolution must be reproducible.
-3. `dart format --output=none --set-exit-if-changed lib test` — formatting check.
-4. `flutter analyze --fatal-infos` — no analyzer errors, warnings or infos.
-5. `flutter test --reporter expanded` — all unit/widget tests pass.
-6. `flutter build apk --debug` — a debug APK must be produced.
-7. Verify the APK exists, is non-empty, record its SHA-256, and expose it as a GitHub Actions artifact using the Flutter Android QC workflow.
-8. Instrumentation/device interaction may be reported as NOT RUN when no emulator or physical device is available. Do not fabricate device acceptance.
-9. Inspect the actual GitHub Actions run, every job/step and the logs for the exact final source commit. Documentation Validation is not Android build evidence.
+Build App owns only the dependent or explicitly authorized standalone debug-build rerun. Against the exact source SHA named by `BUILD_APP_TASK`, the hosted workflow must:
 
-A debug APK is an installable test artifact, not a production release. Production signing, Play publication and release credentials are outside this task and require separate owner authorization.
+1. Record `flutter --version`, `dart --version`, `java -version` and `flutter doctor -v`.
+2. Run `flutter pub get --enforce-lockfile`.
+3. Run `dart format --output=none --set-exit-if-changed lib test`.
+4. Run `flutter analyze --fatal-infos`.
+5. Run `flutter test --reporter expanded`.
+6. Run `flutter build apk --debug`.
+7. Verify the APK exists and is non-empty; record byte size and SHA-256; upload exactly one `app-debug.apk` artifact with the task-defined retention.
+8. Download the artifact again and verify exact file count, size, SHA-256 and byte-for-byte equality.
+9. Inspect every workflow job/step/log and record the exact source SHA. Documentation Validation is not Android build evidence.
+10. Mark emulator/device interaction NOT RUN unless it is explicitly required and actually performed.
+
+A debug APK is an installable test artifact, not a production release. Production signing, Play publication and release credentials are outside this task and require separate owner authorization. Build App is strictly repository read-only: it never creates, edits, deletes, moves, formats-in-place, repairs or commits any repository file.
 
 ## Physical-system boundary
 

@@ -168,19 +168,27 @@ Use the owner-guarded Code Full Bootstrap GitHub Action to create the Android-on
 
 ### BUILD_APP_TASK — LOGOS-APP-DEBUG-BUILD-001 — Exact-SHA Android debug APK and artifact verification
 
-- Status: `READY_FOR_BUILD_COMMAND` — dependent read-only Build App task issued after exact-SHA source validation closeout.
+- Status: `READY_FOR_BUILD_COMMAND` — owner-approved standalone debug-build rerun against an exact source SHA with successful Parent-authorized source closeout and Source Validation evidence.
 - Task ID: `LOGOS-APP-DEBUG-BUILD-001`.
 - Target branch: `main`.
-- Exact source SHA: `8971e6c0da2e45de11ea2b11769c8547a776c83e` (verified App source commit; this commit remains an ancestor of live main).
-- Predecessor source evidence: Source Validation run `46879212450`, job `143453503063`, terminal SUCCESS; pinned Flutter 3.50.1 / Dart 3.14.0; locked Pub resolution, formatter, fatal analyzer, Flutter tests and inventory all SUCCESS.
-- Objective: run the owner-authorized GitHub-hosted Build App workflow against that exact immutable source SHA and produce one Android debug APK as a private 14-day Actions artifact.
-- Trigger: owner-authored issue titled exactly `LOGOS S10 — EKSEKUSI BUILD APP TRIGGER`, or controlled `workflow_dispatch`, with body/input `LOGOS_BUILD_APP_TRIGGER_V1` and `EXPECTED_SOURCE_SHA=8971e6c0da2e45de11ea2b11769c8547a776c83e`. The workflow must verify the requested commit is an ancestor of main, then detach-checkout that exact SHA before running any App command.
-- Exact build scope: `flutter pub get --enforce-lockfile`; `dart format --output=none --set-exit-if-changed lib test`; `flutter analyze --fatal-infos`; `flutter test --reporter expanded`; `flutter build apk --debug`; repository inventory; APK existence, byte size and SHA-256; upload the single `app-debug.apk`; download the artifact again; verify it contains exactly one file and that original/downloaded file sizes, SHA-256 values and bytes match.
+- Source closeout type: `PARENT_AUTHORIZED_SOURCE_CLOSEOUT` — this is a standalone Build App rerun, not a new App/Firmware implementation task.
+- Source closeout reference: Parent package `BRAIN-LOGOS-GITHUB-ACTIONS-PARITY-001`, completed under its exact App-source allowlist before this Build App task was issued.
+- Exact source SHA: `8971e6c0da2e45de11ea2b11769c8547a776c83e`.
+- Exact recursive source tree SHA: `a785d88b5e5aba6052a3d22b0ee7642de9f081ff` — 278 entries / 173 blobs, `truncated=false`.
+- Source closeout evidence: Source Validation run `46879212450`, job `143453503063`, terminal SUCCESS on the exact source SHA above. Locked Pub resolution, formatter, `flutter analyze --fatal-infos`, `flutter test --reporter expanded`, repository inventory and final enforcement all succeeded. Toolchain: Java 17, Flutter 3.50.1, Dart 3.14.0.
+- Objective: run the owner-authorized GitHub-hosted Build App workflow against that exact immutable source SHA and produce one Android debug APK as a private 14-day Actions artifact. No source implementation or repository file change is authorized.
+- Trigger: owner-authored issue titled exactly `LOGOS S10 — EKSEKUSI BUILD APP TRIGGER`, or controlled `workflow_dispatch`, with body/input `LOGOS_BUILD_APP_TRIGGER_V1` and `EXPECTED_SOURCE_SHA=8971e6c0da2e45de11ea2b11769c8547a776c83e`. The workflow must verify the requested commit is an ancestor of live `main`, then detach-checkout that exact SHA before any Flutter command.
+- Exact build scope: `flutter --version`; `dart --version`; `java -version`; `flutter doctor -v`; `flutter pub get --enforce-lockfile`; `dart format --output=none --set-exit-if-changed lib test`; `flutter analyze --fatal-infos`; `flutter test --reporter expanded`; `flutter build apk --debug`; repository inventory; APK existence, byte size and SHA-256; upload the single `app-debug.apk`; download the artifact again; verify exactly one file and matching original/downloaded size, SHA-256 and bytes.
 - Acceptance: terminal SUCCESS on the exact requested source SHA; every setup/check/build/upload/download/round-trip step verified; summary records exact source SHA, Flutter/Dart versions, APK size and SHA-256; downloaded artifact is byte-identical to the original APK; artifact retention is 14 days.
-- Strict read-only boundary: Build App MUST NOT create, edit, delete, move, format-in-place or commit any repository file. No repair allowlist exists. Any defect returns to Code Full with exact logs and is retried only after a new corrected source SHA and new READY task.
+- Strict read-only boundary: Build App MUST NOT create, edit, delete, move, format-in-place, generate, repair or commit any repository file. No repair allowlist exists. Any source, test, workflow, configuration, script or documentation defect returns to Code Full with exact diagnostics and is retried only after a corrected exact source closeout and new READY task.
 - Exclusions: Firmware, ArduinoDroid, flashing, serial/device/GPIO, physical hardware, emulator/device claims, production signing, GitHub Release, public distribution and Play Store publication.
-- Execution state: READY only. Build App has NOT been dispatched or run; no APK or artifact exists yet. Do not infer a successful build from Source Validation.
-
+- Stop conditions:
+  1. The task SHA is not a commit, is not an ancestor of live `main`, or the workflow checks out a different SHA.
+  2. The source closeout evidence or committed Pub lock is missing or does not match the task SHA.
+  3. Flutter/Dart/JDK/Android toolchain setup, locked dependency resolution, formatter, analyzer, tests or inventory fails.
+  4. Any file defect, unlisted file operation, missing APK, unexpected artifact file count, size/SHA mismatch or byte-comparison failure occurs.
+  5. A request requires source/configuration/test/workflow/documentation changes, Firmware work or physical operations.
+- Execution state: READY only. Build App has NOT been dispatched or run; no APK, checksum or artifact exists yet. Source Validation is not Android debug-build evidence.
 ### Independent local execution task slots
 
 | Slot | Current state | Exact consumer |
@@ -189,7 +197,7 @@ Use the owner-guarded Code Full Bootstrap GitHub Action to create the Android-on
 | BUILD_APP_TASK | READY_FOR_BUILD_COMMAND — LOGOS-APP-DEBUG-BUILD-001; exact source SHA 8971e6c0da2e45de11ea2b11769c8547a776c83e. | Eksekusi Build App! |
 | APP_EXECUTION_TASK | RETIRED / SUPERSEDED — old Android/Kotlin alias; not an active authorization slot. | NONE |
 
-READY_FOR_EXECUTION_COMMAND count: 0  
+READY_FOR_EXECUTION_COMMAND count: 0
 READY_FOR_BUILD_COMMAND count: 1
 
 Each active slot may hold at most one READY task. For new implementation, CODE_WORK_PACKAGE is completed first; after successful exact-SHA Code Full closeout, the linked BUILD_APP_TASK is issued for App build/QC. Build App is strictly read-only; file defects return to Code Full. The two subchats never consume the same task or bypass the dependency. Existing IN_PROGRESS tasks remain in their original chats.
