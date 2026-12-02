@@ -107,19 +107,14 @@ jobs:
         run: |
           set -euo pipefail
           {
-            echo "# LOGOS S10 Flutter Source Validation"
-            echo
-            echo "- Exact source SHA: `$GITHUB_SHA`"
-            echo "- Flutter: $(sed -n '1p' "$RUNNER_TEMP/flutter-version.txt" 2>/dev/null || echo unavailable)"
-            echo "- Dart: $(cat "$RUNNER_TEMP/dart-version.txt" 2>/dev/null || echo unavailable)"
-            echo
-            echo "| Gate | Outcome |"
-            echo "|---|---|"
-            echo "| Locked Pub dependencies | $DEPENDENCIES |"
-            echo "| Dart formatter | $FORMATTER |"
-            echo "| Flutter analyzer | $ANALYZER |"
-            echo "| Flutter tests | $TESTS |"
-            echo "| Tracked-file inventory | $INVENTORY |"
+            printf '%s\n' "# LOGOS S10 Flutter Source Validation"
+            printf '\n'
+            printf '%s\n' "- Exact source SHA: $GITHUB_SHA"
+            printf '%s\n' "- Flutter: $(sed -n '1p' "$RUNNER_TEMP/flutter-version.txt" 2>/dev/null || echo unavailable)"
+            printf '%s\n' "- Dart: $(cat "$RUNNER_TEMP/dart-version.txt" 2>/dev/null || echo unavailable)"
+            printf '\n'
+            printf '%s\n' "| Gate | Outcome |" "|---|---|"
+            printf '%s\n' "| Locked Pub dependencies | $DEPENDENCIES |" "| Dart formatter | $FORMATTER |" "| Flutter analyzer | $ANALYZER |" "| Flutter tests | $TESTS |" "| Tracked-file inventory | $INVENTORY |"
           } >> "$GITHUB_STEP_SUMMARY"
       - name: Enforce all source validation gates
         if: always()
