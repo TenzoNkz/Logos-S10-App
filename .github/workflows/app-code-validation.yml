@@ -5,10 +5,12 @@ on:
     branches: [main]
     paths:
       - "app/**"
+      - ".github/workflows/app-code-validation.yml"
   pull_request:
     branches: [main]
     paths:
       - "app/**"
+      - ".github/workflows/app-code-validation.yml"
 permissions:
   contents: read
 concurrency:
@@ -52,16 +54,90 @@ jobs:
           test -s android/gradle/wrapper/gradle-wrapper.jar
           echo "SOURCE_SHA=$GITHUB_SHA"
       - name: Resolve locked Pub dependencies
+        id: dependencies
         working-directory: app
         run: flutter pub get --enforce-lockfile
+      - name: Diagnose Dart formatter output without modifying source
+        if: steps.dependencies.outcome == 'success'
+        continue-on-error: true
+        working-directory: app
+        shell: bash
+        run: |
+          set -euo pipefail
+          formatted="$RUNNER_TEMP/control_screen.dart.formatted"
+          dart format --output=show lib/screens/control_screen.dart > "$formatted"
+          if cmp -s lib/screens/control_screen.dart "$formatted"; then
+            echo "FORMAT_DIAGNOSTIC=NO_CHANGE"
+          else
+            echo "FORMAT_DIAGNOSTIC=DIFF"
+            diff -u --label app/lib/screens/control_screen.dart --label app/lib/screens/control_screen.dart.formatted lib/screens/control_screen.dart "$formatted" || true
+          fi
       - name: Check Dart formatting
+        id: formatting
+        continue-on-error: true
+        if: steps.dependencies.outcome == 'success'
         working-directory: app
         run: dart format --output=none --set-exit-if-changed lib test
       - name: Analyze Flutter application
+        id: analysis
+        continue-on-error: true
+        if: steps.dependencies.outcome == 'success'
         working-directory: app
         run: flutter analyze --fatal-infos
       - name: Run unit and widget tests
+        id: tests
+        continue-on-error: true
+        if: steps.dependencies.outcome == 'success'
         working-directory: app
         run: flutter test --reporter expanded
       - name: Validate tracked-file inventory
+        id: inventory
+        continue-on-error: true
+        if: steps.dependencies.outcome == 'success'
         run: python3 scripts/check_repository_inventory.py
+      - name: Publish source validation summary
+        if: always()
+        shell: bash
+        env:
+          DEPENDENCIES: ${{ steps.dependencies.outcome }}
+          FORMATTER: ${{ steps.formatting.outcome }}
+          ANALYZER: ${{ steps.analysis.outcome }}
+          TESTS: ${{ steps.tests.outcome }}
+          INVENTORY: ${{ steps.inventory.outcome }}
+        run: |
+          set -euo pipefail
+          {
+            echo "# LOGOS S10 Flutter Source Validation"
+            echo
+            echo "- Exact source SHA: `$GITHUB_SHA`"
+            echo "- Flutter: $(sed -n '1p' "$RUNNER_TEMP/flutter-version.txt" 2>/dev/null || echo unavailable)"
+            echo "- Dart: $(cat "$RUNNER_TEMP/dart-version.txt" 2>/dev/null || echo unavailable)"
+            echo
+            echo "| Gate | Outcome |"
+            echo "|---|---|"
+            echo "| Locked Pub dependencies | $DEPENDENCIES |"
+            echo "| Dart formatter | $FORMATTER |"
+            echo "| Flutter analyzer | $ANALYZER |"
+            echo "| Flutter tests | $TESTS |"
+            echo "| Tracked-file inventory | $INVENTORY |"
+          } >> "$GITHUB_STEP_SUMMARY"
+      - name: Enforce all source validation gates
+        if: always()
+        shell: bash
+        env:
+          DEPENDENCIES: ${{ steps.dependencies.outcome }}
+          FORMATTER: ${{ steps.formatting.outcome }}
+          ANALYZER: ${{ steps.analysis.outcome }}
+          TESTS: ${{ steps.tests.outcome }}
+          INVENTORY: ${{ steps.inventory.outcome }}
+        run: |
+          set -euo pipefail
+          failed=0
+          for gate in DEPENDENCIES FORMATTER ANALYZER TESTS INVENTORY; do
+            value="${!gate}"
+            echo "$gate=$value"
+            if [ "$value" != "success" ]; then
+              failed=1
+            fi
+          done
+          test "$failed" -eq 0
