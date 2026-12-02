@@ -273,7 +273,7 @@ No new file is expected. Do not modify an allowed implementation file merely for
 
 ## Dispatch
 
-Diskusi has prepared one READY Code Full package. The owner starts the dedicated Eksekusi Code Full! conversation using the complete starter in `brain/operations/CHAT_TRANSFER_PROMPTS.md`. Code Full consumes only this `CODE_WORK_PACKAGE`, closes it at an exact source/tree SHA after successful Source Validation, then creates the linked `BUILD_APP_TASK` for read-only formatter/analyzer/tests, Android debug APK build/QC and artifact verification. Diskusi does not start an executor.
+Diskusi has prepared one READY Code Full package. Before initial dispatch, confirm Documentation Validation terminal SUCCESS on the exact current main SHA and verify the task-slot checker step passes for this packet; a manual structural preflight is not CI evidence. The latest commit `57f6d0841ca7e312ea215c1330e38d11629f7a42` has no recorded Documentation Validation run/job yet, so initial executor dispatch remains BLOCKED pending that exact-SHA gate. After it passes, the owner starts the dedicated Eksekusi Code Full! conversation using the complete starter in `brain/operations/CHAT_TRANSFER_PROMPTS.md`. Code Full consumes only this `CODE_WORK_PACKAGE`, closes it at an exact source/tree SHA after successful Source Validation, then creates the linked `BUILD_APP_TASK` for read-only formatter/analyzer/tests, Android debug APK build/QC and artifact verification. Diskusi does not start an executor.
 
 ### BUILD_APP_TASK — NONE
 
@@ -309,7 +309,7 @@ For a new Eksekusi Code Full! or Eksekusi Build App! task, send the entire corre
 
 ### Next exact owner action
 
-The next owner action is to paste the complete Eksekusi Code Full! starter from brain/operations/CHAT_TRANSFER_PROMPTS.md into its dedicated conversation. It must consume only CODE_WORK_PACKAGE — LOGOS-APP-REGRESSION-001. After successful exact-SHA Code Full source closeout and Source Validation, Code Full issues a new linked BUILD_APP_TASK for read-only Build App checks and APK artifact verification. Do not dispatch Build App now, and do not revive LOGOS-APP-DEBUG-BUILD-001 or any superseded bootstrap/task.
+The next owner action is to obtain exact-SHA Documentation Validation SUCCESS for current main `57f6d0841ca7e312ea215c1330e38d11629f7a42`, including the task-slot checker, Markdown links and tracked inventory. That run has not yet been found in GitHub Actions; do not dispatch Code Full until it is verified. After the gate passes, paste the complete Eksekusi Code Full! starter from brain/operations/CHAT_TRANSFER_PROMPTS.md into its dedicated conversation and consume only CODE_WORK_PACKAGE — LOGOS-APP-REGRESSION-001. After successful exact-SHA Code Full source closeout and Source Validation, Code Full issues a new linked BUILD_APP_TASK. Do not dispatch Build App now, and do not revive LOGOS-APP-DEBUG-BUILD-001 or any superseded bootstrap/task.
 <!-- ACTIVE_CHECKPOINT_END -->
 
 ## Historical checkpoint — LOGOS-FLOW-002 — COMPLETED

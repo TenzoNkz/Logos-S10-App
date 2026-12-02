@@ -16,6 +16,7 @@ Last updated: 2026-12-03 (Asia/Jakarta)
 | Existing App | Android-only Flutter project is present under `app/`; preserve source, Pub lock, package identity and Android runner |
 | Existing Source Validation baseline | SUCCESS — run `46879212450`, job `143453503063`, exact App source SHA `8971e6c0da2e45de11ea2b11769c8547a776c83e`; this is baseline evidence, not closeout evidence for the new Code Full task |
 | Current App task | LOGOS-APP-REGRESSION-001 — add reducer/widget regression coverage for approved simulator interactions and repair only test-proven mismatches |
+| Documentation Validation for latest governance commit | NOT RUN / NO exact-SHA workflow run record found for `57f6d0841ca7e312ea215c1330e38d11629f7a42`; task-slot program and Documentation Validation gate remain pending before executor dispatch |
 | CODE_WORK_PACKAGE | READY_FOR_EXECUTION_COMMAND — LOGOS-APP-REGRESSION-001; exact paths and acceptance are in the active checkpoint |
 | BUILD_APP_TASK | NONE — Code Full issues a new dependent read-only task only after successful exact-SHA source closeout and Source Validation |
 | Superseded standalone task | LOGOS-APP-DEBUG-BUILD-001 — SUPERSEDED by owner instruction 2026-12-03; do not dispatch or revive |
