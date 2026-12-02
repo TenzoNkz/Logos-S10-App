@@ -39,7 +39,7 @@ JE-specific product, application, Flutter, ESP32-C3, BLE/P1, OTA, electrical, GP
 | Workspace topology | Three independent subchats: Diskusi!, Eksekusi Code Full! and Eksekusi Build App! |
 | Code ownership | Eksekusi Code Full! owns ESP32-S3 Firmware and repository-Code work through CODE_WORK_PACKAGE |
 | App source ownership | Eksekusi Code Full! owns approved Flutter App source and App-owned tests through CODE_WORK_PACKAGE |
-| Build/QC ownership | Eksekusi Build App! owns read-only formatter/analyzer/tests re-check, Android debug APK build/QC and artifact evidence through the dependent BUILD_APP_TASK; any file defect returns to Code Full |
+| Build/QC ownership | Eksekusi Build App! owns read-only formatter/analyzer/tests re-check, Android debug APK build/QC and artifact evidence through BUILD_APP_TASK. New implementation is Code Full-dependent; a standalone run requires separately owner-authorized Parent source closeout with exact provenance. Any file defect returns to Code Full |
 | Physical operations | Firmware flashing and hardware operation remain owner-operated |
 | Skills | Nine canonical engineering skills and nine byte-identical compatibility mirrors |
 | Reusable templates | Three subchat starters; CODE_WORK_PACKAGE and BUILD_APP_TASK slots; ADR, requirement, component, research and test templates |
