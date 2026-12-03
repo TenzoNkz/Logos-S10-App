@@ -139,18 +139,21 @@ class AppWorkflowContractTests(unittest.TestCase):
         )
         self.assertNotIn("code-full-bootstrap.yml", self.build)
 
-    def test_build_workflow_retries_only_marked_allowlisted_commits_with_cycle_cap(self):
+    def test_build_workflow_retries_only_marked_scoped_commits_with_cycle_cap(self):
         self.assertIn("push:", self.build)
         self.assertIn("github.event.head_commit.message", self.build)
         self.assertIn("LOGOS-BUILD-APP-REPAIR:", self.build)
         self.assertIn("REPAIR_RETRY_ENABLED", self.build)
         self.assertIn("IN_PROGRESS", self.build)
-        self.assertIn('entries = [entry.strip() for entry in sys.argv[1].split(";") if entry.strip()]', self.build)
-        self.assertIn('if f"MODIFY {sys.argv[2]}" not in entries:', self.build)
-        self.assertIn('test "${#changed_paths[@]}" -gt 0', self.build)
+        self.assertIn("IFS=';' read -r -a scope_entries", self.build)
+        self.assertIn('mapfile -t changed_entries < <(git diff-tree --no-commit-id --name-status -r "$commit_sha")', self.build)
+        self.assertIn('if [ "$allowed" = "$operation $changed_path" ]; then matched=1; break; fi', self.build)
+        self.assertIn('test "${#changed_entries[@]}" -gt 0', self.build)
         self.assertIn('test "$repair_count" -le "$max_cycles"', self.build)
         self.assertIn('test "$repair_count" -ge 1', self.build)
         self.assertIn('test "$retry_enabled" = "YES"', self.build)
+        self.assertIn('grep -Fxq "$marker"', self.build)
+        self.assertIn('Unscoped repair change:', self.build)
 
     def test_unmarked_app_push_is_successful_noop_not_empty_failed_run(self):
         self.assertNotIn("skip-ordinary-push:", self.build)
