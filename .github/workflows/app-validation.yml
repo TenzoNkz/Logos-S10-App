@@ -31,7 +31,7 @@ jobs:
     timeout-minutes: 45
     steps:
       - name: Skip ordinary App push without starting Build App
-        if: \${{ github.event_name == 'push' && !contains(github.event.head_commit.message, 'LOGOS-BUILD-APP-REPAIR:') }}
+        if: ${{ github.event_name == 'push' && !contains(github.event.head_commit.message, 'LOGOS-BUILD-APP-REPAIR:') }}
         run: echo "No task-marked repair commit; Build App validation intentionally skipped."
       - name: Checkout complete main history
         if: ${{ github.event_name != 'push' || contains(github.event.head_commit.message, 'LOGOS-BUILD-APP-REPAIR:') }}
