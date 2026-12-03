@@ -1,4 +1,3 @@
-import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
@@ -7,13 +6,6 @@ import 'package:logos_s10_ultra/main.dart';
 import 'package:logos_s10_ultra/simulator/simulator_state.dart';
 
 void main() {
-  final flutterRoot = Platform.environment['FLUTTER_ROOT']!;
-  final dartExecutable = '$flutterRoot/bin/cache/dart-sdk/bin/dart';
-  final formattingPreview = Process.runSync(
-    dartExecutable,
-    ['format', '--output=show', 'test/widget_test.dart'],
-  );
-  stdout.write(formattingPreview.stdout);
   group('Simulator state transitions', () {
     test('Peltier ON forces Pump and Fan ON', () {
       final state = reduceSimulatorState(
@@ -193,10 +185,7 @@ void main() {
     test('RGB power, preset, brightness and effect transitions stay local', () {
       var state = const SimulatorState();
       state = reduceSimulatorState(state, const SetRgbEnabled(false));
-      state = reduceSimulatorState(
-        state,
-        const SetRgbPreset(RgbPreset.violet),
-      );
+      state = reduceSimulatorState(state, const SetRgbPreset(RgbPreset.violet));
       state = reduceSimulatorState(state, const SetRgbBrightness(83));
       state = reduceSimulatorState(
         state,
@@ -249,66 +238,62 @@ void main() {
     expect(find.text('LIGHTING EFFECT'), findsOneWidget);
   });
 
-  testWidgets(
-    'Manual and Adaptive controls expose only valid Peltier input',
-    (tester) async {
-      await tester.pumpWidget(const LogosS10App());
+  testWidgets('Manual and Adaptive controls expose only valid Peltier input', (
+    tester,
+  ) async {
+    await tester.pumpWidget(const LogosS10App());
 
-      var outputSlider = tester.widget<Slider>(
-        find.byKey(const ValueKey('peltier-output-slider')),
-      );
-      expect(outputSlider.onChanged, isNull);
+    var outputSlider = tester.widget<Slider>(
+      find.byKey(const ValueKey('peltier-output-slider')),
+    );
+    expect(outputSlider.onChanged, isNull);
 
-      await tester.tap(find.byKey(const ValueKey('peltier-master-switch')));
-      await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const ValueKey('peltier-master-switch')));
+    await tester.pumpAndSettle();
 
-      outputSlider = tester.widget<Slider>(
-        find.byKey(const ValueKey('peltier-output-slider')),
-      );
-      expect(outputSlider.onChanged, isNotNull);
+    outputSlider = tester.widget<Slider>(
+      find.byKey(const ValueKey('peltier-output-slider')),
+    );
+    expect(outputSlider.onChanged, isNotNull);
 
-      outputSlider.onChanged!(46);
-      await tester.pump();
+    outputSlider.onChanged!(46);
+    await tester.pump();
 
-      outputSlider = tester.widget<Slider>(
-        find.byKey(const ValueKey('peltier-output-slider')),
-      );
-      expect(outputSlider.value, 50);
+    outputSlider = tester.widget<Slider>(
+      find.byKey(const ValueKey('peltier-output-slider')),
+    );
+    expect(outputSlider.value, 50);
 
-      await tester.tap(find.text('Adaptive'));
-      await tester.pumpAndSettle();
+    await tester.tap(find.text('Adaptive'));
+    await tester.pumpAndSettle();
 
-      outputSlider = tester.widget<Slider>(
-        find.byKey(const ValueKey('peltier-output-slider')),
-      );
-      expect(outputSlider.onChanged, isNull);
-      expect(
-        find.byKey(const ValueKey('adaptive-target-field')),
-        findsOneWidget,
-      );
+    outputSlider = tester.widget<Slider>(
+      find.byKey(const ValueKey('peltier-output-slider')),
+    );
+    expect(outputSlider.onChanged, isNull);
+    expect(find.byKey(const ValueKey('adaptive-target-field')), findsOneWidget);
 
-      await tester.enterText(
-        find.byKey(const ValueKey('adaptive-target-field')),
-        '24.0',
-      );
-      await tester.pumpAndSettle();
+    await tester.enterText(
+      find.byKey(const ValueKey('adaptive-target-field')),
+      '24.0',
+    );
+    await tester.pumpAndSettle();
 
-      outputSlider = tester.widget<Slider>(
-        find.byKey(const ValueKey('peltier-output-slider')),
-      );
-      expect(outputSlider.value, 70);
-      expect(outputSlider.onChanged, isNull);
+    outputSlider = tester.widget<Slider>(
+      find.byKey(const ValueKey('peltier-output-slider')),
+    );
+    expect(outputSlider.value, 70);
+    expect(outputSlider.onChanged, isNull);
 
-      await tester.tap(find.text('Manual'));
-      await tester.pumpAndSettle();
+    await tester.tap(find.text('Manual'));
+    await tester.pumpAndSettle();
 
-      outputSlider = tester.widget<Slider>(
-        find.byKey(const ValueKey('peltier-output-slider')),
-      );
-      expect(outputSlider.value, 70);
-      expect(outputSlider.onChanged, isNotNull);
-    },
-  );
+    outputSlider = tester.widget<Slider>(
+      find.byKey(const ValueKey('peltier-output-slider')),
+    );
+    expect(outputSlider.value, 70);
+    expect(outputSlider.onChanged, isNotNull);
+  });
 
   testWidgets(
     'Peltier interlock preserves Pump/Fan speed controls and unlocks OFF',
@@ -400,115 +385,113 @@ void main() {
     },
   );
 
-  testWidgets(
-    'Lighting controls update the shared telemetry RGB state',
-    (tester) async {
-      await tester.pumpWidget(const LogosS10App());
+  testWidgets('Lighting controls update the shared telemetry RGB state', (
+    tester,
+  ) async {
+    await tester.pumpWidget(const LogosS10App());
 
-      await tester.tap(find.text('Lighting'));
-      await tester.pumpAndSettle();
+    await tester.tap(find.text('Lighting'));
+    await tester.pumpAndSettle();
 
-      await tester.tap(find.text('Violet'));
-      await tester.pumpAndSettle();
+    await tester.tap(find.text('Violet'));
+    await tester.pumpAndSettle();
 
-      final violetChip = tester.widget<ChoiceChip>(
-        find.widgetWithText(ChoiceChip, 'Violet'),
-      );
-      expect(violetChip.selected, isTrue);
+    final violetChip = tester.widget<ChoiceChip>(
+      find.widgetWithText(ChoiceChip, 'Violet'),
+    );
+    expect(violetChip.selected, isTrue);
 
-      await tester.tap(find.text('Spectrum'));
-      await tester.pumpAndSettle();
+    await tester.tap(find.text('Spectrum'));
+    await tester.pumpAndSettle();
 
-      final spectrumChip = tester.widget<ChoiceChip>(
-        find.widgetWithText(ChoiceChip, 'Spectrum'),
-      );
-      expect(spectrumChip.selected, isTrue);
+    final spectrumChip = tester.widget<ChoiceChip>(
+      find.widgetWithText(ChoiceChip, 'Spectrum'),
+    );
+    expect(spectrumChip.selected, isTrue);
 
-      var brightnessSlider = tester.widget<Slider>(
-        find.byKey(const ValueKey('rgb-brightness-slider')),
-      );
-      expect(brightnessSlider.onChanged, isNotNull);
-      brightnessSlider.onChanged!(83);
-      await tester.pump();
+    var brightnessSlider = tester.widget<Slider>(
+      find.byKey(const ValueKey('rgb-brightness-slider')),
+    );
+    expect(brightnessSlider.onChanged, isNotNull);
+    brightnessSlider.onChanged!(83);
+    await tester.pump();
 
-      brightnessSlider = tester.widget<Slider>(
-        find.byKey(const ValueKey('rgb-brightness-slider')),
-      );
-      expect(brightnessSlider.value, 80);
-      expect(find.text('80% · Spectrum'), findsOneWidget);
+    brightnessSlider = tester.widget<Slider>(
+      find.byKey(const ValueKey('rgb-brightness-slider')),
+    );
+    expect(brightnessSlider.value, 80);
+    expect(find.text('80% · Spectrum'), findsOneWidget);
 
-      await tester.tap(find.byKey(const ValueKey('rgb-master-switch')));
-      await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const ValueKey('rgb-master-switch')));
+    await tester.pumpAndSettle();
 
-      expect(find.text('RGB OFF'), findsOneWidget);
-      expect(find.text('Local preview disabled'), findsOneWidget);
+    expect(find.text('RGB OFF'), findsOneWidget);
+    expect(find.text('Local preview disabled'), findsOneWidget);
 
-      await tester.tap(find.text('Control'));
-      await tester.pumpAndSettle();
-      await tester.ensureVisible(find.text('RGB STATE'));
+    await tester.tap(find.text('Control'));
+    await tester.pumpAndSettle();
+    await tester.ensureVisible(find.text('RGB STATE'));
 
-      final telemetryGrid = find.ancestor(
-        of: find.text('RGB STATE'),
-        matching: find.byType(GridView),
-      );
-      expect(telemetryGrid, findsOneWidget);
-      expect(
-        find.descendant(of: telemetryGrid, matching: find.text('OFF')),
-        findsOneWidget,
-      );
-    },
-  );
+    final telemetryGrid = find.ancestor(
+      of: find.text('RGB STATE'),
+      matching: find.byType(GridView),
+    );
+    expect(telemetryGrid, findsOneWidget);
+    expect(
+      find.descendant(of: telemetryGrid, matching: find.text('OFF')),
+      findsOneWidget,
+    );
+  });
 
-  testWidgets(
-    'Telemetry preview is simulated, derived and read-only',
-    (tester) async {
-      await tester.pumpWidget(const LogosS10App());
+  testWidgets('Telemetry preview is simulated, derived and read-only', (
+    tester,
+  ) async {
+    await tester.pumpWidget(const LogosS10App());
 
-      await tester.ensureVisible(find.text('SIM °C'));
+    await tester.ensureVisible(find.text('SIM °C'));
 
-      expect(find.text('SIM °C'), findsOneWidget);
-      expect(find.text('SIM W'), findsOneWidget);
-      expect(find.text('Read-only · simulated values'), findsOneWidget);
+    expect(find.text('SIM °C'), findsOneWidget);
+    expect(find.text('SIM W'), findsOneWidget);
+    expect(find.text('Read-only · simulated values'), findsOneWidget);
 
-      final telemetryGrid = find.ancestor(
-        of: find.text('SIM °C'),
-        matching: find.byType(GridView),
-      );
-      expect(telemetryGrid, findsOneWidget);
+    final telemetryGrid = find.ancestor(
+      of: find.text('SIM °C'),
+      matching: find.byType(GridView),
+    );
+    expect(telemetryGrid, findsOneWidget);
 
-      expect(
-        find.descendant(of: telemetryGrid, matching: find.text('32.6')),
-        findsOneWidget,
-      );
-      expect(
-        find.descendant(of: telemetryGrid, matching: find.text('0.0')),
-        findsOneWidget,
-      );
-      expect(
-        find.descendant(of: telemetryGrid, matching: find.text('40%')),
-        findsOneWidget,
-      );
-      expect(
-        find.descendant(of: telemetryGrid, matching: find.text('50%')),
-        findsOneWidget,
-      );
-      expect(
-        find.descendant(of: telemetryGrid, matching: find.text('ON')),
-        findsOneWidget,
-      );
+    expect(
+      find.descendant(of: telemetryGrid, matching: find.text('32.6')),
+      findsOneWidget,
+    );
+    expect(
+      find.descendant(of: telemetryGrid, matching: find.text('0.0')),
+      findsOneWidget,
+    );
+    expect(
+      find.descendant(of: telemetryGrid, matching: find.text('40%')),
+      findsOneWidget,
+    );
+    expect(
+      find.descendant(of: telemetryGrid, matching: find.text('50%')),
+      findsOneWidget,
+    );
+    expect(
+      find.descendant(of: telemetryGrid, matching: find.text('ON')),
+      findsOneWidget,
+    );
 
-      expect(
-        find.descendant(of: telemetryGrid, matching: find.byType(Slider)),
-        findsNothing,
-      );
-      expect(
-        find.descendant(of: telemetryGrid, matching: find.byType(Switch)),
-        findsNothing,
-      );
-      expect(
-        find.descendant(of: telemetryGrid, matching: find.byType(Checkbox)),
-        findsNothing,
-      );
-    },
-  );
+    expect(
+      find.descendant(of: telemetryGrid, matching: find.byType(Slider)),
+      findsNothing,
+    );
+    expect(
+      find.descendant(of: telemetryGrid, matching: find.byType(Switch)),
+      findsNothing,
+    );
+    expect(
+      find.descendant(of: telemetryGrid, matching: find.byType(Checkbox)),
+      findsNothing,
+    );
+  });
 }
