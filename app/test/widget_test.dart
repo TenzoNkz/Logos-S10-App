@@ -7,8 +7,10 @@ import 'package:logos_s10_ultra/main.dart';
 import 'package:logos_s10_ultra/simulator/simulator_state.dart';
 
 void main() {
+  final flutterRoot = Platform.environment['FLUTTER_ROOT']!;
+  final dartExecutable = '$flutterRoot/bin/cache/dart-sdk/bin/dart';
   final formattingPreview = Process.runSync(
-    Platform.resolvedExecutable,
+    dartExecutable,
     ['format', '--output=show', 'test/widget_test.dart'],
   );
   stdout.write(formattingPreview.stdout);
