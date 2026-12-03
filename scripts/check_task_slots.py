@@ -374,11 +374,10 @@ def validate_task_slots(
         else:
             required = [
                 config["command"],
-                f"Read only {slot}",
-                f"status {config['ready_status']}",
+                f"complete active {slot}",
             ]
             if slot == "BUILD_APP_TASK":
-                required.extend(["WRITE_OBJECTIVE", "WRITE_SCOPE"])
+                required.append("WRITE_OBJECTIVE/WRITE_SCOPE")
             for phrase in required:
                 if phrase not in section:
                     errors.append(f"{slot}: matching starter is missing exact detection phrase {phrase!r}.")
