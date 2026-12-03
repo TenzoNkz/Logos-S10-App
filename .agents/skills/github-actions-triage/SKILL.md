@@ -2,6 +2,6 @@
 
 Diagnose exact run/attempt, source SHA, job and failing step. Check concurrency and existing runs before retry. Keep owner-trigger guards and least-privilege permissions. A job failure is not a source defect until logs establish the cause.
 
-## DEC-BRAIN-017 — task-scoped Build App repair
+## DEC-BRAIN-019 — task-scoped Build App writes
 
-Build App is not globally read-only. Read the active BUILD_APP_TASK and verify exact task ID, source SHA/tree, REPAIR_ALLOWLIST and MAX_REPAIR_CYCLES (default 3). Use exact failing-step logs to justify the smallest repair. Every repair commit must use the task's repair marker and its complete diff must stay within the exact allowlist. Reject retries outside the allowlist or above the cycle cap. Do not weaken tests or gates, change dependencies/lockfiles, add packages, modify Firmware, signing/secrets, token permissions, production release, device/serial/GPIO, flashing or physical behavior. Verify exact-SHA Source Validation/build/artifact evidence after each retry.
+Build App is Child-local and is not universally read-only. Read the complete repository and exact BUILD_APP_TASK before acting. Repair only the packet's WRITE_OBJECTIVE and exact WRITE_SCOPE path/operation entries; WRITE_SCOPE=NONE means run-only with MAX_REPAIR_CYCLES=0. A non-empty scope requires a declared 1–3 cycle cap, task-specific REPAIR_COMMIT_MARKER, IN_PROGRESS/retry-enabled state and actual failing-step logs. Verify the complete source-base-to-head diff against WRITE_SCOPE before every guarded retry. Do not weaken checks, change requirements, add features, touch Firmware or change unlisted paths. Dependency/lockfile, signing/secret, permission, release and physical operations remain separately gated.

@@ -2,7 +2,26 @@
 
 Append-only evidence ledger for Flutter App source validation, Android builds and authorized artifacts. Documentation-only CI is never Android build evidence.
 
-## Current task state — 2026-12-03
+## Current task state — 2026-12-04
+
+| Item | Current state |
+|---|---|
+| Active Flutter project | PRESENT — existing Android-only Flutter project under `app/**`; unchanged by the Parent reset |
+| Current Parent authority | DEC-BRAIN-019 — Parent Eksekusi is global Code Full and never runs App builds |
+| CODE_WORK_PACKAGE | NONE — no Child-local task dispatchable; completed LOGOS-APP-REGRESSION-001 is historical evidence |
+| BUILD_APP_TASK | NONE — tasks LOGOS-APP-DEBUG-BUILD-002 and LOGOS-APP-DEBUG-BUILD-003 are SUPERSEDED |
+| Build App permission model | Child-local; future tasks may repair only exact WRITE_OBJECTIVE/WRITE_SCOPE; WRITE_SCOPE=NONE is run-only |
+| Source Validation history | SUCCESS — run `47058826393` / job `144088908336` on exact source SHA `ab8001c671ded5eca19cdf696878d79b0cd891ca`; Flutter 3.50.1 / Dart 3.14.0; 15/15 tests |
+| Android Debug APK | NOT BUILT by this Parent reset |
+| APK SHA-256 / Actions artifact | NOT AVAILABLE — no new build or artifact upload is claimed |
+| Emulator/device validation | NOT RUN |
+| Firmware/hardware/physical operations | NOT PERFORMED; LOGOS remains a local simulator and hardware/product constraints remain governed by project requirements and safety records |
+
+# LOGOS S10 — Flutter Android Build and QC Report
+
+Append-only evidence ledger for Flutter App source validation, Android builds and authorized artifacts. Documentation-only CI is never Android build evidence.
+
+## Historical task state — 2026-12-03 (superseded by Parent reset)
 
 | Item | Current state |
 |---|---|

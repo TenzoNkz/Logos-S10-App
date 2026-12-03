@@ -1,4 +1,15 @@
-## Parent global execution-lane adoption — 2026-12-03
+## Parent-owned global reset — DEC-BRAIN-019 — 2026-12-04
+
+Parent task: `BRAIN-GLOBAL-CHILD-EXECUTION-RESET-001` — IN_PROGRESS. Parent Eksekusi is global Child Code Full and does not run App builds; Parent Diskusi is global Child-Diskusi equivalent. LOGOS Child-local CODE_WORK_PACKAGE and BUILD_APP_TASK are both NONE. Completed LOGOS-APP-REGRESSION-001 source-validation evidence remains immutable history; Build App tasks 002 and 003 are SUPERSEDED and neither has been triggered. No APK, build artifact or release is claimed.
+
+Child Build App remains a separate local execution lane. Future BUILD_APP_TASK packets must define WRITE_OBJECTIVE, exact WRITE_SCOPE, REPAIR_BASE_SHA, MAX_REPAIR_CYCLES, REPAIR_RETRY_ENABLED, REPAIR_COMMIT_MARKER and Failing step record. WRITE_SCOPE=NONE is run-only with zero repair cycles; non-empty scope allows only minimum evidence-led repairs on exact listed paths/operations. Parent Eksekusi never invokes that lane.
+
+The existing Flutter App remains present and unchanged. The LOGOS simulator remains local-only. ESP32-S3/Peltier identity, power/thermal/hydraulic design, Firmware architecture, GPIO allocation and physical procedures remain open and governed by their own local requirements/safety records. No BLE, Wi-Fi, USB, serial, GPIO, sensor, actuator, hardware, signing, release, flashing or physical operation is performed by this reset.
+
+## Historical Parent global execution-lane adoption — 2026-12-03 (superseded)
+
+`BRAIN-GLOBAL-EXECUTION-LANES-001` / DEC-BRAIN-017 is retained below as historical evidence. Its old Child Build App task mirror and REPAIR_ALLOWLIST contract are not current authority. The completed regression/source validation remains valid evidence but does not authorize any current Build App task.
+## Historical Parent global execution-lane adoption — 2026-12-03
 
 Parent BRAIN-GLOBAL-EXECUTION-LANES-001 is adopting DEC-BRAIN-017 in LOGOS. All Child roles read the full repository; write authority is task scoped. Parent global work orders authorize their exact enumerated paths without duplicate Child approvals. LOGOS-APP-REGRESSION-001 remains COMPLETED. LOGOS-APP-DEBUG-BUILD-002 is superseded by LOGOS-APP-DEBUG-BUILD-003, which retains the same non-publishing Debug APK/QC/checksum/artifact-round-trip objective and adds a bounded App/build repair contract. Task 003 is DRAFT pending checker/workflow contract validation and exact-SHA Documentation Validation. Source Validation 47058826393 / 144088908336 remains SUCCESS on ab8001c671ded5eca19cdf696878d79b0cd891ca (15/15 tests). No issue trigger, Build App run or APK is active.
 

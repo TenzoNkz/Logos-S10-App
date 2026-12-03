@@ -14,4 +14,4 @@ Copy the full contents of a template and replace all bracketed placeholders befo
 
 Templates do not grant authorization. A task must also be selected and marked ready in the active checkpoint.
 
-- [BUILD_APP_TASK_TEMPLATE.md](BUILD_APP_TASK_TEMPLATE.md) includes exact source provenance, REPAIR_ALLOWLIST and bounded retry-cycle fields.
+- [BUILD_APP_TASK_TEMPLATE.md](BUILD_APP_TASK_TEMPLATE.md) includes exact source provenance, WRITE_OBJECTIVE/WRITE_SCOPE, run-only mode and bounded retry-cycle fields.
