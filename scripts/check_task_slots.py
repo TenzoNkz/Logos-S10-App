@@ -220,7 +220,7 @@ def _repair_contract_errors(packet: str, packet_state: str) -> list[str]:
         if not match:
             errors.append(f"BUILD_APP_TASK: invalid repair operation {entry!r}; only exact MODIFY entries are permitted.")
             continue
-        path = match.group(1)
+        path = match.group(1).rstrip(".")
         allowed = (
             path.startswith("app/lib/")
             or path.startswith("app/test/")
@@ -343,7 +343,7 @@ def validate_task_slots(
                     "No grandfathered executor exception is recognized",
                     "REPAIR_ALLOWLIST",
                     "MAX_REPAIR_CYCLES",
-                    "repair only exact paths in REPAIR_ALLOWLIST",
+                    "Repair only exact paths in REPAIR_ALLOWLIST",
                     "IN_PROGRESS and REPAIR_RETRY_ENABLED=YES",
                 ])
             for phrase in required:
