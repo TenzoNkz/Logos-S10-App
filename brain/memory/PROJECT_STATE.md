@@ -1,3 +1,7 @@
+## Parent global execution-lane adoption — 2026-12-03
+
+Parent BRAIN-GLOBAL-EXECUTION-LANES-001 is adopting DEC-BRAIN-017 in LOGOS. All Child roles read the full repository; write authority is task scoped. Parent global work orders authorize their exact enumerated paths without duplicate Child approvals. LOGOS-APP-REGRESSION-001 remains COMPLETED. LOGOS-APP-DEBUG-BUILD-002 is superseded by LOGOS-APP-DEBUG-BUILD-003, which retains the same non-publishing Debug APK/QC/checksum/artifact-round-trip objective and adds a bounded App/build repair contract. Task 003 is DRAFT pending checker/workflow contract validation and exact-SHA Documentation Validation. Source Validation 47058826393 / 144088908336 remains SUCCESS on ab8001c671ded5eca19cdf696878d79b0cd891ca (15/15 tests). No issue trigger, Build App run or APK is active.
+
 # Logos S10 — Project State
 
 Last reconciled: 2026-12-03 (Asia/Jakarta) — LOGOS-APP-REGRESSION-001 completed at exact source SHA ab8001c671ded5eca19cdf696878d79b0cd891ca; dependent Build App task LOGOS-APP-DEBUG-BUILD-002 READY; owner trigger pending; hardware design remains open

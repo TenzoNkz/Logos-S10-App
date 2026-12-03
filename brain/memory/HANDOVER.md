@@ -47,3 +47,8 @@ Paste the complete Eksekusi Code Full! starter from `brain/operations/CHAT_TRANS
 - ESP32-S3 module suffix/PCB revision and exact Peltier manufacturer/datasheet identity remain unverified.
 - No GPIO map, power budget, driver, fuse, wiring, coolant loop or thermal setpoint is approved by product title alone.
 - ArduinoDroid compilation/flashing, serial/device access, load energization, physical testing, production signing and publication remain outside this task. No physical operation is claimed.
+
+
+## Parent DEC-BRAIN-017 handover — 2026-12-03
+
+All Child roles have full-repository read. Parent work orders authorize exact cross-repository paths without duplicate Child approval. Build App may perform evidence-led App/build repairs only within the active BUILD_APP_TASK REPAIR_ALLOWLIST and MAX_REPAIR_CYCLES (default 3); the workflow independently checks each marked repair commit diff and retry cap. Preserve completed regression evidence, historical issues, Firmware/hardware safety, dependencies/lockfiles, signing/secrets and production release boundaries.

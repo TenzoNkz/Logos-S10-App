@@ -146,7 +146,7 @@ def _ready_packet_errors(
         if not re.search(r"(?<![0-9a-f])[0-9a-f]{40}(?![0-9a-f])", packet):
             errors.append("CODE_WORK_PACKAGE: READY packet must include a 40-character base commit SHA.")
     elif slot == "BUILD_APP_TASK":
-        required = (("objective", "Objective:"), ("build authorization mode", "Build authorization mode:"), ("source closeout type", "Source closeout type:"), ("owner authorization reference", "Owner authorization reference:"), ("Parent package ID", "Parent package ID:"), ("Parent package status", "Parent package status:"), ("Parent READY evidence at authorization", "Parent package READY evidence at authorization:"), ("Parent App-path allowlist", "Parent allowlisted App path(s) and operation(s):"), ("Code Full task ID disposition", "Code Full task ID:"), ("Code Full closeout status disposition", "Code Full closeout status:"), ("Code Full implementation SHA disposition", "Code Full implementation SHA:"), ("Code Full source-tree SHA disposition", "Code Full recursive source tree SHA:"), ("exact source SHA", "Exact source SHA:"), ("source tree SHA", "Exact recursive source tree SHA:"), ("Source Validation run/job/result", "Source Validation run/job/result:"), ("Source Validation exact SHA", "Source Validation exact SHA:"), ("source closeout evidence", "Source closeout evidence:"), ("trigger", "Trigger:"), ("exact build scope", "Exact build scope:"), ("acceptance", "Acceptance:"), ("strict read-only boundary", "Strict read-only boundary:"), ("exclusions", "Exclusions:"), ("stop conditions", "Stop conditions:"))
+        required = (("objective", "Objective:"), ("build authorization mode", "Build authorization mode:"), ("source closeout type", "Source closeout type:"), ("owner authorization reference", "Owner authorization reference:"), ("Parent package ID", "Parent package ID:"), ("Parent package status", "Parent package status:"), ("Parent READY evidence at authorization", "Parent package READY evidence at authorization:"), ("Parent App-path allowlist", "Parent allowlisted App path(s) and operation(s):"), ("Code Full task ID disposition", "Code Full task ID:"), ("Code Full closeout status disposition", "Code Full closeout status:"), ("Code Full implementation SHA disposition", "Code Full implementation SHA:"), ("Code Full source-tree SHA disposition", "Code Full recursive source tree SHA:"), ("exact source SHA", "Exact source SHA:"), ("source tree SHA", "Exact recursive source tree SHA:"), ("Source Validation run/job/result", "Source Validation run/job/result:"), ("Source Validation exact SHA", "Source Validation exact SHA:"), ("source closeout evidence", "Source closeout evidence:"), ("trigger", "Trigger:"), ("exact build scope", "Exact build scope:"), ("acceptance", "Acceptance:"), ("task-scoped repair boundary", "Task-scoped repair boundary:"), ("repair allowlist", "REPAIR_ALLOWLIST:"), ("repair cycle cap", "MAX_REPAIR_CYCLES:"), ("repair retry state", "REPAIR_RETRY_ENABLED:"), ("exclusions", "Exclusions:"), ("stop conditions", "Stop conditions:"))
         source_sha = _packet_field(packet, "Exact source SHA:")
         tree_sha = _packet_field(packet, "Exact recursive source tree SHA:")
         validation_sha = _packet_field(packet, "Source Validation exact SHA:")
@@ -204,6 +204,45 @@ def _ready_packet_errors(
         if phrase not in packet:
             errors.append(f"{slot}: READY packet is missing {label} ({phrase!r}).")
     return errors
+
+
+def _repair_contract_errors(packet: str, packet_state: str) -> list[str]:
+    """Validate explicit path-scoped repair authority and bounded retry state."""
+    errors: list[str] = []
+    allowlist = _packet_raw_field(packet, "REPAIR_ALLOWLIST:")
+    cycles_raw = _packet_field(packet, "MAX_REPAIR_CYCLES:")
+    retry = _packet_field(packet, "REPAIR_RETRY_ENABLED:")
+    entries = [entry.strip() for entry in allowlist.split(";") if entry.strip()]
+    if not entries:
+        errors.append("BUILD_APP_TASK: REPAIR_ALLOWLIST must contain exact MODIFY path entries.")
+    for entry in entries:
+        match = re.fullmatch(r"MODIFY (.+)", entry)
+        if not match:
+            errors.append(f"BUILD_APP_TASK: invalid repair operation {entry!r}; only exact MODIFY entries are permitted.")
+            continue
+        path = match.group(1)
+        allowed = (
+            path.startswith("app/lib/")
+            or path.startswith("app/test/")
+            or path.startswith("app/android/")
+            or path == ".github/workflows/app-validation.yml"
+        )
+        if not allowed or "*" in path or ".." in path or path.endswith("/"):
+            errors.append(f"BUILD_APP_TASK: repair path is outside the exact App/build allowlist boundary: {path}")
+        if any(token in path.lower() for token in ("pubspec", "gradle-wrapper", "firmware/", "secret", "keystore")):
+            errors.append(f"BUILD_APP_TASK: forbidden repair path: {path}")
+    try:
+        cycles = int(cycles_raw)
+        if cycles < 1 or cycles > 3:
+            errors.append("BUILD_APP_TASK: MAX_REPAIR_CYCLES must be between 1 and 3.")
+    except ValueError:
+        errors.append("BUILD_APP_TASK: MAX_REPAIR_CYCLES must be an integer.")
+    if retry not in {"YES", "NO"}:
+        errors.append("BUILD_APP_TASK: REPAIR_RETRY_ENABLED must be YES or NO.")
+    elif packet_state != "IN_PROGRESS" and retry != "NO":
+        errors.append("BUILD_APP_TASK: repair retries may be enabled only while the task status is IN_PROGRESS.")
+    return errors
+
 
 def validate_task_slots(
     checkpoint: str,
@@ -280,6 +319,8 @@ def validate_task_slots(
 
         if packet_state == config["ready_status"] and packet_state != row_state:
             errors.append(f"{slot}: READY status is not synchronized between packet and slot row.")
+        if slot == "BUILD_APP_TASK" and packet_state != "NONE":
+            errors.extend(_repair_contract_errors(packet, packet_state))
         if packet_state == config["ready_status"]:
             errors.extend(_ready_packet_errors(slot, packet, heading_id))
 
@@ -300,6 +341,10 @@ def validate_task_slots(
                     "PARENT_AUTHORIZED_SOURCE_CLOSEOUT",
                     "Do not demand, infer or fabricate a Code Full implementation SHA",
                     "No grandfathered executor exception is recognized",
+                    "REPAIR_ALLOWLIST",
+                    "MAX_REPAIR_CYCLES",
+                    "repair only exact paths in REPAIR_ALLOWLIST",
+                    "IN_PROGRESS and REPAIR_RETRY_ENABLED=YES",
                 ])
             for phrase in required:
                 if phrase not in section:

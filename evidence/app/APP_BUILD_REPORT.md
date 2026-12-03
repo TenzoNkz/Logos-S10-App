@@ -120,3 +120,11 @@ LOGOS-FLUTTER-CODE-002 was superseded by the owner-directed full reset. Its one-
 - Existing Source Validation run `46879212450` / job `143453503063` on source SHA `8971e6c0da2e45de11ea2b11769c8547a776c83e` remains baseline evidence only. Code Full must obtain a new terminal SUCCESS on its resulting exact source SHA.
 - After successful Code Full closeout, Code Full issues the linked dependent Build App task with `CODE_FULL_COMPLETED` provenance. Build App remains read-only and will perform Android debug APK and artifact round-trip acceptance.
 - No Code Full or Build App executor, Flutter command, Android APK build, issue trigger, artifact, Firmware operation or physical action was started by this Diskusi update.
+
+
+## 2026-12-03 — Parent DEC-BRAIN-017 execution-lanes migration
+
+- Task disposition: `LOGOS-APP-DEBUG-BUILD-002` is SUPERSEDED by `LOGOS-APP-DEBUG-BUILD-003`. The replacement preserves the same locked Flutter/Android Debug APK, QC, one-artifact, SHA-256 and byte-for-byte round-trip objective, and adds only an exact repair allowlist with a maximum of three evidence-led repair cycles.
+- Repair allowlist: `app/lib/screens/control_screen.dart`, `app/lib/screens/lighting_screen.dart`, `app/lib/simulator/simulator_state.dart`, `app/test/widget_test.dart`, `app/android/app/build.gradle`, and `.github/workflows/app-validation.yml` (MODIFY only). Each repair commit requires marker `LOGOS-BUILD-APP-REPAIR:LOGOS-APP-DEBUG-BUILD-003` and per-commit complete diff verification.
+- Retry is disabled by default and can be enabled only after task IN_PROGRESS. Workflow enforces the exact task/source SHA, Source Validation provenance, path allowlist and MAX_REPAIR_CYCLES=3. Workflow permissions are contents:read only; no issue write/auto-close.
+- Status at migration: task 003 DRAFT pending exact-SHA checker/workflow contract validation and Documentation Validation. The old 002 task and previous completed task evidence remain in history. No APK, new Build App run, issue trigger or physical operation is claimed.

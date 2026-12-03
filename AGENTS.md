@@ -35,3 +35,6 @@ Each workspace is a separate conversation with its own starter and 10-message co
 ## Safety and product invariants
 
 Preserve exact hardware-identity uncertainty, manufacturer evidence, ESP32-S3 memory/strap/USB/UART/JTAG constraints, Peltier/power/thermal/hydraulic/condensation protections and owner-operated ArduinoDroid flashing. The Flutter App is a local-only simulator. Never claim an App build, Firmware compile, flashing, device or physical validation without matching evidence.
+
+## Current global work-order role contract
+All roles read the full repository. Diskusi writes only canonical decision/task/checkpoint/status/memory records; Code Full implements task-scoped work; Build App validates/builds and repairs only exact task REPAIR_ALLOWLIST paths up to MAX_REPAIR_CYCLES=3. Parent authorization is sufficient for its exact enumerated cross-repository paths. See DEC-BRAIN-017 in brain/policy/MASTER_POLICY.md.

@@ -1,9 +1,18 @@
 # Logos S10 — Active Chat Transfer Checkpoint
 
-Shared checkpoint for three independent LOGOS subchats: Diskusi!, Eksekusi Code Full! and Eksekusi Build App!. New App/Firmware implementation follows CODE_WORK_PACKAGE → Code Full exact-SHA closeout → BUILD_APP_TASK. A standalone Parent-authorized source rerun is a separate, owner-authorized Build App mode with exact provenance fields. Build App remains strictly repository read-only. Only the section between the active markers authorizes current work; superseded records below are historical context.
+Shared checkpoint for three LOGOS Child work specializations: Diskusi!, Eksekusi Code Full! and Eksekusi Build App!. All roles have full-repository read access; writes remain task-scoped. Parent is the central authority for exact global work orders. Build App performs Flutter/Android QC and may perform bounded repairs only within the active task REPAIR_ALLOWLIST and MAX_REPAIR_CYCLES (default 3). Only the section between the active markers authorizes current work; superseded records below are historical context.
 
 <!-- ACTIVE_CHECKPOINT_START -->
 
+
+## Parent global execution-lanes adoption — BRAIN-GLOBAL-EXECUTION-LANES-001 — 2026-12-03
+
+- Status: IN_PROGRESS — DEC-BRAIN-017 is being adopted in LOGOS under the Parent global work order; no duplicate Child approval or local READY slot is required for its exact 27 MODIFY paths.
+- All Child roles have full-repository read access. Diskusi owns decisions, approved task packets and durable memory; Code Full owns task-scoped implementation; Build App performs Flutter/Android QC and bounded build-blocking repairs within the task's exact REPAIR_ALLOWLIST and MAX_REPAIR_CYCLES (default 3).
+- Source Validation remains SUCCESS — run 47058826393 / job 144088908336 on source ab8001c671ded5eca19cdf696878d79b0cd891ca; Documentation Validation remains SUCCESS — run 47080385701 / job 144162471238 on the original main SHA 7268d6cdb1658d599996066acc3718edb47655b1. The stale PENDING status is being reconciled.
+- LOGOS-APP-REGRESSION-001 remains COMPLETED. LOGOS-APP-DEBUG-BUILD-001 and LOGOS-FLUTTER-REBUILD-001 remain SUPERSEDED. LOGOS-APP-DEBUG-BUILD-002 is being superseded by LOGOS-APP-DEBUG-BUILD-003 with the same non-publishing Debug APK/QC/checksum/artifact round-trip objective plus bounded App/build repairs.
+- Task 003 is initially DRAFT. It remains untriggered until checker/workflow/documentation contract validations on exact SHA pass; any later Build App execution still needs the owner-authored task-003 trigger. No APK or build artifact is claimed.
+- Historical old Build App trigger issues and run outcomes remain evidence; no issue has been created, closed, or triggered by this migration.
 
 ## Parent GitHub Actions parity closeout — 2026-12-02
 
@@ -286,9 +295,9 @@ No new file is expected. Do not modify an allowed implementation file merely for
 
 The Code Full task is COMPLETED at the exact source SHA and has successful Source Validation. One linked dependent `BUILD_APP_TASK` is READY_FOR_BUILD_COMMAND. The owner starts the separate `Eksekusi Build App!` conversation with its existing starter and creates the exact owner-authored issue trigger recorded below. This checkpoint update does not create an issue or dispatch a workflow.
 
-### BUILD_APP_TASK — LOGOS-APP-DEBUG-BUILD-002 — Dependent Android debug build and artifact verification
+### SUPERSEDED TASK — LOGOS-APP-DEBUG-BUILD-002 — Dependent Android debug build and artifact verification
 
-- Status: `READY_FOR_BUILD_COMMAND` — dependent read-only Android debug build/QC task; not yet triggered.
+- Status: `SUPERSEDED` — replaced by LOGOS-APP-DEBUG-BUILD-003 under Parent DEC-BRAIN-017; original objective and acceptance evidence are preserved below.
 - Objective: Revalidate the exact Code Full source, build the Android debug APK on the pinned GitHub-hosted runner, and verify the uploaded artifact by checksum and byte-for-byte round trip.
 - Owner authorization reference: Owner direction dated 2026-12-03 requires Code Full first and a dependent Build App task after successful exact-SHA source closeout; this packet is issued under that direction and the completed Code Full closeout recorded immediately above.
 - Target workspace: `Eksekusi Build App!`
@@ -316,24 +325,58 @@ The Code Full task is COMPLETED at the exact source SHA and has successful Sourc
 - Exclusions: No App source/test/config/workflow repair; no Firmware or hardware change; no signing, release publication, Play Store, secrets, device/emulator installation, flashing, serial, GPIO, actuation or physical test.
 - Stop conditions: Source SHA is not an ancestor of main or checkout differs; any required gate fails; toolchain/lockfile mismatch occurs; a file defect is detected; APK is absent/empty/multiple; artifact checksum/size/bytes differ; or an operation falls outside this read-only scope.
 
+### BUILD_APP_TASK — LOGOS-APP-DEBUG-BUILD-003 — Dependent Android Debug APK, QC and bounded repair
+
+- Status: \`DRAFT\` — replacement task packet; checker/workflow contract validation pending; do not trigger yet.
+- Objective: Preserve the same objective as superseded task 002: revalidate the exact Code Full source, build one Android Debug APK on the pinned GitHub-hosted runner, and verify the uploaded artifact by checksum and byte-for-byte round trip. Add only a bounded repair path for build-blocking App/build defects proven by exact failing-step logs.
+- Owner authorization reference: Parent mandate \`BRAIN-GLOBAL-EXECUTION-LANES-001\` / \`DEC-BRAIN-017\`, including the owner's explicit instruction to replace LOGOS-APP-DEBUG-BUILD-002 with LOGOS-APP-DEBUG-BUILD-003 while preserving objective and acceptance. This packet is only a task definition; no build/issue dispatch is performed here.
+- Target workspace: \`Eksekusi Build App!\`
+- Build authorization mode: \`DEPENDENT_CODE_FULL_BUILD\`
+- Source closeout type: \`CODE_FULL_COMPLETED\`
+- Parent package ID: NOT APPLICABLE — dependent Code Full closeout.
+- Parent package status: NOT APPLICABLE.
+- Parent package READY evidence at authorization: NOT APPLICABLE.
+- Parent allowlisted App path(s) and operation(s): NOT APPLICABLE.
+- Code Full task ID: \`LOGOS-APP-REGRESSION-001\`
+- Code Full closeout status: \`COMPLETED\`
+- Code Full implementation SHA: \`ab8001c671ded5eca19cdf696878d79b0cd891ca\`
+- Code Full recursive source tree SHA: \`9297f4b9fa82ad1d6c239c50c7a0406f791c10f3\`
+- Exact source SHA: \`ab8001c671ded5eca19cdf696878d79b0cd891ca\`
+- Exact recursive source tree SHA: \`9297f4b9fa82ad1d6c239c50c7a0406f791c10f3\`
+- Source Validation run/job/result: \`47058826393 / 144088908336 / SUCCESS\`
+- Source Validation exact SHA: \`ab8001c671ded5eca19cdf696878d79b0cd891ca\`
+- Source closeout evidence: Code Full delta from pre-execution SHA \`644364e618efcb8f80bf3c823f09a310c6f38aca\` changed only \`app/test/widget_test.dart\` (+382 / -42), blob \`efb1f1ad7cb7921adc31eaf263a5ffe791898bf0\`. Source Validation logs show Flutter 3.50.1 / Dart 3.14.0 and 15/15 tests; all required steps passed.
+- Environment: Ubuntu 24.04; Java 17; Flutter stable 3.50.1; Dart 3.14.0; committed Pub lock; standalone \`material_ui 1.11.1\`.
+- Trigger: After the task is READY, owner-authored issue title \`LOGOS S10 — EKSEKUSI BUILD APP TRIGGER\`; body must contain exact lines \`LOGOS_BUILD_APP_TRIGGER_V1\`, \`TASK_ID=LOGOS-APP-DEBUG-BUILD-003\`, and \`EXPECTED_SOURCE_SHA=ab8001c671ded5eca19cdf696878d79b0cd891ca\`. Manual workflow_dispatch must be repository-owner initiated and carry the same task ID/source SHA.
+- Exact build scope: locked Pub resolution, Dart formatter check, \`flutter analyze --fatal-infos\`, \`flutter test --reporter expanded\`, \`flutter build apk --debug\`, repository inventory, one non-empty APK, upload/download, exact artifact count/size/SHA-256 and byte-for-byte round trip.
+- Expected artifact: private Actions artifact \`logos-s10-ultra-debug-apk\`, containing exactly \`app-debug.apk\`; retention 14 days.
+- Acceptance: Every required workflow step succeeds on the exact current source SHA; pinned toolchain/locked dependencies pass; analyzer/tests/inventory/build pass; artifact contains exactly one non-empty APK; original/downloaded size and SHA-256 match; byte-for-byte comparison passes; exact run/job/step/artifact evidence recorded.
+- Task-scoped repair boundary: Build App may repair only a build-blocking defect demonstrated by exact workflow logs, using the minimum justified change, and only these exact MODIFY paths: \`app/lib/screens/control_screen.dart\`; \`app/lib/screens/lighting_screen.dart\`; \`app/lib/simulator/simulator_state.dart\`; \`app/test/widget_test.dart\`; \`app/android/app/build.gradle\`; \`.github/workflows/app-validation.yml\`. Each repair commit message must include \`LOGOS-BUILD-APP-REPAIR:LOGOS-APP-DEBUG-BUILD-003\`. The workflow verifies every repair commit's complete diff against this exact list before a retry; no other file/path/operation is allowed.
+- REPAIR_ALLOWLIST: MODIFY app/lib/screens/control_screen.dart; MODIFY app/lib/screens/lighting_screen.dart; MODIFY app/lib/simulator/simulator_state.dart; MODIFY app/test/widget_test.dart; MODIFY app/android/app/build.gradle; MODIFY .github/workflows/app-validation.yml
+- MAX_REPAIR_CYCLES: 3
+- REPAIR_RETRY_ENABLED: NO
+- Repair retry protocol: retries are accepted only after the task state is IN_PROGRESS and REPAIR_RETRY_ENABLED is YES; push event must contain at least one commit with the exact task repair marker, every marked commit diff must be fully within REPAIR_ALLOWLIST, and total marked commits after the source base must be 1..MAX_REPAIR_CYCLES. After each repair, re-run every source/build/QC/artifact gate against the new exact pushed SHA. Do not auto-modify or auto-push files from the workflow.
+- Exclusions: no Pub manifests/lockfiles, dependency updates/new packages, generated code/assets, Firmware, signing/secrets/credentials, permission escalation, production release/publication/Play Store, device/emulator install, serial/GPIO, flashing, actuation or physical operation.
+- Stop conditions: source SHA/tree or Source Validation mismatch; task status/trigger mismatch; out-of-allowlist diff; missing repair marker; repair count exceeds 3; a defect needs an excluded path/dependency or changes product behavior; a required gate fails without a safe allowlisted repair; artifact is absent/empty/multiple or fails checksum/round trip; any signing/release/physical request.
+
 ### Independent local execution task slots
 
 | Slot | Current state | Exact consumer |
 |---|---|---|
 | CODE_WORK_PACKAGE | COMPLETED — LOGOS-APP-REGRESSION-001 at exact source SHA `ab8001c671ded5eca19cdf696878d79b0cd891ca`. | Eksekusi Code Full! |
-| BUILD_APP_TASK | READY_FOR_BUILD_COMMAND — LOGOS-APP-DEBUG-BUILD-002; dependent source SHA `ab8001c671ded5eca19cdf696878d79b0cd891ca`. | Eksekusi Build App! |
+| BUILD_APP_TASK | DRAFT — LOGOS-APP-DEBUG-BUILD-003; exact source SHA `ab8001c671ded5eca19cdf696878d79b0cd891ca`; not dispatchable until contract validation closes. | Eksekusi Build App! |
 | APP_EXECUTION_TASK | RETIRED / SUPERSEDED — old Android/Kotlin alias; not an active authorization slot. | NONE |
 
 READY_FOR_EXECUTION_COMMAND count: 0
-READY_FOR_BUILD_COMMAND count: 1
+READY_FOR_BUILD_COMMAND count: 0
 
-Each active slot may hold at most one READY task. For new App/Firmware implementation, CODE_WORK_PACKAGE is completed first; after successful exact-SHA Code Full closeout, the linked BUILD_APP_TASK is issued for App build/QC. A standalone rerun is a distinct authorization mode: the owner must authorize that exact task/SHA, the completed Parent READY package must explicitly allowlist the exact App source path(s), and exact source/tree plus successful Source Validation run/job evidence must be recorded in the READY BUILD_APP_TASK. This does not bypass the new-implementation dependency, create a Code Full implementation SHA, or authorize source writes. Build App is strictly read-only; file defects return to Code Full. No retired task is grandfathered. Existing IN_PROGRESS tasks remain in their original chats.
+Each active slot may hold at most one READY task. New App/Firmware work follows CODE_WORK_PACKAGE → Code Full exact-SHA closeout → dependent BUILD_APP_TASK. Parent global work orders authorize their exact cross-repository paths without duplicate Child approvals. Build App may perform bounded repairs only when the active task has an exact REPAIR_ALLOWLIST and MAX_REPAIR_CYCLES; every retry verifies the complete marked repair commit diff before rerunning checks. No retired task is grandfathered. Existing IN_PROGRESS tasks remain in their original chats.
 
 ### Mandatory automatic Diskusi handoff persistence
 
-At the end of every Diskusi work thread for new App/Firmware implementation, save the approved source implementation package in CODE_WORK_PACKAGE. Diskusi does not issue BUILD_APP_TASK for new implementation. After Code Full completes that package and source-level acceptance at an exact SHA, it issues the dependent BUILD_APP_TASK for read-only checks/build/QC and artifact verification. Build App has no repair allowlist or file-write permission. For a standalone Parent-source rerun, a previously verified source SHA is not sufficient by itself: require separate owner authorization for the exact task/SHA, a completed Parent package whose READY allowlist explicitly covered the App source path(s), exact source/tree identity and successful Source Validation run/job evidence. Code Full provenance fields must be recorded as NOT APPLICABLE for this closeout class. Synchronize this checkpoint, 00_WORK_STATUS.md, HANDOVER.md and CHANGELOG.md. Never infer a task from another chat's history or verbal dispatch.
+At the end of every Diskusi work thread for new App/Firmware implementation, save the approved source implementation package in CODE_WORK_PACKAGE. Diskusi does not issue BUILD_APP_TASK for new implementation. After Code Full completes that package and source-level acceptance at an exact SHA, it issues the dependent BUILD_APP_TASK for read-only checks/build/QC and artifact verification. Build App has no write permission outside the active task's exact REPAIR_ALLOWLIST and bounded retry protocol. For a standalone Parent-source rerun, a previously verified source SHA is not sufficient by itself: require separate owner authorization for the exact task/SHA, a completed Parent package whose READY allowlist explicitly covered the App source path(s), exact source/tree identity and successful Source Validation run/job evidence. Code Full provenance fields must be recorded as NOT APPLICABLE for this closeout class. Synchronize this checkpoint, 00_WORK_STATUS.md, HANDOVER.md and CHANGELOG.md. Never infer a task from another chat's history or verbal dispatch.
 
-Current state: CODE_WORK_PACKAGE = COMPLETED — LOGOS-APP-REGRESSION-001; BUILD_APP_TASK = READY_FOR_BUILD_COMMAND — LOGOS-APP-DEBUG-BUILD-002. The former standalone LOGOS-APP-DEBUG-BUILD-001 task remains SUPERSEDED and must not be revived. The app-absent bootstrap and LOGOS-FLUTTER-REBUILD-001 remain superseded. The new Build App task is dependent, strictly repository read-only and awaits the owner-authored issue trigger.
+Current state: CODE_WORK_PACKAGE = COMPLETED — LOGOS-APP-REGRESSION-001; BUILD_APP_TASK = DRAFT — LOGOS-APP-DEBUG-BUILD-003. LOGOS-APP-DEBUG-BUILD-002 is SUPERSEDED by task 003 with the same objective/acceptance plus bounded repair. LOGOS-APP-DEBUG-BUILD-001, the app-absent bootstrap and LOGOS-FLUTTER-REBUILD-001 remain SUPERSEDED. No owner issue trigger or build run is active.
 
 
 ### Single-message execution dispatch
@@ -342,7 +385,7 @@ For a new Eksekusi Code Full! or Eksekusi Build App! task, send the entire corre
 
 ### Next exact owner action
 
-The next owner action is to start the separate Eksekusi Build App! conversation with its existing starter, then create the owner-authored issue `LOGOS S10 — EKSEKUSI BUILD APP TRIGGER` with marker `LOGOS_BUILD_APP_TRIGGER_V1` and `EXPECTED_SOURCE_SHA=ab8001c671ded5eca19cdf696878d79b0cd891ca`. Build App remains unstarted until that issue is opened; no APK exists yet.
+After task 003's checker/workflow contracts pass exact-SHA Validation and Documentation Validation, update its status to READY_FOR_BUILD_COMMAND. Only then may the owner start the separate Eksekusi Build App! conversation and create the task-003 issue trigger. No issue, Build App run or APK is active now.
 <!-- ACTIVE_CHECKPOINT_END -->
 
 ## Historical checkpoint — LOGOS-FLOW-002 — COMPLETED

@@ -9,3 +9,4 @@ This directory contains repository maintenance and CI helper scripts only.
 | check_task_slots.py | Validate active Code/App task packets, consumers, starters and states |
 
 Unit tests for these scripts live in tests/repository/. Run them from the repository root with: python3 -m unittest discover -s tests/repository -p 'test_*.py' -v.
+The task-slot checker enforces exact task packets, bounded App repair allowlists, retry enablement only while IN_PROGRESS and MAX_REPAIR_CYCLES ≤ 3.

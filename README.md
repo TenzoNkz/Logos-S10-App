@@ -74,3 +74,6 @@ Canonical shared layout: `docs/architecture/REPOSITORY_ARCHITECTURE_STANDARD.md`
 - Eksekusi Code Full! has full repository read/write for its approved task.
 - Eksekusi Build App! is strictly repository read-only for commands/build/QC; all file repairs return to Code Full.
 - LOGOS Flutter source already lives under `app/`. The older app-absent bootstrap packet is superseded and must not be run.
+
+## Shared execution lanes
+All Child roles have full-repository read access. Diskusi owns discussion, decisions, approved task packets and durable memory; Code Full performs exact task-scoped implementation; Build App performs Flutter/Android QC and bounded App/build repairs inside the active task's explicit REPAIR_ALLOWLIST with MAX_REPAIR_CYCLES (default 3). The Parent package is the single authorization for its exact enumerated paths. Production release, signing, secrets, Firmware and physical operations remain separate protected boundaries.

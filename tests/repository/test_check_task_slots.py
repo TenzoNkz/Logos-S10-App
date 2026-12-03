@@ -8,7 +8,7 @@ from check_task_slots import validate_task_slots
 DEFAULT_BUILD_PACKET = """- Objective: Build one Android debug APK from the exact verified Flutter source SHA.
 - Build authorization mode: STANDALONE_PARENT_AUTHORIZED_BUILD_RERUN.
 - Source closeout type: PARENT_AUTHORIZED_SOURCE_CLOSEOUT.
-- Owner authorization reference: Owner instruction explicitly authorizes LOGOS-APP-DEBUG-BUILD-001 at exact source SHA 1111111111111111111111111111111111111111.
+- Owner authorization reference: Owner instruction explicitly authorizes LOGOS-APP-DEBUG-BUILD-003 at exact source SHA 1111111111111111111111111111111111111111.
 - Parent package ID: BRAIN-LOGOS-GITHUB-ACTIONS-PARITY-001.
 - Parent package status: COMPLETED
 - Parent package READY evidence at authorization: Owner-approved Parent package was READY_FOR_PARENT_EKSEKUSI before completion.
@@ -25,8 +25,11 @@ DEFAULT_BUILD_PACKET = """- Objective: Build one Android debug APK from the exac
 - Trigger: Owner-authored issue or controlled workflow_dispatch with exact source SHA.
 - Exact build scope: Locked Pub, formatter check, analyzer, Flutter tests, debug APK, checksum and artifact round-trip.
 - Acceptance: Exact-SHA workflow SUCCESS and byte-identical artifact verification.
-- Strict read-only boundary: No repository file may be created, edited, deleted, moved, formatted in-place or committed.
-- Exclusions: No source edits, Firmware, flashing, device access, signing or release.
+- Task-scoped repair boundary: Repairs are limited to the exact REPAIR_ALLOWLIST and MAX_REPAIR_CYCLES.
+- REPAIR_ALLOWLIST: MODIFY app/lib/screens/control_screen.dart; MODIFY app/test/widget_test.dart; MODIFY app/android/app/build.gradle; MODIFY .github/workflows/app-validation.yml.
+- MAX_REPAIR_CYCLES: 3
+- REPAIR_RETRY_ENABLED: NO
+- Exclusions: No dependencies/lockfiles, Firmware, flashing, device access, signing or release.
 - Stop conditions: Source SHA mismatch, failed checks, file defects or artifact mismatch.
 """
 
@@ -37,7 +40,7 @@ def make_checkpoint(
     code_packet_status="NONE",
     code_packet_body="",
     build_state="READY_FOR_BUILD_COMMAND",
-    build_heading="### BUILD_APP_TASK — LOGOS-APP-DEBUG-BUILD-001 — TEST APP",
+    build_heading="### BUILD_APP_TASK — LOGOS-APP-DEBUG-BUILD-003 — TEST APP",
     build_packet_status="READY_FOR_BUILD_COMMAND",
     build_packet_body=DEFAULT_BUILD_PACKET,
     aliases=True,
@@ -60,7 +63,7 @@ def make_checkpoint(
 | Slot | Current state | Exact consumer |
 |---|---|---|
 | CODE_WORK_PACKAGE | {code_state} — Code state. | Eksekusi Code Full! |
-| BUILD_APP_TASK | {build_state} — LOGOS-APP-DEBUG-BUILD-001 is the App task. | Eksekusi Build App! |
+| BUILD_APP_TASK | {build_state} — LOGOS-APP-DEBUG-BUILD-003 is the App task. | Eksekusi Build App! |
 {alias_row}<!-- ACTIVE_CHECKPOINT_END -->
 """
 
@@ -86,7 +89,7 @@ Read only {code_slot} for task authorization. Initial dispatch requires exactly 
 ## 3. Eksekusi Build App!
 ~~~text
 {build_command}
-Read only {build_slot} for App authorization. Initial dispatch requires exactly one BUILD_APP_TASK with status READY_FOR_BUILD_COMMAND. Accepted modes: DEPENDENT_CODE_FULL_BUILD + CODE_FULL_COMPLETED, or STANDALONE_PARENT_AUTHORIZED_BUILD_RERUN + PARENT_AUTHORIZED_SOURCE_CLOSEOUT. Do not demand, infer or fabricate a Code Full implementation SHA for the Parent class. No grandfathered executor exception is recognized.
+Read only {build_slot} for App authorization. Initial dispatch requires exactly one BUILD_APP_TASK with status READY_FOR_BUILD_COMMAND. Require an exact REPAIR_ALLOWLIST, MAX_REPAIR_CYCLES (default 3, maximum 3), and REPAIR_RETRY_ENABLED=NO until the task is IN_PROGRESS. Build App may repair only exact task-allowlisted paths; verify every repair commit diff and use the retry marker. Repair only exact paths in REPAIR_ALLOWLIST. MAX_REPAIR_CYCLES is capped at 3. Retries require IN_PROGRESS and REPAIR_RETRY_ENABLED=YES. Accepted modes: DEPENDENT_CODE_FULL_BUILD + CODE_FULL_COMPLETED, or STANDALONE_PARENT_AUTHORIZED_BUILD_RERUN + PARENT_AUTHORIZED_SOURCE_CLOSEOUT. Do not demand, infer or fabricate a Code Full implementation SHA for the Parent class. No grandfathered executor exception is recognized.
 ~~~
 """
 
@@ -227,13 +230,13 @@ Implement one explicitly approved App/Firmware source requirement.
         self.assertEqual(errors, [])
 
     def test_parent_authorized_packet_requires_owner_authorization(self):
-        packet = DEFAULT_BUILD_PACKET.replace("- Owner authorization reference: Owner instruction explicitly authorizes LOGOS-APP-DEBUG-BUILD-001 at exact source SHA 1111111111111111111111111111111111111111.\n", "")
+        packet = DEFAULT_BUILD_PACKET.replace("- Owner authorization reference: Owner instruction explicitly authorizes LOGOS-APP-DEBUG-BUILD-003 at exact source SHA 1111111111111111111111111111111111111111.\n", "")
         errors = validate_task_slots(make_checkpoint(build_packet_body=packet), make_prompts())
         self.assertTrue(any("separate owner authorization reference" in error for error in errors))
 
     def test_parent_authorized_packet_owner_reference_must_bind_task_id_and_source_sha(self):
         packet = DEFAULT_BUILD_PACKET.replace(
-            "- Owner authorization reference: Owner instruction explicitly authorizes LOGOS-APP-DEBUG-BUILD-001 at exact source SHA 1111111111111111111111111111111111111111.",
+            "- Owner authorization reference: Owner instruction explicitly authorizes LOGOS-APP-DEBUG-BUILD-003 at exact source SHA 1111111111111111111111111111111111111111.",
             "- Owner authorization reference: Owner instruction authorizes LOGOS-APP-OTHER-BUILD-999 at exact source SHA 1111111111111111111111111111111111111111.",
         )
         errors = validate_task_slots(make_checkpoint(build_packet_body=packet), make_prompts())
@@ -308,6 +311,42 @@ Implement one explicitly approved App/Firmware source requirement.
     def test_master_or_readme_role_mismatch_fails(self):
         errors = validate_task_slots(make_checkpoint(), make_prompts(), "Eksekusi Code Full!", "Eksekusi Build App!")
         self.assertTrue(any("brain/policy/MASTER_POLICY.md" in error for error in errors))
+
+
+    def test_build_task_requires_exact_repair_allowlist_and_retry_fields(self):
+        packet = DEFAULT_BUILD_PACKET.replace(
+            "- REPAIR_ALLOWLIST:",
+            "- RETIRED_REPAIR_ALLOWLIST:",
+        )
+        checkpoint = make_checkpoint(build_packet_body=packet)
+        errors = validate_task_slots(checkpoint, make_prompts())
+        self.assertTrue(any("REPAIR_ALLOWLIST must contain exact MODIFY" in error for error in errors))
+
+    def test_build_task_rejects_repair_paths_outside_exact_allowlist(self):
+        packet = DEFAULT_BUILD_PACKET.replace(
+            "MODIFY app/lib/screens/control_screen.dart",
+            "MODIFY firmware/main.ino",
+        )
+        errors = validate_task_slots(make_checkpoint(build_packet_body=packet), make_prompts())
+        self.assertTrue(any("outside the exact App/build allowlist boundary" in error for error in errors))
+
+    def test_build_task_rejects_lockfile_repair(self):
+        packet = DEFAULT_BUILD_PACKET.replace(
+            "MODIFY app/lib/screens/control_screen.dart",
+            "MODIFY app/pubspec.lock",
+        )
+        errors = validate_task_slots(make_checkpoint(build_packet_body=packet), make_prompts())
+        self.assertTrue(any("forbidden repair path" in error for error in errors))
+
+    def test_build_task_repair_cycle_cap_is_at_most_three(self):
+        packet = DEFAULT_BUILD_PACKET.replace("- MAX_REPAIR_CYCLES: 3", "- MAX_REPAIR_CYCLES: 4")
+        errors = validate_task_slots(make_checkpoint(build_packet_body=packet), make_prompts())
+        self.assertTrue(any("MAX_REPAIR_CYCLES must be between 1 and 3" in error for error in errors))
+
+    def test_repair_retry_cannot_be_enabled_before_in_progress(self):
+        packet = DEFAULT_BUILD_PACKET.replace("- REPAIR_RETRY_ENABLED: NO", "- REPAIR_RETRY_ENABLED: YES")
+        errors = validate_task_slots(make_checkpoint(build_packet_body=packet), make_prompts())
+        self.assertTrue(any("repair retries may be enabled only while the task status is IN_PROGRESS" in error for error in errors))
 
 
 if __name__ == "__main__":

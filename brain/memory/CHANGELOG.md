@@ -512,3 +512,11 @@ References:
 - `BUILD_APP_TASK = NONE` until Code Full completes the new package and obtains Source Validation terminal SUCCESS on the exact resulting SHA. Code Full then issues the linked dependent read-only Build App task.
 - The prior Source Validation run `46879212450` / job `143453503063` remains baseline evidence only. No new Source Validation, Android APK build or artifact is claimed by this Diskusi change.
 - No executor, Flutter/Android command, issue trigger, Firmware operation, ArduinoDroid, flashing, serial/device access, load energization or physical test was started.
+
+
+## 2026-12-03 — Parent DEC-BRAIN-017 adoption and Build App task replacement
+
+- Adopted Parent-led global execution lanes: full-repository read for all Child roles; Diskusi durable decision/task/memory writes; Code Full task-scoped implementation; Build App bounded App/build repairs within exact REPAIR_ALLOWLIST and MAX_REPAIR_CYCLES (default 3).
+- Updated the Build App checker, task templates, starter, workflow contract and runbook for exact task/source guards, repair commit markers, per-commit complete-diff allowlist enforcement and bounded push retries. Build workflow uses contents:read only and no longer closes issues or requires issues:write.
+- LOGOS-APP-DEBUG-BUILD-002 marked SUPERSEDED and task 003 created with the same non-publishing Debug APK/QC/checksum/artifact round-trip objective plus bounded repair. Task 003 remains DRAFT pending exact-SHA contract and Documentation Validation.
+- Preserved LOGOS-APP-REGRESSION-001 COMPLETED, all prior task records and Source Validation evidence. No Build App dispatch, APK, issue trigger or physical operation was started.

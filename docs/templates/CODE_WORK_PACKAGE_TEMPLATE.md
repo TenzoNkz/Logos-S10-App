@@ -59,3 +59,8 @@
 
 ## Dispatch and dependent App build handoff
 Diskusi may mark this package READY_FOR_EXECUTION_COMMAND only after every section is complete, the base SHA is current, paths are exact, dependencies and invariants are verified, and acceptance/evidence/stop conditions are objectively testable. Publish the complete packet in the bounded active checkpoint and keep exactly one Code Full task READY. Code Full implements only this packet and closes it at an exact SHA after source-level validation, full diff review and read-back. Only then does Code Full issue the linked BUILD_APP_TASK for App build/QC. Build App remains strictly repository read-only.
+
+
+## Parent shared execution lane
+
+All Child roles have full-repository read access. Parent authorization is sufficient for the exact enumerated cross-repository paths; no duplicate Child approval is required. Implementation writes remain limited to the current task's exact path/operation allowlist.

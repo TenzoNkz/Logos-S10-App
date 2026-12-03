@@ -94,10 +94,11 @@ class AppWorkflowContractTests(unittest.TestCase):
         self.assertIn('git checkout --detach "$expected"', self.build)
         self.assertIn('test "$(git rev-parse HEAD)" = "$expected"', self.build)
         self.assertIn("persist-credentials: false", self.build)
-        self.assertRegex(
-            self.build,
-            r"(?m)^permissions:\n  contents: read\n  issues: write$",
-        )
+        self.assertRegex(self.build, r"(?m)^permissions:\n  contents: read$")
+        self.assertNotIn("issues: write", self.build)
+        self.assertIn("task_id:", self.build)
+        self.assertIn("REPAIR_ALLOWLIST", self.build)
+        self.assertIn("MAX_REPAIR_CYCLES", self.build)
 
     def test_build_workflow_only_builds_debug_apk_and_is_read_only(self):
         self.assertIn("flutter build apk --debug", self.build)
@@ -107,7 +108,7 @@ class AppWorkflowContractTests(unittest.TestCase):
         self.assertNotIn("git push", self.build)
         self.assertNotRegex(self.build, r"(?m)^\s*contents:\s*write$")
 
-    def test_debug_artifact_is_downloaded_and_byte_verified_before_issue_close(self):
+    def test_debug_artifact_is_downloaded_and_byte_verified_without_issue_write(self):
         upload = self.build.index("- name: Upload Android debug APK")
         download = self.build.index(
             "- name: Download uploaded debug APK for round-trip verification"
@@ -115,10 +116,10 @@ class AppWorkflowContractTests(unittest.TestCase):
         verify = self.build.index(
             "- name: Verify artifact contents and byte-for-byte round trip"
         )
-        close = self.build.index("- name: Close successful Build App issue")
         self.assertLess(upload, download)
         self.assertLess(download, verify)
-        self.assertLess(verify, close)
+        self.assertNotIn("Close successful Build App issue", self.build)
+        self.assertNotIn("GH_TOKEN", self.build)
         self.assertRegex(self.build, r"actions/upload-artifact@[0-9a-f]{40}")
         self.assertRegex(self.build, r"actions/download-artifact@[0-9a-f]{40}")
         self.assertIn("retention-days: 14", self.build)
@@ -135,6 +136,27 @@ class AppWorkflowContractTests(unittest.TestCase):
             self.bootstrap,
         )
         self.assertNotIn("code-full-bootstrap.yml", self.build)
+
+    def test_build_workflow_retries_only_marked_allowlisted_commits_with_cycle_cap(self):
+        self.assertIn("push:", self.build)
+        self.assertIn("github.event.head_commit.message", self.build)
+        self.assertIn("LOGOS-BUILD-APP-REPAIR:", self.build)
+        self.assertIn("REPAIR_RETRY_ENABLED", self.build)
+        self.assertIn("IN_PROGRESS", self.build)
+        self.assertIn('entries = [entry.strip() for entry in sys.argv[1].split(";") if entry.strip()]', self.build)
+        self.assertIn('if f"MODIFY {sys.argv[2]}" not in entries:', self.build)
+        self.assertIn('test "${#changed_paths[@]}" -gt 0', self.build)
+        self.assertIn('test "$repair_count" -le "$max_cycles"', self.build)
+        self.assertIn('test "$repair_count" -ge 1', self.build)
+        self.assertIn('test "$retry_enabled" = "YES"', self.build)
+
+    def test_build_workflow_checks_task_contract_before_checking_out_immutable_source(self):
+        checker = self.build.index("python3 scripts/check_task_slots.py")
+        checkout = self.build.index('git checkout --detach "$expected"')
+        self.assertLess(checker, checkout)
+        self.assertIn('test "$validation_sha" = "$source_base"', self.build)
+        self.assertIn('git merge-base --is-ancestor "$source_base" origin/main', self.build)
+        self.assertIn('test "$expected" = "$source_base"', self.build)
 
 
 if __name__ == "__main__":

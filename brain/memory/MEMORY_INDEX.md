@@ -56,3 +56,10 @@ This is the ownership map for durable project information. Each fact has one can
 ## Engineering skills
 
 Nine canonical skill files live under .agents/skills/; the nine files under .github/skills/ are byte-identical compatibility mirrors. See [Skills Index](../maps/SKILLS_INDEX.md).
+
+
+## DEC-BRAIN-017 — shared execution lanes — 2026-12-03
+
+Parent Brain is the central cross-repository policy and exact-work-order authority. Every Child role has full-repository read access. Diskusi writes only canonical decisions, task packets and durable memory; Code Full performs task-scoped implementation; Build App performs Flutter/Android QC and may repair only exact active task REPAIR_ALLOWLIST paths with MAX_REPAIR_CYCLES (default 3). Retrying requires IN_PROGRESS + REPAIR_RETRY_ENABLED=YES, task-marked repair commits and per-commit complete diff verification. No dependency/lockfile, Firmware, signing/secrets, release/publication, device/serial/GPIO, flashing or physical operations are implied.
+
+Task lifecycle: LOGOS-APP-REGRESSION-001 remains COMPLETED; LOGOS-APP-DEBUG-BUILD-002 is SUPERSEDED and replaced by LOGOS-APP-DEBUG-BUILD-003 with the same Debug APK/QC/checksum/round-trip objective plus bounded repair. Task 003 begins DRAFT until exact-SHA checker/workflow contract and Documentation Validation pass. Previous Source Validation 47058826393 / 144088908336 remains SUCCESS on ab8001c671ded5eca19cdf696878d79b0cd891ca (15/15 tests). No APK or new Build App run is claimed.

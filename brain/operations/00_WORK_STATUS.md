@@ -6,9 +6,9 @@ Last updated: 2026-12-03 (Asia/Jakarta)
 
 | Field | Value |
 |---|---|
-| Session status | Parent administrative closeout verified the Code Full regression task and published one dependent READY Build App task; owner trigger remains pending |
-| Work status | CODE_WORK_PACKAGE = COMPLETED — LOGOS-APP-REGRESSION-001; BUILD_APP_TASK = READY_FOR_BUILD_COMMAND — LOGOS-APP-DEBUG-BUILD-002; source SHA `ab8001c671ded5eca19cdf696878d79b0cd891ca` passed exact-SHA Source Validation |
-| Workspace | Parent administrative closeout — Child source state verified read-only; no Child executor or Build App trigger dispatched |
+| Session status | Parent DEC-BRAIN-017 adoption in progress; current task 003 is DRAFT pending exact-SHA checker/workflow contract validation. |
+| Work status | CODE_WORK_PACKAGE = COMPLETED — LOGOS-APP-REGRESSION-001; BUILD_APP_TASK = DRAFT — LOGOS-APP-DEBUG-BUILD-003; source SHA ab8001c671ded5eca19cdf696878d79b0cd891ca passed Source Validation. |
+| Workspace | Parent global work order BRAIN-GLOBAL-EXECUTION-LANES-001; all Child roles full-repository read, task-scoped writes. |
 | LOGOS child-chat counter | PROMPT 2/10 — NORMAL |
 | Language contract | Owner-facing conversation: standard Bahasa Indonesia. Committed repository text: technical English. App-visible, accessibility, validation and status strings: English only. |
 | Canonical repository | TenzoNkz/Logos-S10-App, branch main |
@@ -16,17 +16,17 @@ Last updated: 2026-12-03 (Asia/Jakarta)
 | Existing App | Android-only Flutter project is present under `app/`; preserve source, Pub lock, package identity and Android runner |
 | Code Full Source Validation | SUCCESS — run `47058826393`, job `144088908336`, exact source SHA `ab8001c671ded5eca19cdf696878d79b0cd891ca`; Flutter 3.50.1 / Dart 3.14.0; all steps passed; tests 15/15 |
 | Completed Code Full task | LOGOS-APP-REGRESSION-001 — COMPLETED; exact diff only `app/test/widget_test.dart` (+382 / -42), blob `efb1f1ad7cb7921adc31eaf263a5ffe791898bf0` |
-| Documentation Validation | PENDING — required on the exact final administrative commit; Build App must not be triggered before SUCCESS |
+| Documentation Validation | SUCCESS — run 47080385701, job 144162471238, exact prior main SHA 7268d6cdb1658d599996066acc3718edb47655b1; new adoption commit validation pending. |
 | CODE_WORK_PACKAGE | COMPLETED — LOGOS-APP-REGRESSION-001 |
-| BUILD_APP_TASK | READY_FOR_BUILD_COMMAND — LOGOS-APP-DEBUG-BUILD-002; dependent mode; source SHA `ab8001c671ded5eca19cdf696878d79b0cd891ca`; owner trigger pending |
+| BUILD_APP_TASK | DRAFT — LOGOS-APP-DEBUG-BUILD-003; not dispatchable until checker/workflow contract validation passes. |
 | Superseded standalone task | LOGOS-APP-DEBUG-BUILD-001 — SUPERSEDED by owner instruction 2026-12-03; do not dispatch or revive |
 | Android debug APK | NOT BUILT — no APK, checksum or Actions artifact is claimed |
 | App baseline | Flutter 3.50.1 / Dart 3.14.0 / standalone material_ui 1.11.1; project `logos_s10_ultra`; application ID/namespace `com.horizon.logoss10ultra` |
 | Validation workflow | `.github/workflows/app-code-validation.yml` runs locked Pub, formatter, analyzer, App tests and inventory on App changes; Code Full must inspect exact-SHA terminal result |
-| Build App permissions | Strict repository read-only; no write/format-in-place/repair/commit. File defects return to Code Full. |
+| Build App permissions | Task-scoped bounded App/build repair only within exact REPAIR_ALLOWLIST; MAX_REPAIR_CYCLES=3; retries require IN_PROGRESS and explicit enablement; no dependency/lockfile or Firmware changes. |
 | Firmware source state | No `.ino` sketch exists under `firmware/`. Framework/GPIO allocation and physical identity remain open; ArduinoDroid compilation/flashing remains owner-operated |
 | Safety boundary | App remains local simulation only; no BLE, Wi-Fi, USB, serial, GPIO, sensor, actuator, hardware or physical integration. No ChatGPT flashing, device/serial access, load energization or physical operation |
-| Next owner action | Start the separate Eksekusi Build App! conversation and create the exact owner-authored issue trigger recorded in CHAT_TRANSFER.md; workflow remains NOT RUN and APK remains NOT BUILT until then |
+| Next owner action | No dispatch yet. First pass exact-SHA checker/workflow contract and Documentation Validation; then publish task 003 READY and await owner-authored issue trigger. |
 ## Parent Child-lane, prefix-free starter and Flutter policy adoption — verified 2026-11-30
 
 - Adopted Parent policy revision: `ee115ead17d82d928a803ee32ff543fdce00ab13` (see `BRAIN_MEMORY.md`).

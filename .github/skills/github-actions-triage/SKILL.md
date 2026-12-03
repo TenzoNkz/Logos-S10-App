@@ -1,31 +1,7 @@
----
-name: github-actions-triage
-description: Use for Logos S10 GitHub Actions workflow review, documentation CI diagnosis, runner/job/step/log inspection and exact-SHA validation evidence.
----
+# GitHub Actions triage — shared execution lanes
 
-# GitHub Actions Triage
+Diagnose exact run/attempt, source SHA, job and failing step. Check concurrency and existing runs before retry. Keep owner-trigger guards and least-privilege permissions. A job failure is not a source defect until logs establish the cause.
 
-## Objective
-Establish the actual workflow state and diagnose failures without duplicate or unauthorized side effects.
+## DEC-BRAIN-017 — task-scoped Build App repair
 
-## Procedure
-1. Identify the exact workflow file and trigger path.
-2. Inspect workflow permissions, pinned actions, concurrency, timeouts, conditions and artifact behavior.
-3. Identify the exact run ID, event, branch and head SHA.
-4. Inspect every job, step, log and terminal conclusion.
-5. Distinguish queued, in progress, cancelled, failed, skipped and successful.
-6. Read failure logs before proposing retry or repair.
-7. Compare the failed run SHA with current main and the task's source SHA.
-8. Re-run only when authorized and after determining why a rerun is appropriate.
-9. Record exact run/job IDs, SHA, root cause, repair, final state and unrun checks.
-
-## Security and reliability review
-- Use least-privilege GITHUB_TOKEN permissions.
-- Pin third-party actions to reviewed immutable SHAs where practicable.
-- Do not print secrets or pass them to untrusted actions.
-- Avoid recursive workflow triggers and duplicate concurrent releases.
-- Keep documentation validation separate from app build/release and firmware compile workflows.
-- Artifact publishing and release require explicit task authorization.
-
-## Guardrails
-A workflow definition is not evidence it ran. A green run proves only its executed steps. Never invent run state, job result or artifact provenance.
+Build App is not globally read-only. Read the active BUILD_APP_TASK and verify exact task ID, source SHA/tree, REPAIR_ALLOWLIST and MAX_REPAIR_CYCLES (default 3). Use exact failing-step logs to justify the smallest repair. Every repair commit must use the task's repair marker and its complete diff must stay within the exact allowlist. Reject retries outside the allowlist or above the cycle cap. Do not weaken tests or gates, change dependencies/lockfiles, add packages, modify Firmware, signing/secrets, token permissions, production release, device/serial/GPIO, flashing or physical behavior. Verify exact-SHA Source Validation/build/artifact evidence after each retry.

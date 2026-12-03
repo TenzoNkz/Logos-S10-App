@@ -32,3 +32,15 @@ Load `app/**`, Android runner/Gradle files, Pub files, test sources, source vali
 - `archive/**`: immutable historical records.
 
 Before every write, fetch current `main` and target blob SHA. After every write, inspect full diff, read back exact content, validate links/inventory and inspect the complete tree.
+
+
+## DEC-BRAIN-017 — current global execution-lane contract — 2026-12-03
+
+This current Parent-approved contract supersedes older contradictory role, folder-boundary and Build App read-only wording in this file. Parent Brain remains the central authority for global policy and exact cross-repository work orders. A Parent package authorizes its exact enumerated paths and operations; do not demand duplicate Child-local approvals or READY slots for those paths.
+
+- All three Child roles have full-repository read access. A load manifest describes reading, not write permissions.
+- Diskusi! is the discussion, decision, task-packet and durable-memory lane. It writes canonical checkpoint, status, handover, memory, decision and approved task-packet records only; it does not implement source or trigger external build effects.
+- Eksekusi Code Full! is the task-scoped implementation lane. It may write only exact paths and operations in its active CODE_WORK_PACKAGE or Parent global work order.
+- Eksekusi Build App! performs Flutter/Android validation, Debug APK build/QC and artifact verification. It may repair build-blocking App source/tests/Android config/designated workflow only inside the active BUILD_APP_TASK exact `REPAIR_ALLOWLIST` and `MAX_REPAIR_CYCLES` (default 3). Each retry must be based on observed failing-step evidence and pass a complete source-base-to-head allowlist diff check. Stop at the cap or any out-of-scope operation.
+- Preserve completed task records, failure evidence, production signing/release controls, Firmware, BLE/P1, OTA, dependency/lockfile, secret and physical-safety boundaries. No debug task authorizes publication, signing, device, serial, GPIO, flashing or physical work.
+- Shared findings must be reported to Parent with source provenance and assessed for every registered Child; each Child records FIXED, NOT_APPLICABLE with evidence, or UNVERIFIED/blocker.
