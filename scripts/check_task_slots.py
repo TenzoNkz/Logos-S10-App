@@ -146,7 +146,7 @@ def _ready_packet_errors(
         if not re.search(r"(?<![0-9a-f])[0-9a-f]{40}(?![0-9a-f])", packet):
             errors.append("CODE_WORK_PACKAGE: READY packet must include a 40-character base commit SHA.")
     elif slot == "BUILD_APP_TASK":
-        required = (("objective", "Objective:"), ("build authorization mode", "Build authorization mode:"), ("source closeout type", "Source closeout type:"), ("owner authorization reference", "Owner authorization reference:"), ("Parent package ID", "Parent package ID:"), ("Parent package status", "Parent package status:"), ("Parent READY evidence at authorization", "Parent package READY evidence at authorization:"), ("Parent App-path allowlist", "Parent allowlisted App path(s) and operation(s):"), ("Code Full task ID disposition", "Code Full task ID:"), ("Code Full closeout status disposition", "Code Full closeout status:"), ("Code Full implementation SHA disposition", "Code Full implementation SHA:"), ("Code Full source-tree SHA disposition", "Code Full recursive source tree SHA:"), ("exact source SHA", "Exact source SHA:"), ("source tree SHA", "Exact recursive source tree SHA:"), ("Source Validation run/job/result", "Source Validation run/job/result:"), ("Source Validation exact SHA", "Source Validation exact SHA:"), ("source closeout evidence", "Source closeout evidence:"), ("trigger", "Trigger:"), ("exact build scope", "Exact build scope:"), ("acceptance", "Acceptance:"), ("task-scoped repair boundary", "Task-scoped repair boundary:"), ("repair allowlist", "REPAIR_ALLOWLIST:"), ("repair cycle cap", "MAX_REPAIR_CYCLES:"), ("repair retry state", "REPAIR_RETRY_ENABLED:"), ("exclusions", "Exclusions:"), ("stop conditions", "Stop conditions:"))
+        required = (("objective", "Objective:"), ("build authorization mode", "Build authorization mode:"), ("source closeout type", "Source closeout type:"), ("owner authorization reference", "Owner authorization reference:"), ("Parent package ID", "Parent package ID:"), ("Parent package status", "Parent package status:"), ("Parent READY evidence at authorization", "Parent package READY evidence at authorization:"), ("Parent App-path allowlist", "Parent allowlisted App path(s) and operation(s):"), ("Code Full task ID disposition", "Code Full task ID:"), ("Code Full closeout status disposition", "Code Full closeout status:"), ("Code Full implementation SHA disposition", "Code Full implementation SHA:"), ("Code Full source-tree SHA disposition", "Code Full recursive source tree SHA:"), ("exact source SHA", "Exact source SHA:"), ("source tree SHA", "Exact recursive source tree SHA:"), ("Source Validation run/job/result", "Source Validation run/job/result:"), ("Source Validation exact SHA", "Source Validation exact SHA:"), ("source closeout evidence", "Source closeout evidence:"), ("trigger", "Trigger:"), ("exact build scope", "Exact build scope:"), ("acceptance", "Acceptance:"), ("task-scoped repair objective", "WRITE_OBJECTIVE:"), ("exact repair scope", "WRITE_SCOPE:"), ("repair base SHA", "REPAIR_BASE_SHA:"), ("repair cycle cap", "MAX_REPAIR_CYCLES:"), ("repair retry state", "REPAIR_RETRY_ENABLED:"), ("repair commit marker", "REPAIR_COMMIT_MARKER:"), ("failing step record", "Failing step record:"), ("exclusions", "Exclusions:"), ("stop conditions", "Stop conditions:"))
         source_sha = _packet_field(packet, "Exact source SHA:")
         tree_sha = _packet_field(packet, "Exact recursive source tree SHA:")
         validation_sha = _packet_field(packet, "Source Validation exact SHA:")
@@ -207,40 +207,84 @@ def _ready_packet_errors(
 
 
 def _repair_contract_errors(packet: str, packet_state: str) -> list[str]:
-    """Validate explicit path-scoped repair authority and bounded retry state."""
+    """Validate exact task-scoped repair intent, path operations and bounded retry state."""
     errors: list[str] = []
-    allowlist = _packet_raw_field(packet, "REPAIR_ALLOWLIST:")
+    objective = _packet_field(packet, "WRITE_OBJECTIVE:")
+    scope = _packet_raw_field(packet, "WRITE_SCOPE:")
+    repair_base = _packet_field(packet, "REPAIR_BASE_SHA:")
+    source_sha = _packet_field(packet, "Exact source SHA:")
     cycles_raw = _packet_field(packet, "MAX_REPAIR_CYCLES:")
     retry = _packet_field(packet, "REPAIR_RETRY_ENABLED:")
-    entries = [entry.strip() for entry in allowlist.split(";") if entry.strip()]
-    if not entries:
-        errors.append("BUILD_APP_TASK: REPAIR_ALLOWLIST must contain exact MODIFY path entries.")
-    for entry in entries:
-        match = re.fullmatch(r"MODIFY (.+)", entry)
-        if not match:
-            errors.append(f"BUILD_APP_TASK: invalid repair operation {entry!r}; only exact MODIFY entries are permitted.")
-            continue
-        path = match.group(1).rstrip(".")
-        allowed = (
-            path.startswith("app/lib/")
-            or path.startswith("app/test/")
-            or path.startswith("app/android/")
-            or path == ".github/workflows/app-validation.yml"
-        )
-        if not allowed or "*" in path or ".." in path or path.endswith("/"):
-            errors.append(f"BUILD_APP_TASK: repair path is outside the exact App/build allowlist boundary: {path}")
-        if any(token in path.lower() for token in ("pubspec", "gradle-wrapper", "firmware/", "secret", "keystore")):
-            errors.append(f"BUILD_APP_TASK: forbidden repair path: {path}")
-    try:
-        cycles = int(cycles_raw)
-        if cycles < 1 or cycles > 3:
-            errors.append("BUILD_APP_TASK: MAX_REPAIR_CYCLES must be between 1 and 3.")
-    except ValueError:
-        errors.append("BUILD_APP_TASK: MAX_REPAIR_CYCLES must be an integer.")
+    marker = _packet_field(packet, "REPAIR_COMMIT_MARKER:")
+    failure = _packet_field(packet, "Failing step record:")
+
+    required = {
+        "WRITE_OBJECTIVE": objective,
+        "WRITE_SCOPE": scope,
+        "REPAIR_BASE_SHA": repair_base,
+        "MAX_REPAIR_CYCLES": cycles_raw,
+        "REPAIR_RETRY_ENABLED": retry,
+        "REPAIR_COMMIT_MARKER": marker,
+        "Failing step record": failure,
+    }
+    for label, value in required.items():
+        if not value:
+            errors.append(f"BUILD_APP_TASK: missing {label}.")
+
+    if not re.fullmatch(r"[0-9a-f]{40}", repair_base):
+        errors.append("BUILD_APP_TASK: REPAIR_BASE_SHA must be a 40-character lowercase commit SHA.")
     if retry not in {"YES", "NO"}:
         errors.append("BUILD_APP_TASK: REPAIR_RETRY_ENABLED must be YES or NO.")
-    elif packet_state != "IN_PROGRESS" and retry != "NO":
-        errors.append("BUILD_APP_TASK: repair retries may be enabled only while the task status is IN_PROGRESS.")
+    try:
+        cycles = int(cycles_raw)
+    except ValueError:
+        cycles = -1
+        errors.append("BUILD_APP_TASK: MAX_REPAIR_CYCLES must be an integer.")
+
+    if scope.upper() == "NONE":
+        if objective.upper() != "NONE":
+            errors.append("BUILD_APP_TASK: WRITE_SCOPE=NONE requires WRITE_OBJECTIVE=NONE.")
+        if cycles != 0:
+            errors.append("BUILD_APP_TASK: WRITE_SCOPE=NONE requires MAX_REPAIR_CYCLES=0.")
+        if retry != "NO" or marker.upper() != "NONE" or failure.upper() != "NONE":
+            errors.append("BUILD_APP_TASK: run-only scope requires retry NO, marker NONE and Failing step record NONE.")
+        if source_sha and repair_base != source_sha:
+            errors.append("BUILD_APP_TASK: run-only scope requires REPAIR_BASE_SHA equal to Exact source SHA.")
+        return errors
+
+    if objective.upper() == "NONE":
+        errors.append("BUILD_APP_TASK: non-empty WRITE_SCOPE requires a specific WRITE_OBJECTIVE.")
+    entries = [entry.strip() for entry in scope.split(";") if entry.strip()]
+    if not entries:
+        errors.append("BUILD_APP_TASK: WRITE_SCOPE must contain exact path/operation entries or NONE.")
+    if len(entries) != len(set(entries)):
+        errors.append("BUILD_APP_TASK: WRITE_SCOPE contains duplicate entries.")
+    for entry in entries:
+        match = re.fullmatch(r"(MODIFY|ADD|DELETE) ([A-Za-z0-9_./-]+)", entry)
+        if not match:
+            errors.append(f"BUILD_APP_TASK: invalid WRITE_SCOPE entry {entry!r}; expected MODIFY, ADD or DELETE plus an exact relative path.")
+            continue
+        path = match.group(2)
+        if path.startswith("/") or "*" in path or any(part == ".." for part in path.split("/")) or path.endswith("/"):
+            errors.append(f"BUILD_APP_TASK: WRITE_SCOPE must use an exact safe relative path: {path}")
+        lowered = path.lower()
+        prohibited = path.startswith(("firmware/", "hardware/", "secrets/", "credentials/", "keys/")) or any(
+            token in lowered
+            for token in ("pubspec.yaml", "pubspec.lock", "gradle-wrapper", "key.properties", ".jks", ".keystore", ".p12", ".pem", ".lock", "app-release")
+        )
+        if prohibited:
+            errors.append(f"BUILD_APP_TASK: prohibited high-impact or dependency path: {path}")
+
+    if cycles < 1 or cycles > 3:
+        errors.append("BUILD_APP_TASK: MAX_REPAIR_CYCLES must be between 1 and 3 for a non-empty WRITE_SCOPE.")
+    if not re.fullmatch(r"[A-Z0-9][A-Z0-9-]{7,63}", marker):
+        errors.append("BUILD_APP_TASK: non-empty WRITE_SCOPE requires a unique uppercase REPAIR_COMMIT_MARKER.")
+    if retry == "YES" and (packet_state != "IN_PROGRESS" or not failure or failure.upper() == "NONE"):
+        errors.append("BUILD_APP_TASK: retries require IN_PROGRESS and an actual Failing step record.")
+    if retry == "NO" and failure.upper() != "NONE":
+        errors.append("BUILD_APP_TASK: Failing step record must be NONE while retries are disabled.")
+    if "REPAIR_ALLOWLIST:" in packet:
+        errors.append("BUILD_APP_TASK: legacy REPAIR_ALLOWLIST is retired; use exact WRITE_SCOPE.")
     return errors
 
 
@@ -335,16 +379,13 @@ def validate_task_slots(
             ]
             if slot == "BUILD_APP_TASK":
                 required.extend([
-                    "DEPENDENT_CODE_FULL_BUILD",
-                    "CODE_FULL_COMPLETED",
-                    "STANDALONE_PARENT_AUTHORIZED_BUILD_RERUN",
-                    "PARENT_AUTHORIZED_SOURCE_CLOSEOUT",
-                    "Do not demand, infer or fabricate a Code Full implementation SHA",
-                    "No grandfathered executor exception is recognized",
-                    "REPAIR_ALLOWLIST",
+                    "WRITE_OBJECTIVE",
+                    "WRITE_SCOPE",
+                    "REPAIR_BASE_SHA",
                     "MAX_REPAIR_CYCLES",
-                    "Repair only exact paths in REPAIR_ALLOWLIST",
-                    "IN_PROGRESS and REPAIR_RETRY_ENABLED=YES",
+                    "REPAIR_RETRY_ENABLED",
+                    "REPAIR_COMMIT_MARKER",
+                    "Failing step record",
                 ])
             for phrase in required:
                 if phrase not in section:
