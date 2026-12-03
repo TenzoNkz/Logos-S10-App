@@ -14,14 +14,14 @@ Read:
 
 | Task slot | Current state |
 |---|---|
-| CODE_WORK_PACKAGE | READY_FOR_EXECUTION_COMMAND — LOGOS-APP-REGRESSION-001; base `97972a93bd8cc5ce09867465e4b768394846da6e` |
-| BUILD_APP_TASK | NONE — Code Full issues the dependent read-only build/QC task only after exact-SHA source closeout and Source Validation |
+| CODE_WORK_PACKAGE | COMPLETED — LOGOS-APP-REGRESSION-001; exact source SHA `ab8001c671ded5eca19cdf696878d79b0cd891ca` |
+| BUILD_APP_TASK | READY_FOR_BUILD_COMMAND — LOGOS-APP-DEBUG-BUILD-002; dependent exact source SHA `ab8001c671ded5eca19cdf696878d79b0cd891ca`; owner trigger pending |
 
 ## Current verified application state
 
 - The existing Android-only Flutter project is present under `app/**`; do not bootstrap, delete, recreate or replace it.
-- Source Validation passed on exact source SHA `8971e6c0da2e45de11ea2b11769c8547a776c83e`: run `46879212450`, job `143453503063`; Flutter 3.50.1, Dart 3.14.0, locked dependencies, formatter, analyzer, Flutter tests and inventory passed.
-- `LOGOS-APP-DEBUG-BUILD-001` was superseded by the owner's 2026-12-03 Code Full-first instruction. A new Build App task is not READY and must be issued by Code Full after its successful closeout. No APK, checksum or Actions artifact is claimed.
+- Source Validation passed on exact source SHA `ab8001c671ded5eca19cdf696878d79b0cd891ca`: run `47058826393`, job `144088908336`; Flutter 3.50.1, Dart 3.14.0, locked dependencies, formatter, analyzer, 15/15 Flutter tests and inventory passed.
+- `LOGOS-APP-REGRESSION-001` is COMPLETED at exact source SHA `ab8001c671ded5eca19cdf696878d79b0cd891ca`; the only Code Full change was `app/test/widget_test.dart`. `LOGOS-APP-DEBUG-BUILD-002` is now READY in dependent mode, but its owner-authored trigger has not been opened. No APK, checksum or Actions artifact is claimed.
 - Firmware has no active `.ino` sketch. Hardware identity, framework, GPIO allocation and physical validation remain open.
 
 ## Three dedicated workspaces

@@ -9,16 +9,16 @@ Append-only evidence ledger for Flutter App source validation, Android builds an
 | Active Flutter project | PRESENT — existing Android-only Flutter project under `app/**`; no bootstrap, deletion, replacement or runner regeneration |
 | Product specification | PRESERVED at `docs/product/APP_SPECIFICATION.md` |
 | Flutter baseline | Flutter stable 3.50.1 / bundled Dart 3.14.0 / official material_ui 1.11.1 |
-| Source SHA | `8971e6c0da2e45de11ea2b11769c8547a776c83e` |
-| Source tree SHA | `a785d88b5e5aba6052a3d22b0ee7642de9f081ff` — 278 entries / 173 blobs, `truncated=false` |
-| Current source task | `LOGOS-APP-REGRESSION-001` — READY_FOR_EXECUTION_COMMAND; Code Full adds simulator acceptance regression coverage before the dependent Build App stage |
-| Source closeout baseline | Parent package `BRAIN-LOGOS-GITHUB-ACTIONS-PARITY-001` is COMPLETED and its App source closeout passed Source Validation; this is historical baseline evidence, not closeout for the current Code Full task |
+| Source SHA | `ab8001c671ded5eca19cdf696878d79b0cd891ca` |
+| Source tree SHA | `9297f4b9fa82ad1d6c239c50c7a0406f791c10f3` — complete repository tree, 279 entries, `truncated=false` |
+| Current source task | `LOGOS-APP-REGRESSION-001` — COMPLETED at exact source SHA `ab8001c671ded5eca19cdf696878d79b0cd891ca`; test-only closeout |
+| Source closeout | Code Full task `LOGOS-APP-REGRESSION-001` COMPLETED; exact Source Validation run `47058826393` / job `144088908336` passed on this implementation SHA |
 | Current Code Full allowlist | `app/test/widget_test.dart`; test-proven fixes only in `app/lib/screens/control_screen.dart`, `app/lib/screens/lighting_screen.dart` or `app/lib/simulator/simulator_state.dart` |
-| Code Full implementation SHA | PENDING — Code Full must close the current package at an exact source SHA and recursive source-tree SHA |
-| Source Validation | SUCCESS — run `46879212450`, job `143453503063`, exact source SHA `8971e6c0da2e45de11ea2b11769c8547a776c83e`; locked Pub resolution, formatter, analyzer, Flutter tests and inventory all passed |
-| Source repair | Only `app/lib/screens/control_screen.dart` received two formatter changes; no behavior or feature change |
-| CODE_WORK_PACKAGE | READY_FOR_EXECUTION_COMMAND — `LOGOS-APP-REGRESSION-001` |
-| BUILD_APP_TASK | NONE — Code Full issues a new dependent read-only task only after successful exact-SHA source closeout and Source Validation |
+| Code Full implementation SHA | `ab8001c671ded5eca19cdf696878d79b0cd891ca`; recursive repository tree `9297f4b9fa82ad1d6c239c50c7a0406f791c10f3` |
+| Source Validation | SUCCESS — run `47058826393`, job `144088908336`, exact source SHA `ab8001c671ded5eca19cdf696878d79b0cd891ca`; Flutter 3.50.1 / Dart 3.14.0; all gates passed; Flutter tests 15/15 |
+| Code Full change | Test-only: `app/test/widget_test.dart` (+382 / -42), final blob `efb1f1ad7cb7921adc31eaf263a5ffe791898bf0`; no App implementation source changed |
+| CODE_WORK_PACKAGE | COMPLETED — `LOGOS-APP-REGRESSION-001` |
+| BUILD_APP_TASK | READY_FOR_BUILD_COMMAND — `LOGOS-APP-DEBUG-BUILD-002`; dependent Code Full mode; owner issue trigger pending |
 | Superseded App tasks | `LOGOS-FLUTTER-001`, `LOGOS-FLUTTER-CODE-002`, `LOGOS-FLUTTER-REBUILD-001` and former standalone `LOGOS-APP-DEBUG-BUILD-001`; historical evidence is retained |
 | Android debug APK | NOT BUILT — the Build App workflow has not run |
 | APK SHA-256 / Actions artifact | NOT AVAILABLE — no successful build or artifact upload is recorded |
@@ -54,20 +54,18 @@ Append-only evidence ledger for Flutter App source validation, Android builds an
 
 No successful APK, checksum, emulator launch, production signature, firmware compile, flash or physical validation is claimed.
 
-## Current Build App acceptance contract — LOGOS-APP-DEBUG-BUILD-001
+## Current Build App acceptance contract — LOGOS-APP-DEBUG-BUILD-002
 
-The active READY packet is in `brain/operations/CHAT_TRANSFER.md`. It targets exact source SHA `8971e6c0da2e45de11ea2b11769c8547a776c83e`, already verified by Source Validation run `46879212450` (job `143453503063`). This is the explicitly owner-authorized standalone Parent-source mode; no Code Full implementation SHA is claimed.
+The active dependent task is READY in `brain/operations/CHAT_TRANSFER.md`. It consumes the completed Code Full task `LOGOS-APP-REGRESSION-001` at exact source SHA `ab8001c671ded5eca19cdf696878d79b0cd891ca` and complete repository tree SHA `9297f4b9fa82ad1d6c239c50c7a0406f791c10f3`. Source Validation run `47058826393`, job `144088908336`, is SUCCESS on that exact SHA.
 
-Authorization precondition: The PARENT_AUTHORIZED_SOURCE_CLOSEOUT class is backed by the completed Parent package, exact App path allowlist, recorded owner authorization and exact-SHA Source Validation SUCCESS. This authorizes only the named standalone debug build; it does not authorize App edits or revive a historical task.
-
-Acceptance requires:
-- The owner-gated workflow verifies that the requested SHA is an ancestor of `main` and checks out that exact immutable commit.
-- Java 17, Flutter 3.50.1 / Dart 3.14.0, locked Pub resolution, formatter check, fatal analyzer, full Flutter tests and repository inventory all succeed.
-- `flutter build apk --debug` succeeds and produces a non-empty debug APK.
-- The workflow records the APK byte size and SHA-256, uploads exactly one `app-debug.apk` as a private 14-day Actions artifact, downloads it again, and verifies size, SHA-256 and byte-for-byte equality.
-- The exact source SHA, run/job/step outcomes and artifact evidence are recorded. Until terminal workflow success and artifact round-trip evidence exist, the APK remains NOT BUILT / NOT VERIFIED.
-- Build App is strictly repository read-only. It must not create, edit, delete, move, format-in-place or commit any repository file. Every file defect returns to Code Full.
-
+- Authorization mode: `DEPENDENT_CODE_FULL_BUILD`; source closeout type: `CODE_FULL_COMPLETED`.
+- The Code Full delta changes only `app/test/widget_test.dart`; no App implementation source is modified by the closeout.
+- Owner trigger: issue title `LOGOS S10 — EKSEKUSI BUILD APP TRIGGER`; exact body marker `LOGOS_BUILD_APP_TRIGGER_V1`; exact line `EXPECTED_SOURCE_SHA=ab8001c671ded5eca19cdf696878d79b0cd891ca`. The Parent executor does not create this issue or dispatch the workflow.
+- Hosted environment: Ubuntu 24.04, Java 17, Flutter 3.50.1 / Dart 3.14.0, committed Pub lock and `material_ui 1.11.1`.
+- Required checks: source ancestry/exact checkout, `flutter pub get --enforce-lockfile`, formatter check, `flutter analyze --fatal-infos`, `flutter test --reporter expanded`, `flutter build apk --debug`, tracked inventory and the full artifact round trip.
+- Artifact acceptance: private `logos-s10-ultra-debug-apk` contains exactly one non-empty `app-debug.apk`, retained for 14 days. Record byte size and SHA-256; downloaded size/hash must match and `cmp` must prove byte-for-byte equality.
+- Build App remains strictly repository read-only. It must not create, edit, delete, move, format-in-place, generate, repair or commit any repository file. File defects return to Code Full under a new task.
+- Until the owner-authored issue is opened and the exact workflow reaches terminal SUCCESS, APK, checksum and artifact status remain NOT BUILT / NOT AVAILABLE. No emulator/device test is implied.
 
 ## Artifact and safety policy
 

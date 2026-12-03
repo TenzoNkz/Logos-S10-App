@@ -1,12 +1,12 @@
 # Logos S10 — Project State
 
-Last reconciled: 2026-12-03 (Asia/Jakarta) — existing Flutter App preserved; prior exact-SHA Source Validation passed; simulator regression-coverage package READY for Code Full; Build App pending; hardware design remains open
+Last reconciled: 2026-12-03 (Asia/Jakarta) — LOGOS-APP-REGRESSION-001 completed at exact source SHA ab8001c671ded5eca19cdf696878d79b0cd891ca; dependent Build App task LOGOS-APP-DEBUG-BUILD-002 READY; owner trigger pending; hardware design remains open
 
 ## Current phase
 
-**FLUTTER ANDROID SOURCE BASELINE VALIDATED — REGRESSION COVERAGE READY FOR CODE FULL; BUILD APP PENDING; HANDSET WTC REQUIREMENTS OPEN**
+**FLUTTER ANDROID CODE FULL SOURCE CLOSEOUT COMPLETED — DEPENDENT BUILD APP TASK READY; HANDSET WTC REQUIREMENTS OPEN**
 
-The repository structure follows the shared Brain/JE governance layout. The existing Android-only Flutter App remains present under app/ and its current source baseline passed exact-SHA formatter, analyzer, unit/widget tests and inventory on Flutter 3.50.1 / Dart 3.14.0. The owner has directed a Code Full-first regression-coverage pass; a new read-only Build App task will be issued only after successful exact-SHA Code Full closeout and Source Validation. Product requirements, electrical/thermal design, Firmware architecture and physical test procedures remain open.
+The repository structure follows the shared Brain/JE governance layout. The existing Android-only Flutter App remains present under app/. Code Full task LOGOS-APP-REGRESSION-001 completed at source SHA ab8001c671ded5eca19cdf696878d79b0cd891ca and tree SHA 9297f4b9fa82ad1d6c239c50c7a0406f791c10f3. Source Validation run 47058826393 / job 144088908336 succeeded on that exact SHA with Flutter 3.50.1, Dart 3.14.0 and 15/15 tests. Only app/test/widget_test.dart changed in the Code Full delta. The dependent read-only Build App task LOGOS-APP-DEBUG-BUILD-002 is READY and awaits the owner-authored issue trigger; no APK has been built. Product requirements, electrical/thermal design, Firmware architecture and physical test procedures remain open.
 
 ## Owner-provided inputs
 
