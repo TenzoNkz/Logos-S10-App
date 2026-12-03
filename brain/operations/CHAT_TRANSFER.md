@@ -327,31 +327,31 @@ The Code Full task is COMPLETED at the exact source SHA and has successful Sourc
 
 ### BUILD_APP_TASK — LOGOS-APP-DEBUG-BUILD-003 — Dependent Android Debug APK, QC and bounded repair
 
-- Status: \`DRAFT\` — replacement task packet; checker/workflow contract validation pending; do not trigger yet.
+- Status: `DRAFT` — replacement task packet; checker/workflow contract validation pending; do not trigger yet.
 - Objective: Preserve the same objective as superseded task 002: revalidate the exact Code Full source, build one Android Debug APK on the pinned GitHub-hosted runner, and verify the uploaded artifact by checksum and byte-for-byte round trip. Add only a bounded repair path for build-blocking App/build defects proven by exact failing-step logs.
-- Owner authorization reference: Parent mandate \`BRAIN-GLOBAL-EXECUTION-LANES-001\` / \`DEC-BRAIN-017\`, including the owner's explicit instruction to replace LOGOS-APP-DEBUG-BUILD-002 with LOGOS-APP-DEBUG-BUILD-003 while preserving objective and acceptance. This packet is only a task definition; no build/issue dispatch is performed here.
-- Target workspace: \`Eksekusi Build App!\`
-- Build authorization mode: \`DEPENDENT_CODE_FULL_BUILD\`
-- Source closeout type: \`CODE_FULL_COMPLETED\`
+- Owner authorization reference: Parent mandate `BRAIN-GLOBAL-EXECUTION-LANES-001` / `DEC-BRAIN-017`, including the owner's explicit instruction to replace LOGOS-APP-DEBUG-BUILD-002 with LOGOS-APP-DEBUG-BUILD-003 while preserving objective and acceptance. This packet is only a task definition; no build/issue dispatch is performed here.
+- Target workspace: `Eksekusi Build App!`
+- Build authorization mode: `DEPENDENT_CODE_FULL_BUILD`
+- Source closeout type: `CODE_FULL_COMPLETED`
 - Parent package ID: NOT APPLICABLE — dependent Code Full closeout.
 - Parent package status: NOT APPLICABLE.
 - Parent package READY evidence at authorization: NOT APPLICABLE.
 - Parent allowlisted App path(s) and operation(s): NOT APPLICABLE.
-- Code Full task ID: \`LOGOS-APP-REGRESSION-001\`
-- Code Full closeout status: \`COMPLETED\`
-- Code Full implementation SHA: \`ab8001c671ded5eca19cdf696878d79b0cd891ca\`
-- Code Full recursive source tree SHA: \`9297f4b9fa82ad1d6c239c50c7a0406f791c10f3\`
-- Exact source SHA: \`ab8001c671ded5eca19cdf696878d79b0cd891ca\`
-- Exact recursive source tree SHA: \`9297f4b9fa82ad1d6c239c50c7a0406f791c10f3\`
-- Source Validation run/job/result: \`47058826393 / 144088908336 / SUCCESS\`
-- Source Validation exact SHA: \`ab8001c671ded5eca19cdf696878d79b0cd891ca\`
-- Source closeout evidence: Code Full delta from pre-execution SHA \`644364e618efcb8f80bf3c823f09a310c6f38aca\` changed only \`app/test/widget_test.dart\` (+382 / -42), blob \`efb1f1ad7cb7921adc31eaf263a5ffe791898bf0\`. Source Validation logs show Flutter 3.50.1 / Dart 3.14.0 and 15/15 tests; all required steps passed.
-- Environment: Ubuntu 24.04; Java 17; Flutter stable 3.50.1; Dart 3.14.0; committed Pub lock; standalone \`material_ui 1.11.1\`.
-- Trigger: After the task is READY, owner-authored issue title \`LOGOS S10 — EKSEKUSI BUILD APP TRIGGER\`; body must contain exact lines \`LOGOS_BUILD_APP_TRIGGER_V1\`, \`TASK_ID=LOGOS-APP-DEBUG-BUILD-003\`, and \`EXPECTED_SOURCE_SHA=ab8001c671ded5eca19cdf696878d79b0cd891ca\`. Manual workflow_dispatch must be repository-owner initiated and carry the same task ID/source SHA.
-- Exact build scope: locked Pub resolution, Dart formatter check, \`flutter analyze --fatal-infos\`, \`flutter test --reporter expanded\`, \`flutter build apk --debug\`, repository inventory, one non-empty APK, upload/download, exact artifact count/size/SHA-256 and byte-for-byte round trip.
-- Expected artifact: private Actions artifact \`logos-s10-ultra-debug-apk\`, containing exactly \`app-debug.apk\`; retention 14 days.
+- Code Full task ID: `LOGOS-APP-REGRESSION-001`
+- Code Full closeout status: `COMPLETED`
+- Code Full implementation SHA: `ab8001c671ded5eca19cdf696878d79b0cd891ca`
+- Code Full recursive source tree SHA: `9297f4b9fa82ad1d6c239c50c7a0406f791c10f3`
+- Exact source SHA: `ab8001c671ded5eca19cdf696878d79b0cd891ca`
+- Exact recursive source tree SHA: `9297f4b9fa82ad1d6c239c50c7a0406f791c10f3`
+- Source Validation run/job/result: `47058826393 / 144088908336 / SUCCESS`
+- Source Validation exact SHA: `ab8001c671ded5eca19cdf696878d79b0cd891ca`
+- Source closeout evidence: Code Full delta from pre-execution SHA `644364e618efcb8f80bf3c823f09a310c6f38aca` changed only `app/test/widget_test.dart` (+382 / -42), blob `efb1f1ad7cb7921adc31eaf263a5ffe791898bf0`. Source Validation logs show Flutter 3.50.1 / Dart 3.14.0 and 15/15 tests; all required steps passed.
+- Environment: Ubuntu 24.04; Java 17; Flutter stable 3.50.1; Dart 3.14.0; committed Pub lock; standalone `material_ui 1.11.1`.
+- Trigger: After the task is READY, owner-authored issue title `LOGOS S10 — EKSEKUSI BUILD APP TRIGGER`; body must contain exact lines `LOGOS_BUILD_APP_TRIGGER_V1`, `TASK_ID=LOGOS-APP-DEBUG-BUILD-003`, and `EXPECTED_SOURCE_SHA=ab8001c671ded5eca19cdf696878d79b0cd891ca`. Manual workflow_dispatch must be repository-owner initiated and carry the same task ID/source SHA.
+- Exact build scope: locked Pub resolution, Dart formatter check, `flutter analyze --fatal-infos`, `flutter test --reporter expanded`, `flutter build apk --debug`, repository inventory, one non-empty APK, upload/download, exact artifact count/size/SHA-256 and byte-for-byte round trip.
+- Expected artifact: private Actions artifact `logos-s10-ultra-debug-apk`, containing exactly `app-debug.apk`; retention 14 days.
 - Acceptance: Every required workflow step succeeds on the exact current source SHA; pinned toolchain/locked dependencies pass; analyzer/tests/inventory/build pass; artifact contains exactly one non-empty APK; original/downloaded size and SHA-256 match; byte-for-byte comparison passes; exact run/job/step/artifact evidence recorded.
-- Task-scoped repair boundary: Build App may repair only a build-blocking defect demonstrated by exact workflow logs, using the minimum justified change, and only these exact MODIFY paths: \`app/lib/screens/control_screen.dart\`; \`app/lib/screens/lighting_screen.dart\`; \`app/lib/simulator/simulator_state.dart\`; \`app/test/widget_test.dart\`; \`app/android/app/build.gradle\`; \`.github/workflows/app-validation.yml\`. Each repair commit message must include \`LOGOS-BUILD-APP-REPAIR:LOGOS-APP-DEBUG-BUILD-003\`. The workflow verifies every repair commit's complete diff against this exact list before a retry; no other file/path/operation is allowed.
+- Task-scoped repair boundary: Build App may repair only a build-blocking defect demonstrated by exact workflow logs, using the minimum justified change, and only these exact MODIFY paths: `app/lib/screens/control_screen.dart`; `app/lib/screens/lighting_screen.dart`; `app/lib/simulator/simulator_state.dart`; `app/test/widget_test.dart`; `app/android/app/build.gradle`; `.github/workflows/app-validation.yml`. Each repair commit message must include `LOGOS-BUILD-APP-REPAIR:LOGOS-APP-DEBUG-BUILD-003`. The workflow verifies every repair commit's complete diff against this exact list before a retry; no other file/path/operation is allowed.
 - REPAIR_ALLOWLIST: MODIFY app/lib/screens/control_screen.dart; MODIFY app/lib/screens/lighting_screen.dart; MODIFY app/lib/simulator/simulator_state.dart; MODIFY app/test/widget_test.dart; MODIFY app/android/app/build.gradle; MODIFY .github/workflows/app-validation.yml
 - MAX_REPAIR_CYCLES: 3
 - REPAIR_RETRY_ENABLED: NO

@@ -25,6 +25,14 @@ concurrency:
   group: logos-s10-app-validation-${{ github.ref }}
   cancel-in-progress: false
 jobs:
+  skip-ordinary-push:
+    if: ${{ github.event_name == 'push' && !contains(github.event.head_commit.message, 'LOGOS-BUILD-APP-REPAIR:') }}
+    name: No-op for non-repair App pushes
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Confirm no Build App retry was requested
+        run: echo "No task-marked Build App repair commit detected; build steps intentionally not run."
+
   android:
     if: >-
       (github.event_name == 'push' && contains(github.event.head_commit.message, 'LOGOS-BUILD-APP-REPAIR:')) ||
