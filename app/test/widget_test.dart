@@ -38,7 +38,9 @@ void main() {
       expect(identical(fanAttempt, active), isTrue);
     });
 
-    test('Peltier OFF resets output and preserves Pump/Fan state and speeds', () {
+    test(
+      'Peltier OFF resets output and preserves Pump/Fan state and speeds',
+      () {
       var state = reduceSimulatorState(
         const SimulatorState(),
         const SetPeltierEnabled(true),
@@ -58,9 +60,12 @@ void main() {
       expect(stopped.fanEnabled, isTrue);
       expect(stopped.pumpSpeed, 40);
       expect(stopped.fanSpeed, 80);
-    });
+      },
+    );
 
-    test('Pump and Fan stay independently controllable when Peltier is OFF', () {
+    test(
+      'Pump and Fan stay independently controllable when Peltier is OFF',
+      () {
       var state = const SimulatorState();
       state = reduceSimulatorState(state, const SetPumpEnabled(true));
       state = reduceSimulatorState(state, const SetFanEnabled(true));
@@ -83,9 +88,12 @@ void main() {
       expect(state.peltierOutput, 50);
       expect(state.pumpSpeed, 100);
       expect(state.fanSpeed, 0);
-    });
+      },
+    );
 
-    test('Manual Peltier output requires an enabled master and Manual mode', () {
+    test(
+      'Manual Peltier output requires an enabled master and Manual mode',
+      () {
       var state = const SimulatorState();
       final offAttempt = reduceSimulatorState(
         state,
@@ -231,9 +239,9 @@ void main() {
     expect(find.text('LIGHTING EFFECT'), findsOneWidget);
   });
 
-  testWidgets('Manual and Adaptive controls expose only valid Peltier input', (
-    tester,
-  ) async {
+  testWidgets(
+    'Manual and Adaptive controls expose only valid Peltier input',
+    (tester) async {
     await tester.pumpWidget(const LogosS10App());
 
     var outputSlider = tester.widget<Slider>(
@@ -288,9 +296,9 @@ void main() {
     expect(outputSlider.onChanged, isNotNull);
   });
 
-  testWidgets('Peltier interlock preserves Pump/Fan speed controls and unlocks OFF', (
-    tester,
-  ) async {
+  testWidgets(
+    'Peltier interlock preserves Pump/Fan speed controls and unlocks OFF',
+    (tester) async {
     await tester.pumpWidget(const LogosS10App());
 
     await tester.tap(find.byKey(const ValueKey('peltier-master-switch')));
@@ -377,9 +385,9 @@ void main() {
     expect(fanSwitch.value, isFalse);
   });
 
-  testWidgets('Lighting controls update the shared telemetry RGB state', (
-    tester,
-  ) async {
+  testWidgets(
+    'Lighting controls update the shared telemetry RGB state',
+    (tester) async {
     await tester.pumpWidget(const LogosS10App());
 
     await tester.tap(find.text('Lighting'));
@@ -435,9 +443,9 @@ void main() {
     );
   });
 
-  testWidgets('Telemetry preview is simulated, derived and read-only', (
-    tester,
-  ) async {
+  testWidgets(
+    'Telemetry preview is simulated, derived and read-only',
+    (tester) async {
     await tester.pumpWidget(const LogosS10App());
 
     await tester.ensureVisible(find.text('SIM °C'));
