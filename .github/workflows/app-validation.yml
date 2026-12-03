@@ -111,11 +111,11 @@ jobs:
                 test "${#changed_paths[@]}" -gt 0
                 for path in "${changed_paths[@]}"; do
                   if ! python3 - "$allowlist" "$path" <<'PY'
-import sys
-entries = [entry.strip() for entry in sys.argv[1].split(";") if entry.strip()]
-if f"MODIFY {sys.argv[2]}" not in entries:
-    raise SystemExit(1)
-PY
+          import sys
+          entries = [entry.strip() for entry in sys.argv[1].split(";") if entry.strip()]
+          if f"MODIFY {sys.argv[2]}" not in entries:
+              raise SystemExit(1)
+          PY
                   then
                     echo "Unallowlisted repair path in $commit: $path" >&2
                     exit 1
