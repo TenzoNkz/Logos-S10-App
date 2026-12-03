@@ -18,11 +18,11 @@ Canonical authority and current state:
 
 - **Diskusi!** may read/write all repository paths except `app/**` and `firmware/**`. It owns requirements, research, design, safety records, ordinary repository maintenance and preparation of complete implementation packages. It never modifies App/Firmware implementation source or App-owned tests.
 - **Eksekusi Code Full!** consumes only one READY `CODE_WORK_PACKAGE`. It owns the approved Flutter App source and App-owned tests, ESP32-S3 Firmware as one `.ino` sketch, and explicitly scoped repository implementation/tooling.
-- **Eksekusi Build App!** consumes only one READY `BUILD_APP_TASK`. It is strictly repository read-only: dependency resolution, formatter check, analyzer, tests, Android debug APK build/QC and artifact/checksum verification only. It must never create, edit, delete, move, format-in-place or commit a repository file. Every file defect returns to Code Full; no repair allowlist or exception exists.
+- **Eksekusi Build App!** consumes only one READY Child-local `BUILD_APP_TASK`. It performs Flutter/Android checks, Debug APK/QC and artifact verification. Minimum evidence-led repairs are permitted only under exact task WRITE_OBJECTIVE/WRITE_SCOPE; WRITE_SCOPE=NONE is run-only. A non-empty scope requires a task marker, retry evidence and a 1–3 cycle cap (default 3).
 
 ## Task sequence and authorization
 
-- New App/Firmware implementation follows `Diskusi → CODE_WORK_PACKAGE → Code Full exact-SHA source closeout → dependent BUILD_APP_TASK → Build App read-only verification`.
+- New App/Firmware implementation follows `Diskusi → CODE_WORK_PACKAGE → Code Full exact-SHA source closeout → dependent BUILD_APP_TASK → Child Build App QC/artifact verification`. Parent Eksekusi is global Code Full and never runs App builds.
 - Diskusi prepares the complete Code Work Package but does not start an executor. Code Full issues the linked Build App task only after source acceptance and exact-SHA closeout.
 - A standalone Parent-authorized Build App rerun is a narrow separate mode and requires distinct owner authorization for the exact task/SHA, a completed Parent package that was READY before closeout, explicit App path/operation allowlist and successful exact-SHA Source Validation. It is not a general shortcut and does not claim Code Full implementation provenance.
 - Each task slot is independent and may contain at most one READY task. A READY slot does not authorize another lane. IN_PROGRESS work remains in its original conversation. Historical or superseded task IDs and prompts are not authorization.
@@ -50,3 +50,6 @@ This current Parent-approved contract supersedes older contradictory role, folde
 - Eksekusi Build App! performs Flutter/Android validation, Debug APK build/QC and artifact verification. It may repair build-blocking App source/tests/Android config/designated workflow only inside the active BUILD_APP_TASK exact `REPAIR_ALLOWLIST` and `MAX_REPAIR_CYCLES` (default 3). Each retry must be based on observed failing-step evidence and pass a complete source-base-to-head allowlist diff check. Stop at the cap or any out-of-scope operation.
 - Preserve completed task records, failure evidence, production signing/release controls, Firmware, BLE/P1, OTA, dependency/lockfile, secret and physical-safety boundaries. No debug task authorizes publication, signing, device, serial, GPIO, flashing or physical work.
 - Shared findings must be reported to Parent with source provenance and assessed for every registered Child; each Child records FIXED, NOT_APPLICABLE with evidence, or UNVERIFIED/blocker.
+
+## DEC-BRAIN-019 — Parent roles and Child Build App scope
+Parent Diskusi is global Child-Diskusi equivalent; Parent Eksekusi is global Child Code Full and never performs App builds. Child Build App is Child-local and may write only minimum evidence-led repairs under exact task WRITE_OBJECTIVE/WRITE_SCOPE. WRITE_SCOPE=NONE means run-only with zero repair cycles. Preserve all LOGOS product and physical-safety controls.

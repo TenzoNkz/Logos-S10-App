@@ -10,8 +10,8 @@ Canonical engineering repository for the LOGOS S10 Peltier watercooling project.
 |---|---|
 | Repository structure | Canonical governance, docs, hardware, tests and evidence paths committed; exact-SHA Documentation Validation passed |
 | Active Flutter source | PRESENT — existing Android-only Flutter project under `app/`; exact source SHA `ab8001c671ded5eca19cdf696878d79b0cd891ca` passed Source Validation |
-| CODE_WORK_PACKAGE | COMPLETED — LOGOS-APP-REGRESSION-001; test-only Code Full diff and exact-SHA validation passed |
-| BUILD_APP_TASK | READY_FOR_BUILD_COMMAND — LOGOS-APP-DEBUG-BUILD-002; dependent read-only build/QC on source SHA `ab8001c671ded5eca19cdf696878d79b0cd891ca`; owner trigger pending |
+| CODE_WORK_PACKAGE | NONE — Child-local slot cleared by Parent-owned global reset |
+| BUILD_APP_TASK | NONE — no Child-local App build task is dispatchable |
 | Superseded App tasks | LOGOS-FLUTTER-001, LOGOS-FLUTTER-CODE-002, LOGOS-FLUTTER-REBUILD-001 and standalone LOGOS-APP-DEBUG-BUILD-001; history preserved |
 | Android debug APK | NOT BUILT — Build App has not run; no APK, checksum or Actions artifact is claimed |
 
@@ -35,7 +35,7 @@ Canonical engineering repository for the LOGOS S10 Peltier watercooling project.
 |---|---|---|
 | Diskusi! | Planning / ordinary-file maintenance | Requirements, research, design and non-App/non-Firmware repository records |
 | Eksekusi Code Full! | CODE_WORK_PACKAGE | Approved Flutter App source/App-owned tests, ESP32-S3 Firmware .ino source and explicitly scoped repository code |
-| Eksekusi Build App! | BUILD_APP_TASK | Strictly read-only dependency/formatter/analyzer/test checks, Android debug APK build/QC and checksum/artifact verification; file defects return to Code Full |
+| Eksekusi Build App! | BUILD_APP_TASK | Child-local Flutter/Android checks, Debug APK/QC and artifact verification; minimum failure-driven repairs only within exact task WRITE_OBJECTIVE/WRITE_SCOPE |
 
 Each workspace is a separate conversation with an independent 10-message counter. A command does not override its matching task slot. New App work follows Diskusi → READY CODE_WORK_PACKAGE → Code Full source closeout → READY BUILD_APP_TASK → Build App.
 
@@ -76,4 +76,4 @@ Canonical shared layout: `docs/architecture/REPOSITORY_ARCHITECTURE_STANDARD.md`
 - LOGOS Flutter source already lives under `app/`. The older app-absent bootstrap packet is superseded and must not be run.
 
 ## Shared execution lanes
-All Child roles have full-repository read access. Diskusi owns discussion, decisions, approved task packets and durable memory; Code Full performs exact task-scoped implementation; Build App performs Flutter/Android QC and bounded App/build repairs inside the active task's explicit REPAIR_ALLOWLIST with MAX_REPAIR_CYCLES (default 3). The Parent package is the single authorization for its exact enumerated paths. Production release, signing, secrets, Firmware and physical operations remain separate protected boundaries.
+All Child roles have full-repository read access. Diskusi owns discussion, decisions, approved task packets and durable memory; Code Full performs exact task-scoped implementation; Child Build App performs Flutter/Android QC and minimum evidence-led repairs only within task WRITE_OBJECTIVE/WRITE_SCOPE. A Parent package is the single authorization for exact cross-repository paths. Parent Eksekusi never runs App builds. Production release, signing, secrets, Firmware and physical operations remain protected boundaries.

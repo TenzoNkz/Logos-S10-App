@@ -520,3 +520,10 @@ References:
 - Updated the Build App checker, task templates, starter, workflow contract and runbook for exact task/source guards, repair commit markers, per-commit complete-diff allowlist enforcement and bounded push retries. Build workflow uses contents:read only and no longer closes issues or requires issues:write.
 - LOGOS-APP-DEBUG-BUILD-002 marked SUPERSEDED and task 003 created with the same non-publishing Debug APK/QC/checksum/artifact round-trip objective plus bounded repair. Task 003 remains DRAFT pending exact-SHA contract and Documentation Validation.
 - Preserved LOGOS-APP-REGRESSION-001 COMPLETED, all prior task records and Source Validation evidence. No Build App dispatch, APK, issue trigger or physical operation was started.
+
+## 2026-12-04 — DEC-BRAIN-019 Parent global execution reset adopted in LOGOS
+
+- Parent Eksekusi is global Child Code Full and never runs or triggers Child Build App. Parent Diskusi is global Child-Diskusi equivalent.
+- Retired Child-local mirrors of BRAIN-GLOBAL-EXECUTION-LANES-001 and Build App task 002/003; both current task slots are NONE. Completed LOGOS-APP-REGRESSION-001 and historical failure/success evidence are preserved.
+- Standardized future Child Build App tasks on WRITE_OBJECTIVE/WRITE_SCOPE, REPAIR_BASE_SHA, task marker, retry evidence and a declared 0–3 repair-cycle cap; WRITE_SCOPE=NONE is run-only.
+- No APK/build, release/signing, Firmware, BLE/device, hardware/physical action was run. The local simulator and all electrical/thermal/hydraulic safety limits remain unchanged.

@@ -14,8 +14,8 @@ Read:
 
 | Task slot | Current state |
 |---|---|
-| CODE_WORK_PACKAGE | COMPLETED — LOGOS-APP-REGRESSION-001; exact source SHA `ab8001c671ded5eca19cdf696878d79b0cd891ca` |
-| BUILD_APP_TASK | READY_FOR_BUILD_COMMAND — LOGOS-APP-DEBUG-BUILD-002; dependent exact source SHA `ab8001c671ded5eca19cdf696878d79b0cd891ca`; owner trigger pending |
+| CODE_WORK_PACKAGE | NONE — Child-local task slot cleared by Parent-owned global reset |
+| BUILD_APP_TASK | NONE — no Child-local App build task is dispatchable |
 
 ## Current verified application state
 
@@ -28,7 +28,7 @@ Read:
 
 - **Diskusi!** — research, requirements, design, planning and ordinary repository maintenance. It may edit repository paths except `app/**` and `firmware/**`; App-owned implementation/verification tests remain Code Full work.
 - **Eksekusi Code Full!** — consumes only a READY `CODE_WORK_PACKAGE`; owns approved Flutter App implementation/App-owned tests, ESP32-S3 Firmware as one `.ino` sketch, and explicitly scoped repository implementation/tooling.
-- **Eksekusi Build App!** — consumes only a READY `BUILD_APP_TASK` after its required source closeout. It is strictly repository read-only: dependency resolution, formatter check, analyzer, tests, Android debug build/QC and artifact verification only. It must not create, edit, delete, move, format-in-place or commit any repository file. Every file defect returns to Code Full.
+- **Eksekusi Build App!** — Child-local Flutter/Android build, QC and artifact executor. It consumes only one READY `BUILD_APP_TASK` and may make minimum evidence-led repairs only under exact task `WRITE_OBJECTIVE`/`WRITE_SCOPE`. `WRITE_SCOPE=NONE` is run-only. A non-empty scope requires exact path/operation entries, a task-specific commit marker, retry evidence and a declared 1–3 repair-cycle cap (default 3).
 
 Each workspace is a separate conversation with its own starter and 10-message counter. A task already IN_PROGRESS belongs only to its original executor conversation. Never infer authorization from history or an old prompt.
 
@@ -37,4 +37,7 @@ Each workspace is a separate conversation with its own starter and 10-message co
 Preserve exact hardware-identity uncertainty, manufacturer evidence, ESP32-S3 memory/strap/USB/UART/JTAG constraints, Peltier/power/thermal/hydraulic/condensation protections and owner-operated ArduinoDroid flashing. The Flutter App is a local-only simulator. Never claim an App build, Firmware compile, flashing, device or physical validation without matching evidence.
 
 ## Current global work-order role contract
-All roles read the full repository. Diskusi writes only canonical decision/task/checkpoint/status/memory records; Code Full implements task-scoped work; Build App validates/builds and repairs only exact task REPAIR_ALLOWLIST paths up to MAX_REPAIR_CYCLES=3. Parent authorization is sufficient for its exact enumerated cross-repository paths. See DEC-BRAIN-017 in brain/policy/MASTER_POLICY.md.
+All roles read the full repository. Child task slots remain distinct. Child Build App may modify only minimum failure-driven paths explicitly listed in WRITE_SCOPE; it has no write scope when the field is NONE. Parent Eksekusi is global Code Full for exact Parent package paths and never runs App builds. See DEC-BRAIN-019 in brain/policy/MASTER_POLICY.md.
+
+## DEC-BRAIN-019 — Parent-led execution reset
+Parent Eksekusi is global Child Code Full and never runs or triggers Child App builds. Child Build App remains Child-local and task-scoped through WRITE_OBJECTIVE/WRITE_SCOPE. Both active Child task slots are NONE; completed tasks remain historical. Product, firmware, thermal/electrical, security, release and physical-safety gates remain binding.

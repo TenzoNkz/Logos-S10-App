@@ -1,7 +1,7 @@
 # LOGOS S10 — Immediate Handover
 
-> Current phase: Code Full App regression closeout completed at exact source SHA `ab8001c671ded5eca19cdf696878d79b0cd891ca`; dependent Build App task is READY and awaits owner trigger.
-> Task state: CODE_WORK_PACKAGE = COMPLETED — LOGOS-APP-REGRESSION-001. BUILD_APP_TASK = READY_FOR_BUILD_COMMAND — LOGOS-APP-DEBUG-BUILD-002.
+> Current phase: Parent-owned global reset BRAIN-GLOBAL-CHILD-EXECUTION-RESET-001 is adopting DEC-BRAIN-019. Parent Eksekusi is global Code Full and does not run App builds.
+> Task state: CODE_WORK_PACKAGE = NONE; BUILD_APP_TASK = NONE. LOGOS-APP-REGRESSION-001 remains immutable historical COMPLETED evidence; Build App task 003 is superseded. Hardware/product design remains open.
 
 ## Verified App baseline
 
@@ -32,12 +32,12 @@ The approved source contract remains `docs/product/APP_SPECIFICATION.md`. The RE
 - `.github/workflows/app-code-validation.yml` performs locked Pub resolution, formatter check, analyzer, Flutter tests, inventory and final fail-closed enforcement on App source/test changes.
 - Code Full must inspect the exact resulting source SHA, complete recursive tree, workflow run/job/step logs, full diff and every changed file read-back.
 - Only after successful Code Full closeout and exact-SHA Source Validation may Code Full issue the linked `BUILD_APP_TASK` using `DEPENDENT_CODE_FULL_BUILD` / `CODE_FULL_COMPLETED`.
-- Build App remains strictly repository read-only. It runs checks/build/QC and artifact verification only; every file defect returns to Code Full. No repair exception applies.
+- Child Build App is not universally read-only. It may repair only minimum evidence-led failures defined by exact task WRITE_OBJECTIVE/WRITE_SCOPE; WRITE_SCOPE=NONE means run-only. Parent Eksekusi never runs App builds.
 - The subsequent debug APK is a private test/install artifact, not a production release. Signing, Play publication, hardware integration and physical operation remain separately unauthorized.
 
 ## Immediate next owner action
 
-Paste the complete Eksekusi Code Full! starter from `brain/operations/CHAT_TRANSFER_PROMPTS.md` as the sole message in its dedicated conversation. It must consume only `CODE_WORK_PACKAGE — LOGOS-APP-REGRESSION-001`. Do not dispatch Build App now. Code Full issues the new linked Build App task only after successful exact-SHA closeout.
+Both Child-local task slots are NONE during the Parent global reset. The next owner action is not a local Build App trigger; continue the Parent-owned reset from Brain-Memory. Any later Child App build requires a new Child-local BUILD_APP_TASK with WRITE_OBJECTIVE/WRITE_SCOPE.
 
 ## Product, Firmware and physical-operation boundaries
 

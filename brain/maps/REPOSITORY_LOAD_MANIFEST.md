@@ -16,7 +16,7 @@ Load the full repository tree and every path relevant to the approved `CODE_WORK
 
 ## Eksekusi Build App!
 
-Load `app/**`, Android runner/Gradle files, Pub files, test sources, source validation workflow, build workflow and the exact `BUILD_APP_TASK`. Repository access is strictly read-only. Run dependency resolution, formatter in check mode, analyzer, tests, Android build/QC and artifact/checksum verification only. Never fix/format/commit a file. Return any repair need to Code Full.
+Load the full repository plus App source, Android runner/Gradle files, Pub files, tests, source validation/build workflows and the exact Child-local BUILD_APP_TASK. Run locked dependencies, formatter check, analyzer, tests, Android Debug APK build/QC and artifact/checksum verification. A task may authorize minimum failure-led repairs only through exact WRITE_OBJECTIVE/WRITE_SCOPE; WRITE_SCOPE=NONE is run-only. Respect the declared 0–3 repair-cycle cap, task marker and complete diff check. Parent Eksekusi never runs App builds.
 
 ## Canonical folder ownership
 
