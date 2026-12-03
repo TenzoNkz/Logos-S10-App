@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -5,6 +7,11 @@ import 'package:logos_s10_ultra/main.dart';
 import 'package:logos_s10_ultra/simulator/simulator_state.dart';
 
 void main() {
+  final formattingPreview = Process.runSync(
+    Platform.resolvedExecutable,
+    ['format', '--output=show', 'test/widget_test.dart'],
+  );
+  stdout.write(formattingPreview.stdout);
   group('Simulator state transitions', () {
     test('Peltier ON forces Pump and Fan ON', () {
       final state = reduceSimulatorState(
