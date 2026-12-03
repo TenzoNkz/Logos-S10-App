@@ -74,20 +74,21 @@ void main() {
 
         expect(state.pumpEnabled, isFalse);
         expect(state.fanEnabled, isFalse);
-      });
+      },
+    );
 
-      test('Output and speeds clamp to ten-point steps', () {
-        var state = reduceSimulatorState(
-          const SimulatorState(),
-          const SetPeltierEnabled(true),
-        );
-        state = reduceSimulatorState(state, const SetPeltierOutput(47));
-        state = reduceSimulatorState(state, const SetPumpSpeed(106));
-        state = reduceSimulatorState(state, const SetFanSpeed(-7));
+    test('Output and speeds clamp to ten-point steps', () {
+      var state = reduceSimulatorState(
+        const SimulatorState(),
+        const SetPeltierEnabled(true),
+      );
+      state = reduceSimulatorState(state, const SetPeltierOutput(47));
+      state = reduceSimulatorState(state, const SetPumpSpeed(106));
+      state = reduceSimulatorState(state, const SetFanSpeed(-7));
 
-        expect(state.peltierOutput, 50);
-        expect(state.pumpSpeed, 100);
-        expect(state.fanSpeed, 0);
+      expect(state.peltierOutput, 50);
+      expect(state.pumpSpeed, 100);
+      expect(state.fanSpeed, 0);
     });
 
     test(
@@ -272,7 +273,10 @@ void main() {
         find.byKey(const ValueKey('peltier-output-slider')),
       );
       expect(outputSlider.onChanged, isNull);
-      expect(find.byKey(const ValueKey('adaptive-target-field')), findsOneWidget);
+      expect(
+        find.byKey(const ValueKey('adaptive-target-field')),
+        findsOneWidget,
+      );
 
       await tester.enterText(
         find.byKey(const ValueKey('adaptive-target-field')),
