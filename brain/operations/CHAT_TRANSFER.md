@@ -1,9 +1,35 @@
 # Logos S10 — Active Chat Transfer Checkpoint
 
-Shared checkpoint for three LOGOS Child work specializations: Diskusi!, Eksekusi Code Full! and Eksekusi Build App!. All roles have full-repository read access; writes remain task-scoped. Parent is the central authority for exact global work orders. Build App performs Flutter/Android QC and may perform bounded repairs only within the active task REPAIR_ALLOWLIST and MAX_REPAIR_CYCLES (default 3). Only the section between the active markers authorizes current work; superseded records below are historical context.
+Shared checkpoint for three LOGOS Child work specializations: Diskusi!, Eksekusi Code Full! and Eksekusi Build App!. All roles have full-repository read access; writes remain task-scoped. Parent is the central authority for exact global work orders. Child Build App performs Flutter/Android QC and may make minimum evidence-led repairs only under exact task WRITE_OBJECTIVE/WRITE_SCOPE; WRITE_SCOPE=NONE is run-only. Parent Eksekusi is global Code Full and never runs App builds. Only the section between the active markers authorizes current work; superseded records below are historical context.
 
 <!-- ACTIVE_CHECKPOINT_START -->
+## Parent global child execution reset — BRAIN-GLOBAL-CHILD-EXECUTION-RESET-001 — 2026-12-04
 
+- Status: IN_PROGRESS — current cross-repository work order is owned by Brain-Memory Parent Eksekusi; this Child checkpoint is a task-state record, not a second authorization.
+- Parent authority: DEC-BRAIN-019. Parent Diskusi is the global Child-Diskusi equivalent. Parent Eksekusi is global Child Code Full for exact READY Parent paths and source-level checks; it MUST NOT trigger/run Child Build App workflows, Flutter/Gradle/Android App builds or APK/AAB artifact operations.
+- LOGOS-APP-REGRESSION-001 remains immutable historical COMPLETED evidence. Build App tasks LOGOS-APP-DEBUG-BUILD-002 and LOGOS-APP-DEBUG-BUILD-003 are SUPERSEDED; neither has been triggered. No APK, checksum or Actions artifact is claimed.
+- Current Child-local task slots are NONE/NONE. Future Build App work requires a new Child-local BUILD_APP_TASK with exact WRITE_OBJECTIVE/WRITE_SCOPE, source and validation provenance, REPAIR_BASE_SHA, marker, retry evidence and cycle cap. WRITE_SCOPE=NONE is run-only with zero repair cycles.
+- Preserve the existing Android-only Flutter simulator and local-only behavior. ESP32-S3/Peltier identity, power/thermal/hydraulic design, Firmware architecture, GPIO allocation and physical procedures remain open and governed by local requirements/safety records. No BLE, Wi-Fi, USB, serial, GPIO, sensors, actuators, hardware, signing, release, flashing or physical operation is authorized.
+
+| Slot | Current state | Exact consumer |
+|---|---|---|
+| CODE_WORK_PACKAGE | NONE — Parent owns the current global source/code work order; no Child-local Code Full task is dispatchable. | Eksekusi Code Full! |
+| BUILD_APP_TASK | NONE — no Child-local App build/QC task is dispatchable. | Eksekusi Build App! |
+
+### CODE_WORK_PACKAGE — NONE
+- Status: `NONE`
+
+### BUILD_APP_TASK — NONE
+- Status: `NONE`
+
+### Parent reset evidence
+- All three numbered Child starters are pointer-only and begin with exact bare command tokens.
+- The task-slot checker validates exact task paths/operations, WRITE_OBJECTIVE/WRITE_SCOPE, run-only NONE tasks, repair base, marker, retry evidence and cycle cap.
+- The Child Build App workflow remains owner-gated and non-publishing; it performs no repository writes itself. Ordinary pushes do not run App-build gates unless a task-marked repair commit is in progress.
+- Previous checkpoint contents and all old task packets below are retained as historical evidence only; they do not authorize current work.
+<!-- ACTIVE_CHECKPOINT_END -->
+
+## Historical checkpoint archive — non-authorizing
 
 ## Parent global execution-lanes adoption — BRAIN-GLOBAL-EXECUTION-LANES-001 — 2026-12-03
 
@@ -386,7 +412,7 @@ For a new Eksekusi Code Full! or Eksekusi Build App! task, send the entire corre
 ### Next exact owner action
 
 After task 003's checker/workflow contracts pass exact-SHA Validation and Documentation Validation, update its status to READY_FOR_BUILD_COMMAND. Only then may the owner start the separate Eksekusi Build App! conversation and create the task-003 issue trigger. No issue, Build App run or APK is active now.
-<!-- ACTIVE_CHECKPOINT_END -->
+
 
 ## Historical checkpoint — LOGOS-FLOW-002 — COMPLETED
 

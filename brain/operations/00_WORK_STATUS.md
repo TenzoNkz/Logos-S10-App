@@ -1,14 +1,14 @@
 # LOGOS S10 — Current Work Status
 
-Last updated: 2026-12-03 (Asia/Jakarta)
+Last updated: 2026-12-04 (Asia/Jakarta)
 
 > Event-driven interaction snapshot; not a background heartbeat or lock.
 
 | Field | Value |
 |---|---|
-| Session status | Parent DEC-BRAIN-017 adoption in progress; current task 003 is DRAFT pending exact-SHA checker/workflow contract validation. |
-| Work status | CODE_WORK_PACKAGE = COMPLETED — LOGOS-APP-REGRESSION-001; BUILD_APP_TASK = DRAFT — LOGOS-APP-DEBUG-BUILD-003; source SHA ab8001c671ded5eca19cdf696878d79b0cd891ca passed Source Validation. |
-| Workspace | Parent global work order BRAIN-GLOBAL-EXECUTION-LANES-001; all Child roles full-repository read, task-scoped writes. |
+| Session status | Parent BRAIN-GLOBAL-CHILD-EXECUTION-RESET-001 is adopting DEC-BRAIN-019; LOGOS Child task slots are NONE/NONE. Parent Eksekusi does not run App builds. |
+| Work status | CODE_WORK_PACKAGE = NONE; BUILD_APP_TASK = NONE. LOGOS-APP-REGRESSION-001 remains historical COMPLETED; Build App tasks 002/003 are SUPERSEDED. |
+| Workspace | Parent global work order BRAIN-GLOBAL-CHILD-EXECUTION-RESET-001; Parent Eksekusi is global Code Full, Child App builds remain local. |
 | LOGOS child-chat counter | PROMPT 2/10 — NORMAL |
 | Language contract | Owner-facing conversation: standard Bahasa Indonesia. Committed repository text: technical English. App-visible, accessibility, validation and status strings: English only. |
 | Canonical repository | TenzoNkz/Logos-S10-App, branch main |
@@ -17,16 +17,16 @@ Last updated: 2026-12-03 (Asia/Jakarta)
 | Code Full Source Validation | SUCCESS — run `47058826393`, job `144088908336`, exact source SHA `ab8001c671ded5eca19cdf696878d79b0cd891ca`; Flutter 3.50.1 / Dart 3.14.0; all steps passed; tests 15/15 |
 | Completed Code Full task | LOGOS-APP-REGRESSION-001 — COMPLETED; exact diff only `app/test/widget_test.dart` (+382 / -42), blob `efb1f1ad7cb7921adc31eaf263a5ffe791898bf0` |
 | Documentation Validation | SUCCESS — run 47080385701, job 144162471238, exact prior main SHA 7268d6cdb1658d599996066acc3718edb47655b1; new adoption commit validation pending. |
-| CODE_WORK_PACKAGE | COMPLETED — LOGOS-APP-REGRESSION-001 |
-| BUILD_APP_TASK | DRAFT — LOGOS-APP-DEBUG-BUILD-003; not dispatchable until checker/workflow contract validation passes. |
+| CODE_WORK_PACKAGE | NONE — no Child-local task dispatchable during Parent reset |
+| BUILD_APP_TASK | NONE — no Child-local App build task is dispatchable. |
 | Superseded standalone task | LOGOS-APP-DEBUG-BUILD-001 — SUPERSEDED by owner instruction 2026-12-03; do not dispatch or revive |
 | Android debug APK | NOT BUILT — no APK, checksum or Actions artifact is claimed |
 | App baseline | Flutter 3.50.1 / Dart 3.14.0 / standalone material_ui 1.11.1; project `logos_s10_ultra`; application ID/namespace `com.horizon.logoss10ultra` |
 | Validation workflow | `.github/workflows/app-code-validation.yml` runs locked Pub, formatter, analyzer, App tests and inventory on App changes; Code Full must inspect exact-SHA terminal result |
-| Build App permissions | Task-scoped bounded App/build repair only within exact REPAIR_ALLOWLIST; MAX_REPAIR_CYCLES=3; retries require IN_PROGRESS and explicit enablement; no dependency/lockfile or Firmware changes. |
+| Build App permissions | Child-local task scope only: exact WRITE_OBJECTIVE/WRITE_SCOPE; WRITE_SCOPE=NONE is run-only with MAX_REPAIR_CYCLES=0; scoped repairs require task marker, retry evidence and a 1–3 cycle cap. |
 | Firmware source state | No `.ino` sketch exists under `firmware/`. Framework/GPIO allocation and physical identity remain open; ArduinoDroid compilation/flashing remains owner-operated |
 | Safety boundary | App remains local simulation only; no BLE, Wi-Fi, USB, serial, GPIO, sensor, actuator, hardware or physical integration. No ChatGPT flashing, device/serial access, load energization or physical operation |
-| Next owner action | No dispatch yet. First pass exact-SHA checker/workflow contract and Documentation Validation; then publish task 003 READY and await owner-authored issue trigger. |
+| Next owner action | Continue Parent-owned cross-repository reset. Do not dispatch Child Build App or create a trigger issue. LOGOS task slots remain NONE/NONE. |
 ## Parent Child-lane, prefix-free starter and Flutter policy adoption — verified 2026-11-30
 
 - Adopted Parent policy revision: `ee115ead17d82d928a803ee32ff543fdce00ab13` (see `BRAIN_MEMORY.md`).
@@ -85,3 +85,9 @@ Last updated: 2026-12-03 (Asia/Jakarta)
 - Scope is limited to `app/test/widget_test.dart` and test-proven behavior mismatches in the Control, Lighting and simulator-state files named by the package.
 - The previous standalone `LOGOS-APP-DEBUG-BUILD-001` task is superseded. `BUILD_APP_TASK = NONE` until Code Full closes the new package and Source Validation succeeds on the exact resulting SHA.
 - No executor, Flutter command, Android build, issue trigger, APK artifact, Firmware operation or physical action was started in Diskusi.
+
+## Parent-owned global reset — DEC-BRAIN-019 — 2026-12-04
+
+- Parent task `BRAIN-GLOBAL-CHILD-EXECUTION-RESET-001` is IN_PROGRESS. Parent Eksekusi is global Child Code Full and does not run App builds; Child Build App remains local and may repair only under exact task WRITE_OBJECTIVE/WRITE_SCOPE.
+- LOGOS Child-local task slots are NONE/NONE. Completed LOGOS-APP-REGRESSION-001 Source Validation is historical evidence (run 47058826393 / job 144088908336; 15/15 tests; source SHA ab8001c671ded5eca19cdf696878d79b0cd891ca). Build App tasks 002 and 003 are SUPERSEDED; no APK, checksum or artifact is claimed.
+- Preserve the local-only simulator, existing Flutter app and product/hardware safety boundaries. No Firmware, device/serial/GPIO, BLE, flashing, signing, release or physical operation was performed.
