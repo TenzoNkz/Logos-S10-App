@@ -25,10 +25,14 @@ DEFAULT_BUILD_PACKET = """- Objective: Build one Android debug APK from the exac
 - Trigger: Owner-authored issue or controlled workflow_dispatch with exact source SHA.
 - Exact build scope: Locked Pub, formatter check, analyzer, Flutter tests, debug APK, checksum and artifact round-trip.
 - Acceptance: Exact-SHA workflow SUCCESS and byte-identical artifact verification.
-- Task-scoped repair boundary: Repairs are limited to the exact REPAIR_ALLOWLIST and MAX_REPAIR_CYCLES.
-- REPAIR_ALLOWLIST: MODIFY app/lib/screens/control_screen.dart; MODIFY app/test/widget_test.dart; MODIFY app/android/app/build.gradle; MODIFY .github/workflows/app-validation.yml.
+- Task-scoped repair boundary: Repairs are limited to exact task WRITE_OBJECTIVE and WRITE_SCOPE.
+- WRITE_OBJECTIVE: Fix a demonstrated build-blocking App defect only.
+- WRITE_SCOPE: MODIFY app/lib/screens/control_screen.dart; MODIFY app/test/widget_test.dart; MODIFY app/android/app/build.gradle; MODIFY .github/workflows/app-validation.yml.
+- REPAIR_BASE_SHA: 1111111111111111111111111111111111111111
 - MAX_REPAIR_CYCLES: 3
 - REPAIR_RETRY_ENABLED: NO
+- REPAIR_COMMIT_MARKER: LOGOS-APP-DEBUG-BUILD-003-REPAIR
+- Failing step record: NONE
 - Exclusions: No dependencies/lockfiles, Firmware, flashing, device access, signing or release.
 - Stop conditions: Source SHA mismatch, failed checks, file defects or artifact mismatch.
 """
@@ -89,7 +93,7 @@ Read only {code_slot} for task authorization. Initial dispatch requires exactly 
 ## 3. Eksekusi Build App!
 ~~~text
 {build_command}
-Read only {build_slot} for App authorization. Initial dispatch requires exactly one BUILD_APP_TASK with status READY_FOR_BUILD_COMMAND. Require an exact REPAIR_ALLOWLIST, MAX_REPAIR_CYCLES (default 3, maximum 3), and REPAIR_RETRY_ENABLED=NO until the task is IN_PROGRESS. Build App may repair only exact task-allowlisted paths; verify every repair commit diff and use the retry marker. Repair only exact paths in REPAIR_ALLOWLIST. MAX_REPAIR_CYCLES is capped at 3. Retries require IN_PROGRESS and REPAIR_RETRY_ENABLED=YES. Accepted modes: DEPENDENT_CODE_FULL_BUILD + CODE_FULL_COMPLETED, or STANDALONE_PARENT_AUTHORIZED_BUILD_RERUN + PARENT_AUTHORIZED_SOURCE_CLOSEOUT. Do not demand, infer or fabricate a Code Full implementation SHA for the Parent class. No grandfathered executor exception is recognized.
+Read only {build_slot} for App authorization. Initial dispatch requires exactly one BUILD_APP_TASK with status READY_FOR_BUILD_COMMAND. Follow WRITE_OBJECTIVE/WRITE_SCOPE in the exact task and the canonical policy and build-procedure files.
 ~~~
 """
 
@@ -267,10 +271,12 @@ Implement one explicitly approved App/Firmware source requirement.
         errors = validate_task_slots(make_checkpoint(build_packet_body=packet), make_prompts())
         self.assertTrue(any("standalone Parent rerun requires source closeout type" in error for error in errors))
 
-    def test_parent_authorized_starter_must_explain_conditional_sha_rule(self):
-        prompts = make_prompts().replace("Do not demand, infer or fabricate a Code Full implementation SHA", "Require Code Full SHA unconditionally")
+    def test_build_app_starter_is_pointer_only(self):
+        prompts = make_prompts()
         errors = validate_task_slots(make_checkpoint(), prompts)
-        self.assertTrue(any("starter is missing exact detection phrase" in error and "Do not demand" in error for error in errors))
+        self.assertEqual(errors, [])
+        self.assertNotIn("REPAIR_ALLOWLIST", prompts)
+        self.assertIn("WRITE_OBJECTIVE/WRITE_SCOPE", prompts)
 
     def test_dependent_code_full_mode_remains_valid_and_sequential(self):
         packet = DEFAULT_BUILD_PACKET
@@ -313,40 +319,60 @@ Implement one explicitly approved App/Firmware source requirement.
         self.assertTrue(any("brain/policy/MASTER_POLICY.md" in error for error in errors))
 
 
-    def test_build_task_requires_exact_repair_allowlist_and_retry_fields(self):
-        packet = DEFAULT_BUILD_PACKET.replace(
-            "- REPAIR_ALLOWLIST:",
-            "- RETIRED_REPAIR_ALLOWLIST:",
-        )
-        checkpoint = make_checkpoint(build_packet_body=packet)
-        errors = validate_task_slots(checkpoint, make_prompts())
-        self.assertTrue(any("REPAIR_ALLOWLIST must contain exact MODIFY" in error for error in errors))
-
-    def test_build_task_rejects_repair_paths_outside_exact_allowlist(self):
-        packet = DEFAULT_BUILD_PACKET.replace(
-            "MODIFY app/lib/screens/control_screen.dart",
-            "MODIFY firmware/main.ino",
-        )
+    def test_build_task_requires_exact_write_scope(self):
+        packet = DEFAULT_BUILD_PACKET.replace("- WRITE_SCOPE:", "- RETIRED_WRITE_SCOPE:")
         errors = validate_task_slots(make_checkpoint(build_packet_body=packet), make_prompts())
-        self.assertTrue(any("outside the exact App/build allowlist boundary" in error for error in errors))
+        self.assertTrue(any("missing WRITE_SCOPE" in error for error in errors))
+
+    def test_build_task_rejects_firmware_repair_path(self):
+        packet = DEFAULT_BUILD_PACKET.replace("MODIFY app/lib/screens/control_screen.dart", "MODIFY firmware/main.ino")
+        errors = validate_task_slots(make_checkpoint(build_packet_body=packet), make_prompts())
+        self.assertTrue(any("prohibited high-impact or dependency path" in error for error in errors))
+
+    def test_build_task_exact_path_is_not_limited_to_fixed_folders(self):
+        packet = DEFAULT_BUILD_PACKET.replace("MODIFY app/lib/screens/control_screen.dart", "MODIFY docs/validation/APP_BUILD_PROCEDURE.md")
+        errors = validate_task_slots(make_checkpoint(build_packet_body=packet), make_prompts())
+        self.assertEqual(errors, [])
 
     def test_build_task_rejects_lockfile_repair(self):
-        packet = DEFAULT_BUILD_PACKET.replace(
-            "MODIFY app/lib/screens/control_screen.dart",
-            "MODIFY app/pubspec.lock",
-        )
+        packet = DEFAULT_BUILD_PACKET.replace("MODIFY app/lib/screens/control_screen.dart", "MODIFY app/pubspec.lock")
         errors = validate_task_slots(make_checkpoint(build_packet_body=packet), make_prompts())
-        self.assertTrue(any("forbidden repair path" in error for error in errors))
+        self.assertTrue(any("prohibited high-impact or dependency path" in error for error in errors))
 
     def test_build_task_repair_cycle_cap_is_at_most_three(self):
         packet = DEFAULT_BUILD_PACKET.replace("- MAX_REPAIR_CYCLES: 3", "- MAX_REPAIR_CYCLES: 4")
         errors = validate_task_slots(make_checkpoint(build_packet_body=packet), make_prompts())
         self.assertTrue(any("MAX_REPAIR_CYCLES must be between 1 and 3" in error for error in errors))
 
-    def test_repair_retry_cannot_be_enabled_before_in_progress(self):
+    def test_repair_retry_requires_in_progress_and_failing_step_evidence(self):
         packet = DEFAULT_BUILD_PACKET.replace("- REPAIR_RETRY_ENABLED: NO", "- REPAIR_RETRY_ENABLED: YES")
+        errors = validate_task_slots(
+            make_checkpoint(build_state="IN_PROGRESS — LOGOS-APP-DEBUG-BUILD-003",
+                            build_packet_status="IN_PROGRESS",
+                            build_packet_body=packet),
+            make_prompts(),
+        )
+        self.assertTrue(any("retries require IN_PROGRESS and an actual Failing step record" in error for error in errors))
+
+    def test_run_only_none_scope_requires_zero_repair_cycles(self):
+        packet = DEFAULT_BUILD_PACKET.replace(
+            "- WRITE_OBJECTIVE: Fix a demonstrated build-blocking App defect only.",
+            "- WRITE_OBJECTIVE: NONE.",
+        ).replace(
+            "- WRITE_SCOPE: MODIFY app/lib/screens/control_screen.dart; MODIFY app/test/widget_test.dart; MODIFY app/android/app/build.gradle; MODIFY .github/workflows/app-validation.yml.",
+            "- WRITE_SCOPE: NONE",
+        ).replace("- MAX_REPAIR_CYCLES: 3", "- MAX_REPAIR_CYCLES: 0").replace(
+            "- REPAIR_COMMIT_MARKER: LOGOS-APP-DEBUG-BUILD-003-REPAIR", "- REPAIR_COMMIT_MARKER: NONE"
+        )
         errors = validate_task_slots(make_checkpoint(build_packet_body=packet), make_prompts())
-        self.assertTrue(any("repair retries may be enabled only while the task status is IN_PROGRESS" in error for error in errors))
+        self.assertEqual(errors, [])
+
+    def test_retry_requires_failing_step_record(self):
+        packet = DEFAULT_BUILD_PACKET.replace("- REPAIR_RETRY_ENABLED: NO", "- REPAIR_RETRY_ENABLED: YES").replace(
+            "- Failing step record: NONE", "- Failing step record: run 12345678901 / job 12345678902 / analyze step failed"
+        )
+        errors = validate_task_slots(make_checkpoint(build_packet_body=packet), make_prompts())
+        self.assertTrue(any("retries require IN_PROGRESS" in error for error in errors))
 
 
 if __name__ == "__main__":
