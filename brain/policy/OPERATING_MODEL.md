@@ -8,7 +8,7 @@ LOGOS uses three separate conversations with the Parent-approved role boundaries
 | Eksekusi Code Full! | Full repository read/write for the approved task | Implement, test and close at exact SHA; then issue BUILD_APP_TASK |
 | Eksekusi Build App! | Task-scoped App/build writes | Execute formatter/checks/tests/build/QC/artifact verification; minimum failure-led repairs only within exact task WRITE_OBJECTIVE/WRITE_SCOPE |
 
-Build App MUST NOT create, edit, delete, move, format-in-place or commit any repository file. Any defect that needs a file change returns to Code Full; rerun only after a new verified source SHA. No repair allowlist applies.
+Build App may commit only minimum evidence-led repairs required by an observed failing step and the active task's exact WRITE_OBJECTIVE/WRITE_SCOPE. The workflow verifies every changed path and operation, the task-specific commit marker, retry evidence and declared cycle cap. WRITE_SCOPE=NONE is run-only with zero repair cycles; no static folder-level repair allowlist applies.
 
 Task sequence: Diskusi → CODE_WORK_PACKAGE → Code Full exact-SHA closeout → Child-local BUILD_APP_TASK → Build App QC/artifact verification. Build App may make only task-scoped minimum repairs under exact WRITE_OBJECTIVE/WRITE_SCOPE. Parent Eksekusi is global Code Full and never runs App builds.
 
