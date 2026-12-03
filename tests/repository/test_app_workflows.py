@@ -99,7 +99,7 @@ class AppWorkflowContractTests(unittest.TestCase):
         self.assertIn("task_id:", self.build)
         for field in ("WRITE_OBJECTIVE", "WRITE_SCOPE", "REPAIR_BASE_SHA", "MAX_REPAIR_CYCLES", "REPAIR_RETRY_ENABLED", "REPAIR_COMMIT_MARKER", "Failing step record"):
             self.assertIn(field, self.build)
-        self.assertIn("git diff --name-status", self.build)
+        self.assertIn("git diff-tree --no-commit-id --name-status -r", self.build)
         self.assertNotIn("REPAIR_ALLOWLIST:", self.build)
 
     def test_build_workflow_only_builds_debug_apk_and_is_read_only(self):

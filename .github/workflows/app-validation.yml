@@ -1,5 +1,5 @@
 name: LOGOS S10 — Flutter Android Validation
-# Build App is owner-triggered; bounded retries require exact task allowlist and cycle-cap verification.
+# Build App is owner-triggered; any repair retry requires exact task WRITE_SCOPE and cycle-cap verification.
 # This workflow never pushes commits and never signs or publishes a release.
 on:
   workflow_dispatch:
