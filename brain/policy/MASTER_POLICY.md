@@ -55,7 +55,7 @@ LOGOS has exactly three distinct conversations. Each starter is a complete singl
 - No ArduinoDroid, flashing/upload, serial/device access, GPIO actuation, load energization or physical work is implied. Those remain owner-operated unless separately authorized with a safety procedure.
 - A new Code Full chat may consume only a READY package. A continuation in the original chat may resume its exact IN_PROGRESS package. A different/new chat must not take over an IN_PROGRESS task.
 
-### Eksekusi Build App! — single-message read-only Flutter build/QC executor
+### Eksekusi Build App! — single-message task-scoped Flutter build/QC executor
 
 - Send only the complete Eksekusi Build App! starter from brain/operations/CHAT_TRANSFER_PROMPTS.md as one message. Its first line is the exact command token.
 - Consume only the single BUILD_APP_TASK with status READY_FOR_BUILD_COMMAND. Do not look for or substitute APP_EXECUTION_TASK or CODE_EXECUTION_TASK.
@@ -104,7 +104,7 @@ LOGOS has exactly three distinct conversations. Each starter is a complete singl
 - Initial dispatch is allowed only when the matching slot is present, complete and READY. A continuation is allowed only in the original dedicated conversation when that exact task is IN_PROGRESS. Never open a parallel executor for an IN_PROGRESS task.
 - APP_EXECUTION_TASK and CODE_EXECUTION_TASK are historical/superseded aliases and are never active authorization sources.
 - New App/Firmware implementation uses a sequential dependency: CODE_WORK_PACKAGE first, followed by BUILD_APP_TASK only after successful Code Full closeout. The two task slots are never simultaneously used to authorize the same implementation scope, and no subchat may consume both slots. A separate standalone Parent-authorized rerun is not new implementation and must meet the narrow exact-task/exact-SHA contract; it is not a general dependency bypass.
-- Flutter App implementation source and App-owned tests belong to CODE_WORK_PACKAGE / Eksekusi Code Full!. Formatter/analyzer/test execution, Android debug build/QC and artifact verification belong to BUILD_APP_TASK / Eksekusi Build App!. Build App remains strictly repository read-only; all file changes return to Code Full. LOGOS-FLUTTER-001 was superseded as an active dispatch on 2026-12-01; it is historical evidence only and has no grandfathered executor exception. A future Parent-authorized standalone rerun must use a new task ID, new READY packet and explicit owner authorization; it cannot revive that task.
+- Flutter App implementation source and App-owned tests belong to CODE_WORK_PACKAGE / Eksekusi Code Full!. Formatter/analyzer/test execution, Android debug build/QC and artifact verification belong to BUILD_APP_TASK / Eksekusi Build App!. Build App may make only minimum evidence-led repairs under the active task's exact WRITE_OBJECTIVE/WRITE_SCOPE, retry marker and cycle cap. WRITE_SCOPE=NONE remains run-only with zero repair cycles. LOGOS-FLUTTER-001 was superseded as an active dispatch on 2026-12-01; it is historical evidence only and has no grandfathered executor exception. A future Parent-authorized standalone rerun must use a new task ID, new READY packet and explicit owner authorization; it cannot revive that task.
 - A Parent Brain checkpoint is the single authorization for its exact enumerated cross-repository paths only; it does not silently authorize other child paths or override local technical/safety requirements.
 
 ### Status and evidence
