@@ -88,12 +88,12 @@ def make_prompts(
 ## 2. Eksekusi Code Full!
 ~~~text
 {code_command}
-Read only {code_slot} for task authorization. Initial dispatch requires exactly one CODE_WORK_PACKAGE with status READY_FOR_EXECUTION_COMMAND.
+Read:\n- brain/operations/CHAT_TRANSFER.md — complete active {code_slot}\n- Follow the loaded Code Full task acceptance/evidence fields.
 ~~~
 ## 3. Eksekusi Build App!
 ~~~text
 {build_command}
-Read only {build_slot} for App authorization. Initial dispatch requires exactly one BUILD_APP_TASK with status READY_FOR_BUILD_COMMAND. Follow WRITE_OBJECTIVE/WRITE_SCOPE in the exact task and the canonical policy and build-procedure files.
+Read:\n- brain/operations/CHAT_TRANSFER.md — complete active {build_slot}\n- Follow task WRITE_OBJECTIVE/WRITE_SCOPE and the canonical build procedure.
 ~~~
 """
 
@@ -125,7 +125,7 @@ class TaskSlotCheckerTests(unittest.TestCase):
     def test_wrong_build_starter_slot_fails(self):
         prompts = make_prompts(build_slot="APP_EXECUTION_TASK")
         errors = validate_task_slots(make_checkpoint(), prompts)
-        self.assertTrue(any("Read only BUILD_APP_TASK" in error for error in errors))
+        self.assertTrue(any("complete active BUILD_APP_TASK" in error for error in errors))
 
     def test_wrong_build_command_fails(self):
         prompts = make_prompts(build_command="Eksekusi App!")
