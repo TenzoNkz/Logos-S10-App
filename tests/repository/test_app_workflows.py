@@ -82,10 +82,10 @@ class AppWorkflowContractTests(unittest.TestCase):
     def test_build_workflow_has_owner_and_exact_main_sha_guards(self):
         self.assertIn("workflow_dispatch:", self.build)
         self.assertIn("expected_source_sha:", self.build)
-        self.assertIn(
-            "github.event.issue.user.login == github.repository_owner",
-            self.build,
-        )
+        self.assertIn("ISSUE_AUTHOR: \${{ github.event.issue.user.login }}", self.build)
+        self.assertIn("REPOSITORY_OWNER: \${{ github.repository_owner }}", self.build)
+        self.assertIn('test "$ISSUE_AUTHOR" = "$REPOSITORY_OWNER"', self.build)
+        self.assertIn('test "$ISSUE_TITLE" = "LOGOS S10 — EKSEKUSI BUILD APP TRIGGER"', self.build)
         self.assertIn("LOGOS S10 — EKSEKUSI BUILD APP TRIGGER", self.build)
         self.assertIn("LOGOS_BUILD_APP_TRIGGER_V1", self.build)
         self.assertIn('test "$GITHUB_REF" = "refs/heads/main"', self.build)
@@ -154,6 +154,11 @@ class AppWorkflowContractTests(unittest.TestCase):
         self.assertNotIn("    if: >-", self.build)
         self.assertIn("Skip non-repair App pushes without building", self.build)
         self.assertIn("github.event_name == 'push' && !contains", self.build)
+        start = self.build.index("  skip-ordinary-push:")
+        end = self.build.index("  android:", start)
+        skip_job = self.build[start:end]
+        self.assertNotIn("\n    if:", skip_job)
+        self.assertIn("Skip non-repair App pushes without building", skip_job)
         self.assertIn("github.event_name != 'push' || contains", self.build)
 
     def test_build_workflow_checks_task_contract_before_checking_out_immutable_source(self):

@@ -26,7 +26,6 @@ concurrency:
   cancel-in-progress: false
 jobs:
   skip-ordinary-push:
-    if: ${{ github.event_name == 'push' && !contains(github.event.head_commit.message, 'LOGOS-BUILD-APP-REPAIR:') }}
     name: No-op for non-repair App pushes
     runs-on: ubuntu-24.04
     steps:
