@@ -41,7 +41,7 @@ Each workspace is a separate conversation with an independent 10-message counter
 
 ## Product and hardware boundaries
 
-- [The Flutter Android App specification](docs/product/APP_SPECIFICATION.md) is preserved. Code Full completed `LOGOS-APP-REGRESSION-001` at exact source SHA `ab8001c671ded5eca19cdf696878d79b0cd891ca`; Source Validation run `47058826393` / job `144088908336` passed 15/15 tests. The dependent read-only Build App task is READY but awaits the owner-authored trigger.
+- [The Flutter Android App specification](docs/product/APP_SPECIFICATION.md) is preserved. `LOGOS-APP-REGRESSION-001` remains historical COMPLETED evidence at exact source SHA `ab8001c671ded5eca19cdf696878d79b0cd891ca`; Source Validation run `47058826393` / job `144088908336` passed 15/15 tests. Its former dependent Build App tasks 002/003 are SUPERSEDED by the Parent-owned global reset. Current Child-local slots are NONE/NONE. Any future Build App task remains Child-local and must define exact WRITE_OBJECTIVE/WRITE_SCOPE.
 - The App is an offline, local-only simulator. No BLE, Wi-Fi, USB, serial, network, GPIO, sensor or actuator integration is authorized.
 - The ESP32-S3 module suffix and DevKitC-1 PCB revision remain physically unverified.
 - The Peltier 12708 [12 V / 8 A] is owner-selected only; exact manufacturer identity and matching datasheet remain unverified.
