@@ -21,7 +21,7 @@ Read:
 
 - The existing Android-only Flutter project is present under `app/**`; do not bootstrap, delete, recreate or replace it.
 - Source Validation passed on exact source SHA `ab8001c671ded5eca19cdf696878d79b0cd891ca`: run `47058826393`, job `144088908336`; Flutter 3.50.1, Dart 3.14.0, locked dependencies, formatter, analyzer, 15/15 Flutter tests and inventory passed.
-- `LOGOS-APP-REGRESSION-001` is COMPLETED at exact source SHA `ab8001c671ded5eca19cdf696878d79b0cd891ca`; the only Code Full change was `app/test/widget_test.dart`. `LOGOS-APP-DEBUG-BUILD-002` is now READY in dependent mode, but its owner-authored trigger has not been opened. No APK, checksum or Actions artifact is claimed.
+- `LOGOS-APP-REGRESSION-001` is historical COMPLETED evidence at exact source SHA `ab8001c671ded5eca19cdf696878d79b0cd891ca`; its only Code Full change was `app/test/widget_test.dart`. Build App tasks `LOGOS-APP-DEBUG-BUILD-002` and `LOGOS-APP-DEBUG-BUILD-003` are SUPERSEDED by the 2026-12-04 Parent reset. No Child-local Build App task is active; no APK, checksum or Actions artifact is claimed.
 - Firmware has no active `.ino` sketch. Hardware identity, framework, GPIO allocation and physical validation remain open.
 
 ## Three dedicated workspaces
