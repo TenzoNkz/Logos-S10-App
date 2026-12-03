@@ -30,29 +30,27 @@ jobs:
     name: No-op for non-repair App pushes
     runs-on: ubuntu-24.04
     steps:
+      - name: Skip non-repair App pushes without building
+        if: ${{ github.event_name == 'push' && !contains(github.event.head_commit.message, 'LOGOS-BUILD-APP-REPAIR:') }}
+        run: echo "No task-marked repair commit; skip Build App steps successfully."
       - name: Confirm no Build App retry was requested
+        if: ${{ github.event_name != 'push' || contains(github.event.head_commit.message, 'LOGOS-BUILD-APP-REPAIR:') }}
         run: echo "No task-marked Build App repair commit detected; build steps intentionally not run."
 
   android:
-    if: >-
-      (github.event_name == 'push' && contains(github.event.head_commit.message, 'LOGOS-BUILD-APP-REPAIR:')) ||
-      github.event_name == 'workflow_dispatch' ||
-      (
-        github.event.issue.user.login == github.repository_owner &&
-        github.event.issue.title == 'LOGOS S10 — EKSEKUSI BUILD APP TRIGGER' &&
-        contains(github.event.issue.body, 'LOGOS_BUILD_APP_TRIGGER_V1')
-      )
     name: Flutter source checks and Android debug APK
     runs-on: ubuntu-24.04
     timeout-minutes: 45
     steps:
       - name: Checkout complete main history
+        if: ${{ github.event_name != 'push' || contains(github.event.head_commit.message, 'LOGOS-BUILD-APP-REPAIR:') }}
         uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
           ref: main
           fetch-depth: 0
           persist-credentials: false
       - name: Verify task slot, owner trigger, exact source and bounded repair commits
+        if: ${{ github.event_name != 'push' || contains(github.event.head_commit.message, 'LOGOS-BUILD-APP-REPAIR:') }}
         working-directory: .
         shell: bash
         env:
@@ -171,6 +169,7 @@ PY
           echo "BUILD_TASK_ID=$task_id" >> "$GITHUB_ENV"
           echo "VERIFIED_SOURCE_SHA=$expected"
       - name: Verify complete Flutter project
+        if: ${{ github.event_name != 'push' || contains(github.event.head_commit.message, 'LOGOS-BUILD-APP-REPAIR:') }}
         shell: bash
         run: |
           set -euo pipefail
@@ -181,17 +180,20 @@ PY
           test -f app/android/gradlew.bat
           test -s app/android/gradle/wrapper/gradle-wrapper.jar
       - name: Set up Java 17
+        if: ${{ github.event_name != 'push' || contains(github.event.head_commit.message, 'LOGOS-BUILD-APP-REPAIR:') }}
         uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961 # v5
         with:
           distribution: temurin
           java-version: '17'
       - name: Set up pinned Flutter stable
+        if: ${{ github.event_name != 'push' || contains(github.event.head_commit.message, 'LOGOS-BUILD-APP-REPAIR:') }}
         uses: subosito/flutter-action@44ac965b96f18d999802d4b807e3256d5a3f9fa1 # v2.16.0
         with:
           channel: stable
           flutter-version: '3.50.1'
           cache: true
       - name: Accept Android SDK licenses on the hosted runner
+        if: ${{ github.event_name != 'push' || contains(github.event.head_commit.message, 'LOGOS-BUILD-APP-REPAIR:') }}
         shell: bash
         run: |
           set -euo pipefail
@@ -206,6 +208,7 @@ PY
           test "$license_status" -eq 0
           echo "ANDROID_SDK_LICENSES_ACCEPTED=PASS"
       - name: Record SDK and Android toolchain diagnosis
+        if: ${{ github.event_name != 'push' || contains(github.event.head_commit.message, 'LOGOS-BUILD-APP-REPAIR:') }}
         shell: bash
         run: |
           set -euo pipefail
@@ -214,21 +217,27 @@ PY
           java -version
           flutter doctor -v
       - name: Resolve locked Pub dependencies
+        if: ${{ github.event_name != 'push' || contains(github.event.head_commit.message, 'LOGOS-BUILD-APP-REPAIR:') }}
         working-directory: app
         run: flutter pub get --enforce-lockfile
       - name: Check Dart formatting
+        if: ${{ github.event_name != 'push' || contains(github.event.head_commit.message, 'LOGOS-BUILD-APP-REPAIR:') }}
         working-directory: app
         run: dart format --output=none --set-exit-if-changed lib test
       - name: Analyze Flutter application
+        if: ${{ github.event_name != 'push' || contains(github.event.head_commit.message, 'LOGOS-BUILD-APP-REPAIR:') }}
         working-directory: app
         run: flutter analyze --fatal-infos
       - name: Run unit and widget tests
+        if: ${{ github.event_name != 'push' || contains(github.event.head_commit.message, 'LOGOS-BUILD-APP-REPAIR:') }}
         working-directory: app
         run: flutter test --reporter expanded
       - name: Build Android debug APK
+        if: ${{ github.event_name != 'push' || contains(github.event.head_commit.message, 'LOGOS-BUILD-APP-REPAIR:') }}
         working-directory: app
         run: flutter build apk --debug
       - name: Verify APK and record SHA-256
+        if: ${{ github.event_name != 'push' || contains(github.event.head_commit.message, 'LOGOS-BUILD-APP-REPAIR:') }}
         id: apk
         working-directory: app
         shell: bash
@@ -247,8 +256,10 @@ PY
           echo "APK_SIZE_BYTES=$apk_size"
           echo "APK_SHA256=$apk_sha256"
       - name: Validate repository inventory
+        if: ${{ github.event_name != 'push' || contains(github.event.head_commit.message, 'LOGOS-BUILD-APP-REPAIR:') }}
         run: python3 scripts/check_repository_inventory.py
       - name: Upload Android debug APK
+        if: ${{ github.event_name != 'push' || contains(github.event.head_commit.message, 'LOGOS-BUILD-APP-REPAIR:') }}
         uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
         with:
           name: logos-s10-ultra-debug-apk
@@ -256,11 +267,13 @@ PY
           if-no-files-found: error
           retention-days: 14
       - name: Download uploaded debug APK for round-trip verification
+        if: ${{ github.event_name != 'push' || contains(github.event.head_commit.message, 'LOGOS-BUILD-APP-REPAIR:') }}
         uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2, verified release commit
         with:
           name: logos-s10-ultra-debug-apk
           path: ${{ runner.temp }}/logos-s10-ultra-debug-apk
       - name: Verify artifact contents and byte-for-byte round trip
+        if: ${{ github.event_name != 'push' || contains(github.event.head_commit.message, 'LOGOS-BUILD-APP-REPAIR:') }}
         shell: bash
         env:
           EXPECTED_APK_SHA256: ${{ steps.apk.outputs.sha256 }}

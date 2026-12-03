@@ -150,6 +150,12 @@ class AppWorkflowContractTests(unittest.TestCase):
         self.assertIn('test "$repair_count" -ge 1', self.build)
         self.assertIn('test "$retry_enabled" = "YES"', self.build)
 
+    def test_unmarked_app_push_is_successful_noop_not_empty_failed_run(self):
+        self.assertNotIn("    if: >-", self.build)
+        self.assertIn("Skip non-repair App pushes without building", self.build)
+        self.assertIn("github.event_name == 'push' && !contains", self.build)
+        self.assertIn("github.event_name != 'push' || contains", self.build)
+
     def test_build_workflow_checks_task_contract_before_checking_out_immutable_source(self):
         checker = self.build.index("python3 scripts/check_task_slots.py")
         checkout = self.build.index('git checkout --detach "$expected"')
