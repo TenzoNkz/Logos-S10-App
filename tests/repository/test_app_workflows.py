@@ -82,8 +82,8 @@ class AppWorkflowContractTests(unittest.TestCase):
     def test_build_workflow_has_owner_and_exact_main_sha_guards(self):
         self.assertIn("workflow_dispatch:", self.build)
         self.assertIn("expected_source_sha:", self.build)
-        self.assertIn("ISSUE_AUTHOR: \${{ github.event.issue.user.login }}", self.build)
-        self.assertIn("REPOSITORY_OWNER: \${{ github.repository_owner }}", self.build)
+        self.assertIn("ISSUE_AUTHOR: ${{ github.event.issue.user.login }}", self.build)
+        self.assertIn("REPOSITORY_OWNER: ${{ github.repository_owner }}", self.build)
         self.assertIn('test "$ISSUE_AUTHOR" = "$REPOSITORY_OWNER"', self.build)
         self.assertIn('test "$ISSUE_TITLE" = "LOGOS S10 — EKSEKUSI BUILD APP TRIGGER"', self.build)
         self.assertIn("LOGOS S10 — EKSEKUSI BUILD APP TRIGGER", self.build)
