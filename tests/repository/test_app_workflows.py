@@ -151,15 +151,17 @@ class AppWorkflowContractTests(unittest.TestCase):
         self.assertIn('test "$retry_enabled" = "YES"', self.build)
 
     def test_unmarked_app_push_is_successful_noop_not_empty_failed_run(self):
-        self.assertNotIn("    if: >-", self.build)
-        self.assertIn("Skip non-repair App pushes without building", self.build)
-        self.assertIn("github.event_name == 'push' && !contains", self.build)
-        start = self.build.index("  skip-ordinary-push:")
-        end = self.build.index("  android:", start)
-        skip_job = self.build[start:end]
-        self.assertNotIn("\n    if:", skip_job)
-        self.assertIn("Skip non-repair App pushes without building", skip_job)
-        self.assertIn("github.event_name != 'push' || contains", self.build)
+        self.assertNotIn("skip-ordinary-push:", self.build)
+        self.assertIn("  android:", self.build)
+        self.assertIn("Skip ordinary App push without starting Build App", self.build)
+        self.assertIn(
+            "github.event_name == 'push' && !contains(github.event.head_commit.message, 'LOGOS-BUILD-APP-REPAIR:')",
+            self.build,
+        )
+        self.assertIn(
+            "github.event_name != 'push' || contains(github.event.head_commit.message, 'LOGOS-BUILD-APP-REPAIR:')",
+            self.build,
+        )
 
     def test_build_workflow_checks_task_contract_before_checking_out_immutable_source(self):
         checker = self.build.index("python3 scripts/check_task_slots.py")
