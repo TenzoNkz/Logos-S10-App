@@ -1,7 +1,7 @@
 # LOGOS S10 — Immediate Handover
 
-> Current phase: Parent global reset and DEC-BRAIN-020 adoption are COMPLETED. The linked Code Full source closeout is verified; a new Child-local Build App task is READY and waits for the dedicated Build App lane.
-> Task state: CODE_WORK_PACKAGE = NONE; BUILD_APP_TASK = READY_FOR_BUILD_COMMAND — LOGOS-APP-DEBUG-BUILD-004. LOGOS-APP-REGRESSION-001 is the linked completed Code Full closeout; tasks 002/003 remain superseded. No APK or artifact is claimed. Hardware/product design remains open.
+> Current phase: Code Full source closeout and Child Build App task are COMPLETED. The APK is built, uploaded and byte-for-byte round-trip verified.
+> Task state: CODE_WORK_PACKAGE = NONE; BUILD_APP_TASK = COMPLETED — LOGOS-APP-DEBUG-BUILD-004. Linked Code Full closeout LOGOS-APP-REGRESSION-001 remains COMPLETED; Build App tasks 001/002/003 remain SUPERSEDED. Hardware/product design remains open.
 
 ## Verified App baseline
 
@@ -14,9 +14,9 @@
 | Source Validation baseline | SUCCESS — run `46879212450`, job `143453503063`; locked Pub, formatter, analyzer, Flutter tests and inventory passed |
 | Toolchain | Java 17; Flutter 3.50.1 stable; bundled Dart 3.14.0; standalone material_ui 1.11.1 |
 | Current Code Full closeout | COMPLETED — `LOGOS-APP-REGRESSION-001`, exact source SHA `ab8001c671ded5eca19cdf696878d79b0cd891ca` |
-| Current Build App task | READY_FOR_BUILD_COMMAND — `LOGOS-APP-DEBUG-BUILD-004`; dependent on completed `LOGOS-APP-REGRESSION-001` and exact-SHA Source Validation |
+| Current Build App task | COMPLETED — `LOGOS-APP-DEBUG-BUILD-004`; run `47372455755` / job `145178660420` SUCCESS; APK built and artifact round-trip verified |
 | Superseded standalone task | `LOGOS-APP-DEBUG-BUILD-001` — no longer active; do not revive |
-| APK/artifact | NOT BUILT — no APK, checksum or Actions artifact is claimed |
+| APK/artifact | BUILT — 157,838,350-byte APK; SHA-256 `8a4ab4a7dd243310a5be863150494e61f9e12571e6ee66d7ae2e67d57a461feb`; artifact ID `15860161922` (`logos-s10-ultra-debug-apk`), expires 2026-12-18 |
 
 ## Code Full task scope
 
@@ -37,7 +37,7 @@ The approved source contract remains `docs/product/APP_SPECIFICATION.md`. The RE
 
 ## Immediate next owner action
 
-Start the dedicated Child Eksekusi Build App! conversation and consume READY task `LOGOS-APP-DEBUG-BUILD-004`. Verify exact source/tree and Source Validation, then create the exact owner-authored issue or use the owner-only workflow_dispatch fallback. Parent Diskusi and Parent Eksekusi do not dispatch or build. Code Full success and ordinary App pushes remain source-quality CI only.
+Download the verified APK from the Actions artifact [run 47372455755](https://github.com/TenzoNkz/Logos-S10-App/actions/runs/47372455755). No further Build App run is pending. Production signing, Play publication, emulator/device validation and physical hardware operation remain outside this task.
 
 ## Product, Firmware and physical-operation boundaries
 

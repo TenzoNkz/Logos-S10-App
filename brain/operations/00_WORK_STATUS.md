@@ -6,9 +6,9 @@ Last updated: 2026-12-04 (Asia/Jakarta)
 
 | Field | Value |
 |---|---|
-| Session status | IN_PROGRESS — Child Build App task LOGOS-APP-DEBUG-BUILD-004 is repairing the confirmed workflow preflight defect under exact WRITE_OBJECTIVE/WRITE_SCOPE after owner issue #8 triggered run 47368635958. |
-| Work status | CODE_WORK_PACKAGE = NONE; BUILD_APP_TASK = IN_PROGRESS — LOGOS-APP-DEBUG-BUILD-004. Code Full source closeout LOGOS-APP-REGRESSION-001 remains COMPLETED; historical Build App tasks 002/003 remain SUPERSEDED. |
-| Workspace | CHILD EKSEKUSI BUILD APP — bounded workflow repair and Build App retry in the original dedicated conversation. |
+| Session status | COMPLETED — Child Build App task LOGOS-APP-DEBUG-BUILD-004 completed successfully; workflow run 47372455755 / job 145178660420 built and verified the Android Debug APK artifact. |
+| Work status | CODE_WORK_PACKAGE = NONE; BUILD_APP_TASK = COMPLETED — LOGOS-APP-DEBUG-BUILD-004. Code Full source closeout LOGOS-APP-REGRESSION-001 remains COMPLETED; historical Build App tasks 001/002/003 remain SUPERSEDED. |
+| Workspace | CHILD EKSEKUSI BUILD APP — task closed after successful hosted Android Debug APK build, artifact download and byte-for-byte verification. |
 | LOGOS child-chat counter | PROMPT 2/10 — NORMAL |
 | Language contract | Owner-facing conversation: standard Bahasa Indonesia. Committed repository text: technical English. App-visible, accessibility, validation and status strings: English only. |
 | Canonical repository | TenzoNkz/Logos-S10-App, branch main |
@@ -16,18 +16,18 @@ Last updated: 2026-12-04 (Asia/Jakarta)
 | Existing App | Android-only Flutter project is present under `app/`; preserve source, Pub lock, package identity and Android runner |
 | Code Full Source Validation | SUCCESS — run `47058826393`, job `144088908336`, exact source SHA `ab8001c671ded5eca19cdf696878d79b0cd891ca`; Flutter 3.50.1 / Dart 3.14.0; all steps passed; tests 15/15 |
 | Completed Code Full task | LOGOS-APP-REGRESSION-001 — COMPLETED; exact diff only `app/test/widget_test.dart` (+382 / -42), blob `efb1f1ad7cb7921adc31eaf263a5ffe791898bf0` |
-| Documentation Validation | SUCCESS — [run 47286087919](https://github.com/TenzoNkz/Logos-S10-App/actions/runs/47286087919), job 144882985264, exact DEC-BRAIN-020 adoption commit `21881fe9c490da3fa7f51e7234098f5b89ed85cb`; 57/57 repository tests, task-slot/starter validation, Markdown link/fragment checks, and 174-file inventory all passed. |
+| Documentation Validation | SUCCESS — [run 47372455807](https://github.com/TenzoNkz/Logos-S10-App/actions/runs/47372455807), job 145178660570; repository tests, task-slot validation, Markdown links and inventory passed on the Build App execution commit. |
 | CODE_WORK_PACKAGE | NONE — completed source closeout LOGOS-APP-REGRESSION-001 is retained as linked evidence |
-| BUILD_APP_TASK | IN_PROGRESS — LOGOS-APP-DEBUG-BUILD-004; workflow parser repair authorized for `.github/workflows/app-validation.yml` and `tests/repository/test_app_workflows.py`; repair base `0537ce185a2ec176d27bbe92881a424c8bc81c90`; max 3 cycles. |
+| BUILD_APP_TASK | COMPLETED — LOGOS-APP-DEBUG-BUILD-004; Build App run `47372455755` / job `145178660420` SUCCESS at execution SHA `b6b89cde2aa8219c07720c0a0232da0843f30e07`. |
 | Superseded tasks | LOGOS-APP-DEBUG-BUILD-001/002/003 — SUPERSEDED; do not dispatch or revive |
-| Android debug APK | NOT BUILT — no APK, checksum or Actions artifact is claimed |
+| Android debug APK | BUILT — `app/build/app/outputs/flutter-apk/app-debug.apk`; 157,838,350 bytes; SHA-256 `8a4ab4a7dd243310a5be863150494e61f9e12571e6ee66d7ae2e67d57a461feb` |
 | App baseline | Flutter 3.50.1 / Dart 3.14.0 / standalone material_ui 1.11.1; project `logos_s10_ultra`; application ID/namespace `com.horizon.logoss10ultra` |
 | Validation workflow | `.github/workflows/app-code-validation.yml` runs locked Pub, formatter, analyzer, App tests and inventory on App changes; Code Full must inspect exact-SHA terminal result |
-| Build trigger model | Code Full App pushes run source-quality validation only. Child Build App initiates initial APK creation through the READY task's exact owner-issue payload or owner-only workflow_dispatch; ordinary pushes skip Build App, while marked in-scope repair pushes require all task retry/scope/cycle gates (DEC-BRAIN-020). |
-| Build App permissions | Owner-authorized bounded repair: exact workflow parser/test paths only; retry enabled after failure evidence, marker `LOGOS-BUILD-APP-REPAIR-004`, repair base `0537ce185a2ec176d27bbe92881a424c8bc81c90`, maximum 3 cycles. |
+| Build trigger model | Code Full initiated source-quality CI only. Child Build App initial build was triggered by owner-authored issue #8; its failed preflight was repaired under exact task scope and the marked repair push started the successful Build App run. Ordinary pushes remain no-op for APK creation. |
+| Build App permissions | Scoped workflow repair completed on `.github/workflows/app-validation.yml` and `tests/repository/test_app_workflows.py`; marker `LOGOS-BUILD-APP-REPAIR-004` consumed; retry disabled after successful closeout. No App source, feature or dependency change. |
 | Firmware source state | No `.ino` sketch exists under `firmware/`. Framework/GPIO allocation and physical identity remain open; ArduinoDroid compilation/flashing remains owner-operated |
 | Safety boundary | App remains local simulation only; no BLE, Wi-Fi, USB, serial, GPIO, sensor, actuator, hardware or physical integration. No ChatGPT flashing, device/serial access, load energization or physical operation |
-| Next owner action | Complete the bounded task-marked workflow repair, inspect the automatic Build App retry, run every Flutter/Android QC gate, then verify APK artifact size/SHA-256/round-trip before closing task 004. |
+| Next owner action | Download the verified Debug APK from the Actions artifact or the attached APK file; no further Build App execution is pending. Production signing, release publication and physical/device validation remain outside this task. |
 ## Parent Child-lane, prefix-free starter and Flutter policy adoption — verified 2026-11-30
 
 - Adopted Parent policy revision: `ee115ead17d82d928a803ee32ff543fdce00ab13` (see `BRAIN_MEMORY.md`).

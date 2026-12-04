@@ -4,12 +4,12 @@
 - LOGOS is already aligned at inspected source HEAD `5d4e21dc7c5b8bd5b09b42c2dc434b7d435ff586`: `.github/workflows/app-code-validation.yml` performs Source Validation on App changes; separate `.github/workflows/app-validation.yml` starts initial Build App only from owner issue/workflow_dispatch and explicitly skips ordinary pushes.
 - The Build App workflow permits follow-up push execution only for a task-marked repair commit when BUILD_APP_TASK is IN_PROGRESS, retry is enabled after a recorded failing step, exact REPAIR_COMMIT_MARKER and WRITE_SCOPE checks pass, and the repair-cycle cap is respected.
 - The Build App task template already requires an exact issue title, marker, TASK_ID and EXPECTED_SOURCE_SHA payload. The Build App starter now instructs the executor to create that owner-authored issue from the Child Build App conversation after source/task preflight.
-- Current Child task slots: CODE_WORK_PACKAGE=NONE; BUILD_APP_TASK=READY_FOR_BUILD_COMMAND — LOGOS-APP-DEBUG-BUILD-004. Tasks 002/003 remain SUPERSEDED. No issue, workflow dispatch, APK, artifact, firmware, hardware or physical action has been started by this discussion update.
+- Current Child task slots: CODE_WORK_PACKAGE=NONE; BUILD_APP_TASK=COMPLETED — LOGOS-APP-DEBUG-BUILD-004. Owner-authored issue #8 was consumed; Build App workflow run 47372455755 / job 145178660420 succeeded. One Debug APK and artifact were built and round-trip verified; no Firmware/hardware/physical action occurred.
 - Canonical Parent decision: [DEC-BRAIN-020](https://github.com/TenzoNkz/Brain-Memory/blob/f74373d8e8a2c7ae35ebbfeac49b818a8c2411ea/brain/registries/decisions/DECISION_LOG.md#dec-brain-020).
 
 ## Parent-owned global reset — DEC-BRAIN-019 — 2026-12-04
 
-Parent task: `BRAIN-GLOBAL-CHILD-EXECUTION-RESET-001` — COMPLETED. Parent Eksekusi is global Child Code Full and does not run App builds; Parent Diskusi is global Child-Diskusi equivalent. LOGOS CODE_WORK_PACKAGE is NONE; BUILD_APP_TASK is READY_FOR_BUILD_COMMAND — LOGOS-APP-DEBUG-BUILD-004. Completed LOGOS-APP-REGRESSION-001 source-validation evidence is linked to task 004; tasks 002/003 remain SUPERSEDED. No APK, build artifact or release is claimed.
+Parent task: `BRAIN-GLOBAL-CHILD-EXECUTION-RESET-001` — COMPLETED. Parent Eksekusi is global Child Code Full and does not run App builds; Parent Diskusi is global Child-Diskusi equivalent. LOGOS CODE_WORK_PACKAGE is NONE; BUILD_APP_TASK LOGOS-APP-DEBUG-BUILD-004 is COMPLETED. The linked LOGOS-APP-REGRESSION-001 source closeout remains COMPLETED; tasks 001/002/003 remain SUPERSEDED. Android Debug APK build/QC/artifact round-trip succeeded in run 47372455755 / job 145178660420. No production release is claimed.
 
 Child Build App remains a separate local execution lane. Future BUILD_APP_TASK packets must define WRITE_OBJECTIVE, exact WRITE_SCOPE, REPAIR_BASE_SHA, MAX_REPAIR_CYCLES, REPAIR_RETRY_ENABLED, REPAIR_COMMIT_MARKER and Failing step record. WRITE_SCOPE=NONE is run-only with zero repair cycles; non-empty scope allows only minimum evidence-led repairs on exact listed paths/operations. Parent Eksekusi never invokes that lane.
 
@@ -24,13 +24,13 @@ Parent BRAIN-GLOBAL-EXECUTION-LANES-001 is adopting DEC-BRAIN-017 in LOGOS. All 
 
 # Logos S10 — Project State
 
-Last reconciled: 2026-12-04 (Asia/Jakarta) — LOGOS-APP-REGRESSION-001 remains the completed Code Full source closeout; new dependent Build App task LOGOS-APP-DEBUG-BUILD-004 is READY at exact source SHA ab8001c671ded5eca19cdf696878d79b0cd891ca; hardware design remains open
+Last reconciled: 2026-12-04 (Asia/Jakarta) — LOGOS-APP-REGRESSION-001 and dependent Build App task LOGOS-APP-DEBUG-BUILD-004 are COMPLETED; Android Debug APK built and artifact round-trip verified; hardware design remains open
 
 ## Current phase
 
-**FLUTTER ANDROID CODE FULL SOURCE CLOSEOUT COMPLETED — LOGOS-APP-DEBUG-BUILD-004 READY FOR CHILD BUILD APP; HANDSET WTC REQUIREMENTS OPEN**
+**FLUTTER ANDROID CODE FULL SOURCE CLOSEOUT AND CHILD BUILD APP ACCEPTANCE COMPLETED — HANDSET WTC REQUIREMENTS OPEN**
 
-The repository structure follows the shared Brain/JE governance layout. The existing Android-only Flutter App remains present under app/. Code Full task LOGOS-APP-REGRESSION-001 completed at source SHA ab8001c671ded5eca19cdf696878d79b0cd891ca and tree SHA 9297f4b9fa82ad1d6c239c50c7a0406f791c10f3. Source Validation run 47058826393 / job 144088908336 succeeded on that exact SHA with Flutter 3.50.1, Dart 3.14.0 and 15/15 tests. Only app/test/widget_test.dart changed in the Code Full delta. The dependent run-only Build App task LOGOS-APP-DEBUG-BUILD-004 is READY and awaits its owner-authored issue/dispatch trigger; no APK has been built. Product requirements, electrical/thermal design, Firmware architecture and physical test procedures remain open.
+The repository structure follows the shared Brain/JE governance layout. The existing Android-only Flutter App remains present under app/. Code Full task LOGOS-APP-REGRESSION-001 completed at source SHA  ab8001c671ded5eca19cdf696878d79b0cd891ca and tree SHA 9297f4b9fa82ad1d6c239c50c7a0406f791c10f3. Source Validation run 47058826393 / job 144088908336 succeeded on that exact SHA with Flutter 3.50.1, Dart 3.14.0 and 15/15 tests. Only app/test/widget_test.dart changed in the Code Full delta. Dependent Child Build App task LOGOS-APP-DEBUG-BUILD-004 completed successfully in run 47372455755 / job 145178660420 on execution SHA b6b89cde2aa8219c07720c0a0232da0843f30e07. The APK is 157838350 bytes with SHA-256 8a4ab4a7dd243310a5be863150494e61f9e12571e6ee66d7ae2e67d57a461feb; artifact logos-s10-ultra-debug-apk ID 15860161922 passed one-file, size, SHA-256 and byte-for-byte round-trip verification. Product requirements, electrical/thermal design, Firmware architecture and physical test procedures remain open.
 
 ## Owner-provided inputs
 

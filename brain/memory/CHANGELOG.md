@@ -1,3 +1,13 @@
+
+## 2026-12-04 — LOGOS Android Debug APK build closeout — LOGOS-APP-DEBUG-BUILD-004
+
+- Completed Child Build App task `LOGOS-APP-DEBUG-BUILD-004` in dependent Code Full mode, linked to completed `LOGOS-APP-REGRESSION-001` source SHA `ab8001c671ded5eca19cdf696878d79b0cd891ca` / tree SHA `9297f4b9fa82ad1d6c239c50c7a0406f791c10f3`.
+- Owner-authored issue #8 triggered the first run; run `47368635958` exposed a slash-sensitive shell `sed` field-parser defect before Flutter setup. The owner authorized a bounded workflow repair. Updated only `.github/workflows/app-validation.yml` and `tests/repository/test_app_workflows.py`; task metadata recorded the exact failure, source, repair base, marker and three-cycle cap. The repair corrected slash-safe task-field parsing and accepted a current-main repair baseline while preserving exact source ancestry.
+- Final Build App run: SUCCESS — `47372455755`, job `145178660420`, execution SHA `b6b89cde2aa8219c07720c0a0232da0843f30e07`. Java 17.0.21.1; Flutter 3.50.1; Dart 3.14.0. Locked Pub, formatter, analyzer, unit/widget tests, inventory and Android Debug APK build all passed.
+- APK: `app/build/app/outputs/flutter-apk/app-debug.apk`; 157838350 bytes; SHA-256 `8a4ab4a7dd243310a5be863150494e61f9e12571e6ee66d7ae2e67d57a461feb`.
+- Artifact: `logos-s10-ultra-debug-apk` / ID `15860161922`; archive digest `sha256:f091f24d979f160ee30bd69540b5dd3cbb936ecb776dae1bc1d1196bc491bb49`; retained until 2026-12-18. Exactly one APK was downloaded and compared byte-for-byte; round-trip PASS.
+- No App feature/source, Pub dependency or lockfile change; no production signing/release, Firmware, device/serial/GPIO, flashing or physical operation.
+
 ## 2026-12-03 — Code Full regression closeout and dependent Build App task issuance
 
 - Closed `LOGOS-APP-REGRESSION-001` as COMPLETED at exact source SHA `ab8001c671ded5eca19cdf696878d79b0cd891ca`; complete repository tree SHA `9297f4b9fa82ad1d6c239c50c7a0406f791c10f3` (279 entries; `truncated=false`).

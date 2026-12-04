@@ -9,17 +9,30 @@ Append-only evidence ledger for Flutter App source validation, Android builds an
 | Active Flutter project | PRESENT — existing Android-only Flutter project under `app/**`; unchanged by the Parent reset |
 | Current Parent authority | DEC-BRAIN-019 — Parent Eksekusi is global Code Full and never runs App builds |
 | CODE_WORK_PACKAGE | NONE — no Child-local task dispatchable; completed LOGOS-APP-REGRESSION-001 is historical evidence |
-| BUILD_APP_TASK | READY_FOR_BUILD_COMMAND — LOGOS-APP-DEBUG-BUILD-004; tasks 002/003 remain SUPERSEDED |
-| Build App permission model | Child-local; current task 004 is run-only with WRITE_SCOPE=NONE and MAX_REPAIR_CYCLES=0; future repairs require exact WRITE_OBJECTIVE/WRITE_SCOPE |
+| BUILD_APP_TASK | COMPLETED — LOGOS-APP-DEBUG-BUILD-004; tasks 001/002/003 remain SUPERSEDED |
+| Build App permission model | One scoped repair cycle completed under exact WRITE_SCOPE on `.github/workflows/app-validation.yml` and `tests/repository/test_app_workflows.py`; retry disabled at closeout. No App feature or dependency changes. |
 | Source Validation history | SUCCESS — run `47058826393` / job `144088908336` on exact source SHA `ab8001c671ded5eca19cdf696878d79b0cd891ca`; Flutter 3.50.1 / Dart 3.14.0; 15/15 tests |
-| Android Debug APK | NOT BUILT — task 004 is READY; the Child Build App lane has not started a run |
-| APK SHA-256 / Actions artifact | NOT AVAILABLE — no new build or artifact upload is claimed |
+| Android Debug APK | BUILD-VERIFIED — `app/build/app/outputs/flutter-apk/app-debug.apk`, 157838350 bytes |
+| APK SHA-256 / Actions artifact | SHA-256 `8a4ab4a7dd243310a5be863150494e61f9e12571e6ee66d7ae2e67d57a461feb`; artifact `logos-s10-ultra-debug-apk` ID `15860161922`; one-file download and byte-for-byte round trip PASS |
 | Emulator/device validation | NOT RUN |
+| Build App Actions | SUCCESS — run `47372455755`, job `145178660420`, exact execution SHA `b6b89cde2aa8219c07720c0a0232da0843f30e07`; all 19 substantive gates, including APK build and artifact round-trip, passed | 
 | Firmware/hardware/physical operations | NOT PERFORMED; LOGOS remains a local simulator and hardware/product constraints remain governed by project requirements and safety records |
 
 # LOGOS S10 — Flutter Android Build and QC Report
 
 Append-only evidence ledger for Flutter App source validation, Android builds and authorized artifacts. Documentation-only CI is never Android build evidence.
+
+
+## LOGOS-APP-DEBUG-BUILD-004 — Completed Android Debug APK evidence
+
+- Task state: COMPLETED — `DEPENDENT_CODE_FULL_BUILD` / `CODE_FULL_COMPLETED`; linked Code Full task `LOGOS-APP-REGRESSION-001` remains COMPLETED.
+- Source identity: implementation source SHA `ab8001c671ded5eca19cdf696878d79b0cd891ca`; exact recursive source tree SHA `9297f4b9fa82ad1d6c239c50c7a0406f791c10f3`. The task-marked Build App repair/workflow execution commit is `b6b89cde2aa8219c07720c0a0232da0843f30e07`; no App source, Pub lockfile or product behavior was changed.
+- Trigger provenance: owner-authored issue #8, exact task ID/source SHA payload, author `TenzoNkz`. Initial preflight run `47368635958` exposed the slash-sensitive parser defect; one authorized repair cycle fixed the parser and repair-baseline validation, with regression coverage.
+- Build/QC: SUCCESS — workflow run `47372455755`, job `145178660420`. Java 17.0.21.1; Flutter 3.50.1 stable; Dart 3.14.0. Locked Pub, formatter, fatal analyzer, Flutter tests, repository inventory and `flutter build apk --debug` all passed.
+- APK output: `app/build/app/outputs/flutter-apk/app-debug.apk`; size 157838350 bytes; SHA-256 `8a4ab4a7dd243310a5be863150494e61f9e12571e6ee66d7ae2e67d57a461feb`.
+- Artifact: `logos-s10-ultra-debug-apk`, artifact ID `15860161922`; archive size 79119420 bytes; digest `sha256:f091f24d979f160ee30bd69540b5dd3cbb936ecb776dae1bc1d1196bc491bb49`; 14-day retention ending 2026-12-18.
+- Artifact verification: exactly one `app-debug.apk` was uploaded and downloaded again; downloaded APK size and SHA-256 matched the built file; `cmp` byte-for-byte comparison PASS. Workflow emitted `ARTIFACT_ROUND_TRIP=PASS` and `ARTIFACT_FILE_COUNT=1`.
+- Emulator/device testing, production signing/release, Play publication, Firmware, flashing and physical operations: NOT RUN / NOT AUTHORIZED.
 
 ## Historical task state — 2026-12-03 (superseded by Parent reset)
 
