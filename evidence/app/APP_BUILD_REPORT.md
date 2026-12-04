@@ -9,10 +9,10 @@ Append-only evidence ledger for Flutter App source validation, Android builds an
 | Active Flutter project | PRESENT — existing Android-only Flutter project under `app/**`; unchanged by the Parent reset |
 | Current Parent authority | DEC-BRAIN-019 — Parent Eksekusi is global Code Full and never runs App builds |
 | CODE_WORK_PACKAGE | NONE — no Child-local task dispatchable; completed LOGOS-APP-REGRESSION-001 is historical evidence |
-| BUILD_APP_TASK | NONE — tasks LOGOS-APP-DEBUG-BUILD-002 and LOGOS-APP-DEBUG-BUILD-003 are SUPERSEDED |
-| Build App permission model | Child-local; future tasks may repair only exact WRITE_OBJECTIVE/WRITE_SCOPE; WRITE_SCOPE=NONE is run-only |
+| BUILD_APP_TASK | READY_FOR_BUILD_COMMAND — LOGOS-APP-DEBUG-BUILD-004; tasks 002/003 remain SUPERSEDED |
+| Build App permission model | Child-local; current task 004 is run-only with WRITE_SCOPE=NONE and MAX_REPAIR_CYCLES=0; future repairs require exact WRITE_OBJECTIVE/WRITE_SCOPE |
 | Source Validation history | SUCCESS — run `47058826393` / job `144088908336` on exact source SHA `ab8001c671ded5eca19cdf696878d79b0cd891ca`; Flutter 3.50.1 / Dart 3.14.0; 15/15 tests |
-| Android Debug APK | NOT BUILT by this Parent reset |
+| Android Debug APK | NOT BUILT — task 004 is READY; the Child Build App lane has not started a run |
 | APK SHA-256 / Actions artifact | NOT AVAILABLE — no new build or artifact upload is claimed |
 | Emulator/device validation | NOT RUN |
 | Firmware/hardware/physical operations | NOT PERFORMED; LOGOS remains a local simulator and hardware/product constraints remain governed by project requirements and safety records |
@@ -73,9 +73,19 @@ Append-only evidence ledger for Flutter App source validation, Android builds an
 
 No successful APK, checksum, emulator launch, production signature, firmware compile, flash or physical validation is claimed.
 
-## Current Build App acceptance contract — LOGOS-APP-DEBUG-BUILD-002
+## Current Build App acceptance contract — LOGOS-APP-DEBUG-BUILD-004
 
-The active dependent task is READY in `brain/operations/CHAT_TRANSFER.md`. It consumes the completed Code Full task `LOGOS-APP-REGRESSION-001` at exact source SHA `ab8001c671ded5eca19cdf696878d79b0cd891ca` and complete repository tree SHA `9297f4b9fa82ad1d6c239c50c7a0406f791c10f3`. Source Validation run `47058826393`, job `144088908336`, is SUCCESS on that exact SHA.
+- Status: READY_FOR_BUILD_COMMAND — run-only, `WRITE_SCOPE=NONE`, `MAX_REPAIR_CYCLES=0`.
+- Build authorization: `DEPENDENT_CODE_FULL_BUILD` / `CODE_FULL_COMPLETED`, linked Code Full task `LOGOS-APP-REGRESSION-001`.
+- Exact source SHA/tree: `ab8001c671ded5eca19cdf696878d79b0cd891ca` / `9297f4b9fa82ad1d6c239c50c7a0406f791c10f3`.
+- Source Validation: SUCCESS — run `47058826393` / job `144088908336`, exact source SHA, Flutter 3.50.1 / Dart 3.14.0, 15/15 tests.
+- Later main commits do not modify `app/**`; the current Build App workflow verifies source ancestry and exact repository tree before building the selected source SHA.
+- Trigger: Child Build App lane only; create the exact owner-authored issue or use owner-only `workflow_dispatch` with task ID `LOGOS-APP-DEBUG-BUILD-004` and the exact source SHA. Do not trigger from Diskusi or Code Full.
+- Expected output: one non-publishing Debug APK, artifact `logos-s10-ultra-debug-apk`, SHA-256 and byte-for-byte round-trip evidence. No production signing, release, device or physical operation.
+
+## Historical Build App acceptance contract — LOGOS-APP-DEBUG-BUILD-002 (SUPERSEDED)
+
+Historical task 002 consumed the completed Code Full task `LOGOS-APP-REGRESSION-001` at source SHA `ab8001c671ded5eca19cdf696878d79b0cd891ca`; it was later superseded and is not an active authorization. The current task 004 carries the same verified Code Full source closeout and Source Validation provenance in the active checkpoint.
 
 - Authorization mode: `DEPENDENT_CODE_FULL_BUILD`; source closeout type: `CODE_FULL_COMPLETED`.
 - The Code Full delta changes only `app/test/widget_test.dart`; no App implementation source is modified by the closeout.
@@ -83,7 +93,7 @@ The active dependent task is READY in `brain/operations/CHAT_TRANSFER.md`. It co
 - Hosted environment: Ubuntu 24.04, Java 17, Flutter 3.50.1 / Dart 3.14.0, committed Pub lock and `material_ui 1.11.1`.
 - Required checks: source ancestry/exact checkout, `flutter pub get --enforce-lockfile`, formatter check, `flutter analyze --fatal-infos`, `flutter test --reporter expanded`, `flutter build apk --debug`, tracked inventory and the full artifact round trip.
 - Artifact acceptance: private `logos-s10-ultra-debug-apk` contains exactly one non-empty `app-debug.apk`, retained for 14 days. Record byte size and SHA-256; downloaded size/hash must match and `cmp` must prove byte-for-byte equality.
-- Build App remains strictly repository read-only. It must not create, edit, delete, move, format-in-place, generate, repair or commit any repository file. File defects return to Code Full under a new task.
+- Task 002's old read-only wording is superseded. Current Child Build App authority is task-scoped: WRITE_SCOPE=NONE is run-only; a non-empty exact WRITE_SCOPE permits only minimum evidence-led build-blocking repairs under WRITE_OBJECTIVE, marker, retry evidence and cycle cap. Out-of-scope defects return to Diskusi/Code Full.
 - Until the owner-authored issue is opened and the exact workflow reaches terminal SUCCESS, APK, checksum and artifact status remain NOT BUILT / NOT AVAILABLE. No emulator/device test is implied.
 
 ## Artifact and safety policy
