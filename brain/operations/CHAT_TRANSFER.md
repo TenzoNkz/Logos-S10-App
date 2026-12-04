@@ -14,7 +14,7 @@ Shared checkpoint for three LOGOS Child work specializations: Diskusi!, Eksekusi
 | Slot | Current state | Exact consumer |
 |---|---|---|
 | CODE_WORK_PACKAGE | NONE — Parent owns the current global source/code work order; no Child-local Code Full task is dispatchable. | Eksekusi Code Full! |
-| BUILD_APP_TASK | READY_FOR_BUILD_COMMAND — LOGOS-APP-DEBUG-BUILD-004; dependent build on completed LOGOS-APP-REGRESSION-001. | Eksekusi Build App! |
+| BUILD_APP_TASK | READY_FOR_BUILD_COMMAND — LOGOS-APP-DEBUG-BUILD-004. | Eksekusi Build App! |
 
 ### CODE_WORK_PACKAGE — NONE
 - Status: `NONE`
@@ -48,6 +48,7 @@ Shared checkpoint for three LOGOS Child work specializations: Diskusi!, Eksekusi
   ```
   If an identical open trigger issue already exists and its opened/reopened event has been consumed, do not create a duplicate; use owner-only `workflow_dispatch` on `main` with `task_id=LOGOS-APP-DEBUG-BUILD-004` and `expected_source_sha=ab8001c671ded5eca19cdf696878d79b0cd891ca`. If the connector cannot create an issue as the repository owner, use the same owner-only dispatch fallback. Code Full pushes and ordinary App pushes never initiate the initial build.
 - Exact build scope: Verify the exact task/source/tree/provenance; resolve locked dependencies; run Dart formatter check, `flutter analyze --fatal-infos`, complete Flutter tests, tracked-file inventory, `flutter build apk --debug`; upload exactly one Debug APK artifact; download it again and compare file count, size, SHA-256 and bytes.
+- Acceptance: The exact source/tree and linked Source Validation run/job pass preflight; all locked dependency, formatter, analyzer, Flutter test, inventory and Android Debug APK steps reach terminal SUCCESS; exactly one non-empty artifact is uploaded and downloaded; its size, SHA-256 and complete bytes match the built APK; no release, signing, device or physical operation is performed.
 - Expected artifact: `logos-s10-ultra-debug-apk`; `app/build/app/outputs/flutter-apk/app-debug.apk`; exactly one non-empty file; 14-day retention; record artifact size and SHA-256 and require byte-for-byte round-trip equality.
 - WRITE_OBJECTIVE: NONE
 - WRITE_SCOPE: NONE
@@ -65,7 +66,7 @@ Shared checkpoint for three LOGOS Child work specializations: Diskusi!, Eksekusi
 - All three numbered Child starters are pointer-only and begin with exact bare command tokens.
 - The task-slot checker validates exact task paths/operations, WRITE_OBJECTIVE/WRITE_SCOPE, run-only NONE tasks, repair base, marker, retry evidence and cycle cap.
 - The Child Build App workflow remains owner-gated and non-publishing; it performs no repository writes itself. Ordinary pushes do not run App-build gates unless a task-marked repair commit is in progress.
-- DEC-BRAIN-020 adoption: Code Full App pushes run `.github/workflows/app-code-validation.yml` as source-quality CI only; initial APK creation is initiated from the Child Build App lane by the exact owner issue in BUILD_APP_TASK or owner-only workflow_dispatch. `.github/workflows/app-validation.yml` skips ordinary pushes and accepts only task-marked repair pushes after IN_PROGRESS/retry/failure/WRITE_SCOPE/cycle gates. No current Build App task exists; do not issue a trigger or revive superseded tasks 002/003.
+- DEC-BRAIN-020 adoption: Code Full App pushes run `.github/workflows/app-code-validation.yml` as source-quality CI only; initial APK creation is initiated from the Child Build App lane by the exact owner issue in BUILD_APP_TASK or owner-only workflow_dispatch. `.github/workflows/app-validation.yml` skips ordinary pushes and accepts only task-marked repair pushes after IN_PROGRESS/retry/failure/WRITE_SCOPE/cycle gates. Current Build App task: LOGOS-APP-DEBUG-BUILD-004 is READY_FOR_BUILD_COMMAND; tasks 002/003 remain superseded and must not be revived. Initiate only from the dedicated Child Build App lane.
 - Previous checkpoint contents and all old task packets below are retained as historical evidence only; they do not authorize current work.
 <!-- ACTIVE_CHECKPOINT_END -->
 
