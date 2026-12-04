@@ -1,7 +1,7 @@
 # LOGOS S10 — Immediate Handover
 
-> Current phase: Parent-owned global reset BRAIN-GLOBAL-CHILD-EXECUTION-RESET-001 is adopting DEC-BRAIN-019 and DEC-BRAIN-020. Code Full source CI and Child Build App initiation are explicitly separate.
-> Task state: CODE_WORK_PACKAGE = NONE; BUILD_APP_TASK = NONE. LOGOS-APP-REGRESSION-001 remains immutable historical COMPLETED evidence; Build App tasks 002/003 are superseded. No APK or issue trigger is active. Hardware/product design remains open.
+> Current phase: Parent global reset and DEC-BRAIN-020 adoption are COMPLETED. The linked Code Full source closeout is verified; a new Child-local Build App task is READY and waits for the dedicated Build App lane.
+> Task state: CODE_WORK_PACKAGE = NONE; BUILD_APP_TASK = READY_FOR_BUILD_COMMAND — LOGOS-APP-DEBUG-BUILD-004. LOGOS-APP-REGRESSION-001 is the linked completed Code Full closeout; tasks 002/003 remain superseded. No APK or artifact is claimed. Hardware/product design remains open.
 
 ## Verified App baseline
 
@@ -13,8 +13,8 @@
 | App source baseline | `8971e6c0da2e45de11ea2b11769c8547a776c83e`; recursive App tree `a785d88b5e5aba6052a3d22b0ee7642de9f081ff` |
 | Source Validation baseline | SUCCESS — run `46879212450`, job `143453503063`; locked Pub, formatter, analyzer, Flutter tests and inventory passed |
 | Toolchain | Java 17; Flutter 3.50.1 stable; bundled Dart 3.14.0; standalone material_ui 1.11.1 |
-| Current Code Full task | READY — `LOGOS-APP-REGRESSION-001`; extend simulator reducer/widget tests and repair only test-proven mismatches |
-| Current Build App task | NONE — a new dependent task must be issued by Code Full after exact-SHA source closeout and Source Validation |
+| Current Code Full closeout | COMPLETED — `LOGOS-APP-REGRESSION-001`, exact source SHA `ab8001c671ded5eca19cdf696878d79b0cd891ca` |
+| Current Build App task | READY_FOR_BUILD_COMMAND — `LOGOS-APP-DEBUG-BUILD-004`; dependent on completed `LOGOS-APP-REGRESSION-001` and exact-SHA Source Validation |
 | Superseded standalone task | `LOGOS-APP-DEBUG-BUILD-001` — no longer active; do not revive |
 | APK/artifact | NOT BUILT — no APK, checksum or Actions artifact is claimed |
 
@@ -37,7 +37,7 @@ The approved source contract remains `docs/product/APP_SPECIFICATION.md`. The RE
 
 ## Immediate next owner action
 
-Both Child-local task slots are NONE during the Parent global reset. Continue the Parent-owned reset from Brain-Memory; do not create a Build App issue or dispatch an App build until a new Child-local BUILD_APP_TASK is READY. For any later READY task, the Build App conversation itself initiates the owner issue/dispatch after exact source/validation preflight. Code Full success and ordinary App pushes remain source-quality CI only.
+Start the dedicated Child Eksekusi Build App! conversation and consume READY task `LOGOS-APP-DEBUG-BUILD-004`. Verify exact source/tree and Source Validation, then create the exact owner-authored issue or use the owner-only workflow_dispatch fallback. Parent Diskusi and Parent Eksekusi do not dispatch or build. Code Full success and ordinary App pushes remain source-quality CI only.
 
 ## Product, Firmware and physical-operation boundaries
 
