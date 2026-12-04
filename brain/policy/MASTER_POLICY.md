@@ -286,7 +286,7 @@ This current owner-approved addendum supersedes any older conflicting instructio
 - Child Diskusi may edit every repository path EXCEPT `app/**` and `firmware/**`. It may edit ordinary tests/tooling/config/workflows and docs when task scope allows.
 - Child Eksekusi Code Full has full repository read/write capability for the approved task, not a narrow path-only allowlist. The task objective, product invariants, local requirements, safety and evidence gates remain binding.
 - Child Eksekusi Build App is task-scoped, not universally read-only. It may execute App checks/build/QC/artifact operations and may commit only minimum evidence-led repairs under the active BUILD_APP_TASK WRITE_OBJECTIVE/WRITE_SCOPE, retry marker and cycle cap. WRITE_SCOPE=NONE grants no repository writes.
-- Any source, configuration, workflow, script or documentation defect that needs a file change returns to Code Full. Build App reruns only after a new exact-SHA source closeout. No Build App repair allowlist or exception exists.
+- Build App handles minimum evidence-led build-blocking repairs when, and only when, the active task defines the exact WRITE_OBJECTIVE and WRITE_SCOPE and the retry/cycle gates pass. A failure outside that scope, a feature change or a protected source/safety issue must be returned to the appropriate Diskusi/Code Full task; do not label a valid in-scope Build App repair as universally read-only.
 - `CODE_WORK_PACKAGE` must close before the dependent `BUILD_APP_TASK` is issued.
 - Layout and text cleanliness are mechanically checked: exact root sequence and common paths; UTF-8 without BOM; LF; one final newline; consistent heading/list/table indentation; no trailing whitespace; exact skill mirrors.
 
