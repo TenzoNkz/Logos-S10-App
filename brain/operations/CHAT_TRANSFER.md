@@ -7,25 +7,25 @@ Shared checkpoint for three LOGOS Child work specializations: Diskusi!, Eksekusi
 
 - Status: COMPLETED — Parent global reset and DEC-BRAIN-020 adoption are closed. The active Child-local Build App task below is a new dependent task based on the completed Code Full source closeout.
 - Parent authority: DEC-BRAIN-019. Parent Diskusi is the global Child-Diskusi equivalent. Parent Eksekusi is global Child Code Full for exact READY Parent paths and source-level checks; it MUST NOT trigger/run Child Build App workflows, Flutter/Gradle/Android App builds or APK/AAB artifact operations.
-- LOGOS-APP-REGRESSION-001 remains immutable COMPLETED Code Full evidence at exact source SHA ab8001c671ded5eca19cdf696878d79b0cd891ca. Build App tasks 002/003 remain SUPERSEDED; new task LOGOS-APP-DEBUG-BUILD-004 is READY. No APK, checksum or Actions artifact is claimed yet.
-- Current Child-local task slots: CODE_WORK_PACKAGE=NONE; BUILD_APP_TASK=READY_FOR_BUILD_COMMAND — LOGOS-APP-DEBUG-BUILD-004. This is a new task ID; historical tasks 002/003 remain SUPERSEDED and are not revived. The new task is run-only with WRITE_SCOPE=NONE and MAX_REPAIR_CYCLES=0.
+- LOGOS-APP-REGRESSION-001 remains immutable COMPLETED Code Full evidence at exact source SHA ab8001c671ded5eca19cdf696878d79b0cd891ca. Build App tasks 002/003 remain SUPERSEDED; task LOGOS-APP-DEBUG-BUILD-004 is IN_PROGRESS. Owner trigger issue #8 was consumed by run 47368635958, which failed at task-field parsing before Flutter setup; a scoped workflow repair is now authorized. No APK or artifact is claimed yet.
+- Current Child-local task slots: CODE_WORK_PACKAGE=NONE; BUILD_APP_TASK=IN_PROGRESS — LOGOS-APP-DEBUG-BUILD-004. Historical tasks 002/003 remain SUPERSEDED. The owner-authorized retry is limited to the exact workflow parser and its regression test; MAX_REPAIR_CYCLES=3.
 - Preserve the existing Android-only Flutter simulator and local-only behavior. ESP32-S3/Peltier identity, power/thermal/hydraulic design, Firmware architecture, GPIO allocation and physical procedures remain open and governed by local requirements/safety records. No BLE, Wi-Fi, USB, serial, GPIO, sensors, actuators, hardware, signing, release, flashing or physical operation is authorized.
 
 | Slot | Current state | Exact consumer |
 |---|---|---|
 | CODE_WORK_PACKAGE | NONE — Parent owns the current global source/code work order; no Child-local Code Full task is dispatchable. | Eksekusi Code Full! |
-| BUILD_APP_TASK | READY_FOR_BUILD_COMMAND — LOGOS-APP-DEBUG-BUILD-004. | Eksekusi Build App! |
+| BUILD_APP_TASK | IN_PROGRESS — LOGOS-APP-DEBUG-BUILD-004; task-scoped repair retry enabled. | Eksekusi Build App! |
 
 ### CODE_WORK_PACKAGE — NONE
 - Status: `NONE`
 
 ### BUILD_APP_TASK — LOGOS-APP-DEBUG-BUILD-004 — Non-publishing Android Debug APK
 
-- Status: `READY_FOR_BUILD_COMMAND`
+- Status: `IN_PROGRESS`
 - Objective: Run the guarded non-publishing Android Debug APK build and the complete Flutter/Android QC gates against the exact completed Code Full source revision; upload one APK artifact and verify its SHA-256 and byte-for-byte round trip.
 - Build authorization mode: DEPENDENT_CODE_FULL_BUILD
 - Source closeout type: CODE_FULL_COMPLETED
-- Owner authorization reference: Owner instruction on 2026-12-04 to restore the Child Build App execution lane; this dependent task uses the already completed Code Full closeout LOGOS-APP-REGRESSION-001 at exact source SHA ab8001c671ded5eca19cdf696878d79b0cd891ca.
+- Owner authorization reference: Owner instruction on 2026-12-04 to restore the Child Build App lane, followed by the explicit owner instruction to repair all blockers through APK completion after run 47368635958 failed. The linked source authority remains completed Code Full task LOGOS-APP-REGRESSION-001 at exact source SHA ab8001c671ded5eca19cdf696878d79b0cd891ca.
 - Parent package ID: NOT APPLICABLE — dependent Code Full build.
 - Parent package status: NOT APPLICABLE — dependent Code Full build.
 - Parent package READY evidence at authorization: NOT APPLICABLE — dependent Code Full build.
@@ -40,7 +40,7 @@ Shared checkpoint for three LOGOS Child work specializations: Diskusi!, Eksekusi
 - Source Validation exact SHA: ab8001c671ded5eca19cdf696878d79b0cd891ca
 - Source closeout evidence: Completed Code Full task LOGOS-APP-REGRESSION-001 changed only app/test/widget_test.dart (+382 / -42); exact source commit/tree and full repository tree were read back; Source Validation run 47058826393 / job 144088908336 completed SUCCESS on the exact source SHA with Flutter 3.50.1, Dart 3.14.0, locked Pub, formatter, analyzer, inventory and 15/15 Flutter tests. Compare from this source commit to current main contains 27 later commits and no app/** changes; the Build App workflow independently verifies source ancestry and exact tree SHA.
 - Environment: GitHub-hosted ubuntu-24.04; Java 17; Flutter stable 3.50.1; Dart 3.14.0; standalone material_ui 1.11.1; enforce the committed Pub lockfile.
-- Trigger: Child-local Build App lane only. Preferred initial trigger is an owner-authored GitHub issue with title `LOGOS S10 — EKSEKUSI BUILD APP TRIGGER` and exact body:
+- Trigger: Initial owner-authored issue #8 was created by `TenzoNkz` with the exact required title/body and its `opened` event was consumed by run `47368635958` (failed before Flutter setup). Continue only through the task-marked repair push with the exact marker below; do not create a duplicate issue. The original trigger format was:
   ```text
   LOGOS_BUILD_APP_TRIGGER_V1
   TASK_ID=LOGOS-APP-DEBUG-BUILD-004
@@ -50,14 +50,14 @@ Shared checkpoint for three LOGOS Child work specializations: Diskusi!, Eksekusi
 - Exact build scope: Verify the exact task/source/tree/provenance; resolve locked dependencies; run Dart formatter check, `flutter analyze --fatal-infos`, complete Flutter tests, tracked-file inventory, `flutter build apk --debug`; upload exactly one Debug APK artifact; download it again and compare file count, size, SHA-256 and bytes.
 - Acceptance: The exact source/tree and linked Source Validation run/job pass preflight; all locked dependency, formatter, analyzer, Flutter test, inventory and Android Debug APK steps reach terminal SUCCESS; exactly one non-empty artifact is uploaded and downloaded; its size, SHA-256 and complete bytes match the built APK; no release, signing, device or physical operation is performed.
 - Expected artifact: `logos-s10-ultra-debug-apk`; `app/build/app/outputs/flutter-apk/app-debug.apk`; exactly one non-empty file; 14-day retention; record artifact size and SHA-256 and require byte-for-byte round-trip equality.
-- WRITE_OBJECTIVE: NONE
-- WRITE_SCOPE: NONE
-- REPAIR_BASE_SHA: ab8001c671ded5eca19cdf696878d79b0cd891ca
-- MAX_REPAIR_CYCLES: 0
-- REPAIR_RETRY_ENABLED: NO
-- REPAIR_COMMIT_MARKER: NONE
-- Failing step record: NONE
-- Exclusions: No file repairs or commits; no App feature changes; no Firmware, hardware, BLE, Wi-Fi, USB, serial, GPIO, sensor, actuator, emulator/device or physical operation; no dependency/lockfile changes; no secrets, signing credentials, production release, AAB, store upload or publication.
+- WRITE_OBJECTIVE: Repair the Build App preflight parser so slash-containing task field names are extracted safely, correct repair-base ancestry validation for a task authorized after source-closeout metadata drift, and add a regression test for the parser. Do not alter App product behavior or dependencies.
+- WRITE_SCOPE: MODIFY .github/workflows/app-validation.yml; MODIFY tests/repository/test_app_workflows.py
+- REPAIR_BASE_SHA: 0537ce185a2ec176d27bbe92881a424c8bc81c90
+- MAX_REPAIR_CYCLES: 3
+- REPAIR_RETRY_ENABLED: YES
+- REPAIR_COMMIT_MARKER: LOGOS-BUILD-APP-REPAIR-004
+- Failing step record: run 47368635958 / job 145165208736 / step `Verify task slot, owner trigger, exact source and task-scoped repair contract` failed with `sed: -e expression #1, char 32: unknown option to 's'` while parsing field `Source Validation run/job/result`; Flutter, Android build and artifact steps were skipped.
+- Exclusions: No changes outside WRITE_SCOPE; no App feature or product-behavior changes; no dependency/lockfile changes; no Firmware, hardware, BLE, Wi-Fi, USB, serial, GPIO, sensor, actuator, emulator/device or physical operation; no secrets, signing credentials, production release, AAB, store upload or publication.
 - Stop conditions: Any task/checker mismatch; exact source/tree or ancestry mismatch; missing or non-success Source Validation run/job; failed dependency/formatter/analyzer/tests/inventory; failed Android Debug APK build; missing/extra/empty artifact; APK identity or artifact SHA/byte mismatch; request for any unlisted write or excluded operation.
 - Required evidence: Exact source SHA/tree; linked Code Full task closeout; Source Validation run/job/steps; Build App workflow run/job/step terminal states; Java/Flutter/Dart versions; dependency, formatter, analyzer, test and inventory results; APK path, size and SHA-256; artifact name, count, retention and byte-for-byte round-trip verification.
 
@@ -66,7 +66,7 @@ Shared checkpoint for three LOGOS Child work specializations: Diskusi!, Eksekusi
 - All three numbered Child starters are pointer-only and begin with exact bare command tokens.
 - The task-slot checker validates exact task paths/operations, WRITE_OBJECTIVE/WRITE_SCOPE, run-only NONE tasks, repair base, marker, retry evidence and cycle cap.
 - The Child Build App workflow remains owner-gated and non-publishing; it performs no repository writes itself. Ordinary pushes do not run App-build gates unless a task-marked repair commit is in progress.
-- DEC-BRAIN-020 adoption: Code Full App pushes run `.github/workflows/app-code-validation.yml` as source-quality CI only; initial APK creation is initiated from the Child Build App lane by the exact owner issue in BUILD_APP_TASK or owner-only workflow_dispatch. `.github/workflows/app-validation.yml` skips ordinary pushes and accepts only task-marked repair pushes after IN_PROGRESS/retry/failure/WRITE_SCOPE/cycle gates. Current Build App task: LOGOS-APP-DEBUG-BUILD-004 is READY_FOR_BUILD_COMMAND; tasks 002/003 remain superseded and must not be revived. Initiate only from the dedicated Child Build App lane.
+- DEC-BRAIN-020 adoption: Code Full App pushes run `.github/workflows/app-code-validation.yml` as source-quality CI only; initial APK creation is initiated from the Child Build App lane by the exact owner issue in BUILD_APP_TASK or owner-only workflow_dispatch. `.github/workflows/app-validation.yml` skips ordinary pushes and accepts only task-marked repair pushes after IN_PROGRESS/retry/failure/WRITE_SCOPE/cycle gates. Current Build App task LOGOS-APP-DEBUG-BUILD-004 is IN_PROGRESS on the original Child Build App conversation; the current retry is limited to its exact WRITE_SCOPE and marker. Tasks 002/003 remain superseded.
 - Previous checkpoint contents and all old task packets below are retained as historical evidence only; they do not authorize current work.
 <!-- ACTIVE_CHECKPOINT_END -->
 
