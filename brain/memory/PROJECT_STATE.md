@@ -4,12 +4,12 @@
 - LOGOS is already aligned at inspected source HEAD `5d4e21dc7c5b8bd5b09b42c2dc434b7d435ff586`: `.github/workflows/app-code-validation.yml` performs Source Validation on App changes; separate `.github/workflows/app-validation.yml` starts initial Build App only from owner issue/workflow_dispatch and explicitly skips ordinary pushes.
 - The Build App workflow permits follow-up push execution only for a task-marked repair commit when BUILD_APP_TASK is IN_PROGRESS, retry is enabled after a recorded failing step, exact REPAIR_COMMIT_MARKER and WRITE_SCOPE checks pass, and the repair-cycle cap is respected.
 - The Build App task template already requires an exact issue title, marker, TASK_ID and EXPECTED_SOURCE_SHA payload. The Build App starter now instructs the executor to create that owner-authored issue from the Child Build App conversation after source/task preflight.
-- Current Child task slots remain NONE/NONE. No task 002/003 revival, issue trigger, workflow dispatch, APK, artifact, firmware, hardware or physical action is authorized or performed.
+- Current Child task slots: CODE_WORK_PACKAGE=NONE; BUILD_APP_TASK=READY_FOR_BUILD_COMMAND — LOGOS-APP-DEBUG-BUILD-004. Tasks 002/003 remain SUPERSEDED. No issue, workflow dispatch, APK, artifact, firmware, hardware or physical action has been started by this discussion update.
 - Canonical Parent decision: [DEC-BRAIN-020](https://github.com/TenzoNkz/Brain-Memory/blob/f74373d8e8a2c7ae35ebbfeac49b818a8c2411ea/brain/registries/decisions/DECISION_LOG.md#dec-brain-020).
 
 ## Parent-owned global reset — DEC-BRAIN-019 — 2026-12-04
 
-Parent task: `BRAIN-GLOBAL-CHILD-EXECUTION-RESET-001` — IN_PROGRESS. Parent Eksekusi is global Child Code Full and does not run App builds; Parent Diskusi is global Child-Diskusi equivalent. LOGOS Child-local CODE_WORK_PACKAGE and BUILD_APP_TASK are both NONE. Completed LOGOS-APP-REGRESSION-001 source-validation evidence remains immutable history; Build App tasks 002 and 003 are SUPERSEDED and neither has been triggered. No APK, build artifact or release is claimed.
+Parent task: `BRAIN-GLOBAL-CHILD-EXECUTION-RESET-001` — COMPLETED. Parent Eksekusi is global Child Code Full and does not run App builds; Parent Diskusi is global Child-Diskusi equivalent. LOGOS CODE_WORK_PACKAGE is NONE; BUILD_APP_TASK is READY_FOR_BUILD_COMMAND — LOGOS-APP-DEBUG-BUILD-004. Completed LOGOS-APP-REGRESSION-001 source-validation evidence is linked to task 004; tasks 002/003 remain SUPERSEDED. No APK, build artifact or release is claimed.
 
 Child Build App remains a separate local execution lane. Future BUILD_APP_TASK packets must define WRITE_OBJECTIVE, exact WRITE_SCOPE, REPAIR_BASE_SHA, MAX_REPAIR_CYCLES, REPAIR_RETRY_ENABLED, REPAIR_COMMIT_MARKER and Failing step record. WRITE_SCOPE=NONE is run-only with zero repair cycles; non-empty scope allows only minimum evidence-led repairs on exact listed paths/operations. Parent Eksekusi never invokes that lane.
 
@@ -24,13 +24,13 @@ Parent BRAIN-GLOBAL-EXECUTION-LANES-001 is adopting DEC-BRAIN-017 in LOGOS. All 
 
 # Logos S10 — Project State
 
-Last reconciled: 2026-12-03 (Asia/Jakarta) — LOGOS-APP-REGRESSION-001 completed at exact source SHA ab8001c671ded5eca19cdf696878d79b0cd891ca; dependent Build App task LOGOS-APP-DEBUG-BUILD-002 READY; owner trigger pending; hardware design remains open
+Last reconciled: 2026-12-04 (Asia/Jakarta) — LOGOS-APP-REGRESSION-001 remains the completed Code Full source closeout; new dependent Build App task LOGOS-APP-DEBUG-BUILD-004 is READY at exact source SHA ab8001c671ded5eca19cdf696878d79b0cd891ca; hardware design remains open
 
 ## Current phase
 
-**FLUTTER ANDROID CODE FULL SOURCE CLOSEOUT COMPLETED — DEPENDENT BUILD APP TASK READY; HANDSET WTC REQUIREMENTS OPEN**
+**FLUTTER ANDROID CODE FULL SOURCE CLOSEOUT COMPLETED — LOGOS-APP-DEBUG-BUILD-004 READY FOR CHILD BUILD APP; HANDSET WTC REQUIREMENTS OPEN**
 
-The repository structure follows the shared Brain/JE governance layout. The existing Android-only Flutter App remains present under app/. Code Full task LOGOS-APP-REGRESSION-001 completed at source SHA ab8001c671ded5eca19cdf696878d79b0cd891ca and tree SHA 9297f4b9fa82ad1d6c239c50c7a0406f791c10f3. Source Validation run 47058826393 / job 144088908336 succeeded on that exact SHA with Flutter 3.50.1, Dart 3.14.0 and 15/15 tests. Only app/test/widget_test.dart changed in the Code Full delta. The dependent read-only Build App task LOGOS-APP-DEBUG-BUILD-002 is READY and awaits the owner-authored issue trigger; no APK has been built. Product requirements, electrical/thermal design, Firmware architecture and physical test procedures remain open.
+The repository structure follows the shared Brain/JE governance layout. The existing Android-only Flutter App remains present under app/. Code Full task LOGOS-APP-REGRESSION-001 completed at source SHA ab8001c671ded5eca19cdf696878d79b0cd891ca and tree SHA 9297f4b9fa82ad1d6c239c50c7a0406f791c10f3. Source Validation run 47058826393 / job 144088908336 succeeded on that exact SHA with Flutter 3.50.1, Dart 3.14.0 and 15/15 tests. Only app/test/widget_test.dart changed in the Code Full delta. The dependent run-only Build App task LOGOS-APP-DEBUG-BUILD-004 is READY and awaits its owner-authored issue/dispatch trigger; no APK has been built. Product requirements, electrical/thermal design, Firmware architecture and physical test procedures remain open.
 
 ## Owner-provided inputs
 
@@ -63,7 +63,7 @@ JE-specific product, application, Flutter, ESP32-C3, BLE/P1, OTA, electrical, GP
 | Workspace topology | Three independent subchats: Diskusi!, Eksekusi Code Full! and Eksekusi Build App! |
 | Code ownership | Eksekusi Code Full! owns ESP32-S3 Firmware and repository-Code work through CODE_WORK_PACKAGE |
 | App source ownership | Eksekusi Code Full! owns approved Flutter App source and App-owned tests through CODE_WORK_PACKAGE |
-| Build/QC ownership | Eksekusi Build App! owns read-only formatter/analyzer/tests re-check, Android debug APK build/QC and artifact evidence through BUILD_APP_TASK. New implementation is Code Full-dependent; a standalone run requires separately owner-authorized Parent source closeout with exact provenance. Any file defect returns to Code Full |
+| Build/QC ownership | Eksekusi Build App! owns Flutter/Android checks, Debug APK build/QC and artifact evidence through BUILD_APP_TASK. Minimum build-blocking repairs are allowed only under exact task WRITE_OBJECTIVE/WRITE_SCOPE and retry/cycle gates; WRITE_SCOPE=NONE is run-only |
 | Physical operations | Firmware flashing and hardware operation remain owner-operated |
 | Skills | Nine canonical engineering skills and nine byte-identical compatibility mirrors |
 | Reusable templates | Three subchat starters; CODE_WORK_PACKAGE and BUILD_APP_TASK slots; ADR, requirement, component, research and test templates |
