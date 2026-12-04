@@ -56,7 +56,8 @@ Shared checkpoint for three LOGOS Child work specializations: Diskusi!, Eksekusi
 - MAX_REPAIR_CYCLES: 3
 - REPAIR_RETRY_ENABLED: NO
 - REPAIR_COMMIT_MARKER: LOGOS-BUILD-APP-REPAIR-004
-- Failing step record: NONE — the original preflight failure from run 47368635958 was repaired by the scoped commit and the subsequent Build App run reached terminal SUCCESS.
+- Failing step record: NONE
+- Historical failing step: run 47368635958 / job 145165208736; preflight field parser failed on `Source Validation run/job/result` with `sed: -e expression #1, char 32: unknown option to 's'`; fixed by the task-marked repair commit and regression coverage before successful run 47372455755.
 - Exclusions: No changes outside WRITE_SCOPE; no App feature or product-behavior changes; no dependency/lockfile changes; no Firmware, hardware, BLE, Wi-Fi, USB, serial, GPIO, sensor, actuator, emulator/device or physical operation; no secrets, signing credentials, production release, AAB, store upload or publication.
 - Stop conditions: Any task/checker mismatch; exact source/tree or ancestry mismatch; missing or non-success Source Validation run/job; failed dependency/formatter/analyzer/tests/inventory; failed Android Debug APK build; missing/extra/empty artifact; APK identity or artifact SHA/byte mismatch; request for any unlisted write or excluded operation.
 - Required evidence: Exact source SHA/tree; linked Code Full task closeout; Source Validation run/job/steps; Build App workflow run/job/step terminal states; Java/Flutter/Dart versions; dependency, formatter, analyzer, test and inventory results; APK path, size and SHA-256; artifact name, count, retention and byte-for-byte round-trip verification.
