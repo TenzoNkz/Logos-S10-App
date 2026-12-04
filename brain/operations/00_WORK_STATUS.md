@@ -6,9 +6,9 @@ Last updated: 2026-12-04 (Asia/Jakarta)
 
 | Field | Value |
 |---|---|
-| Session status | Parent BRAIN-GLOBAL-CHILD-EXECUTION-RESET-001 is adopting DEC-BRAIN-019; LOGOS Child task slots are NONE/NONE. Parent Eksekusi does not run App builds. |
-| Work status | CODE_WORK_PACKAGE = NONE; BUILD_APP_TASK = NONE. LOGOS-APP-REGRESSION-001 remains historical COMPLETED; Build App tasks 002/003 are SUPERSEDED. |
-| Workspace | Parent global work order BRAIN-GLOBAL-CHILD-EXECUTION-RESET-001; Parent Eksekusi is global Code Full, Child App builds remain local. |
+| Session status | COMPLETED — Child Build App task LOGOS-APP-DEBUG-BUILD-004 is READY_FOR_BUILD_COMMAND, dependent on completed Code Full task LOGOS-APP-REGRESSION-001 and exact-SHA Source Validation. No Build App issue, dispatch, APK or artifact has been started by this discussion update. |
+| Work status | CODE_WORK_PACKAGE = NONE; BUILD_APP_TASK = READY_FOR_BUILD_COMMAND — LOGOS-APP-DEBUG-BUILD-004. Code Full source closeout LOGOS-APP-REGRESSION-001 remains COMPLETED; historical Build App tasks 002/003 remain SUPERSEDED. |
+| Workspace | PARENT DISKUSI — prepared a new Child-local dependent Build App task; actual build execution remains in the dedicated Child Build App conversation. |
 | LOGOS child-chat counter | PROMPT 2/10 — NORMAL |
 | Language contract | Owner-facing conversation: standard Bahasa Indonesia. Committed repository text: technical English. App-visible, accessibility, validation and status strings: English only. |
 | Canonical repository | TenzoNkz/Logos-S10-App, branch main |
@@ -17,9 +17,9 @@ Last updated: 2026-12-04 (Asia/Jakarta)
 | Code Full Source Validation | SUCCESS — run `47058826393`, job `144088908336`, exact source SHA `ab8001c671ded5eca19cdf696878d79b0cd891ca`; Flutter 3.50.1 / Dart 3.14.0; all steps passed; tests 15/15 |
 | Completed Code Full task | LOGOS-APP-REGRESSION-001 — COMPLETED; exact diff only `app/test/widget_test.dart` (+382 / -42), blob `efb1f1ad7cb7921adc31eaf263a5ffe791898bf0` |
 | Documentation Validation | SUCCESS — [run 47286087919](https://github.com/TenzoNkz/Logos-S10-App/actions/runs/47286087919), job 144882985264, exact DEC-BRAIN-020 adoption commit `21881fe9c490da3fa7f51e7234098f5b89ed85cb`; 57/57 repository tests, task-slot/starter validation, Markdown link/fragment checks, and 174-file inventory all passed. |
-| CODE_WORK_PACKAGE | NONE — no Child-local task dispatchable during Parent reset |
-| BUILD_APP_TASK | NONE — no Child-local App build task is dispatchable. |
-| Superseded standalone task | LOGOS-APP-DEBUG-BUILD-001 — SUPERSEDED by owner instruction 2026-12-03; do not dispatch or revive |
+| CODE_WORK_PACKAGE | NONE — completed source closeout LOGOS-APP-REGRESSION-001 is retained as linked evidence |
+| BUILD_APP_TASK | READY_FOR_BUILD_COMMAND — LOGOS-APP-DEBUG-BUILD-004; run-only; exact source SHA ab8001c671ded5eca19cdf696878d79b0cd891ca. |
+| Superseded tasks | LOGOS-APP-DEBUG-BUILD-001/002/003 — SUPERSEDED; do not dispatch or revive |
 | Android debug APK | NOT BUILT — no APK, checksum or Actions artifact is claimed |
 | App baseline | Flutter 3.50.1 / Dart 3.14.0 / standalone material_ui 1.11.1; project `logos_s10_ultra`; application ID/namespace `com.horizon.logoss10ultra` |
 | Validation workflow | `.github/workflows/app-code-validation.yml` runs locked Pub, formatter, analyzer, App tests and inventory on App changes; Code Full must inspect exact-SHA terminal result |
@@ -27,7 +27,7 @@ Last updated: 2026-12-04 (Asia/Jakarta)
 | Build App permissions | Child-local task scope only: exact WRITE_OBJECTIVE/WRITE_SCOPE; WRITE_SCOPE=NONE is run-only with MAX_REPAIR_CYCLES=0; scoped repairs require task marker, retry evidence and a 1–3 cycle cap. |
 | Firmware source state | No `.ino` sketch exists under `firmware/`. Framework/GPIO allocation and physical identity remain open; ArduinoDroid compilation/flashing remains owner-operated |
 | Safety boundary | App remains local simulation only; no BLE, Wi-Fi, USB, serial, GPIO, sensor, actuator, hardware or physical integration. No ChatGPT flashing, device/serial access, load energization or physical operation |
-| Next owner action | Continue Parent-owned reset. LOGOS task slots remain NONE/NONE; do not create a Build App trigger issue or dispatch an App build until a new READY BUILD_APP_TASK exists. |
+| Next owner action | Start the dedicated Child Eksekusi Build App! conversation and consume READY task LOGOS-APP-DEBUG-BUILD-004. Verify exact source/tree and Source Validation, then create the specified owner-authored issue or use owner-only workflow_dispatch fallback. Do not run from Parent Diskusi or Parent Eksekusi. |
 ## Parent Child-lane, prefix-free starter and Flutter policy adoption — verified 2026-11-30
 
 - Adopted Parent policy revision: `ee115ead17d82d928a803ee32ff543fdce00ab13` (see `BRAIN_MEMORY.md`).
