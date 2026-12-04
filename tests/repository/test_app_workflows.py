@@ -2,6 +2,8 @@
 
 from pathlib import Path
 import re
+import subprocess
+import textwrap
 import unittest
 
 
@@ -175,6 +177,47 @@ class AppWorkflowContractTests(unittest.TestCase):
         self.assertIn('test "$validation_sha" = "$source_base"', self.build)
         self.assertIn('git merge-base --is-ancestor "$source_base" origin/main', self.build)
         self.assertIn('test "$expected" = "$source_base"', self.build)
+
+
+    def test_build_workflow_field_parser_handles_slash_in_field_names(self):
+        match = re.search(
+            r"(?ms)^          field\(\) \{\n(?P<body>.*?)^          \}",
+            self.build,
+        )
+        self.assertIsNotNone(match, "Build App workflow field() parser is missing")
+        function = "field() {\n" + textwrap.dedent(match.group("body")) + "\n}"
+        script = (
+            "set -euo pipefail\n"
+            "packet='- Source Validation run/job/result: "
+            "47058826393 / 144088908336 / SUCCESS'\n"
+            + function
+            + "\nfield 'Source Validation run/job/result'\n"
+        )
+        result = subprocess.run(
+            ["bash", "-c", script],
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual(
+            result.stdout.strip(),
+            "47058826393 / 144088908336 / SUCCESS",
+        )
+
+    def test_build_workflow_scoped_repair_base_may_follow_source_closeout(self):
+        self.assertIn(
+            'git merge-base --is-ancestor "$source_base" "$repair_base"',
+            self.build,
+        )
+        self.assertIn(
+            'git merge-base --is-ancestor "$repair_base" origin/main',
+            self.build,
+        )
+        self.assertIn(
+            'test "$repair_base" = "$source_base"',
+            self.build,
+        )
 
 
 if __name__ == "__main__":

@@ -71,10 +71,19 @@ jobs:
           test -n "$packet"
           field() {
             local key="$1"
+            local prefix="- ${key}:"
             local count
-            count="$(grep -cE "^- ${key}:" <<< "$packet" || true)"
+            count="$(grep -cF -- "$prefix" <<< "$packet" || true)"
             test "$count" -eq 1
-            sed -nE "s/^- ${key}: *//p" <<< "$packet" | sed 's/^`//; s/`$//'
+            awk -v prefix="$prefix" '
+              index($0, prefix) == 1 {
+                value = substr($0, length(prefix) + 1)
+                sub(/^[[:space:]]+/, "", value)
+                sub(/^\140/, "", value)
+                sub(/\140$/, "", value)
+                print value
+              }
+            ' <<< "$packet"
           }
           task_state="$(field 'Status')"
           source_base="$(field 'Exact source SHA')"
@@ -96,7 +105,6 @@ jobs:
           git cat-file -e "$source_base^{commit}"
           git cat-file -e "$repair_base^{commit}"
           git merge-base --is-ancestor "$source_base" origin/main
-          git merge-base --is-ancestor "$repair_base" "$source_base"
           test "$(git rev-parse "$source_base^{tree}")" = "$tree_sha"
           scope_entries=()
           if [ "$write_scope" = "NONE" ]; then
@@ -107,6 +115,10 @@ jobs:
             test "$failure" = "NONE"
             test "$repair_base" = "$source_base"
           else
+            # A scoped repair starts from the current main revision when the owner
+            # authorizes the retry, not necessarily from the older App source SHA.
+            git merge-base --is-ancestor "$source_base" "$repair_base"
+            git merge-base --is-ancestor "$repair_base" origin/main
             test -n "$objective"
             test "$objective" != "NONE"
             [[ "$max_cycles" =~ ^[1-3]$ ]]
@@ -186,7 +198,12 @@ jobs:
             [[ "$expected" =~ ^[0-9a-f]{40}$ ]]
             test "$expected" = "$source_base"
             test "$(git rev-parse "$expected^{tree}")" = "$tree_sha"
-            test "$repair_base" = "$source_base"
+            if [ "$write_scope" = "NONE" ]; then
+              test "$repair_base" = "$source_base"
+            else
+              git merge-base --is-ancestor "$source_base" "$repair_base"
+              git merge-base --is-ancestor "$repair_base" origin/main
+            fi
           fi
           git cat-file -e "$expected^{commit}"
           git merge-base --is-ancestor "$expected" origin/main
