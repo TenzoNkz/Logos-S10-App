@@ -77,6 +77,15 @@ LOGOS has exactly three distinct conversations. Each starter is a complete singl
 - Read live source and connected callers/tests/configuration before editing; fetch current main and target blob SHAs before every write; inspect the full diff and read back every changed path.
 - Before dispatch, the active `CODE_WORK_PACKAGE` and `BUILD_APP_TASK` must pass `scripts/check_task_slots.py`: exact packet heading, one slot row, matching task ID/status/consumer and the matching one-message starter. A failed check is a task-detection blocker; correct the canonical records in Diskusi before sending an executor prompt.
 
+
+### DEC-BRAIN-020 — separate Code Full source CI from Child Build App trigger
+
+- Code Full source changes/pushes may trigger the App source-validation workflow (locked dependencies, formatter, analyzer, tests and source contracts). This is source-quality CI only; its success or Code Full closeout MUST NOT dispatch the Build App workflow, generate an APK/AAB or create an App artifact.
+- Initial Android Build App is initiated by the Child-local Eksekusi Build App! conversation after it consumes the exact READY BUILD_APP_TASK and verifies source SHA/tree plus Source Validation run/job. It creates the exact owner-authored issue declared in that task (issues.opened/reopened) or uses the owner-only workflow_dispatch fallback. The task must include exact issue title, unique marker, and literal TASK_ID/EXPECTED_SOURCE_SHA body matching the active slot.
+- Optional automatic Build App continuation on push is permitted only for a Build App repair commit when the same task is IN_PROGRESS, retry is explicitly enabled after a recorded failure, the exact task commit marker is present, every changed path/operation is in WRITE_SCOPE, and MAX_REPAIR_CYCLES is not exceeded. Ordinary Code Full or unmarked App pushes MUST skip the build workflow.
+- Parent Eksekusi remains Code Full and must not create a Child trigger issue, dispatch/re-run Build App, execute Android build commands or create/verify APK/AAB artifacts. Those operations remain Child-local in Eksekusi Build App!.
+- Reusable global authority: DEC-BRAIN-020 in [Brain-Memory Decision Log](https://github.com/TenzoNkz/Brain-Memory/blob/f74373d8e8a2c7ae35ebbfeac49b818a8c2411ea/brain/registries/decisions/DECISION_LOG.md#dec-brain-020). Preserve LOGOS product, simulator-only, firmware and physical-safety boundaries.
+
 ## 3. Shared memory, checkpoint and interaction lifecycle
 
 ### Two-layer shared memory

@@ -23,10 +23,11 @@ Last updated: 2026-12-04 (Asia/Jakarta)
 | Android debug APK | NOT BUILT — no APK, checksum or Actions artifact is claimed |
 | App baseline | Flutter 3.50.1 / Dart 3.14.0 / standalone material_ui 1.11.1; project `logos_s10_ultra`; application ID/namespace `com.horizon.logoss10ultra` |
 | Validation workflow | `.github/workflows/app-code-validation.yml` runs locked Pub, formatter, analyzer, App tests and inventory on App changes; Code Full must inspect exact-SHA terminal result |
+| Build trigger model | Code Full App pushes run source-quality validation only. Child Build App initiates initial APK creation through the READY task's exact owner-issue payload or owner-only workflow_dispatch; ordinary pushes skip Build App, while marked in-scope repair pushes require all task retry/scope/cycle gates (DEC-BRAIN-020). |
 | Build App permissions | Child-local task scope only: exact WRITE_OBJECTIVE/WRITE_SCOPE; WRITE_SCOPE=NONE is run-only with MAX_REPAIR_CYCLES=0; scoped repairs require task marker, retry evidence and a 1–3 cycle cap. |
 | Firmware source state | No `.ino` sketch exists under `firmware/`. Framework/GPIO allocation and physical identity remain open; ArduinoDroid compilation/flashing remains owner-operated |
 | Safety boundary | App remains local simulation only; no BLE, Wi-Fi, USB, serial, GPIO, sensor, actuator, hardware or physical integration. No ChatGPT flashing, device/serial access, load energization or physical operation |
-| Next owner action | Continue Parent-owned cross-repository reset. Do not dispatch Child Build App or create a trigger issue. LOGOS task slots remain NONE/NONE. |
+| Next owner action | Continue Parent-owned reset. LOGOS task slots remain NONE/NONE; do not create a Build App trigger issue or dispatch an App build until a new READY BUILD_APP_TASK exists. |
 ## Parent Child-lane, prefix-free starter and Flutter policy adoption — verified 2026-11-30
 
 - Adopted Parent policy revision: `ee115ead17d82d928a803ee32ff543fdce00ab13` (see `BRAIN_MEMORY.md`).

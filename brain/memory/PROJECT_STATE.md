@@ -1,3 +1,12 @@
+## DEC-BRAIN-020 adoption — Build App trigger ownership — 2026-12-04
+
+- Adopted Parent owner decision DEC-BRAIN-020: Code Full App pushes trigger source-quality CI only; they must not automatically start Android Build App or create an APK.
+- LOGOS is already aligned at inspected source HEAD `5d4e21dc7c5b8bd5b09b42c2dc434b7d435ff586`: `.github/workflows/app-code-validation.yml` performs Source Validation on App changes; separate `.github/workflows/app-validation.yml` starts initial Build App only from owner issue/workflow_dispatch and explicitly skips ordinary pushes.
+- The Build App workflow permits follow-up push execution only for a task-marked repair commit when BUILD_APP_TASK is IN_PROGRESS, retry is enabled after a recorded failing step, exact REPAIR_COMMIT_MARKER and WRITE_SCOPE checks pass, and the repair-cycle cap is respected.
+- The Build App task template already requires an exact issue title, marker, TASK_ID and EXPECTED_SOURCE_SHA payload. The Build App starter now instructs the executor to create that owner-authored issue from the Child Build App conversation after source/task preflight.
+- Current Child task slots remain NONE/NONE. No task 002/003 revival, issue trigger, workflow dispatch, APK, artifact, firmware, hardware or physical action is authorized or performed.
+- Canonical Parent decision: [DEC-BRAIN-020](https://github.com/TenzoNkz/Brain-Memory/blob/f74373d8e8a2c7ae35ebbfeac49b818a8c2411ea/brain/registries/decisions/DECISION_LOG.md#dec-brain-020).
+
 ## Parent-owned global reset — DEC-BRAIN-019 — 2026-12-04
 
 Parent task: `BRAIN-GLOBAL-CHILD-EXECUTION-RESET-001` — IN_PROGRESS. Parent Eksekusi is global Child Code Full and does not run App builds; Parent Diskusi is global Child-Diskusi equivalent. LOGOS Child-local CODE_WORK_PACKAGE and BUILD_APP_TASK are both NONE. Completed LOGOS-APP-REGRESSION-001 source-validation evidence remains immutable history; Build App tasks 002 and 003 are SUPERSEDED and neither has been triggered. No APK, build artifact or release is claimed.

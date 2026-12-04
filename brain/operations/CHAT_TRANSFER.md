@@ -26,6 +26,7 @@ Shared checkpoint for three LOGOS Child work specializations: Diskusi!, Eksekusi
 - All three numbered Child starters are pointer-only and begin with exact bare command tokens.
 - The task-slot checker validates exact task paths/operations, WRITE_OBJECTIVE/WRITE_SCOPE, run-only NONE tasks, repair base, marker, retry evidence and cycle cap.
 - The Child Build App workflow remains owner-gated and non-publishing; it performs no repository writes itself. Ordinary pushes do not run App-build gates unless a task-marked repair commit is in progress.
+- DEC-BRAIN-020 adoption: Code Full App pushes run `.github/workflows/app-code-validation.yml` as source-quality CI only; initial APK creation is initiated from the Child Build App lane by the exact owner issue in BUILD_APP_TASK or owner-only workflow_dispatch. `.github/workflows/app-validation.yml` skips ordinary pushes and accepts only task-marked repair pushes after IN_PROGRESS/retry/failure/WRITE_SCOPE/cycle gates. No current Build App task exists; do not issue a trigger or revive superseded tasks 002/003.
 - Previous checkpoint contents and all old task packets below are retained as historical evidence only; they do not authorize current work.
 <!-- ACTIVE_CHECKPOINT_END -->
 

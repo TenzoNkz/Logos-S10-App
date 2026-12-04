@@ -1,7 +1,7 @@
 # LOGOS S10 — Immediate Handover
 
-> Current phase: Parent-owned global reset BRAIN-GLOBAL-CHILD-EXECUTION-RESET-001 is adopting DEC-BRAIN-019. Parent Eksekusi is global Code Full and does not run App builds.
-> Task state: CODE_WORK_PACKAGE = NONE; BUILD_APP_TASK = NONE. LOGOS-APP-REGRESSION-001 remains immutable historical COMPLETED evidence; Build App task 003 is superseded. Hardware/product design remains open.
+> Current phase: Parent-owned global reset BRAIN-GLOBAL-CHILD-EXECUTION-RESET-001 is adopting DEC-BRAIN-019 and DEC-BRAIN-020. Code Full source CI and Child Build App initiation are explicitly separate.
+> Task state: CODE_WORK_PACKAGE = NONE; BUILD_APP_TASK = NONE. LOGOS-APP-REGRESSION-001 remains immutable historical COMPLETED evidence; Build App tasks 002/003 are superseded. No APK or issue trigger is active. Hardware/product design remains open.
 
 ## Verified App baseline
 
@@ -37,7 +37,7 @@ The approved source contract remains `docs/product/APP_SPECIFICATION.md`. The RE
 
 ## Immediate next owner action
 
-Both Child-local task slots are NONE during the Parent global reset. The next owner action is not a local Build App trigger; continue the Parent-owned reset from Brain-Memory. Any later Child App build requires a new Child-local BUILD_APP_TASK with WRITE_OBJECTIVE/WRITE_SCOPE.
+Both Child-local task slots are NONE during the Parent global reset. Continue the Parent-owned reset from Brain-Memory; do not create a Build App issue or dispatch an App build until a new Child-local BUILD_APP_TASK is READY. For any later READY task, the Build App conversation itself initiates the owner issue/dispatch after exact source/validation preflight. Code Full success and ordinary App pushes remain source-quality CI only.
 
 ## Product, Firmware and physical-operation boundaries
 

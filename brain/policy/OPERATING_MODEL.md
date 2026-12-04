@@ -26,3 +26,7 @@ This current Parent-approved contract supersedes older contradictory role, folde
 
 ## DEC-BRAIN-019 role clarification
 Parent Diskusi is global Child-Diskusi equivalent; Parent Eksekusi is global Child Code Full and never runs App builds. Child Build App is Child-local and task-scoped, not universally read-only. Preserve LOGOS local-only simulator and electrical/thermal/hydraulic/firmware safety boundaries.
+
+## DEC-BRAIN-020 — source CI and Build App trigger separation
+
+Code Full pushes trigger only `.github/workflows/app-code-validation.yml` for source-quality checks. A successful Code Full/Source Validation result never starts `.github/workflows/app-validation.yml` and never creates an APK. The Child Build App lane initiates its initial build from the exact READY BUILD_APP_TASK by creating the task's owner-authored issue payload or by owner-only workflow_dispatch. Ordinary pushes to `app/**` are skipped by Build App; the existing workflow permits push continuation only for task-marked repair commits after task IN_PROGRESS/retry/failure/WRITE_SCOPE/cycle gates pass. Parent Eksekusi remains Code Full and never triggers Build App.
