@@ -5,22 +5,61 @@ Shared checkpoint for three LOGOS Child work specializations: Diskusi!, Eksekusi
 <!-- ACTIVE_CHECKPOINT_START -->
 ## Parent global child execution reset — BRAIN-GLOBAL-CHILD-EXECUTION-RESET-001 — 2026-12-04
 
-- Status: IN_PROGRESS — current cross-repository work order is owned by Brain-Memory Parent Eksekusi; this Child checkpoint is a task-state record, not a second authorization.
+- Status: COMPLETED — Parent global reset and DEC-BRAIN-020 adoption are closed. The active Child-local Build App task below is a new dependent task based on the completed Code Full source closeout.
 - Parent authority: DEC-BRAIN-019. Parent Diskusi is the global Child-Diskusi equivalent. Parent Eksekusi is global Child Code Full for exact READY Parent paths and source-level checks; it MUST NOT trigger/run Child Build App workflows, Flutter/Gradle/Android App builds or APK/AAB artifact operations.
-- LOGOS-APP-REGRESSION-001 remains immutable historical COMPLETED evidence. Build App tasks LOGOS-APP-DEBUG-BUILD-002 and LOGOS-APP-DEBUG-BUILD-003 are SUPERSEDED; neither has been triggered. No APK, checksum or Actions artifact is claimed.
-- Current Child-local task slots are NONE/NONE. Future Build App work requires a new Child-local BUILD_APP_TASK with exact WRITE_OBJECTIVE/WRITE_SCOPE, source and validation provenance, REPAIR_BASE_SHA, marker, retry evidence and cycle cap. WRITE_SCOPE=NONE is run-only with zero repair cycles.
+- LOGOS-APP-REGRESSION-001 remains immutable COMPLETED Code Full evidence at exact source SHA ab8001c671ded5eca19cdf696878d79b0cd891ca. Build App tasks 002/003 remain SUPERSEDED; new task LOGOS-APP-DEBUG-BUILD-004 is READY. No APK, checksum or Actions artifact is claimed yet.
+- Current Child-local task slots: CODE_WORK_PACKAGE=NONE; BUILD_APP_TASK=READY_FOR_BUILD_COMMAND — LOGOS-APP-DEBUG-BUILD-004. This is a new task ID; historical tasks 002/003 remain SUPERSEDED and are not revived. The new task is run-only with WRITE_SCOPE=NONE and MAX_REPAIR_CYCLES=0.
 - Preserve the existing Android-only Flutter simulator and local-only behavior. ESP32-S3/Peltier identity, power/thermal/hydraulic design, Firmware architecture, GPIO allocation and physical procedures remain open and governed by local requirements/safety records. No BLE, Wi-Fi, USB, serial, GPIO, sensors, actuators, hardware, signing, release, flashing or physical operation is authorized.
 
 | Slot | Current state | Exact consumer |
 |---|---|---|
 | CODE_WORK_PACKAGE | NONE — Parent owns the current global source/code work order; no Child-local Code Full task is dispatchable. | Eksekusi Code Full! |
-| BUILD_APP_TASK | NONE — no Child-local App build/QC task is dispatchable. | Eksekusi Build App! |
+| BUILD_APP_TASK | READY_FOR_BUILD_COMMAND — LOGOS-APP-DEBUG-BUILD-004; dependent build on completed LOGOS-APP-REGRESSION-001. | Eksekusi Build App! |
 
 ### CODE_WORK_PACKAGE — NONE
 - Status: `NONE`
 
-### BUILD_APP_TASK — NONE
-- Status: `NONE`
+### BUILD_APP_TASK — LOGOS-APP-DEBUG-BUILD-004 — Non-publishing Android Debug APK
+
+- Status: `READY_FOR_BUILD_COMMAND`
+- Objective: Run the guarded non-publishing Android Debug APK build and the complete Flutter/Android QC gates against the exact completed Code Full source revision; upload one APK artifact and verify its SHA-256 and byte-for-byte round trip.
+- Build authorization mode: DEPENDENT_CODE_FULL_BUILD
+- Source closeout type: CODE_FULL_COMPLETED
+- Owner authorization reference: Owner instruction on 2026-12-04 to restore the Child Build App execution lane; this dependent task uses the already completed Code Full closeout LOGOS-APP-REGRESSION-001 at exact source SHA ab8001c671ded5eca19cdf696878d79b0cd891ca.
+- Parent package ID: NOT APPLICABLE — dependent Code Full build.
+- Parent package status: NOT APPLICABLE — dependent Code Full build.
+- Parent package READY evidence at authorization: NOT APPLICABLE — dependent Code Full build.
+- Parent allowlisted App path(s) and operation(s): NOT APPLICABLE — dependent Code Full build; source authority is the completed linked Code Full task.
+- Code Full task ID: LOGOS-APP-REGRESSION-001
+- Code Full closeout status: COMPLETED
+- Code Full implementation SHA: ab8001c671ded5eca19cdf696878d79b0cd891ca
+- Code Full recursive source tree SHA: 9297f4b9fa82ad1d6c239c50c7a0406f791c10f3
+- Exact source SHA: ab8001c671ded5eca19cdf696878d79b0cd891ca
+- Exact recursive source tree SHA: 9297f4b9fa82ad1d6c239c50c7a0406f791c10f3
+- Source Validation run/job/result: 47058826393 / 144088908336 / SUCCESS
+- Source Validation exact SHA: ab8001c671ded5eca19cdf696878d79b0cd891ca
+- Source closeout evidence: Completed Code Full task LOGOS-APP-REGRESSION-001 changed only app/test/widget_test.dart (+382 / -42); exact source commit/tree and full repository tree were read back; Source Validation run 47058826393 / job 144088908336 completed SUCCESS on the exact source SHA with Flutter 3.50.1, Dart 3.14.0, locked Pub, formatter, analyzer, inventory and 15/15 Flutter tests. Compare from this source commit to current main contains 27 later commits and no app/** changes; the Build App workflow independently verifies source ancestry and exact tree SHA.
+- Environment: GitHub-hosted ubuntu-24.04; Java 17; Flutter stable 3.50.1; Dart 3.14.0; standalone material_ui 1.11.1; enforce the committed Pub lockfile.
+- Trigger: Child-local Build App lane only. Preferred initial trigger is an owner-authored GitHub issue with title `LOGOS S10 — EKSEKUSI BUILD APP TRIGGER` and exact body:
+  ```text
+  LOGOS_BUILD_APP_TRIGGER_V1
+  TASK_ID=LOGOS-APP-DEBUG-BUILD-004
+  EXPECTED_SOURCE_SHA=ab8001c671ded5eca19cdf696878d79b0cd891ca
+  ```
+  If an identical open trigger issue already exists and its opened/reopened event has been consumed, do not create a duplicate; use owner-only `workflow_dispatch` on `main` with `task_id=LOGOS-APP-DEBUG-BUILD-004` and `expected_source_sha=ab8001c671ded5eca19cdf696878d79b0cd891ca`. If the connector cannot create an issue as the repository owner, use the same owner-only dispatch fallback. Code Full pushes and ordinary App pushes never initiate the initial build.
+- Exact build scope: Verify the exact task/source/tree/provenance; resolve locked dependencies; run Dart formatter check, `flutter analyze --fatal-infos`, complete Flutter tests, tracked-file inventory, `flutter build apk --debug`; upload exactly one Debug APK artifact; download it again and compare file count, size, SHA-256 and bytes.
+- Expected artifact: `logos-s10-ultra-debug-apk`; `app/build/app/outputs/flutter-apk/app-debug.apk`; exactly one non-empty file; 14-day retention; record artifact size and SHA-256 and require byte-for-byte round-trip equality.
+- WRITE_OBJECTIVE: NONE
+- WRITE_SCOPE: NONE
+- REPAIR_BASE_SHA: ab8001c671ded5eca19cdf696878d79b0cd891ca
+- MAX_REPAIR_CYCLES: 0
+- REPAIR_RETRY_ENABLED: NO
+- REPAIR_COMMIT_MARKER: NONE
+- Failing step record: NONE
+- Exclusions: No file repairs or commits; no App feature changes; no Firmware, hardware, BLE, Wi-Fi, USB, serial, GPIO, sensor, actuator, emulator/device or physical operation; no dependency/lockfile changes; no secrets, signing credentials, production release, AAB, store upload or publication.
+- Stop conditions: Any task/checker mismatch; exact source/tree or ancestry mismatch; missing or non-success Source Validation run/job; failed dependency/formatter/analyzer/tests/inventory; failed Android Debug APK build; missing/extra/empty artifact; APK identity or artifact SHA/byte mismatch; request for any unlisted write or excluded operation.
+- Required evidence: Exact source SHA/tree; linked Code Full task closeout; Source Validation run/job/steps; Build App workflow run/job/step terminal states; Java/Flutter/Dart versions; dependency, formatter, analyzer, test and inventory results; APK path, size and SHA-256; artifact name, count, retention and byte-for-byte round-trip verification.
+
 
 ### Parent reset evidence
 - All three numbered Child starters are pointer-only and begin with exact bare command tokens.
