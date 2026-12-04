@@ -16,7 +16,7 @@ Last updated: 2026-12-04 (Asia/Jakarta)
 | Existing App | Android-only Flutter project is present under `app/`; preserve source, Pub lock, package identity and Android runner |
 | Code Full Source Validation | SUCCESS — run `47058826393`, job `144088908336`, exact source SHA `ab8001c671ded5eca19cdf696878d79b0cd891ca`; Flutter 3.50.1 / Dart 3.14.0; all steps passed; tests 15/15 |
 | Completed Code Full task | LOGOS-APP-REGRESSION-001 — COMPLETED; exact diff only `app/test/widget_test.dart` (+382 / -42), blob `efb1f1ad7cb7921adc31eaf263a5ffe791898bf0` |
-| Documentation Validation | SUCCESS — run 47080385701, job 144162471238, exact prior main SHA 7268d6cdb1658d599996066acc3718edb47655b1; new adoption commit validation pending. |
+| Documentation Validation | SUCCESS — [run 47286087919](https://github.com/TenzoNkz/Logos-S10-App/actions/runs/47286087919), job 144882985264, exact DEC-BRAIN-020 adoption commit `21881fe9c490da3fa7f51e7234098f5b89ed85cb`; 57/57 repository tests, task-slot/starter validation, Markdown link/fragment checks, and 174-file inventory all passed. |
 | CODE_WORK_PACKAGE | NONE — no Child-local task dispatchable during Parent reset |
 | BUILD_APP_TASK | NONE — no Child-local App build task is dispatchable. |
 | Superseded standalone task | LOGOS-APP-DEBUG-BUILD-001 — SUPERSEDED by owner instruction 2026-12-03; do not dispatch or revive |
