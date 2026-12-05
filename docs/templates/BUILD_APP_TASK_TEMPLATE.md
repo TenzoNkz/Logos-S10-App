@@ -28,3 +28,8 @@
 - Required evidence: exact SHA/tree, workflow runs/jobs/steps/logs, toolchain, test counts, APK size/SHA-256, artifact identity and byte-for-byte verification.
 
 A task is not dispatchable until exact provenance, task-slot checker, workflow contract and Source Validation evidence pass. Build App is Child-local. Parent Eksekusi never runs an App build.
+
+
+## Repair continuation validation requirement
+
+For a non-empty WRITE_SCOPE task, document the exact task-bound repair marker, exact REPAIR_BASE_SHA, retry state, observed failing run/job/step and 1–3 cycle budget. The Build App workflow must verify every repair commit and every file operation against the complete exact WRITE_SCOPE. Before packaging a repair commit, it must locate the Source Validation Actions run using the exact pushed SHA, verify the app-code-validation.yml workflow path, main branch, push event, completed/success conclusion and a successful completed validation job. The original source-validation run/job establishes only the base source and cannot substitute for repair-SHA validation. Keep WRITE_SCOPE=NONE paired with WRITE_OBJECTIVE=NONE and zero cycles.

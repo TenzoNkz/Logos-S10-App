@@ -53,3 +53,15 @@ Historical record: DEC-BRAIN-017 established the first Parent-led execution lane
 
 ## DEC-BRAIN-019 — Parent roles and Child Build App scope
 Parent Diskusi is global Child-Diskusi equivalent; Parent Eksekusi is global Child Code Full and never performs App builds. Child Build App is Child-local and may write only minimum evidence-led repairs under exact task WRITE_OBJECTIVE/WRITE_SCOPE. WRITE_SCOPE=NONE means run-only with zero repair cycles. Preserve all LOGOS product and physical-safety controls.
+
+
+## DEC-BRAIN-021 — Child App delivery lifecycle, bounded self-repair and separate Release
+
+- Preserve exactly three independent Child conversations: Diskusi!, Eksekusi Code Full! and Eksekusi Build App!, each with its own 10-owner-prompt counter. Do not create a fourth Release chat.
+- Preserve the common sequence: approved Code Full implementation → source-quality CI only → terminal exact-SHA Source Validation SUCCESS → owner-triggered Child Build App → task-scoped self-repair only when explicitly authorized → complete QC and one verified non-publishing APK artifact → a later, separately owner-authorized Release.
+- Code Full completion, Source Validation success and ordinary App pushes must never initiate Android packaging. Initial Build App entry remains the exact owner-authored issue or owner-only workflow_dispatch in the Child Build App lane. Ordinary pushes are no-op.
+- A repair continuation is accepted only for the same unique active BUILD_APP_TASK in IN_PROGRESS, REPAIR_RETRY_ENABLED=YES, a real failing run/job/step record, a task-specific commit marker, a remaining 1–3 repair-cycle budget, and a complete per-commit diff matching exact MODIFY/ADD/DELETE WRITE_SCOPE paths. No wildcards, implicit directories, unlisted metadata or workflow self-writes. WRITE_SCOPE=NONE requires WRITE_OBJECTIVE=NONE and MAX_REPAIR_CYCLES=0.
+- Before packaging a repair commit, Actions API must find a terminal completed-success Source Validation run and job from .github/workflows/app-code-validation.yml on the exact pushed SHA, main branch and push event. The original task's source-validation record proves only the base SHA, not a later repair SHA. Initial owner-triggered Build App must also verify its task's exact source run/job through Actions API.
+- Preserve the local-only Flutter simulator, Android application identity, exact source ancestry/tree, owner/branch restrictions, read-only token permissions, pinned actions, dependency/secret/signing protections, APK checks and exactly-one artifact SHA/size/byte-for-byte round trip.
+- LOGOS has no approved production Release workflow. Do not invent one, add signing credentials, publish, or automatically release. Any future Release requires separate explicit owner authorization and a separately designed project-local process in the same Child Build App conversation.
+- Firmware, hardware, ESP32-S3, Peltier, power/thermal/hydraulic/condensation, GPIO, BLE/Wi-Fi/USB/serial, ArduinoDroid and all physical-safety requirements remain local and binding. No device, flashing, GPIO or physical operation is authorized by this lifecycle adoption.

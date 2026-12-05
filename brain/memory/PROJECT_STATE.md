@@ -366,3 +366,8 @@ Acceptance requires complete Flutter source and tests, formatting/analyzer/test 
 - `BUILD_APP_TASK = NONE` until Code Full completes the package, reads back the exact commit/tree, and obtains Source Validation terminal SUCCESS on the same exact source SHA. Code Full then issues a new dependent Build App task; Build App remains strictly read-only.
 - The App remains English-only, offline, local-only and simulation-only. No BLE/network/USB/serial/GPIO/sensor/actuator/hardware integration is authorized.
 - No Firmware sketch, ArduinoDroid compilation, flashing, device/serial access, load energization or physical validation is claimed.
+
+
+## Parent DEC-BRAIN-021 adoption — exact-SHA repair validation gate
+
+This documentation adoption preserves the current Child task state exactly: CODE_WORK_PACKAGE=NONE; BUILD_APP_TASK=COMPLETED — LOGOS-APP-DEBUG-BUILD-004; historical tasks 001/002/003 remain SUPERSEDED. Parent Eksekusi changed no Child task, issue or build authorization and did not trigger Build App. Future Build App repair continuation is limited to the same IN_PROGRESS task with retry YES, an observed failing step, a task-bound marker, exact per-commit path/operation diff and remaining 1–3 cycle budget. Before packaging, the Build App workflow must verify a terminal-success app-code-validation.yml run and successful job on the exact repair commit SHA through Actions API. Initial execution remains owner-triggered; ordinary pushes stay no-op. LOGOS has no production Release workflow; none is added. The local-only simulator and all ESP32-S3/Peltier, electrical, thermal, hydraulic, condensation, firmware and physical-operation safety requirements remain unchanged.

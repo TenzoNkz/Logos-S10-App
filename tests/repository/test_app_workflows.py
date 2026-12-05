@@ -32,6 +32,7 @@ class AppWorkflowContractTests(unittest.TestCase):
         for section in (push, pull_request):
             self.assertIn('"app/**"', section)
             self.assertIn('".github/workflows/app-code-validation.yml"', section)
+            self.assertIn('".github/workflows/app-validation.yml"', section)
 
     def test_source_validation_is_read_only_and_uses_pinned_toolchain(self):
         self.assertRegex(self.source, r"(?m)^permissions:\n  contents: read$")
@@ -96,7 +97,7 @@ class AppWorkflowContractTests(unittest.TestCase):
         self.assertIn('git checkout --detach "$expected"', self.build)
         self.assertIn('test "$(git rev-parse HEAD)" = "$expected"', self.build)
         self.assertIn("persist-credentials: false", self.build)
-        self.assertRegex(self.build, r"(?m)^permissions:\n  contents: read$")
+        self.assertRegex(self.build, r"(?m)^permissions:\n  contents: read\n  actions: read$")
         self.assertNotIn("issues: write", self.build)
         self.assertIn("task_id:", self.build)
         for field in ("WRITE_OBJECTIVE", "WRITE_SCOPE", "REPAIR_BASE_SHA", "MAX_REPAIR_CYCLES", "REPAIR_RETRY_ENABLED", "REPAIR_COMMIT_MARKER", "Failing step record"):
@@ -123,7 +124,9 @@ class AppWorkflowContractTests(unittest.TestCase):
         self.assertLess(upload, download)
         self.assertLess(download, verify)
         self.assertNotIn("Close successful Build App issue", self.build)
-        self.assertNotIn("GH_TOKEN", self.build)
+        self.assertIn("GH_TOKEN: ${{ github.token }}", self.build)
+        self.assertIn("actions: read", self.build)
+        self.assertNotIn("issues: write", self.build)
         self.assertRegex(self.build, r"actions/upload-artifact@[0-9a-f]{40}")
         self.assertRegex(self.build, r"actions/download-artifact@[0-9a-f]{40}")
         self.assertIn("retention-days: 14", self.build)
@@ -166,7 +169,7 @@ class AppWorkflowContractTests(unittest.TestCase):
             self.build,
         )
         self.assertIn(
-            "github.event_name != 'push' || contains(github.event.head_commit.message, 'LOGOS-BUILD-APP-REPAIR:')",
+            "github.event_name != 'push' || (github.ref == 'refs/heads/main' && github.actor == github.repository_owner && contains(github.event.head_commit.message, 'LOGOS-BUILD-APP-REPAIR:'))",
             self.build,
         )
 
@@ -205,6 +208,35 @@ class AppWorkflowContractTests(unittest.TestCase):
             "47058826393 / 144088908336 / SUCCESS",
         )
 
+    def test_repair_packaging_requires_exact_sha_source_validation_success(self):
+        self.assertIn("actions: read", self.build)
+        for required in (
+            "/actions/runs?branch=main&head_sha=$target_sha&per_page=100",
+            "/actions/runs/$run_id",
+            'job_id="$known_job_id"',
+            '--argjson job_id "$job_id"',
+            '.path == ".github/workflows/app-code-validation.yml"',
+            '.head_sha == $target_sha',
+            '.head_branch == "main"',
+            '.event == "push"',
+            '.status == "completed"',
+            '.conclusion == "success"',
+            "/jobs?per_page=100",
+            'Flutter formatter, analyzer and App tests',
+            'SOURCE_VALIDATION_RUN_ID=$run_id',
+            'SOURCE_VALIDATION_JOB_ID=$job_id',
+        ):
+            self.assertIn(required, self.build)
+
+    def test_repair_commits_are_individually_task_marked_and_scoped(self):
+        for required in (
+            'LOGOS-BUILD-APP-REPAIR: $task_id',
+            'git diff-tree --no-commit-id --name-status -r "$commit_sha"',
+            'test "${#changed_entries[@]}" -gt 0',
+            'Unscoped repair change:',
+            'test "$repair_count" -le "$max_cycles"',
+        ):
+            self.assertIn(required, self.build)
     def test_build_workflow_scoped_repair_base_may_follow_source_closeout(self):
         self.assertIn(
             'git merge-base --is-ancestor "$source_base" "$repair_base"',

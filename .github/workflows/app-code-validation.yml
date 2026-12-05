@@ -6,11 +6,13 @@ on:
     paths:
       - "app/**"
       - ".github/workflows/app-code-validation.yml"
+      - ".github/workflows/app-validation.yml"
   pull_request:
     branches: [main]
     paths:
       - "app/**"
       - ".github/workflows/app-code-validation.yml"
+      - ".github/workflows/app-validation.yml"
 permissions:
   contents: read
 concurrency:

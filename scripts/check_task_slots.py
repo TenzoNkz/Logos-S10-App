@@ -206,7 +206,7 @@ def _ready_packet_errors(
     return errors
 
 
-def _repair_contract_errors(packet: str, packet_state: str) -> list[str]:
+def _repair_contract_errors(packet: str, packet_state: str, task_id: str | None = None) -> list[str]:
     """Validate exact task-scoped repair intent, path operations and bounded retry state."""
     errors: list[str] = []
     objective = _packet_field(packet, "WRITE_OBJECTIVE:")
@@ -272,6 +272,8 @@ def _repair_contract_errors(packet: str, packet_state: str) -> list[str]:
             token in lowered
             for token in ("pubspec.yaml", "pubspec.lock", "gradle-wrapper", "key.properties", ".jks", ".keystore", ".p12", ".pem", ".lock", "app-release")
         )
+        if packet_state != "COMPLETED" and path in {".github/workflows/app-validation.yml", ".github/workflows/app-code-validation.yml"}:
+            prohibited = True
         if prohibited:
             errors.append(f"BUILD_APP_TASK: prohibited high-impact or dependency path: {path}")
 
@@ -279,6 +281,8 @@ def _repair_contract_errors(packet: str, packet_state: str) -> list[str]:
         errors.append("BUILD_APP_TASK: MAX_REPAIR_CYCLES must be between 1 and 3 for a non-empty WRITE_SCOPE.")
     if not re.fullmatch(r"[A-Z0-9][A-Z0-9-]{7,63}", marker):
         errors.append("BUILD_APP_TASK: non-empty WRITE_SCOPE requires a unique uppercase REPAIR_COMMIT_MARKER.")
+    if packet_state != "COMPLETED" and task_id and task_id not in marker:
+        errors.append("BUILD_APP_TASK: REPAIR_COMMIT_MARKER must contain the exact active task ID.")
     if retry == "YES" and (packet_state != "IN_PROGRESS" or not failure or failure.upper() == "NONE"):
         errors.append("BUILD_APP_TASK: retries require IN_PROGRESS and an actual Failing step record.")
     if retry == "NO" and failure.upper() != "NONE":
@@ -364,7 +368,7 @@ def validate_task_slots(
         if packet_state == config["ready_status"] and packet_state != row_state:
             errors.append(f"{slot}: READY status is not synchronized between packet and slot row.")
         if slot == "BUILD_APP_TASK" and packet_state != "NONE":
-            errors.extend(_repair_contract_errors(packet, packet_state))
+            errors.extend(_repair_contract_errors(packet, packet_state, heading_id))
         if packet_state == config["ready_status"]:
             errors.extend(_ready_packet_errors(slot, packet, heading_id))
 

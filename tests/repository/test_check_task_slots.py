@@ -27,7 +27,7 @@ DEFAULT_BUILD_PACKET = """- Objective: Build one Android debug APK from the exac
 - Acceptance: Exact-SHA workflow SUCCESS and byte-identical artifact verification.
 - Task-scoped repair boundary: Repairs are limited to exact task WRITE_OBJECTIVE and WRITE_SCOPE.
 - WRITE_OBJECTIVE: Fix a demonstrated build-blocking App defect only.
-- WRITE_SCOPE: MODIFY app/lib/screens/control_screen.dart; MODIFY app/test/widget_test.dart; MODIFY app/android/app/build.gradle; MODIFY .github/workflows/app-validation.yml.
+- WRITE_SCOPE: MODIFY app/lib/screens/control_screen.dart; MODIFY app/test/widget_test.dart; MODIFY app/android/app/build.gradle.
 - REPAIR_BASE_SHA: 1111111111111111111111111111111111111111
 - MAX_REPAIR_CYCLES: 3
 - REPAIR_RETRY_ENABLED: NO
@@ -334,6 +334,37 @@ Implement one explicitly approved App/Firmware source requirement.
         errors = validate_task_slots(make_checkpoint(build_packet_body=packet), make_prompts())
         self.assertEqual(errors, [])
 
+    def test_build_task_rejects_build_workflow_self_write(self):
+        for workflow_path in (
+            ".github/workflows/app-validation.yml",
+            ".github/workflows/app-code-validation.yml",
+        ):
+            packet = DEFAULT_BUILD_PACKET.replace(
+                "MODIFY app/lib/screens/control_screen.dart",
+                f"MODIFY {workflow_path}",
+            )
+            errors = validate_task_slots(make_checkpoint(build_packet_body=packet), make_prompts())
+            self.assertTrue(any("prohibited high-impact or dependency path" in error for error in errors), workflow_path)
+
+    def test_completed_historical_packet_keeps_its_recorded_marker(self):
+        packet = DEFAULT_BUILD_PACKET.replace(
+            "LOGOS-APP-DEBUG-BUILD-003-REPAIR",
+            "LOGOS-BUILD-APP-REPAIR-003",
+        )
+        checkpoint = make_checkpoint(
+            build_state="COMPLETED",
+            build_packet_status="COMPLETED",
+            build_packet_body=packet,
+        )
+        errors = validate_task_slots(checkpoint, make_prompts())
+        self.assertFalse(any("must contain the exact active task ID" in error for error in errors))
+    def test_repair_marker_must_contain_the_active_task_id(self):
+        packet = DEFAULT_BUILD_PACKET.replace(
+            "LOGOS-APP-DEBUG-BUILD-003-REPAIR",
+            "LOGOS-APP-DEBUG-BUILD-999-REPAIR",
+        )
+        errors = validate_task_slots(make_checkpoint(build_packet_body=packet), make_prompts())
+        self.assertTrue(any("must contain the exact active task ID" in error for error in errors))
     def test_build_task_rejects_lockfile_repair(self):
         packet = DEFAULT_BUILD_PACKET.replace("MODIFY app/lib/screens/control_screen.dart", "MODIFY app/pubspec.lock")
         errors = validate_task_slots(make_checkpoint(build_packet_body=packet), make_prompts())
@@ -359,7 +390,7 @@ Implement one explicitly approved App/Firmware source requirement.
             "- WRITE_OBJECTIVE: Fix a demonstrated build-blocking App defect only.",
             "- WRITE_OBJECTIVE: NONE.",
         ).replace(
-            "- WRITE_SCOPE: MODIFY app/lib/screens/control_screen.dart; MODIFY app/test/widget_test.dart; MODIFY app/android/app/build.gradle; MODIFY .github/workflows/app-validation.yml.",
+            "- WRITE_SCOPE: MODIFY app/lib/screens/control_screen.dart; MODIFY app/test/widget_test.dart; MODIFY app/android/app/build.gradle.",
             "- WRITE_SCOPE: NONE",
         ).replace("- MAX_REPAIR_CYCLES: 3", "- MAX_REPAIR_CYCLES: 0").replace(
             "- REPAIR_COMMIT_MARKER: LOGOS-APP-DEBUG-BUILD-003-REPAIR", "- REPAIR_COMMIT_MARKER: NONE"

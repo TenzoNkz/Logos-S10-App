@@ -9,6 +9,12 @@ Shared checkpoint for three LOGOS Child work specializations: Diskusi!, Eksekusi
 - Parent authority: DEC-BRAIN-019. Parent Diskusi is the global Child-Diskusi equivalent. Parent Eksekusi is global Child Code Full for exact READY Parent paths and source-level checks; it MUST NOT trigger/run Child Build App workflows, Flutter/Gradle/Android App builds or APK/AAB artifact operations.
 - LOGOS-APP-REGRESSION-001 remains immutable COMPLETED Code Full evidence at exact source SHA ab8001c671ded5eca19cdf696878d79b0cd891ca. Build App tasks 001/002/003 remain SUPERSEDED. Child task LOGOS-APP-DEBUG-BUILD-004 is COMPLETED: owner issue #8 initiated the lane, its parser failure was repaired under exact scope, and Build App run 47372455755 / job 145178660420 produced and round-trip verified one Android Debug APK artifact.
 - Current Child-local task slots: CODE_WORK_PACKAGE=NONE; BUILD_APP_TASK=COMPLETED — LOGOS-APP-DEBUG-BUILD-004. Historical tasks 001/002/003 remain SUPERSEDED. All build/QC/artifact acceptance gates passed.
+
+## DEC-BRAIN-021 — Parent-authorized Child App delivery adoption
+
+- Preserve the historical LOGOS-APP-DEBUG-BUILD-004 COMPLETED record and all superseded task history; no new Build App task is created and no issue, dispatch or Build App execution is initiated by Parent Eksekusi.
+- The non-publishing app-validation workflow remains owner-gated for initial Build App; ordinary pushes remain no-op. A repair push is eligible only for the same task in IN_PROGRESS, retry YES, real failure evidence, task-bound marker, exact per-commit WRITE_SCOPE diff and remaining cycle budget. The workflow queries Actions and waits for terminal Source Validation SUCCESS for the exact pushed repair SHA and successful validation job before Android packaging.
+- Source Validation remains read-only and is triggered by App source and the Build App workflow path. Build App remains read-only, non-publishing, and must not create a Release path. Preserve the Android-only local simulator and all Firmware/hardware/electrical/thermal/physical-safety boundaries.
 - Preserve the existing Android-only Flutter simulator and local-only behavior. ESP32-S3/Peltier identity, power/thermal/hydraulic design, Firmware architecture, GPIO allocation and physical procedures remain open and governed by local requirements/safety records. No BLE, Wi-Fi, USB, serial, GPIO, sensors, actuators, hardware, signing, release, flashing or physical operation is authorized.
 
 | Slot | Current state | Exact consumer |
