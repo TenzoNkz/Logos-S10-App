@@ -216,7 +216,7 @@ class AppWorkflowContractTests(unittest.TestCase):
             'job_id="$known_job_id"',
             '--argjson job_id "$job_id"',
             '.path == ".github/workflows/app-code-validation.yml"',
-            '.head_sha == $target_sha',
+            '.head_sha == $sha',
             '.head_branch == "main"',
             '.event == "push"',
             '.status == "completed"',
