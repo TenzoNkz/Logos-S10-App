@@ -98,7 +98,7 @@ READ:
 - App source, App-owned tests, Android/Gradle config, validation/build workflows, scripts and skills named by the live task/manifest
 - `docs/product/APP_SPECIFICATION.md`
 - `docs/validation/APP_BUILD_PROCEDURE.md`
-- Current LOGOS verified baseline: task 004 is COMPLETED and tasks 001/002/003 are SUPERSEDED. Re-read live checkpoint/status; do not assume a READY task exists.
+- Resolve the active task, source SHA, validation provenance, issue/dispatch route, retry flag and cycle cap from the live checkpoint/status and current Actions state. Never hardcode or revive historical task IDs. Preserve completed build/artifact evidence and do not rebuild completed work.
 
 CONTINUE:
 - Re-fetch live `main`, full recursive tree, current status and active checkpoint. Require `truncated=false`; consume only one live Child-local `BUILD_APP_TASK` in an authorized READY state. If the slot is NONE, COMPLETED, SUPERSEDED or BLOCKED with exhausted retries, do not dispatch or repeat a consumed trigger.
