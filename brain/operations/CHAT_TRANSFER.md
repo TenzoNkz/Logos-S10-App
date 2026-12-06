@@ -111,6 +111,12 @@ Shared checkpoint for three LOGOS Child work specializations: Diskusi!, Eksekusi
 - Non-negotiable exclusions remain: no unapproved dependency/lockfile change, secrets or permission escalation, production signing/release/publication, Firmware, BLE/network/hardware/GPIO, ArduinoDroid, device/serial access, load energization or physical operation. A dependency, design, owner-decision or external-environment blocker must be reported honestly rather than bypassed.
 - Existing task state is unchanged: CODE_WORK_PACKAGE=NONE; BUILD_APP_TASK=COMPLETED — LOGOS-APP-DEBUG-BUILD-004. Do not revive tasks 001/002/003 or reuse task 004. No workflow/build was dispatched by this discussion.
 
+### Transfer starter alignment — 2026-12-07
+
+- The three canonical Child starters in `brain/operations/CHAT_TRANSFER_PROMPTS.md` were normalized to the shared Parent/JE/LOGOS structure: exact bare command first, repository/branch, fresh-chat counter, canonical READ pointers, role-specific CONTINUE rules, cold-start recovery from live `main` and task slots, and independent counter thresholds.
+- No LOGOS task, issue, workflow, build, artifact or Release state changed. `CODE_WORK_PACKAGE=NONE`; `BUILD_APP_TASK=COMPLETED — LOGOS-APP-DEBUG-BUILD-004`; tasks 001/002/003 remain SUPERSEDED. Preserve the existing verified APK/artifact and do not rebuild or dispatch from a starter.
+- LOGOS has no approved production Release workflow. The local-only simulator and all Firmware, hardware, BLE/Wi-Fi/OTA, electrical, thermal, hydraulic, GPIO and physical-safety boundaries remain unchanged.
+
 <!-- ACTIVE_CHECKPOINT_END -->
 
 ## Historical checkpoint archive — non-authorizing
