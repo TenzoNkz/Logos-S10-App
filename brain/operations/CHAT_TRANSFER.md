@@ -117,6 +117,13 @@ Shared checkpoint for three LOGOS Child work specializations: Diskusi!, Eksekusi
 - No LOGOS task, issue, workflow, build, artifact or Release state changed. `CODE_WORK_PACKAGE=NONE`; `BUILD_APP_TASK=COMPLETED — LOGOS-APP-DEBUG-BUILD-004`; tasks 001/002/003 remain SUPERSEDED. Preserve the existing verified APK/artifact and do not rebuild or dispatch from a starter.
 - LOGOS has no approved production Release workflow. The local-only simulator and all Firmware, hardware, BLE/Wi-Fi/OTA, electrical, thermal, hydraulic, GPIO and physical-safety boundaries remain unchanged.
 
+### Transfer starter validation closeout — 2026-12-07
+
+- The first two Documentation Validation runs (`47693635535` / job `146221537316`, and `47693698514` / job `146221740703`) failed only at `Validate task slots, packet IDs and executor starters`: the checker requires the literal `WRITE_OBJECTIVE/WRITE_SCOPE` phrase in the Build App starter. Repository unit tests passed on both commits; later link/inventory steps were skipped due to the task-slot gate.
+- Corrected the starter with the exact canonical `WRITE_OBJECTIVE/WRITE_SCOPE` contract token in commit `cf2c657f13bfc659a2b6442ad0c4de443c638584`.
+- Final exact-HEAD Documentation Validation run `47693784010` / job `146222010181` reached terminal SUCCESS. Repository checker tests, task-slot validation, Markdown links and tracked-file inventory all passed.
+- LOGOS task state is unchanged: `CODE_WORK_PACKAGE=NONE`; `BUILD_APP_TASK=COMPLETED — LOGOS-APP-DEBUG-BUILD-004`; tasks 001/002/003 remain SUPERSEDED. No build or Release was triggered.
+
 <!-- ACTIVE_CHECKPOINT_END -->
 
 ## Historical checkpoint archive — non-authorizing
