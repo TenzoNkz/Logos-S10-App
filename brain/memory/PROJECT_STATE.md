@@ -1,3 +1,22 @@
+## Provisional physical GPIO map and low-voltage wiring — 2026-12-10
+
+A candidate ESP32-S3 DevKitC-1 J1/J3 pin map has been recorded in [PINOUT_REGISTER.md](../../hardware/pinout/PINOUT_REGISTER.md). It assigns:
+- GPIO12 SCLK, GPIO11 MOSI, GPIO13 touch MISO (if SPI touch).
+- TFT 2.8: GPIO10 CS, GPIO7 D/C, GPIO5 RESET, GPIO21 backlight-driver control.
+- TFT 1.8: GPIO9 CS, GPIO6 D/C, GPIO4 RESET, GPIO47 backlight-driver control.
+- Touch: GPIO8 CS and GPIO2 IRQ (if exposed/required).
+- Three D4184 modules: GPIO14/15/16 TRIG/PWM, one each.
+- Two WS2812B data paths: GPIO17/18 through 5 V AHCT/HCT buffer.
+- ACS712: GPIO1 / ADC1_CH0 via voltage conditioning, not directly from module OUT.
+
+This consumes all 19 conservative candidate GPIOs, with no spare. The choice follows Espressif's DevKitC-1 v1.1 J1/J3 header tables but remains a proposed map until exact ESP32 module marking, PCB revision and header orientation are inspected. No pin was bench-tested.
+
+Owner's preferred screen power route: display VCC from ESP32 3V3 J1 pin 1/2 and display GND to common ESP32 GND. This is conditional on each exact module accepting 3.3 V and the combined TFT/touch load fitting the board 3V3 regulator current with margin. +5V_STEPDOWN is proposed for WS2812B power, 74AHCT125 and ACS712 VCC. Keep external +5 V isolated from ESP32 5V/USB VBUS while USB powers the board. D4184 control GND is common, but screw-terminal load rails remain separate and unassigned pending rear-side labels/current ratings.
+
+Canonical power record: [POWER_TREE.md](../../hardware/power/POWER_TREE.md). Canonical BOM: [COMPONENT_REGISTER.md](../../hardware/components/COMPONENT_REGISTER.md). All are provisional design records; no physical wiring or energization is approved.
+
+---
+
 ## Owner-confirmed D4184 MOSFET module and WS2812B data topology — 2026-12-10
 
 The owner has supplied a front-side photo of the blue D4184-style module and confirmed three modules, each independently controlled. The visible two D4184-marked devices (Q1/Q2) are interpreted against a matching XY-MOS/D4184 reference as a parallel switching stage with one TRIG/PWM input and GND reference per board. Therefore three physical modules use three independent GPIO control outputs, not six. Exact board SKU/revision, underside terminal mapping, continuous current/thermal rating and protection remain unverified.
