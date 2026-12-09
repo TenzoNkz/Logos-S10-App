@@ -1,3 +1,11 @@
+## 2026-12-10 — Main-bus ACS712 monitoring, branch fuses and passive protection
+
+- Recorded owner topology placing the ACS712 20 A current-sensing module after the main buck and before the full downstream positive distribution bus. Added F_MAIN ahead of the sensor and DC-rated branch fuses for TEC, fan, pump, RGB and logic branches. Clarified that the sensor is monitoring only, not overcurrent interruption.
+- Preserved 12.0 V as the recommended main-bus design basis; 13 V directly to nominal 12 V Peltier/fans remains not approved. Peltier requires a dedicated current-controlled power stage and independent thermal/flow interlocks.
+- Added candidate ACS712 OUT divider (10 kΩ / 9.1 kΩ, 1%) and 100 nF ADC node filter to GPIO1 / ADC1_CH0, with calibration and ESP32-S3 startup-voltage constraint explicitly documented.
+- Added WS2812B passive/protection candidates: 74AHCT125 two-channel buffer, one 330 Ω series resistor per data line, and 500–1000 μF bulk capacitor per LED rail entry. Keep +5V_LED separate from +5V_LOGIC.
+- Listed DC master disconnect, main-bus TVS, motor transient suppression and conditional D4184 trigger pull-downs. No numeric fuse/TVS/wire ratings or physical wiring approval is claimed.
+
 ## 2026-12-10 — Provisional ESP32-S3 J1/J3 pin map and low-voltage rail routing
 
 - Added a proposed 19-GPIO physical assignment to `hardware/pinout/PINOUT_REGISTER.md`: shared SPI GPIO12/11/13, independent TFT CS/DC/RESET/backlight controls, touch CS/IRQ, three D4184 TRIG/PWM controls, two WS2812B data lines and conditioned ACS712 ADC on GPIO1.
