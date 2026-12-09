@@ -6,10 +6,10 @@ Last updated: 2026-12-10 (Asia/Jakarta)
 
 | Field | Value |
 |---|---|
-| Session status | IN_PROGRESS — Provisional 19-GPIO pin map and low-voltage rail plan saved. Documentation Validation passed on exact hardware design SHA 4aed4eea1dda81cbd55bbc80c02c0142129cd7cf. Physical module/power verification remains open; no Firmware/device/physical operation. |
+| Session status | IN_PROGRESS — Whole-bus ACS712 location and protected branch architecture are documented. Recommended main rail is 12 V, 13 V to nominal 12 V loads is not approved; sensor scaling and branch protection remain provisional. No Firmware/device/physical operation. |
 | Work status | CODE_WORK_PACKAGE = NONE; BUILD_APP_TASK = COMPLETED — LOGOS-APP-DEBUG-BUILD-004. Code Full source closeout LOGOS-APP-REGRESSION-001 remains COMPLETED; historical Build App tasks 001/002/003 remain SUPERSEDED. |
-| Workspace | LOGOS_DISKUSI_HARDWARE_WIRING_GPIO_BUDGET — provisional J1/J3 pin assignments and power routing documented; no Code Full or Build App dispatch. |
-| LOGOS Diskusi chat counter | PROMPT 5/10 — NORMAL. Other Child conversation counters remain independent and are not inferred from this chat. |
+| Workspace | LOGOS_DISKUSI_WHOLE_BUS_POWER_AND_ACS712_PROTECTION — hardware architecture and protective components documentation only; no Code Full or Build App dispatch. |
+| LOGOS Diskusi chat counter | PROMPT 6/10 — NORMAL. Other Child conversation counters remain independent and are not inferred from this chat. |
 | Language contract | Owner-facing conversation: standard Bahasa Indonesia. Committed repository text: technical English. App-visible, accessibility, validation and status strings: English only. |
 | Canonical repository | TenzoNkz/Logos-S10-App, branch main |
 | Main source closeout | `ab8001c671ded5eca19cdf696878d79b0cd891ca`; root tree `9297f4b9fa82ad1d6c239c50c7a0406f791c10f3`, 279 entries, `truncated=false` |
@@ -125,3 +125,12 @@ Last updated: 2026-12-10 (Asia/Jakarta)
 
 - Candidate hardware design main SHA: `4aed4eea1dda81cbd55bbc80c02c0142129cd7cf`; Documentation Validation SUCCESS — [run 48365346378](https://github.com/TenzoNkz/Logos-S10-App/actions/runs/48365346378), job `148522756638`, exact SHA; 64 tests, task-slot checks, Markdown links and inventory passed.
 - Checkpoint, status, project state, handover and changelog read-backs are complete. No hardware source code or physical operation changed.
+
+## Whole-bus ACS712 and protected branch plan — 2026-12-10
+
+- Owner's intended ACS712 placement after main buck is retained for measuring total downstream main-bus current. Sensor primary path is in series with main positive after F_MAIN and before branch distribution. Sensor is not an overcurrent protection device.
+- Recommended main rail is 12.0 V nominal pending datasheets; 13 V directly to nominal 12 V Peltier/fans is not approved. Peltier requires a dedicated current-controlled stage and hardware thermal/flow interlocks.
+- Require F_MAIN and separate source-side DC-rated branch fuses for TEC, fan, pump converter, RGB converter and logic converter. Numeric fuse values remain TBD from load/starting current, source limit, conductor, connector and fault duty.
+- Candidate ACS712 OUT conditioning: 10 kΩ / 9.1 kΩ divider (1%) and 100 nF ADC node filter to GPIO1 ADC1_CH0; candidate only until exact breakout circuit and startup waveform are inspected/calibrated. ESP32-S3 ADC first-5-ms startup constraint is explicitly included.
+- WS2812B protection: separate 5 V LED converter, 74AHCT125 data buffer, one 330 Ω candidate resistor per DATA line, and 500–1000 μF bulk capacitor at each strip supply entry. Keep RGB 5 V separate from ESP32 logic 5 V.
+- Added main disconnect, bus TVS, load transient suppression and optional D4184 default-OFF pull-down design review. No physical wiring or energization.
