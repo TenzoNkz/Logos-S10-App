@@ -3,6 +3,26 @@
 Shared checkpoint for three LOGOS Child work specializations: Diskusi!, Eksekusi Code Full! and Eksekusi Build App!. All roles have full-repository read access; writes remain task-scoped. Parent is the central authority for exact global work orders. Child Build App performs Flutter/Android QC and may make minimum evidence-led repairs only under exact task WRITE_OBJECTIVE/WRITE_SCOPE; WRITE_SCOPE=NONE is run-only. Parent Eksekusi is global Code Full and never runs App builds. Only the section between the active markers authorizes current work; superseded records below are historical context.
 
 <!-- ACTIVE_CHECKPOINT_START -->
+## LOGOS physical GPIO and low-voltage wiring map — 2026-12-10
+
+- Session: IN_PROGRESS in Diskusi, design/documentation only. No Firmware, hardware energization, physical wiring, serial/device access or GPIO test was performed.
+- Candidate physical pin map is recorded in [hardware/pinout/PINOUT_REGISTER.md](../../hardware/pinout/PINOUT_REGISTER.md), with the rail plan in [hardware/power/POWER_TREE.md](../../hardware/power/POWER_TREE.md) and component details in [hardware/components/COMPONENT_REGISTER.md](../../hardware/components/COMPONENT_REGISTER.md).
+- Proposed mapping, based on Espressif's DevKitC-1 v1.1 J1/J3 header table:
+  - SPI: GPIO12 SCLK, GPIO11 MOSI, GPIO13 touch MISO (conditional on SPI touch).
+  - TFT 2.8: GPIO10 CS, GPIO7 D/C, GPIO5 RESET, GPIO21 external backlight-driver control.
+  - TFT 1.8: GPIO9 CS, GPIO6 D/C, GPIO4 RESET, GPIO47 external backlight-driver control.
+  - Touch: GPIO8 CS, GPIO2 IRQ (conditional on actual touch controller/header).
+  - D4184 modules 1/2/3: GPIO14/GPIO15/GPIO16, one TRIG/PWM each, signal GND common.
+  - WS2812B chains A/B: GPIO17/GPIO18 through two 5 V AHCT/HCT buffer channels.
+  - ACS712: GPIO1 / ADC1_CH0 via a reviewed voltage-conditioning circuit only.
+- The map uses the 19 conservative candidate GPIOs and preserves GPIO0/3/45/46, 35–37, native USB GPIO19/20, UART0 GPIO43/44, board RGB candidates GPIO38/48, and pad-JTAG GPIO39–42. It leaves no spare GPIO. Exact module suffix/PCB revision and header orientation must be physically checked before wiring.
+- Owner's screen-power preference is recorded conditionally: TFT-001 VCC from DevKitC-1 3V3 J1 pin 1, TFT-002 VCC from 3V3 J1 pin 2, screen grounds at common ESP32 GND. Do not connect until exact module VCC range and combined 3V3 regulator-current margin are verified. Logic-level compatibility does not prove VCC/current suitability.
+- External +5V_STEPDOWN powers WS2812B VDD, 74AHCT125 VCC and ACS712 VCC after current sizing. It may power the ESP32 5V J1 pin 21 in standalone mode only. During USB-powered programming, keep +5V_STEPDOWN positive isolated from ESP32 5V/USB VBUS unless a verified power-ORing scheme is present; common GND may remain connected.
+- D4184 J1 TRIG/PWM/GND is a logic/control interface. Do not wire the screw terminals based on the front photo; identify rear-side VIN/OUT labels, polarity, actual load rail, current rating and protection first. They are not generic 5 V logic supply terminals and are not a Peltier current regulator.
+- Validation status: earlier exact hardware pinout/component documentation commits passed Documentation Validation; the new candidate pin/power map and memory updates await their own exact-SHA Documentation Validation.
+- Next owner evidence: clear front/back photos of the ESP32 board/module, 2.8-inch TFT/touch module, and rear of one D4184 board; WS2812B pixel count on each chain. No physical wiring approval yet.
+- LOGOS Diskusi counter: PROMPT 5/10 — NORMAL. Other Child counters remain independent.
+
 ## LOGOS hardware — owner confirms D4184 modules and WS2812B — 2026-12-10
 
 - Session: IN_PROGRESS in Diskusi. This is requirements/design and documentation only; no Firmware source, physical wiring, GPIO implementation, flashing, device connection, load energization or physical operation is authorized or claimed.
