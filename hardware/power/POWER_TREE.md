@@ -170,3 +170,101 @@ The D4184-style board J1 signal interface is provisionally treated as TRIG/PWM p
 ### Current budget remains open
 
 The WS2812B pixel count and current per pixel at the intended brightness are unknown. The current capacity of the screen backlights, touch controller, ACS712 board and 74AHCT125 must also be verified. No +5 V output-current rating, fuse, connector or conductor size is approved by this distribution sketch.
+
+
+## Owner whole-bus ACS712 measurement and protected branch architecture — 2026-12-10
+
+Status: OWNER-PROPOSED DISTRIBUTION ARCHITECTURE WITH SAFETY CORRECTIONS — NOT APPROVED FOR ENERGIZATION. The owner proposes placing one ACS712 20 A module immediately after the main buck output so it measures the entire downstream system. This location is appropriate for whole-bus current monitoring, provided the exact breakout board's continuous current/thermal capability is confirmed. It is a sensor only; it does not interrupt or limit current.
+
+### Main bus and current measurement
+
+Recommended design basis remains a **12.0 V nominal main bus**, rather than applying 13 V directly to the owner-reported 12 V Peltier and 12 V fans. The 13 V proposal is not approved. If 13 V is retained for another reason, derive separate verified 12 V rails for those nominal 12 V loads and keep the Peltier on a dedicated controlled power stage. A generic D4184 module is a switch, not a Peltier current regulator.
+
+Proposed positive-current path:
+
+`28 V PD EPR decoy → CC/CV main buck (12.0 V design basis) → F_MAIN → ACS712 IP+ → ACS712 IP− → MAIN_POSITIVE_DISTRIBUTION`
+
+- Install F_MAIN close to the main buck output, before the ACS712 and downstream distribution wiring, so the sensor module and downstream harness are protected.
+- The ACS712 primary conductor is in series with the positive bus. The buck negative goes to the planned main return/star point; it does not pass through the ACS712 primary current path.
+- Every downstream branch positive is taken from MAIN_POSITIVE_DISTRIBUTION after the sensor. Thus the sensor sees the combined input current drawn by the Peltier stage, fans, pump converter, RGB converter and logic converter.
+- The ACS712 signal-side VCC/OUT/GND header is separate from the primary current screw terminals. Power the sensor IC from the clean 5 V logic rail, connect signal GND to ESP32 common GND and condition OUT before GPIO1 ADC.
+- The sensor's ±20 A figure and 100 mV/A typical sensitivity apply to the ACS712-20A IC variant at 5 V. They do NOT certify an unidentified breakout PCB, screw terminal, solder joint or wire for 20 A continuous current. Verify exact board construction and temperature rise at the intended bus current before using it as a permanent whole-bus conductor.
+- The sensor gives total bus current, not per-branch current. It does not provide overcurrent shutdown, branch isolation or fuse protection.
+
+### Main-bus branch allocation
+
+`MAIN_POSITIVE_DISTRIBUTION` branches, each protected at its source:
+
+| Branch | Protected power path | Design boundary |
+|---|---|---|
+| PWR-TEC | F_TEC → dedicated TEC current-controlled power stage with hardware enable/interlock → Peltier | Do not drive the Peltier directly from the 13 V bus through a generic D4184 switch. Exact TEC variant/current and driver remain unverified. Require independent over-temperature and verified-flow shutdown. |
+| PWR-FAN | F_FAN → nominal 12 V fan supply → fan-specific switch/control → fans | With a 12 V main bus, no 13 V overvoltage is imposed. Confirm fan wire count: two-wire supply switching differs from 3-/4-wire brushless fan PWM/tach. Do not low-side PWM a dedicated 4-wire PWM fan supply. |
+| PWR-PUMP | F_PUMP_IN → MP2315 9 V converter → F_PUMP_OUT → D4184 switch → pump pair | 9 V remains an owner-selected reduced-voltage candidate. Verify both pumps' startup/running current, minimum start voltage, module thermal capability and measured flow under final loop head. |
+| PWR-RGB | F_RGB_IN → separate 5 V LED buck → F_RGB_OUT → WS2812B A/B power branches | Keep LED converter separate from ESP32 logic supply to reduce LED-current disturbance on the controller rail. Size for actual pixel count, brightness and power-injection layout. |
+| PWR-LOGIC | F_LOGIC_IN → separate 5 V logic buck → ESP32 5V input (single-source mode), ACS712 signal VCC and logic buffer supply | Do not power the ESP32 5V header from this external converter while USB VBUS is also powering the board unless validated power-ORing/isolation is fitted. Screens use the board 3V3 output only after exact display voltage/current verification. |
+
+If the owner keeps a 13 V main bus, the fan branch and Peltier input must not be treated as automatically 12 V-compatible. A protected 12 V conversion/control stage is required for the fan; the Peltier requires its own rated current-controlled stage. The 13 V rail must not be connected directly to either nominal 12 V load without matching manufacturer data.
+
+### Required fuse and disconnect layers
+
+- F_MAIN: DC-rated fuse and holder immediately at the main-buck positive output. It protects the main feed and sensor/distribution wiring, not the ACS712 measurement function.
+- F_TEC, F_FAN, F_PUMP_IN, F_RGB_IN and F_LOGIC_IN: independent DC-rated branch fuses located close to the bus/distribution take-off.
+- Add downstream output fusing where a step-down converter and its load-side wiring require separate protection (for example PWR-PUMP output and PWR-RGB output).
+- Choose every fuse from the branch's measured/credible continuous current, startup/inrush behavior, converter limit, wire ampacity, connector rating and fault-interruption requirement. Do not select a 20 A fuse merely because the sensor is called 20 A. No numeric fuse value is approved yet.
+- Use a suitably DC-rated master disconnect/isolation switch for the low-voltage power system. It is not a substitute for branch fuses or independent thermal/flow interlocks.
+- Use a protected distribution block or busbar with adequate current/temperature ratings. Do not distribute the 10 A-class main bus through a solderless breadboard, small Dupont leads or ESP32 ground pins.
+
+### ACS712-to-ESP32-S3 ADC conditioning candidate
+
+The ACS712-20A IC requires a 5 V-class supply (datasheet operating range 4.5–5.5 V), has a nominal zero-current output near VCC/2 and 100 mV/A typical sensitivity. The raw signal can exceed the ESP32-S3 ADC input range and must not connect directly to GPIO1.
+
+Candidate conditioning network, subject to confirmation that the actual breakout exposes a plain ACS712 OUT signal and does not already contain an amplifier/divider:
+
+- ACS712 OUT → 10 kΩ, 1% series resistor → ADC_NODE.
+- ADC_NODE → 9.1 kΩ, 1% resistor → common GND.
+- ADC_NODE → 100 nF ceramic capacitor → common GND.
+- ADC_NODE → ESP32-S3 GPIO1 / ADC1_CH0.
+- ACS712 VCC → +5V_LOGIC; ACS712 signal GND → ESP32 common GND.
+- Configure ADC1 attenuation from the measured/scaled range, use calibrated conversion and determine the zero-current offset after warm-up.
+
+With a 10 kΩ / 9.1 kΩ divider, the ratio is about 0.476. A nominal 2.5 V zero-current output becomes about 1.19 V at GPIO1; a nominal 0.5–4.5 V sensor output becomes about 0.24–2.14 V. This scaling is an engineering candidate, not a verified breakout schematic or calibrated sensor result. At a 5.5 V sensor supply, the nominal half-supply zero level still scales to about 1.31 V.
+
+The divider intentionally also considers Espressif's ESP32-S3 ADC startup constraint: external ADC GPIO voltage should be ≤1.4 V or ≥2.0 V for the first 5 ms after CHIP_PU reaches the specified threshold. With all power-load switches held OFF during boot and a zero-current ACS output near VCC/2, the proposed divider keeps GPIO1 below 1.4 V. Verify the actual output behavior during power sequencing; if it enters the forbidden interval, add a sensor-output power-enable/analog isolation stage that only connects after chip startup.
+
+The ESP32-S3 schematic checklist recommends a 0.1 μF capacitor between the ADC pin and ground, recommends ADC1 and documents ADC accuracy/range limits. The capacitor shown above follows that filter recommendation. It does not replace calibration or input-range verification.
+
+### Additional protection components and passive network
+
+| Item | Proposed role | Status / sizing gate |
+|---|---|---|
+| DC-rated main fuse + holder | Protect main buck output feed and bus harness | REQUIRED; current value TBD from measured/credible load, source limit and conductor/connector ratings |
+| DC-rated branch fuses + holders | Isolate faults in TEC, fan, pump, RGB and logic branches | REQUIRED; separate value per branch TBD |
+| Main DC disconnect | Manual removal of energy from the assembly | RECOMMENDED; contact rating must match DC bus current/voltage and fault duty |
+| TVS transient suppressor on main bus | Clamp load-switching transients | RECOMMENDED after choosing 12/13 V bus and verifying buck setpoint/overshoot; standoff/clamp values TBD |
+| Reverse-polarity protection / keyed power connectors | Prevent incorrect external rail connection | RECOMMENDED; choose MOSFET/diode topology based on branch current and voltage drop |
+| 10 kΩ + 9.1 kΩ divider, both 1% | Scale ACS712 output for ADC | CANDIDATE; confirm module OUT topology and startup waveform |
+| 100 nF ADC capacitor | Low-pass/filter at GPIO1 ADC node | RECOMMENDED by Espressif ADC guidance |
+| 74AHCT125 (two channels used) | Translate GPIO17/18 3.3 V DATA to 5 V WS2812B logic | RECOMMENDED unless exact strip version proves 3.3 V VIH compatibility |
+| 330 Ω series resistor per WS2812B DATA line | Dampen data-line transients near each first pixel DIN | RECOMMENDED; Adafruit guidance is 300–500 Ω |
+| 500–1000 μF bulk capacitor per LED supply entry | Buffer rapid WS2812B current changes | RECOMMENDED; choose voltage rating ≥ actual 5 V rail with margin and observe polarity |
+| 100 nF local decoupling at buffer/sensor | Local supply noise bypass | RECOMMENDED; place close to IC/module supply pins |
+| Motor transient clamp (flyback diode or TVS as appropriate) | Limit switching transients from pump/fan loads | REQUIRED DESIGN REVIEW; topology depends on brushed/brushless motor and internal electronics—do not add an arbitrary diode without the motor/module schematic |
+| 10 kΩ default-OFF pull-down at each D4184 trigger | Keep switch inputs OFF during ESP32 reset/high-impedance startup | Fit only if the exact board has no suitable onboard pull-down and its trigger is active-high; inspect before duplicating |
+| 330 Ω–1 kΩ series resistor on each D4184 trigger | Limit GPIO/input transient current | OPTIONAL after confirming input circuit/threshold; not a substitute for default-OFF hardware |
+
+### Protection and operation invariants
+
+- A sensor measurement is never a substitute for a fuse, current limiter, thermal cutoff, flow switch or physical disconnect.
+- Peltier enable must default OFF at boot/reset/brownout and require validated temperature/sensor state and coolant flow. The hot side must have adequate heat rejection before any TEC enable.
+- Every load branch must default OFF or de-energized during controller startup where appropriate. Any independent thermal cutoff and power-stage interlock must work without ESP32 firmware.
+- Route high-current supply and return conductors separately from SPI, ADC and LED data wiring. Use a planned common low-voltage reference/star return; keep actuator current out of ESP32 GND traces.
+- Keep the 5 V LED converter's pulsed current away from the 5 V logic converter output. Join their grounds at the planned reference point; do not connect the two converter outputs in parallel.
+- The total source remains limited by the proposed 28 V × 5 A = 140 W input and conversion loss. Output current across all main-bus branches is a shared system budget, not 20 A merely because the ACS712 variant is ±20 A.
+- Do not energize the assembly until exact module identities, fuse/wire/connectors, driver ratings, display supply current, ACS712 board current-path capability, sensor scaling, motor suppression and independent safety cutoffs are verified.
+
+### References
+
+- [Allegro ACS712 datasheet](https://www.allegromicro.com/-/media/files/datasheets/acs712-datasheet.pdf) — 20 A variant accuracy range, typical 100 mV/A sensitivity, 5 V supply, VCC/2 zero-current output and primary conductor.
+- [Espressif ESP32-S3 schematic checklist — ADC](https://docs.espressif.com/projects/esp-hardware-design-guidelines/en/latest/esp32s3/schematic-checklist.html) — GPIO1 ADC1_CH0, 100 nF ADC filter, ADC1 recommendation and first-5-ms external-input constraint.
+- [Adafruit NeoPixel best practices](https://learn.adafruit.com/adafruit-neopixel-uberguide/best-practices) — 500–1000 μF LED supply capacitor, 300–500 Ω series data resistor and 5 V logic level shifting.
+- [Espressif ESP32-S3-DevKitC-1 v1.1 user guide](https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32s3/esp32-s3-devkitc-1/user_guide_v1.1.html) — mutually exclusive USB / 5 V / 3.3 V board power options.
