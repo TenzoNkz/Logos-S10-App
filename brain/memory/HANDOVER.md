@@ -15,6 +15,8 @@ Canonical records:
 
 **Power:** Both screen VCC pins are proposed from DevKitC-1 3V3 (J1 pin 1 and pin 2 respectively) and GND to common ESP32 GND, but only if exact module VCC and total 3V3 current are verified. Backlights are separate external driver branches. +5V_STEPDOWN feeds WS2812B, 74AHCT125 and ACS712 VCC after current budget. Keep external +5V isolated from ESP32 5V/USB VBUS when USB powers the board; standalone use may feed J1 pin 21 as the single source. D4184 GND/TRIG are logic; screw terminals need independently protected load rails and remain unconnected pending underside mapping.
 
+**Documentation validation:** PASS — run `48365346378`, job `148522756638`, exact hardware design SHA `4aed4eea1dda81cbd55bbc80c02c0142129cd7cf`; repository checks, 64 tests, task-slot checks, Markdown links and inventory passed. This does not validate the electrical design or hardware.
+
 **Not physically verified:** exact ESP32 module/PCB revision and header orientation; 2.8-inch TFT/touch IC/header; both screen power/backlight current; D4184 rear VIN/OUT mapping and board current/thermal ratings; ACS712 conditioning/measurement branch; WS2812B pixel count and +5V current. No wiring, energization or physical test was performed.
 
 
