@@ -1,3 +1,13 @@
+## Dual-TFT wiring and GPIO budget — provisional owner discussion — 2026-12-10
+
+The owner requests two independently controlled TFT displays (2.8-inch with touchscreen and 1.8-inch), three MOSFET modules, one ACS712 module and two RGB data paths. The provisional design uses a shared SPI bus but keeps each TFT's CS, D/C, RESET and backlight control independent; sharing SPI does not force identical screen content or simultaneous updates.
+
+The documented baseline is 13 GPIO for both displays/touch, plus 3 MOSFET controls, 1 conditioned ACS712 ADC input and 2 addressable RGB data lines: 19 GPIO total, with no spare in the conservative candidate pool while pad-JTAG remains reserved. Separate SPI buses are estimated at 21 GPIO. These totals assume one logic input per MOSFET module and addressable RGB. Separate TRIG/PWM inputs or analog RGB change the count. No physical GPIO numbers are allocated.
+
+Canonical details and constraints: [PINOUT_REGISTER.md](../../hardware/pinout/PINOUT_REGISTER.md), commit `cf0b2c9c752ad43501d4afbcc9769d8e00b31fe3`. Documentation Validation passed on exact SHA (run `48361244728`, job `148508066931`). Physical board/module identification, the 2.8-inch touch interface, MOSFET input topology, RGB type, ACS712 branch and analog conditioning remain unverified. No firmware, electrical implementation or physical operation is claimed.
+
+---
+
 ## DEC-BRAIN-020 adoption — Build App trigger ownership — 2026-12-04
 
 - Adopted Parent owner decision DEC-BRAIN-020: Code Full App pushes trigger source-quality CI only; they must not automatically start Android Build App or create an APK.
