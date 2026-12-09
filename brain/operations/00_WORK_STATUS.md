@@ -6,10 +6,10 @@ Last updated: 2026-12-10 (Asia/Jakarta)
 
 | Field | Value |
 |---|---|
-| Session status | IN_PROGRESS — Diskusi review of independent dual-TFT wiring and GPIO budget. A provisional shared-SPI control architecture is recorded; exact board/module identity, driver inputs, RGB topology and physical pin allocation remain open. No Firmware/device/physical operation. |
+| Session status | IN_PROGRESS — Owner confirms three independently controlled D4184-style MOSFET modules and two separate WS2812B data paths. Shared-SPI dual-TFT budget is 19 GPIO; exact physical pin mapping and electrical validation remain open. No Firmware/device/physical operation. |
 | Work status | CODE_WORK_PACKAGE = NONE; BUILD_APP_TASK = COMPLETED — LOGOS-APP-DEBUG-BUILD-004. Code Full source closeout LOGOS-APP-REGRESSION-001 remains COMPLETED; historical Build App tasks 001/002/003 remain SUPERSEDED. |
-| Workspace | LOGOS_DISKUSI_HARDWARE_WIRING_GPIO_BUDGET — requirements/design and canonical hardware documentation only; no Code Full or Build App dispatch. |
-| LOGOS Diskusi chat counter | PROMPT 3/10 — NORMAL. Other Child conversation counters remain independent and are not inferred from this chat. |
+| Workspace | LOGOS_DISKUSI_HARDWARE_WIRING_GPIO_BUDGET — owner-confirmed MOSFET/RGB signal counts saved to canonical hardware registers; no Code Full or Build App dispatch. |
+| LOGOS Diskusi chat counter | PROMPT 4/10 — NORMAL. Other Child conversation counters remain independent and are not inferred from this chat. |
 | Language contract | Owner-facing conversation: standard Bahasa Indonesia. Committed repository text: technical English. App-visible, accessibility, validation and status strings: English only. |
 | Canonical repository | TenzoNkz/Logos-S10-App, branch main |
 | Main source closeout | `ab8001c671ded5eca19cdf696878d79b0cd891ca`; root tree `9297f4b9fa82ad1d6c239c50c7a0406f791c10f3`, 279 entries, `truncated=false` |
@@ -106,3 +106,11 @@ Last updated: 2026-12-10 (Asia/Jakarta)
 - Separate SPI buses are estimated at 21 GPIO. The estimate increases if MOSFET modules need separate TRIG/PWM inputs or RGB is analog rather than addressable.
 - Documentation Validation SUCCESS — run `48361244728`, job `148508066931`, exact SHA `cf0b2c9c752ad43501d4afbcc9769d8e00b31fe3`.
 - No GPIO number, electrical wiring, driver rating, physical board identity, Firmware or physical validation is approved. Await RGB topology and module/board evidence.
+
+## Owner-confirmed MOSFET and WS2812B wiring choices — 2026-12-10
+
+- Supplied front-side photo identifies a D4184-style dual-MOSFET board family: two fitted MOSFETs in one parallel switch stage, one TRIG/PWM input and GND reference. Owner confirms three modules, each independently controlled; allocate one GPIO per module (3 total), not 6.
+- Owner confirms two WS2812B data paths; allocate two independent DATA GPIOs (2 total). Plan a 5 V AHCT/HCT level buffer unless exact purchased WS2812B revision guarantees ESP32 3.3 V input compatibility.
+- Owner-confirmed planning total remains 19 GPIO: 13 dual-display/touch shared-SPI controls + 3 MOSFET TRIG/PWM + 1 conditioned ACS712 ADC + 2 WS2812B DATA. Zero spare under conservative candidate budget. No physical GPIO numbers assigned.
+- Pinout commit: `e760faf57e83e45a151f2f6eb5f0a71be21c9adb`; component register commit: `3fa67e263a921156d88fd4290b8af62745bc864b`.
+- Remaining evidence: ESP32 module/revision, 2.8-inch TFT/touch header, MOSFET rear VIN/OUT and J1 pad mapping/current/thermal ratings, ACS712 conditioning and placement, WS2812B exact revision/pixel count/5 V current budget.
