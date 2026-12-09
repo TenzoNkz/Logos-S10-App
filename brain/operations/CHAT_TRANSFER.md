@@ -3,7 +3,7 @@
 Shared checkpoint for three LOGOS Child work specializations: Diskusi!, Eksekusi Code Full! and Eksekusi Build App!. All roles have full-repository read access; writes remain task-scoped. Parent is the central authority for exact global work orders. Child Build App performs Flutter/Android QC and may make minimum evidence-led repairs only under exact task WRITE_OBJECTIVE/WRITE_SCOPE; WRITE_SCOPE=NONE is run-only. Parent Eksekusi is global Code Full and never runs App builds. Only the section between the active markers authorizes current work; superseded records below are historical context.
 
 <!-- ACTIVE_CHECKPOINT_START -->
-<!-- ACTIVE_CHECKPOINT_START -->
+
 ## LOGOS hardware wiring and dual-TFT GPIO budget — 2026-12-10
 
 - Session: IN_PROGRESS in Diskusi only. This is a requirements/design discussion; no Firmware source, GPIO implementation, flashing, device connection, load energization or physical operation is authorized or claimed.
