@@ -4,17 +4,19 @@
 > Task state: CODE_WORK_PACKAGE = NONE; BUILD_APP_TASK = COMPLETED — LOGOS-APP-DEBUG-BUILD-004. App closeout/build evidence is preserved; current work is discussion-only.
 
 
-## Current hardware discussion — dual-TFT independent controls — 2026-12-10
+## Current hardware discussion — owner-confirmed independent device wiring — 2026-12-10
 
-Canonical design record: [hardware/pinout/PINOUT_REGISTER.md](../../hardware/pinout/PINOUT_REGISTER.md), commit `cf0b2c9c752ad43501d4afbcc9769d8e00b31fe3`.
+Canonical design records:
+- [hardware/pinout/PINOUT_REGISTER.md](../../hardware/pinout/PINOUT_REGISTER.md), current dual-display/peripheral GPIO budget.
+- [hardware/components/COMPONENT_REGISTER.md](../../hardware/components/COMPONENT_REGISTER.md), component evidence for D4184-style modules and WS2812B.
 
-- Recommended baseline: share SCLK/MOSI and touch MISO where applicable, but give each TFT its own CS, D/C, RESET and backlight control. Keep touch CS and IRQ independent. This yields independent screen content and brightness without spending GPIO on a second full SPI host.
-- Baseline GPIO estimate: 13 display/touch + 3 MOSFET + 1 ACS712 ADC + 2 addressable RGB data = 19. This exactly fills the conservative candidate pool when JTAG is retained; no spare GPIO remains. Separate SPI buses estimate 21.
-- The 19-pin calculation depends on one signal per MOSFET, addressable RGB and compatible shared touch SPI. Two analog RGB groups need up to 6 PWM signals; separate TRIG/PWM per MOSFET increases the control budget to 6.
-- No physical GPIO number is assigned. Do not reclaim strap, Octal-memory, USB, UART, board LED or JTAG pins without exact board/revision inspection and an explicit interface decision.
-- Next owner clarification: confirm whether the two RGB paths are addressable data lines or analog RGB channels; inspect exact 2.8-inch display/touch, MOSFET and ESP32 board markings before final allocation.
-- Documentation Validation SUCCESS: [run 48361244728](https://github.com/TenzoNkz/Logos-S10-App/actions/runs/48361244728), job `148508066931`, exact commit `cf0b2c9c752ad43501d4afbcc9769d8e00b31fe3`.
+- Displays: shared SPI remains recommended; each TFT retains its own CS, D/C, RESET and backlight control; 2.8-inch touch retains its own CS and optional IRQ. This supports independent screen content, reset and brightness. SD sockets stay unused.
+- Owner-confirmed MOSFETs: 3 physical D4184-style modules, each controlled independently. Matching-layout board reference shows two MOSFET devices in parallel as one switching output, with one TRIG/PWM signal and GND. Allocate 3 GPIO, not 6. Rear screw-terminal order and exact module ratings remain unverified.
+- Owner-confirmed RGB: two WS2812B data paths, one independent DIN GPIO per chain. Allocate 2 GPIO. Use a 5 V AHCT/HCT buffer unless exact strip-revision VIH confirms direct 3.3 V compatibility; LED power budget requires pixel count.
+- GPIO budget: 13 display/touch + 3 MOSFET + 1 conditioned ACS712 ADC + 2 WS2812B data = 19. No spare in the conservative pool. No physical GPIO numbers are assigned.
+- Open evidence: exact ESP32 module marking/PCB revision, actual 2.8-inch touch header/IC, MOSFET rear VIN/OUT and J1 pin orientation/current/thermal data, ACS712 measurement branch/conditioning, WS2812B strip revision/pixel count/5 V current.
 - No firmware, wiring/energization, device/serial/GPIO testing or physical validation occurred.
+
 
 
 ## Verified App baseline
@@ -51,7 +53,7 @@ The approved source contract remains `docs/product/APP_SPECIFICATION.md`. The RE
 
 ## Immediate next owner action
 
-Confirm whether the two RGB paths mean two addressable LED data inputs or two analog RGB groups. Then provide/inspect the exact 2.8-inch TFT/touch header, MOSFET control terminals and ESP32-S3 module/PCB markings before assigning physical GPIO numbers.
+Provide clear photographs of the MOSFET module's underside and the 2.8-inch TFT/touch module's rear/header. These are needed to map the J1 TRIG/PWM and GND pads, VIN/OUT screw terminals, touch IC and display header before assigning GPIO numbers. Also provide the WS2812B pixel count per data path so the 5 V branch can be sized.
 
 
 ## Product, Firmware and physical-operation boundaries
