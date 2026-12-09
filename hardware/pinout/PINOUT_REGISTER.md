@@ -169,3 +169,82 @@ Separate buses are technically valid but consume about 2–5 more GPIOs than the
 - Recommended candidate: share SCLK/MOSI initially, retain separate CS for each device; decide whether to split SPI2/SPI3 only after receiving the 2.8-inch module and completing the total GPIO budget.
 - Exact 2.8-inch header, touch controller, power input, logic level and backlight current remain NOT VERIFIED.
 - No ESP32 GPIO number has been assigned.
+
+
+## Owner request — independent dual-TFT controls and peripheral GPIO budget — 2026-12-10
+
+Evidence class: OWNER-REQUESTED DESIGN REQUIREMENT. This section records a provisional signal architecture and pin budget only. It does NOT allocate physical GPIO numbers or approve wiring/energization.
+
+### Required independently controlled devices
+
+- DISP-001: 2.8-inch SPI TFT (owner-reported ST7789) with touchscreen.
+- DISP-002: 1.8-inch SPI TFT (owner-reported ST7735), header source-inspected in the 2026-11-30 owner-photo record.
+- Three SW-001 MOSFET modules, each requested to have an independent controller output.
+- One SNS-002 ACS712 current-sensor module, requested as one analog measurement channel.
+- Two separate RGB data outputs, provisionally interpreted as two addressable LED data lines. RGB technology is not yet verified.
+
+### Recommended screen architecture — shared SPI bus, independent per-screen control
+
+Use one shared GP-SPI bus for DISP-001, DISP-002 and the 2.8-inch touch controller, subject to confirmation that the actual 2.8-inch touch IC exposes a compatible SPI interface and that all devices can be deselected correctly.
+
+| Net name | Connected functions | GPIO budget |
+|---|---|---:|
+| DISP_SPI_SCLK | 2.8-inch TFT, 1.8-inch TFT and touch SCLK | 1 |
+| DISP_SPI_MOSI | 2.8-inch TFT, 1.8-inch TFT and touch data-in | 1 |
+| DISP_SPI_MISO | Touch data-out; only if required by the confirmed touch controller | 1 |
+| DISP28_CS | 2.8-inch TFT chip-select | 1 |
+| DISP18_CS | 1.8-inch TFT chip-select | 1 |
+| TOUCH_CS | Touch-controller chip-select | 1 |
+| DISP28_DC / DISP18_DC | Separate command/data control per TFT | 2 |
+| DISP28_RST / DISP18_RST | Separate reset control per TFT | 2 |
+| DISP28_BL / DISP18_BL | Independent backlight control through appropriately rated external driver circuitry | 2 |
+| TOUCH_IRQ | Touch interrupt, if exposed and used by the confirmed controller | 1 |
+| **Dual-display and touch subtotal** | **Independent screen controls on shared SPI** | **13** |
+
+The 1.8-inch module's visible main header has no MISO pin and is treated as write-only unless exact module documentation proves otherwise. Its SDA label is SPI MOSI/SDI, and A0 is D/C.
+
+Independent screen operation does NOT require a dedicated SPI bus for each TFT. Separate CS, D/C, RESET and backlight controls permit independent selection, drawing, reset and brightness. SPI transfers must be serialized; use one bus owner/driver or an appropriate mutex. The screens may update at different times and display different content.
+
+Separate reset and D/C controls are intentionally budgeted even though sharing either may reduce GPIO use. Backlight GPIOs must only command suitable transistor/driver inputs; do not power backlight LEDs directly from ESP32 GPIO unless their documented current is within the applicable GPIO limits.
+
+### Peripheral budget — requested baseline
+
+| Function | Provisional signal count | Assumption / open check |
+|---|---:|---|
+| Three MOSFET modules | 3 | One independent PWM/trigger input per module. Inspect whether the exact module requires separate TRIG and PWM signals; if both are independently driven, budget 6 instead. |
+| ACS712 output | 1 | One ADC input through a verified safe signal-conditioning stage. The sensor module's output must not be connected directly to ESP32-S3 ADC until its full output range is proven safe. |
+| RGB data output A and B | 2 | Assumes two addressable LED chains with one data input each. Two analog 4-pin RGB groups require up to 6 independent PWM outputs (R/G/B per group), not 2. |
+| **Peripheral subtotal under baseline assumptions** | **6** | **No voltage/current/driver approval implied.** |
+
+### Total budget and architecture trade-off
+
+| Architecture | TFT + touch | MOSFETs | ACS712 | RGB | Total |
+|---|---:|---:|---:|---:|---:|
+| Shared SPI; independent CS/DC/RESET/backlights; one MOSFET control each; addressable RGB | 13 | 3 | 1 | 2 | **19 GPIO** |
+| Separate SPI bus per TFT; same peripheral assumptions | 15 | 3 | 1 | 2 | **21 GPIO** |
+
+The conservative candidate pool previously recorded is approximately 19 GPIO when GPIO39–GPIO42 remain reserved for pad-JTAG. Up to approximately 23 candidates exist at the documented board-family level if pad-JTAG is deliberately not required and GPIO39–GPIO42 are reclaimed after exact-board verification. The DevKitC-1 board revision also determines whether the onboard RGB LED uses GPIO38 or GPIO48; reserve both until physical revision and LED net are confirmed. This budget is not a substitute for exact board/module inspection.
+
+**Disposition:** The requested baseline can fit the conservative 19-GPIO pool only with the shared SPI architecture and the assumptions above. It leaves NO spare GPIO. The fully separate-SPI alternative is 21 GPIO and exceeds the conservative pool by 2. Do not commit to that option unless the owner explicitly retires pad-JTAG after board inspection or another verified signal is eliminated. Do not reclaim strapping, Octal-memory, native USB, UART0 or board LED pins to make the count fit.
+
+### Electrical and firmware constraints before physical wiring
+
+- Confirm exact ESP32-S3 module shield suffix, flash/PSRAM configuration and DevKitC-1 PCB revision before physical GPIO assignment.
+- Keep GPIO0, GPIO3, GPIO45 and GPIO46 unallocated due to strapping constraints; keep GPIO33–GPIO37 unavailable for the selected Octal-memory configuration.
+- Preserve GPIO19/GPIO20 for native USB and GPIO43/GPIO44 for the USB-to-UART programming/diagnostic path where those interfaces are required.
+- Preserve GPIO38/GPIO48 until the onboard RGB LED pin is identified from the physical board revision; preserve GPIO39–GPIO42 while pad-JTAG is required.
+- Confirm whether MOSFET modules expose one or two independent logic inputs and verify 3.3 V trigger compatibility. Provide a hardware-defined default-OFF state during reset, boot and brownout.
+- Verify ACS712 board supply and output swing. The ACS712 IC is a 5 V device with an analog output; use a designed divider/buffer/conditioning path and calibration before connection to an ESP32-S3 ADC.
+- Verify RGB type, supply voltage and input-high threshold. For addressable LEDs, budget suitable level shifting if 3.3 V ESP32 output is not guaranteed to meet the LED input specification. Power RGB loads separately from GPIO.
+- Verify each TFT/touch supply range, 3.3 V logic compatibility, CS behavior and backlight current. Do not infer logic tolerance from a module's VCC label.
+- Define where the ACS712 measures current (entire input, Peltier branch, or another branch) before locating it in the power conductor path.
+- Keep high-current load power and signal routing physically separated and use an engineered common-reference/star-return strategy; do not route load current through ESP32 ground traces or breadboard signal wiring.
+
+### Source references
+
+- [Espressif ESP32-S3-DevKitC-1 v1.1 User Guide](https://documentation.espressif.com/esp-dev-kits/en/latest/esp32s3/esp32-s3-devkitc-1/user_guide_v1.1.html) — header functions and board-revision RGB LED difference.
+- [Espressif ESP32-S3 Datasheet](https://documentation.espressif.com/esp32_s3_datasheet_en.pdf) — GPIO restrictions, strapping, USB/JTAG, UART and Octal-memory pin functions.
+- [ESP-IDF SPI Master Driver](https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-reference/peripherals/spi_master.html) — multiple devices sharing SCLK/MOSI/MISO with individual CS.
+- [Allegro ACS712 Datasheet](https://www.allegromicro.com/-/media/files/datasheets/acs712-datasheet.pdf) — 5 V supply and analog VIOUT characteristics.
+
+No physical GPIO number has been allocated by this provisional budget. Final wiring remains blocked by exact 2.8-inch TFT/touch header identification, MOSFET input-header inspection, RGB type confirmation and physical ESP32 board/module verification.
