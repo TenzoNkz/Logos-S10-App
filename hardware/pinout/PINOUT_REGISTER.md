@@ -415,7 +415,7 @@ The two WS2812B chains receive independent streams; a common 5 V supply does not
 **Screen power header connections (conditional):**
 - TFT 2.8 VCC → DevKitC-1 3V3 J1 pin 1; TFT 2.8 GND → DevKitC-1 GND J1 pin 22.
 - TFT 1.8 VCC → DevKitC-1 3V3 J1 pin 2; TFT 1.8 GND → DevKitC-1 GND J3 pin 1.
-- These GND pins are the same board ground network; the +5V_STEPDOWN negative, both TFT grounds and all peripheral signal grounds must share the planned common reference.
+- J1 pin 1 and pin 2 are the same 3V3 rail, not two separate regulators or independent current budgets. Connecting one screen to each header pin does not double the available 3V3 current. These GND pins are the same board ground network; the +5V_STEPDOWN negative, both TFT grounds and all peripheral signal grounds must share the planned common reference.
 - Only use the 3V3 VCC routes after verifying the two display modules explicitly accept 3.3 V and combined display/touch current is within the 3V3 regulator's available budget. Otherwise stop and redesign the display supply rail; do not substitute 5 V at TFT logic pins.
 
 **5 V step-down peripheral bus (not USB VBUS):**
