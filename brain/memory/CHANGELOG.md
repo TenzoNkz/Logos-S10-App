@@ -1,3 +1,11 @@
+## 2026-12-10 — Provisional ESP32-S3 J1/J3 pin map and low-voltage rail routing
+
+- Added a proposed 19-GPIO physical assignment to `hardware/pinout/PINOUT_REGISTER.md`: shared SPI GPIO12/11/13, independent TFT CS/DC/RESET/backlight controls, touch CS/IRQ, three D4184 TRIG/PWM controls, two WS2812B data lines and conditioned ACS712 ADC on GPIO1.
+- Recorded the J1/J3 header pin numbers from Espressif's official ESP32-S3-DevKitC-1 v1.1 guide. The map avoids strap/memory/USB/UART/onboard RGB/JTAG reservations but remains provisional until the exact physical module/PCB revision and header orientation are verified.
+- Added conditional owner-preferred TFT VCC routing from the ESP32 3V3 header and GND routing to J1 pin 22 / J3 pin 1. This is not approved until exact display VCC ranges and aggregate current are verified; backlights use separate drivers.
+- Added +5V_STEPDOWN peripheral distribution for WS2812B, 74AHCT125 and ACS712. External +5V is kept separate from USB VBUS while USB powers the ESP32; standalone use may power board 5V pin as the single source. D4184 screw terminals remain separate, mapped only after underside inspection.
+- No physical GPIO wiring, power-on, firmware, device operation or bench validation occurred.
+
 ## 2026-12-10 — Owner-confirmed D4184 modules and WS2812B dual data paths
 
 - Updated `hardware/pinout/PINOUT_REGISTER.md` with the confirmed signal budget: three D4184-style boards each use one independent TRIG/PWM GPIO; two WS2812B chains use two separate DATA GPIOs. The two MOSFET packages on each board are treated as one parallel switch channel, not two independent channels, based on a matching-layout reference and the owner photo.
