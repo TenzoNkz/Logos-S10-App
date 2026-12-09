@@ -124,4 +124,4 @@ Last updated: 2026-12-10 (Asia/Jakarta)
 - Canonical docs: `hardware/pinout/PINOUT_REGISTER.md`, `hardware/power/POWER_TREE.md`, `hardware/components/COMPONENT_REGISTER.md`. Documentation Validation on the new exact SHA is pending.
 
 - Candidate hardware design main SHA: `4aed4eea1dda81cbd55bbc80c02c0142129cd7cf`; Documentation Validation SUCCESS — [run 48365346378](https://github.com/TenzoNkz/Logos-S10-App/actions/runs/48365346378), job `148522756638`, exact SHA; 64 tests, task-slot checks, Markdown links and inventory passed.
-- Final state/memory follow-up main SHA: `cef1d3414840e67f10aebf393d30e7f5138640e3`; this includes the validated hardware design plus the checkpoint/status/memory read-back notes. No hardware source code or physical operation changed.
+- Checkpoint, status, project state, handover and changelog read-backs are complete. No hardware source code or physical operation changed.
