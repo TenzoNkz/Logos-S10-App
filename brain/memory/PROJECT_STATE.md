@@ -1,3 +1,17 @@
+## Whole-bus current sensing and protection architecture — 2026-12-10
+
+The owner proposes a main buck output followed by one ACS712 20 A module and then a shared downstream distribution bus. This is a suitable location for aggregate current monitoring if every downstream branch positive leaves the bus after the sensor. Proposed path: `MAIN_BUCK_OUT+ → F_MAIN → ACS712 IP+ → IP− → MAIN_POSITIVE_DISTRIBUTION`. The buck negative does not pass through the sensor. The sensor only measures; fuse, branch protection and independent cutoffs remain mandatory.
+
+The recommended main-bus design basis remains 12.0 V, not 13 V applied directly to the owner-reported nominal 12 V Peltier/fans. The Peltier needs a dedicated current-controlled power stage with independent hot-side thermal and coolant-flow interlocks. D4184 boards are switches, not current regulators. Use separate DC-rated branch fuses at the take-off for TEC, fans, pumps/9 V converter, RGB/5 V LED converter and ESP32/5 V logic converter. Keep LED 5 V separate from logic 5 V.
+
+ACS712 ADC conditioning candidate: module VCC from +5V_LOGIC; OUT through 10 kΩ top / 9.1 kΩ bottom (1% candidate) to GPIO1 ADC1_CH0, with 100 nF from ADC node to common GND. Approximate scale 0.476; 0 A output ≈1.19 V, ±20 A output ≈0.24–2.14 V, and sensitivity ≈47.6 mV/A. Inspect the exact breakout and recalibrate before adoption. Account for Espressif's ADC first-5-ms startup voltage restriction.
+
+WS2812B protection parts: two 74AHCT125 channels, 330 Ω candidate series resistor per DIN, 500–1000 μF bulk capacitor at each LED rail entry; use separate +5V_LED and +5V_LOGIC outputs. Other protection candidates include DC-rated main/branch fuses, DC disconnect, appropriately selected bus TVS, motor transient suppression and input pull-downs if D4184 boards lack onboard default-OFF bias.
+
+Canonical design: [POWER_TREE.md](../../hardware/power/POWER_TREE.md), [PINOUT_REGISTER.md](../../hardware/pinout/PINOUT_REGISTER.md), [COMPONENT_REGISTER.md](../../hardware/components/COMPONENT_REGISTER.md). All fuse values, wires, TVS selection and exact breakout ratings remain NOT VERIFIED. No physical wiring or energization is claimed.
+
+---
+
 ## Provisional physical GPIO map and low-voltage wiring — 2026-12-10
 
 A candidate ESP32-S3 DevKitC-1 J1/J3 pin map has been recorded in [PINOUT_REGISTER.md](../../hardware/pinout/PINOUT_REGISTER.md). It assigns:
