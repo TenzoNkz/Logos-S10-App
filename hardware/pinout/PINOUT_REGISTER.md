@@ -299,3 +299,140 @@ Manufacturer datasheet examples:
 | **Total** | **19** |
 
 This confirms the previous 19-GPIO planning total under the shared-SPI architecture. It does not create GPIO headroom: the conservative candidate pool is fully consumed, subject to final touch-controller and exact-board verification. No physical GPIO numbers are assigned.
+
+
+## Provisional physical GPIO assignment — owner wiring request — 2026-12-10
+
+Status: PROPOSED PIN MAP — NOT YET PHYSICALLY VERIFIED OR APPROVED FOR ENERGIZATION.
+
+This map translates the agreed 19-signal budget into ESP32-S3-DevKitC-1 J1/J3 header pins using Espressif's official v1.1 header table. The board selected by the owner is N16R8, but the physical module shield suffix and PCB revision must still be inspected. Verify header labels and orientation on the actual board before inserting wires. The assignment intentionally avoids GPIO0/3/45/46, GPIO35–37, native USB GPIO19/20, UART0 GPIO43/44, board RGB candidate GPIO38/48, and pad-JTAG GPIO39–42.
+
+### ESP32-S3 candidate pin map
+
+| ESP32 GPIO | DevKitC-1 header | Signal name | Destination | Electrical direction / note |
+|---:|---|---|---|---|
+| GPIO12 | J1 pin 18 | DISP_SPI_SCLK | TFT 2.8 SCK + TFT 1.8 SCK + touch CLK | Output; common clock |
+| GPIO11 | J1 pin 17 | DISP_SPI_MOSI | TFT 2.8 MOSI/SDI + TFT 1.8 SDA/MOSI + touch DIN | Output; common data |
+| GPIO13 | J1 pin 19 | DISP_SPI_MISO | Touch DO/MISO only | Input; only if confirmed touch IC is SPI |
+| GPIO10 | J1 pin 16 | DISP28_CS | TFT 2.8 CS | Output; active level follows panel interface |
+| GPIO9 | J1 pin 15 | DISP18_CS | TFT 1.8 CS | Output |
+| GPIO8 | J1 pin 12 | TOUCH_CS | 2.8-inch touch controller CS | Output; only if touch controller is SPI |
+| GPIO7 | J1 pin 7 | DISP28_DC | TFT 2.8 D/C | Output |
+| GPIO6 | J1 pin 6 | DISP18_DC | TFT 1.8 A0/D-C | Output |
+| GPIO5 | J1 pin 5 | DISP28_RST | TFT 2.8 RESET | Output |
+| GPIO4 | J1 pin 4 | DISP18_RST | TFT 1.8 RESET | Output |
+| GPIO21 | J3 pin 18 | DISP28_BL_CTRL | External backlight driver for TFT 2.8 | PWM/control only; do not drive LED current directly |
+| GPIO47 | J3 pin 17 | DISP18_BL_CTRL | External backlight driver for TFT 1.8 | PWM/control only; do not drive LED current directly |
+| GPIO2 | J3 pin 5 | TOUCH_IRQ | 2.8-inch touch IRQ | Input; optional if board exposes IRQ |
+| GPIO14 | J1 pin 20 | MOSFET_1_TRIG | D4184 module 1 J1 TRIG/PWM | Output; one control channel |
+| GPIO15 | J1 pin 8 | MOSFET_2_TRIG | D4184 module 2 J1 TRIG/PWM | Output; one control channel |
+| GPIO16 | J1 pin 9 | MOSFET_3_TRIG | D4184 module 3 J1 TRIG/PWM | Output; one control channel |
+| GPIO17 | J1 pin 10 | RGB_DATA_A | 74AHCT125 channel A input → WS2812B chain A DIN | Output; 5 V level buffer recommended |
+| GPIO18 | J1 pin 11 | RGB_DATA_B | 74AHCT125 channel B input → WS2812B chain B DIN | Output; 5 V level buffer recommended |
+| GPIO1 | J3 pin 4 | ACS712_ADC | Conditioned ACS712 OUT signal | ADC1_CH0 input; ADC conditioning required before connection |
+
+This uses all 19 signals in the conservative candidate pool; there is no spare GPIO under this allocation. GPIO2 can be reclaimed only if the confirmed touch module has no IRQ output or the selected driver does not use it. GPIO13/8 are conditional on an SPI touch IC; if the actual touch IC is I2C or uses another interface, revise the map before wiring.
+
+### Display signal wiring by module
+
+**TFT 1.8-inch — known 8-pin header from owner photo**
+
+| 1.8-inch TFT label | Connect to |
+|---|---|
+| LED | Backlight driver output; driver control GPIO21? No — use GPIO47 as DISP18_BL_CTRL |
+| SCK | GPIO12 / DISP_SPI_SCLK |
+| SDA | GPIO11 / DISP_SPI_MOSI (SPI data, not I2C SDA) |
+| A0 | GPIO6 / DISP18_DC |
+| RESET | GPIO4 / DISP18_RST |
+| CS | GPIO9 / DISP18_CS |
+| GND | Common logic ground; ESP32 GND reference |
+| VCC | ESP32 3V3 rail only after module VCC range and total 3V3 current are verified |
+
+**TFT 2.8-inch — connect by function, not assumed header order**
+
+| Module signal (identify from actual rear silk/header) | Connect to |
+|---|---|
+| SCK / CLK | GPIO12 / DISP_SPI_SCLK |
+| MOSI / SDA / DIN | GPIO11 / DISP_SPI_MOSI |
+| MISO / SDO | GPIO13 only if required by touch/panel |
+| TFT_CS | GPIO10 / DISP28_CS |
+| TFT_DC / D-C | GPIO7 / DISP28_DC |
+| TFT_RST / RESET | GPIO5 / DISP28_RST |
+| TFT_LED / BL | External backlight driver; control GPIO21 |
+| GND | Common logic ground |
+| VCC | ESP32 3V3 rail only after module VCC range and total 3V3 current are verified |
+| T_CS | GPIO8 / TOUCH_CS, if SPI touch |
+| T_DO / T_MISO | GPIO13 / DISP_SPI_MISO, if SPI touch |
+| T_DIN / T_MOSI | GPIO11 / DISP_SPI_MOSI, if SPI touch |
+| T_CLK | GPIO12 / DISP_SPI_SCLK, if SPI touch |
+| T_IRQ | GPIO2 / TOUCH_IRQ, if exposed and used |
+
+The 1.8-inch display is write-only on its visible main header; do not connect a MISO line to the unused SD pads. Both microSD interfaces remain unused.
+
+### D4184 control wiring
+
+| ESP32 signal | D4184 module J1 signal pad |
+|---|---|
+| GPIO14 / MOSFET_1_TRIG | TRIG/PWM on module 1 |
+| GPIO15 / MOSFET_2_TRIG | TRIG/PWM on module 2 |
+| GPIO16 / MOSFET_3_TRIG | TRIG/PWM on module 3 |
+| ESP32 common GND | GND on all three module J1 signal headers |
+
+Use one independent TRIG/PWM wire per module. The visible paired/solderable J1 pad options are treated as duplicate connections for the same control nets, not separate input channels. Inspect the exact module's underside/silkscreen to confirm the pad position and signal polarity. Leave both screw-terminal blocks unconnected until their VIN/OUT and polarity labels are verified from the rear/underside. Do not connect the module screw terminals to 5 V merely because the signal header is connected to the 5 V peripheral ground bus. The screw-terminal power path must match the actual load's approved supply rail.
+
+### WS2812B and logic buffer wiring
+
+Use a 5 V 74AHCT125 (or suitable 5 V AHCT/HCT buffer) as a two-channel data-level interface unless the exact WS2812B revision's datasheet guarantees 3.3 V VIH.
+
+| ESP32 / power net | Buffer / LED destination |
+|---|---|
+| GPIO17 / RGB_DATA_A | 74AHCT125 A input → A output → series resistor near chain → WS2812B chain A DIN |
+| GPIO18 / RGB_DATA_B | 74AHCT125 B input → B output → series resistor near chain → WS2812B chain B DIN |
+| +5V_STEPDOWN | 74AHCT125 VCC and WS2812B chain A/B VDD |
+| Common GND | 74AHCT125 GND and both WS2812B grounds |
+| 74AHCT125 /OE | GND (enabled), subject to exact IC pinout |
+| Decoupling | 100 nF local ceramic between buffer VCC and GND; LED bulk capacitance and data-series resistor values to follow the exact strip/manufacturer guidance |
+
+The two WS2812B chains receive independent streams; a common 5 V supply does not merge their data signals. Pixel count, strip revision and maximum current must be known before selecting the 5 V converter, fuse, wire, connector or injection points.
+
+### ACS712 connection and safety boundary
+
+- Power ACS712 module VCC from the regulated +5V_STEPDOWN bus and its GND from the common signal reference, only after confirming the exact module pinout.
+- Connect module OUT to GPIO1 (ADC1_CH0) only through a reviewed voltage-conditioning circuit. Do not connect a 5 V-powered ACS712 analog output directly to ESP32-S3 GPIO/ADC.
+- This pin assignment reserves an ADC input only. The sensor's high-current screw-terminal location (whole input, Peltier branch, or another branch) remains undecided; do not insert it into a power path until that measurement target and conductor/fuse rating are defined.
+- ADC calibration, filtering, sensor offset and current scale require measured validation.
+
+### Proposed ground and power distribution
+
+**Common reference:** Join the ESP32 GND, both TFT GNDs, 5 V step-down negative, WS2812B grounds, 74AHCT125 GND, ACS712 GND and each D4184 signal GND at a deliberately planned low-voltage common-reference/star point. Keep high-current Peltier/pump/fan return currents in their own appropriately sized power distribution conductors; do not route load return current through the ESP32 ground lead or logic-board traces.
+
+**Screen supply (owner preference, conditional):**
+- TFT 2.8 VCC → ESP32 DevKitC-1 3V3 header J1 pin 1.
+- TFT 1.8 VCC → ESP32 DevKitC-1 3V3 header J1 pin 2.
+- Each TFT GND → common GND.
+- This is allowed only if the exact module documentation/inspection confirms the VCC input range includes 3.3 V and the combined panel/touch/backlight load stays within the board 3V3 regulator's available current with margin. The 3.3 V logic interface does not by itself prove the module VCC range or power consumption. Backlight current must be measured/documented and controlled using the external driver outputs above; do not route backlight current directly through a GPIO.
+
+**5 V step-down peripheral bus (not USB VBUS):**
+- +5V_STEPDOWN → WS2812B A/B VDD, 74AHCT125 VCC and ACS712 VCC (after verifying each module's pinout/rating).
+- +5V_STEPDOWN GND → common GND.
+- The 5 V bus may also power the ESP32 5V header J1 pin 21 for standalone operation only if this is the single selected board power source.
+- Do not connect +5V_STEPDOWN to ESP32 5V/J1 pin 21 while USB is simultaneously supplying board power unless a verified power-ORing/isolation arrangement prevents source contention/backfeed. For USB programming, use USB as the board source and keep the external 5 V peripheral bus positive isolated from the ESP32 5V pin; GND may remain common. For standalone operation, use the regulated 5 V step-down at J1 pin 21 and do not allow USB VBUS to be a second source.
+- The D4184 load screw terminals are not a generic 5 V logic input. Feed each switched load from its own separately approved load rail after terminal mapping and load ratings are verified.
+
+### Before first power-on
+
+1. Inspect the ESP32 module shield text and PCB revision; verify J1/J3 labels and orientation against the selected official board guide.
+2. Inspect the 2.8-inch TFT/touch rear labels and identify the touch IC/interface, pin order, logic level, VCC range and backlight circuit.
+3. Inspect both faces of every D4184 board; confirm J1 GND/TRIG/PWM pad location, screw-terminal VIN/OUT order, active level and current/thermal limits.
+4. Confirm both TFT VCC ranges and measure/obtain each module's peak current, including backlights, before using the ESP32 3V3 rail.
+5. Identify ACS712 exact IC/module revision, confirm OUT range and complete/calibrate the ADC conditioning stage.
+6. Identify WS2812B strip revision and pixel count; size 5 V bus, fuse, wiring, injection and data buffer accordingly.
+7. Verify common-ground strategy, branch protection, default-OFF control states and load-specific driver/protection before energizing anything.
+
+No physical test, firmware change, GPIO measurement, or board connection was performed by this documentation update.
+
+### Official board references
+
+- [Espressif ESP32-S3-DevKitC-1 v1.1 User Guide — J1/J3 header tables, board power options and RGB LED pin](https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32s3/esp32-s3-devkitc-1/user_guide_v1.1.html)
+- [Espressif ESP32-S3-DevKitC-1 v1.0 User Guide — J1/J3 header tables and legacy board revision](https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32s3/esp32-s3-devkitc-1/user_guide_v1.0.html)
+- [Espressif ESP32-S3 GPIO ADC reference](https://documentation.espressif.com/projects/esp-hardware-design-guidelines/en/latest/esp32s3/schematic-checklist.html)
