@@ -13,6 +13,8 @@ This consumes all 19 conservative candidate GPIOs, with no spare. The choice fol
 
 Owner's preferred screen power route: display VCC from ESP32 3V3 J1 pin 1/2 and display GND to common ESP32 GND. This is conditional on each exact module accepting 3.3 V and the combined TFT/touch load fitting the board 3V3 regulator current with margin. +5V_STEPDOWN is proposed for WS2812B power, 74AHCT125 and ACS712 VCC. Keep external +5 V isolated from ESP32 5V/USB VBUS while USB powers the board. D4184 control GND is common, but screw-terminal load rails remain separate and unassigned pending rear-side labels/current ratings.
 
+Documentation Validation passed on hardware design SHA `4aed4eea1dda81cbd55bbc80c02c0142129cd7cf`: [run 48365346378](https://github.com/TenzoNkz/Logos-S10-App/actions/runs/48365346378), job `148522756638`; 64 tests, task-slot checks, Markdown links and inventory passed. The validation checks documentation/repository integrity only, not electrical or physical safety.
+
 Canonical power record: [POWER_TREE.md](../../hardware/power/POWER_TREE.md). Canonical BOM: [COMPONENT_REGISTER.md](../../hardware/components/COMPONENT_REGISTER.md). All are provisional design records; no physical wiring or energization is approved.
 
 ---
