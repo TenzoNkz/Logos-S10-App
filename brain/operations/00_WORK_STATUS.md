@@ -6,7 +6,7 @@ Last updated: 2026-12-10 (Asia/Jakarta)
 
 | Field | Value |
 |---|---|
-| Session status | IN_PROGRESS — A provisional 19-GPIO physical pin map and low-voltage rail plan have been recorded in hardware docs. Exact module identities, display VCC/current, touch interface, MOSFET terminal polarity and power budget remain open. No Firmware/device/physical operation. |
+| Session status | IN_PROGRESS — Provisional 19-GPIO pin map and low-voltage rail plan saved. Documentation Validation passed on exact hardware design SHA 4aed4eea1dda81cbd55bbc80c02c0142129cd7cf. Physical module/power verification remains open; no Firmware/device/physical operation. |
 | Work status | CODE_WORK_PACKAGE = NONE; BUILD_APP_TASK = COMPLETED — LOGOS-APP-DEBUG-BUILD-004. Code Full source closeout LOGOS-APP-REGRESSION-001 remains COMPLETED; historical Build App tasks 001/002/003 remain SUPERSEDED. |
 | Workspace | LOGOS_DISKUSI_HARDWARE_WIRING_GPIO_BUDGET — provisional J1/J3 pin assignments and power routing documented; no Code Full or Build App dispatch. |
 | LOGOS Diskusi chat counter | PROMPT 5/10 — NORMAL. Other Child conversation counters remain independent and are not inferred from this chat. |
@@ -122,3 +122,6 @@ Last updated: 2026-12-10 (Asia/Jakarta)
 - Screens' VCC is proposed from the ESP32 3V3 headers (J1 pins 1 and 2) and screen GND to common ESP32 GND only after exact module voltage/current verification. Backlights use external driver stages controlled independently.
 - +5V_STEPDOWN is for WS2812B, AHCT/HCT data buffer and ACS712 module supply. Do not parallel it with USB VBUS at ESP32 5V pin without verified isolation/ORing. D4184 screw terminals remain unconnected until underside VIN/OUT mapping and load rails are confirmed.
 - Canonical docs: `hardware/pinout/PINOUT_REGISTER.md`, `hardware/power/POWER_TREE.md`, `hardware/components/COMPONENT_REGISTER.md`. Documentation Validation on the new exact SHA is pending.
+
+- Candidate hardware design main SHA: `4aed4eea1dda81cbd55bbc80c02c0142129cd7cf`; Documentation Validation SUCCESS — [run 48365346378](https://github.com/TenzoNkz/Logos-S10-App/actions/runs/48365346378), job `148522756638`, exact SHA; 64 tests, task-slot checks, Markdown links and inventory passed.
+- Final state/memory follow-up main SHA after the validated hardware design: to be refreshed at closeout; no hardware source code or physical operation changed.
