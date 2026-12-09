@@ -3,6 +3,22 @@
 Shared checkpoint for three LOGOS Child work specializations: Diskusi!, Eksekusi Code Full! and Eksekusi Build App!. All roles have full-repository read access; writes remain task-scoped. Parent is the central authority for exact global work orders. Child Build App performs Flutter/Android QC and may make minimum evidence-led repairs only under exact task WRITE_OBJECTIVE/WRITE_SCOPE; WRITE_SCOPE=NONE is run-only. Parent Eksekusi is global Code Full and never runs App builds. Only the section between the active markers authorizes current work; superseded records below are historical context.
 
 <!-- ACTIVE_CHECKPOINT_START -->
+## LOGOS hardware — owner confirms D4184 modules and WS2812B — 2026-12-10
+
+- Session: IN_PROGRESS in Diskusi. This is requirements/design and documentation only; no Firmware source, physical wiring, GPIO implementation, flashing, device connection, load energization or physical operation is authorized or claimed.
+- Base of the current hardware discussion: `main` HEAD `1d4d9f1769b7b57fdd288b9642ea7b1c53fc5146`.
+- Canonical records:
+  - [hardware/pinout/PINOUT_REGISTER.md](../../hardware/pinout/PINOUT_REGISTER.md) — owner-confirmed GPIO and display/ peripheral architecture, commit `e760faf57e83e45a151f2f6eb5f0a71be21c9adb`.
+  - [hardware/components/COMPONENT_REGISTER.md](../../hardware/components/COMPONENT_REGISTER.md) — three D4184-style modules and two WS2812B data paths, commit `3fa67e263a921156d88fd4290b8af62745bc864b`.
+- Owner confirms three identical blue D4184-style modules and independent control. Supplied front photo shows two D4184-marked devices (Q1/Q2) on each board and J1 markings GND / TRIG/PWM. A matching-layout XY-MOS/D4184 reference describes the two MOSFETs as a parallel switching stage with ONE trigger/PWM input per board. Therefore: 3 boards = 3 independent GPIO outputs, not 6 channels. Signal GND is a reference connection, not a GPIO.
+- Owner confirms two WS2812B data paths: one independent DIN GPIO per chain/zone. LED strip pixel count, revision, 5 V current budget and power-injection plan remain open. Plan a 5 V 74AHCT125/74HCT-compatible data buffer (two channels used) unless the exact strip revision explicitly guarantees 3.3 V VIH.
+- Conditional owner-confirmed signal budget: 13 display/touch (shared SPI, separate CS/DC/RESET/backlight) + 3 MOSFET control + 1 conditioned ACS712 ADC + 2 WS2812B data = 19 GPIO. This fills the conservative candidate pool; no spare pin. No physical GPIO numbers are assigned.
+- Important remaining blockers: exact ESP32-S3 module shield marking and DevKitC-1 PCB revision; exact 2.8-inch display/touch IC/header; MOSFET module rear-side VIN/OUT screw-terminal order and J1 pad mapping; proof of each MOSFET module's current/thermal rating and transient protection; ACS712 signal conditioning/measurement branch; WS2812B exact version, pixel count and 5 V current; final sensor/tach/flow/touch GPIO requirements.
+- Matching-layout module reference: [D4184 / XY-MOS reference sheet](https://make.epfl.ch/storage/media/1426/Module_D4184.pdf). It is a visual/family reference, not a manufacturer-matched datasheet for the owner's exact boards.
+- WS2812B interface evidence: [Worldsemi WS2812B V5 datasheet](https://datasheet.lcsc.com/lcsc/2106062036_Worldsemi-WS2812B-B_W_C2761795.pdf); conservative 3.3 V-to-5 V buffer guidance: [74AHCT125](https://make.cs.umass.edu/uc/level-shifters.html).
+- Documentation validation after the current component/pinout/checkpoint updates is pending; verify exact-SHA Actions result before closing this session.
+- LOGOS Diskusi counter: PROMPT 4/10 — NORMAL. Code Full and Build App counters remain independent.
+
 
 ## LOGOS hardware wiring and dual-TFT GPIO budget — 2026-12-10
 
