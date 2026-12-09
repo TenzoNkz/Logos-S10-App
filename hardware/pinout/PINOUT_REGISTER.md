@@ -339,7 +339,7 @@ This uses all 19 signals in the conservative candidate pool; there is no spare G
 
 | 1.8-inch TFT label | Connect to |
 |---|---|
-| LED | Backlight driver output; driver control GPIO21? No — use GPIO47 as DISP18_BL_CTRL |
+| LED | Backlight driver input controlled by GPIO47 / DISP18_BL_CTRL |
 | SCK | GPIO12 / DISP_SPI_SCLK |
 | SDA | GPIO11 / DISP_SPI_MOSI (SPI data, not I2C SDA) |
 | A0 | GPIO6 / DISP18_DC |
