@@ -1,7 +1,21 @@
 # LOGOS S10 — Immediate Handover
 
-> Current phase: Code Full source closeout and Child Build App task are COMPLETED. The APK is built, uploaded and byte-for-byte round-trip verified.
-> Task state: CODE_WORK_PACKAGE = NONE; BUILD_APP_TASK = COMPLETED — LOGOS-APP-DEBUG-BUILD-004. Linked Code Full closeout LOGOS-APP-REGRESSION-001 remains COMPLETED; Build App tasks 001/002/003 remain SUPERSEDED. Hardware/product design remains open.
+> Current phase: LOGOS hardware discussion — dual-TFT independent wiring and GPIO budget is being defined; no final pin map exists.
+> Task state: CODE_WORK_PACKAGE = NONE; BUILD_APP_TASK = COMPLETED — LOGOS-APP-DEBUG-BUILD-004. App closeout/build evidence is preserved; current work is discussion-only.
+
+
+## Current hardware discussion — dual-TFT independent controls — 2026-12-10
+
+Canonical design record: [hardware/pinout/PINOUT_REGISTER.md](../../hardware/pinout/PINOUT_REGISTER.md), commit `cf0b2c9c752ad43501d4afbcc9769d8e00b31fe3`.
+
+- Recommended baseline: share SCLK/MOSI and touch MISO where applicable, but give each TFT its own CS, D/C, RESET and backlight control. Keep touch CS and IRQ independent. This yields independent screen content and brightness without spending GPIO on a second full SPI host.
+- Baseline GPIO estimate: 13 display/touch + 3 MOSFET + 1 ACS712 ADC + 2 addressable RGB data = 19. This exactly fills the conservative candidate pool when JTAG is retained; no spare GPIO remains. Separate SPI buses estimate 21.
+- The 19-pin calculation depends on one signal per MOSFET, addressable RGB and compatible shared touch SPI. Two analog RGB groups need up to 6 PWM signals; separate TRIG/PWM per MOSFET increases the control budget to 6.
+- No physical GPIO number is assigned. Do not reclaim strap, Octal-memory, USB, UART, board LED or JTAG pins without exact board/revision inspection and an explicit interface decision.
+- Next owner clarification: confirm whether the two RGB paths are addressable data lines or analog RGB channels; inspect exact 2.8-inch display/touch, MOSFET and ESP32 board markings before final allocation.
+- Documentation Validation SUCCESS: [run 48361244728](https://github.com/TenzoNkz/Logos-S10-App/actions/runs/48361244728), job `148508066931`, exact commit `cf0b2c9c752ad43501d4afbcc9769d8e00b31fe3`.
+- No firmware, wiring/energization, device/serial/GPIO testing or physical validation occurred.
+
 
 ## Verified App baseline
 
@@ -37,7 +51,8 @@ The approved source contract remains `docs/product/APP_SPECIFICATION.md`. The RE
 
 ## Immediate next owner action
 
-Download the verified APK from the Actions artifact [run 47372455755](https://github.com/TenzoNkz/Logos-S10-App/actions/runs/47372455755). No further Build App run is pending. Production signing, Play publication, emulator/device validation and physical hardware operation remain outside this task.
+Confirm whether the two RGB paths mean two addressable LED data inputs or two analog RGB groups. Then provide/inspect the exact 2.8-inch TFT/touch header, MOSFET control terminals and ESP32-S3 module/PCB markings before assigning physical GPIO numbers.
+
 
 ## Product, Firmware and physical-operation boundaries
 
