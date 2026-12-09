@@ -1,3 +1,10 @@
+## 2026-12-10 — Owner-confirmed D4184 modules and WS2812B dual data paths
+
+- Updated `hardware/pinout/PINOUT_REGISTER.md` with the confirmed signal budget: three D4184-style boards each use one independent TRIG/PWM GPIO; two WS2812B chains use two separate DATA GPIOs. The two MOSFET packages on each board are treated as one parallel switch channel, not two independent channels, based on a matching-layout reference and the owner photo.
+- Updated `hardware/components/COMPONENT_REGISTER.md` with three owner-confirmed D4184-style modules and two owner-confirmed WS2812B data paths. Exact board SKU/revision, terminal mapping/current/thermal limits and WS2812B pixel count/revision remain open.
+- Shared-SPI dual-display estimate remains 19 GPIO (13 TFT/touch + 3 MOSFET + 1 conditioned ACS712 ADC + 2 WS2812B DATA), with zero spare under the conservative candidate pool. No physical GPIO numbers or wiring/energization approval were made.
+- Recorded conservative WS2812B 3.3-to-5 V data buffering requirement unless exact LED revision guarantees direct logic compatibility.
+
 
 ## 2026-12-04 — LOGOS Android Debug APK build closeout — LOGOS-APP-DEBUG-BUILD-004
 
