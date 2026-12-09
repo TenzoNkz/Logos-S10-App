@@ -4,20 +4,22 @@
 > Task state: CODE_WORK_PACKAGE = NONE; BUILD_APP_TASK = COMPLETED — LOGOS-APP-DEBUG-BUILD-004. App closeout/build evidence is preserved; current work is discussion/documentation only.
 
 
-## Current hardware discussion — provisional physical pin and power map — 2026-12-10
+## Current hardware discussion — whole-bus power and protection — 2026-12-10
 
-Canonical records:
-- [PINOUT_REGISTER.md](../../hardware/pinout/PINOUT_REGISTER.md) — full J1/J3 signal assignment and per-module wiring.
-- [POWER_TREE.md](../../hardware/power/POWER_TREE.md) — screen 3V3 preference, +5V_STEPDOWN bus, USB/standalone power isolation.
-- [COMPONENT_REGISTER.md](../../hardware/components/COMPONENT_REGISTER.md) — module and power-evidence status.
+Canonical design records:
+- [POWER_TREE.md](../../hardware/power/POWER_TREE.md) — main-bus sensor placement, protected branch topology, fuses, transient protection and candidate ADC divider.
+- [PINOUT_REGISTER.md](../../hardware/pinout/PINOUT_REGISTER.md) — GPIO1 / ADC1_CH0 ACS712 conditioning and WS2812B passive components.
+- [COMPONENT_REGISTER.md](../../hardware/components/COMPONENT_REGISTER.md) — additional fuse/protection/passive component needs.
 
-**Candidate pin map:** GPIO12 SCLK; GPIO11 MOSI; GPIO13 touch MISO; GPIO10 TFT-2.8 CS; GPIO9 TFT-1.8 CS; GPIO8 touch CS; GPIO7 TFT-2.8 D/C; GPIO6 TFT-1.8 D/C; GPIO5 TFT-2.8 RESET; GPIO4 TFT-1.8 RESET; GPIO21 TFT-2.8 backlight driver; GPIO47 TFT-1.8 backlight driver; GPIO2 touch IRQ; GPIO14/15/16 D4184 TRIG/PWM; GPIO17/18 WS2812B DATA A/B via level buffer; GPIO1 ACS712 conditioned ADC. Total 19 signals and no spare in the conservative pool. See pinout register for J1/J3 header pin numbers.
+Owner's proposed topology: 28 V / 5 A EPR decoy → CC/CV buck → ACS712 20 A → downstream bus. The ACS712 location after F_MAIN and before distribution can measure all branches if every branch + is taken from after its IP+ / IP− series path. It is measurement only, not a fuse or disconnect.
 
-**Power:** Both screen VCC pins are proposed from DevKitC-1 3V3 (J1 pin 1 and pin 2 respectively) and GND to common ESP32 GND, but only if exact module VCC and total 3V3 current are verified. Backlights are separate external driver branches. +5V_STEPDOWN feeds WS2812B, 74AHCT125 and ACS712 VCC after current budget. Keep external +5V isolated from ESP32 5V/USB VBUS when USB powers the board; standalone use may feed J1 pin 21 as the single source. D4184 GND/TRIG are logic; screw terminals need independently protected load rails and remain unconnected pending underside mapping.
+Recommend 12.0 V nominal main rail rather than direct 13 V to the nominal 12 V Peltier/fans. The Peltier needs its own current-controlled power stage and independent hot-side/flow shutdown. Branches: TEC current stage; 12 V fan branch with exact fan-type control; 9 V pump buck + switch; separate 5 V RGB buck; separate 5 V logic buck. Keep LED and logic converter outputs separate. Screen VCC from ESP32 3V3 remains conditional on actual module voltage/current.
 
-**Documentation validation:** PASS — run `48365346378`, job `148522756638`, exact hardware design SHA `4aed4eea1dda81cbd55bbc80c02c0142129cd7cf`; repository checks, 64 tests, task-slot checks, Markdown links and inventory passed. This does not validate the electrical design or hardware.
+Candidate ACS signal network: +5V_LOGIC to sensor VCC; sensor GND common; OUT → 10 kΩ (1%) → ADC node; ADC node → 9.1 kΩ (1%) and 100 nF to GND; ADC node to GPIO1 / ADC1_CH0. Approx scale 0.476 and effective 47.6 mV/A. Inspect exact board and calibrate before use; respect ESP32-S3 ADC start-up voltage constraint.
 
-**Not physically verified:** exact ESP32 module/PCB revision and header orientation; 2.8-inch TFT/touch IC/header; both screen power/backlight current; D4184 rear VIN/OUT mapping and board current/thermal ratings; ACS712 conditioning/measurement branch; WS2812B pixel count and +5V current. No wiring, energization or physical test was performed.
+Protection requirements: DC-rated F_MAIN; separate branch fuses (TEC/fan/pump/RGB/logic), output fuses where downstream wiring needs them; DC master disconnect; main-bus TVS selected after voltage/overshoot is known; motor transient suppression specific to brushed/brushless topology; 10 kΩ D4184 trigger pull-down only if absent onboard; WS2812B data buffer, 330 Ω series resistors and 500–1000 μF LED rail capacitors. Do not choose numeric fuse/TVS/wire values without actual branch current, connector and conductor data.
+
+No wiring, energization or physical tests occurred. Exact current module board rating, buck ratings, fan/TEC details, pump startup flow/current, LED pixel count and display current remain open.
 
 
 
