@@ -140,3 +140,33 @@ No test details were provided: whether both pumps were tested together, supply c
 For hydraulically parallel pumps, both branches share suction and discharge manifolds; both pumps operate at the same head and the branch flows add at that head. The total flow is determined by the combined pump curve and the loop's system curve, not automatically twice the flow of one pump. Assess a non-return/check valve in each pump discharge to prevent backflow through a stopped pump; actual valve pressure loss must be included because it can materially reduce flow in a small loop.
 
 Before relying on these pumps as the Peltier circulation safety path, verify that both start and run simultaneously at the selected 9 V under the actual loop restriction, and measure total/branch flow and current. Maintain independent Peltier shutdown on loss of verified coolant flow.
+
+
+## Owner-requested logic and peripheral power distribution — provisional — 2026-12-10
+
+Status: OWNER-REQUESTED POWER-ROUTING PREFERENCE, NOT A POWER-APPROVED SCHEMATIC. This section records the intended separation of low-voltage logic power and switched load power. Exact module ratings, current budget, fusing and connector/wire choices remain open.
+
+### Low-voltage rails
+
+| Rail / node | Proposed source and destinations | Gate |
+|---|---|---|
+| ESP32 3V3 | DevKitC-1 3V3 output at J1 pin 1 for TFT-001 VCC and J1 pin 2 for TFT-002 VCC | Conditional: exact display VCC range must explicitly accept 3.3 V and combined panel/touch/backlight supply demand must remain within available board regulator current with margin. Do not infer supply voltage/current from SPI logic level. |
+| +5V_STEPDOWN | External regulated 5 V buck output to WS2812B chain A/B VDD, 74AHCT125 VCC, and ACS712 module VCC | Conditional: choose converter, wire and branch protection only after WS2812B pixel count, maximum LED current and each module's exact supply requirements are known. |
+| ESP32 board supply | +5V_STEPDOWN may feed DevKitC-1 J1 pin 21 (5V) for standalone operation | Use as the single selected board supply source. Do not tie this external +5 V to the board 5V pin while USB is simultaneously powering the board unless a verified power-ORing/isolation design is present. |
+| Common low-voltage GND | ESP32 GND, both TFT GNDs, +5V_STEPDOWN negative, WS2812B grounds, 74AHCT125 GND, ACS712 GND and D4184 J1 signal GNDs | Shared signal reference required. Route high-current load returns separately to the power distribution return/star point; do not conduct actuator current through the ESP32 ground lead. |
+
++5V_STEPDOWN is a project rail label and must not be confused with USB VBUS. The TFT's 3.3 V power and common ground are owner-preferred; final connection is conditional on the actual display modules' VCC specification and current budget. Each screen's backlight remains a separately controlled branch via an appropriately rated transistor/driver; do not feed backlight current through an ESP32 GPIO.
+
+### D4184 control and power boundary
+
+The D4184-style board J1 signal interface is provisionally treated as TRIG/PWM plus GND only: one ESP32 GPIO per board and a common logic-ground reference. Its screw-terminal power/load connections are a separate switched-load circuit. Do not feed those screw terminals from +5V_STEPDOWN simply because the control logic shares ground. Connect the correct independently protected rail only after the exact underside terminal labels, polarity and load voltage/current have been inspected. The module is not a verified Peltier current regulator.
+
+### USB and standalone supply modes
+
+- **USB-powered development/programming:** USB supplies the ESP32 board; +5V_STEPDOWN powers external 5 V peripherals; join GND references; keep external +5 V isolated from the ESP32 5V pin to avoid paralleling two 5 V sources.
+- **Standalone operation:** the regulated +5V_STEPDOWN may feed the DevKitC-1 5V header and 5 V peripheral branches, subject to converter capacity and board input specification; no second USB VBUS source may be connected without validated power isolation/ORing.
+- Do not use the DevKitC-1 3V3 pin as a general actuator/LED power rail. It is reserved here for logic/display module supply only after current compatibility is verified.
+
+### Current budget remains open
+
+The WS2812B pixel count and current per pixel at the intended brightness are unknown. The current capacity of the screen backlights, touch controller, ACS712 board and 74AHCT125 must also be verified. No +5 V output-current rating, fuse, connector or conductor size is approved by this distribution sketch.
