@@ -6,10 +6,10 @@ Last updated: 2026-12-10 (Asia/Jakarta)
 
 | Field | Value |
 |---|---|
-| Session status | IN_PROGRESS — Owner confirms three independently controlled D4184-style MOSFET modules and two separate WS2812B data paths. Shared-SPI dual-TFT budget is 19 GPIO; exact physical pin mapping and electrical validation remain open. No Firmware/device/physical operation. |
+| Session status | IN_PROGRESS — A provisional 19-GPIO physical pin map and low-voltage rail plan have been recorded in hardware docs. Exact module identities, display VCC/current, touch interface, MOSFET terminal polarity and power budget remain open. No Firmware/device/physical operation. |
 | Work status | CODE_WORK_PACKAGE = NONE; BUILD_APP_TASK = COMPLETED — LOGOS-APP-DEBUG-BUILD-004. Code Full source closeout LOGOS-APP-REGRESSION-001 remains COMPLETED; historical Build App tasks 001/002/003 remain SUPERSEDED. |
-| Workspace | LOGOS_DISKUSI_HARDWARE_WIRING_GPIO_BUDGET — owner-confirmed MOSFET/RGB signal counts saved to canonical hardware registers; no Code Full or Build App dispatch. |
-| LOGOS Diskusi chat counter | PROMPT 4/10 — NORMAL. Other Child conversation counters remain independent and are not inferred from this chat. |
+| Workspace | LOGOS_DISKUSI_HARDWARE_WIRING_GPIO_BUDGET — provisional J1/J3 pin assignments and power routing documented; no Code Full or Build App dispatch. |
+| LOGOS Diskusi chat counter | PROMPT 5/10 — NORMAL. Other Child conversation counters remain independent and are not inferred from this chat. |
 | Language contract | Owner-facing conversation: standard Bahasa Indonesia. Committed repository text: technical English. App-visible, accessibility, validation and status strings: English only. |
 | Canonical repository | TenzoNkz/Logos-S10-App, branch main |
 | Main source closeout | `ab8001c671ded5eca19cdf696878d79b0cd891ca`; root tree `9297f4b9fa82ad1d6c239c50c7a0406f791c10f3`, 279 entries, `truncated=false` |
@@ -114,3 +114,11 @@ Last updated: 2026-12-10 (Asia/Jakarta)
 - Owner-confirmed planning total remains 19 GPIO: 13 dual-display/touch shared-SPI controls + 3 MOSFET TRIG/PWM + 1 conditioned ACS712 ADC + 2 WS2812B DATA. Zero spare under conservative candidate budget. No physical GPIO numbers assigned.
 - Pinout commit: `e760faf57e83e45a151f2f6eb5f0a71be21c9adb`; component register commit: `3fa67e263a921156d88fd4290b8af62745bc864b`.
 - Remaining evidence: ESP32 module/revision, 2.8-inch TFT/touch header, MOSFET rear VIN/OUT and J1 pad mapping/current/thermal ratings, ACS712 conditioning and placement, WS2812B exact revision/pixel count/5 V current budget.
+
+## Provisional physical GPIO and power routing — 2026-12-10
+
+- Candidate pin allocation: GPIO12/11/13 shared SPI; GPIO10/9 display CS; GPIO7/6 D/C; GPIO5/4 RESET; GPIO21/47 backlight driver control; GPIO8 touch CS; GPIO2 touch IRQ; GPIO14/15/16 D4184 TRIG/PWM; GPIO17/18 WS2812B DATA A/B; GPIO1 conditioned ACS712 ADC.
+- This assigns all 19 conservative candidate GPIOs and leaves no spare. It follows Espressif's DevKitC-1 v1.1 J1/J3 header table; physical module suffix, PCB revision and header orientation remain unverified.
+- Screens' VCC is proposed from the ESP32 3V3 headers (J1 pins 1 and 2) and screen GND to common ESP32 GND only after exact module voltage/current verification. Backlights use external driver stages controlled independently.
+- +5V_STEPDOWN is for WS2812B, AHCT/HCT data buffer and ACS712 module supply. Do not parallel it with USB VBUS at ESP32 5V pin without verified isolation/ORing. D4184 screw terminals remain unconnected until underside VIN/OUT mapping and load rails are confirmed.
+- Canonical docs: `hardware/pinout/PINOUT_REGISTER.md`, `hardware/power/POWER_TREE.md`, `hardware/components/COMPONENT_REGISTER.md`. Documentation Validation on the new exact SHA is pending.
