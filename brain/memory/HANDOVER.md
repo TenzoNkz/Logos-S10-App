@@ -1,21 +1,21 @@
 # LOGOS S10 — Immediate Handover
 
-> Current phase: LOGOS hardware discussion — dual-TFT independent wiring and GPIO budget is being defined; no final pin map exists.
-> Task state: CODE_WORK_PACKAGE = NONE; BUILD_APP_TASK = COMPLETED — LOGOS-APP-DEBUG-BUILD-004. App closeout/build evidence is preserved; current work is discussion-only.
+> Current phase: LOGOS hardware discussion — a provisional ESP32-S3 J1/J3 pin map and low-voltage power plan have been recorded; physical module verification remains open.
+> Task state: CODE_WORK_PACKAGE = NONE; BUILD_APP_TASK = COMPLETED — LOGOS-APP-DEBUG-BUILD-004. App closeout/build evidence is preserved; current work is discussion/documentation only.
 
 
-## Current hardware discussion — owner-confirmed independent device wiring — 2026-12-10
+## Current hardware discussion — provisional physical pin and power map — 2026-12-10
 
-Canonical design records:
-- [hardware/pinout/PINOUT_REGISTER.md](../../hardware/pinout/PINOUT_REGISTER.md), current dual-display/peripheral GPIO budget.
-- [hardware/components/COMPONENT_REGISTER.md](../../hardware/components/COMPONENT_REGISTER.md), component evidence for D4184-style modules and WS2812B.
+Canonical records:
+- [PINOUT_REGISTER.md](../../hardware/pinout/PINOUT_REGISTER.md) — full J1/J3 signal assignment and per-module wiring.
+- [POWER_TREE.md](../../hardware/power/POWER_TREE.md) — screen 3V3 preference, +5V_STEPDOWN bus, USB/standalone power isolation.
+- [COMPONENT_REGISTER.md](../../hardware/components/COMPONENT_REGISTER.md) — module and power-evidence status.
 
-- Displays: shared SPI remains recommended; each TFT retains its own CS, D/C, RESET and backlight control; 2.8-inch touch retains its own CS and optional IRQ. This supports independent screen content, reset and brightness. SD sockets stay unused.
-- Owner-confirmed MOSFETs: 3 physical D4184-style modules, each controlled independently. Matching-layout board reference shows two MOSFET devices in parallel as one switching output, with one TRIG/PWM signal and GND. Allocate 3 GPIO, not 6. Rear screw-terminal order and exact module ratings remain unverified.
-- Owner-confirmed RGB: two WS2812B data paths, one independent DIN GPIO per chain. Allocate 2 GPIO. Use a 5 V AHCT/HCT buffer unless exact strip-revision VIH confirms direct 3.3 V compatibility; LED power budget requires pixel count.
-- GPIO budget: 13 display/touch + 3 MOSFET + 1 conditioned ACS712 ADC + 2 WS2812B data = 19. No spare in the conservative pool. No physical GPIO numbers are assigned.
-- Open evidence: exact ESP32 module marking/PCB revision, actual 2.8-inch touch header/IC, MOSFET rear VIN/OUT and J1 pin orientation/current/thermal data, ACS712 measurement branch/conditioning, WS2812B strip revision/pixel count/5 V current.
-- No firmware, wiring/energization, device/serial/GPIO testing or physical validation occurred.
+**Candidate pin map:** GPIO12 SCLK; GPIO11 MOSI; GPIO13 touch MISO; GPIO10 TFT-2.8 CS; GPIO9 TFT-1.8 CS; GPIO8 touch CS; GPIO7 TFT-2.8 D/C; GPIO6 TFT-1.8 D/C; GPIO5 TFT-2.8 RESET; GPIO4 TFT-1.8 RESET; GPIO21 TFT-2.8 backlight driver; GPIO47 TFT-1.8 backlight driver; GPIO2 touch IRQ; GPIO14/15/16 D4184 TRIG/PWM; GPIO17/18 WS2812B DATA A/B via level buffer; GPIO1 ACS712 conditioned ADC. Total 19 signals and no spare in the conservative pool. See pinout register for J1/J3 header pin numbers.
+
+**Power:** Both screen VCC pins are proposed from DevKitC-1 3V3 (J1 pin 1 and pin 2 respectively) and GND to common ESP32 GND, but only if exact module VCC and total 3V3 current are verified. Backlights are separate external driver branches. +5V_STEPDOWN feeds WS2812B, 74AHCT125 and ACS712 VCC after current budget. Keep external +5V isolated from ESP32 5V/USB VBUS when USB powers the board; standalone use may feed J1 pin 21 as the single source. D4184 GND/TRIG are logic; screw terminals need independently protected load rails and remain unconnected pending underside mapping.
+
+**Not physically verified:** exact ESP32 module/PCB revision and header orientation; 2.8-inch TFT/touch IC/header; both screen power/backlight current; D4184 rear VIN/OUT mapping and board current/thermal ratings; ACS712 conditioning/measurement branch; WS2812B pixel count and +5V current. No wiring, energization or physical test was performed.
 
 
 
