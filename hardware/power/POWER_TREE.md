@@ -151,7 +151,7 @@ Status: OWNER-REQUESTED POWER-ROUTING PREFERENCE, NOT A POWER-APPROVED SCHEMATIC
 | Rail / node | Proposed source and destinations | Gate |
 |---|---|---|
 | ESP32 3V3 | DevKitC-1 3V3 output rail (J1 pin 1 and pin 2 are the same rail; proposed routing is pin 1 to TFT-001 VCC and pin 2 to TFT-002 VCC) | Conditional: exact display VCC range must explicitly accept 3.3 V and combined panel/touch/backlight supply demand must remain within available board regulator current with margin. The two header pins do not provide separate regulators or double the current budget. Do not infer supply voltage/current from SPI logic level. |
-| +5V_STEPDOWN | External regulated 5 V buck output to WS2812B chain A/B VDD, 74AHCT125 VCC, and ACS712 module VCC | Conditional: choose converter, wire and branch protection only after WS2812B pixel count, maximum LED current and each module's exact supply requirements are known. |
+| +5V_STEPDOWN (earlier shared-rail proposal) | Initial proposal combined WS2812B, 74AHCT125 and ACS712 supply on one 5 V output | SUPERSEDED by the later whole-bus branch design below, which splits +5V_LED from +5V_LOGIC. |
 | ESP32 board supply | +5V_STEPDOWN may feed DevKitC-1 J1 pin 21 (5V) for standalone operation | Use as the single selected board supply source. Do not tie this external +5 V to the board 5V pin while USB is simultaneously powering the board unless a verified power-ORing/isolation design is present. |
 | Common low-voltage GND | ESP32 GND, both TFT GNDs, +5V_STEPDOWN negative, WS2812B grounds, 74AHCT125 GND, ACS712 GND and D4184 J1 signal GNDs | Shared signal reference required. Route high-current load returns separately to the power distribution return/star point; do not conduct actuator current through the ESP32 ground lead. |
 
@@ -200,8 +200,8 @@ Proposed positive-current path:
 | PWR-TEC | F_TEC → dedicated TEC current-controlled power stage with hardware enable/interlock → Peltier | Do not drive the Peltier directly from the 13 V bus through a generic D4184 switch. Exact TEC variant/current and driver remain unverified. Require independent over-temperature and verified-flow shutdown. |
 | PWR-FAN | F_FAN → nominal 12 V fan supply → fan-specific switch/control → fans | With a 12 V main bus, no 13 V overvoltage is imposed. Confirm fan wire count: two-wire supply switching differs from 3-/4-wire brushless fan PWM/tach. Do not low-side PWM a dedicated 4-wire PWM fan supply. |
 | PWR-PUMP | F_PUMP_IN → MP2315 9 V converter → F_PUMP_OUT → D4184 switch → pump pair | 9 V remains an owner-selected reduced-voltage candidate. Verify both pumps' startup/running current, minimum start voltage, module thermal capability and measured flow under final loop head. |
-| PWR-RGB | F_RGB_IN → separate 5 V LED buck → F_RGB_OUT → WS2812B A/B power branches | Keep LED converter separate from ESP32 logic supply to reduce LED-current disturbance on the controller rail. Size for actual pixel count, brightness and power-injection layout. |
-| PWR-LOGIC | F_LOGIC_IN → separate 5 V logic buck → ESP32 5V input (single-source mode), ACS712 signal VCC and logic buffer supply | Do not power the ESP32 5V header from this external converter while USB VBUS is also powering the board unless validated power-ORing/isolation is fitted. Screens use the board 3V3 output only after exact display voltage/current verification. |
+| PWR-RGB | F_RGB_IN → separate 5 V LED buck (+5V_LED) → F_RGB_OUT → WS2812B A/B power branches; 74AHCT125 VCC is also supplied from +5V_LED | Keep LED converter separate from ESP32 logic supply to reduce LED-current disturbance on the controller rail. Size for actual pixel count, brightness and power-injection layout. Fit local 100 nF buffer decoupling and strip bulk capacitors. |
+| PWR-LOGIC | F_LOGIC_IN → separate 5 V logic buck (+5V_LOGIC) → ESP32 5V input (single-source mode) and ACS712 signal VCC | Do not power the ESP32 5V header from this external converter while USB VBUS is also powering the board unless validated power-ORing/isolation is fitted. Screens use the board 3V3 output only after exact display voltage/current verification. Keep +5V_LOGIC separate from +5V_LED; do not parallel converter outputs. |
 
 If the owner keeps a 13 V main bus, the fan branch and Peltier input must not be treated as automatically 12 V-compatible. A protected 12 V conversion/control stage is required for the fan; the Peltier requires its own rated current-controlled stage. The 13 V rail must not be connected directly to either nominal 12 V load without matching manufacturer data.
 
@@ -213,6 +213,8 @@ If the owner keeps a 13 V main bus, the fan branch and Peltier input must not be
 - Choose every fuse from the branch's measured/credible continuous current, startup/inrush behavior, converter limit, wire ampacity, connector rating and fault-interruption requirement. Do not select a 20 A fuse merely because the sensor is called 20 A. No numeric fuse value is approved yet.
 - Use a suitably DC-rated master disconnect/isolation switch for the low-voltage power system. It is not a substitute for branch fuses or independent thermal/flow interlocks.
 - Use a protected distribution block or busbar with adequate current/temperature ratings. Do not distribute the 10 A-class main bus through a solderless breadboard, small Dupont leads or ESP32 ground pins.
+
+The final 5 V arrangement is split: +5V_LED powers the WS2812B chains and their 74AHCT125 buffer; +5V_LOGIC powers the ESP32 board and ACS712 VCC. Both share the planned common ground but their positive outputs are not tied together. This supersedes the earlier single +5V_STEPDOWN row above.
 
 ### ACS712-to-ESP32-S3 ADC conditioning candidate
 
