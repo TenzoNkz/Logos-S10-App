@@ -1,15 +1,15 @@
 # LOGOS S10 — Current Work Status
 
-Last updated: 2026-12-07 (Asia/Jakarta)
+Last updated: 2026-12-10 (Asia/Jakarta)
 
 > Event-driven interaction snapshot; not a background heartbeat or lock.
 
 | Field | Value |
 |---|---|
-| Session status | COMPLETED — Parent DEC-BRAIN-023 audit verifies LOGOS-APP-DEBUG-BUILD-004 remains COMPLETED, exact Build App run/job succeeded and its APK/artifact remain valid. App source/build inputs still match the built revision; no rebuild was needed. Firmware/hardware/physical work remains WAITING_OWNER / BLOCKED. |
+| Session status | IN_PROGRESS — Diskusi review of independent dual-TFT wiring and GPIO budget. A provisional shared-SPI control architecture is recorded; exact board/module identity, driver inputs, RGB topology and physical pin allocation remain open. No Firmware/device/physical operation. |
 | Work status | CODE_WORK_PACKAGE = NONE; BUILD_APP_TASK = COMPLETED — LOGOS-APP-DEBUG-BUILD-004. Code Full source closeout LOGOS-APP-REGRESSION-001 remains COMPLETED; historical Build App tasks 001/002/003 remain SUPERSEDED. |
-| Workspace | PARENT_DEC_BRAIN_023_AUDIT_COMPLETED — LOGOS source parity and existing APK artifact independently re-verified; no Child Build App action taken. |
-| LOGOS Diskusi chat counter | PROMPT 2/10 — NORMAL. Other Child conversation counters remain independent and are not inferred from this chat. |
+| Workspace | LOGOS_DISKUSI_HARDWARE_WIRING_GPIO_BUDGET — requirements/design and canonical hardware documentation only; no Code Full or Build App dispatch. |
+| LOGOS Diskusi chat counter | PROMPT 3/10 — NORMAL. Other Child conversation counters remain independent and are not inferred from this chat. |
 | Language contract | Owner-facing conversation: standard Bahasa Indonesia. Committed repository text: technical English. App-visible, accessibility, validation and status strings: English only. |
 | Canonical repository | TenzoNkz/Logos-S10-App, branch main |
 | Main source closeout | `ab8001c671ded5eca19cdf696878d79b0cd891ca`; root tree `9297f4b9fa82ad1d6c239c50c7a0406f791c10f3`, 279 entries, `truncated=false` |
@@ -97,3 +97,12 @@ Last updated: 2026-12-07 (Asia/Jakarta)
 - Parent task `BRAIN-GLOBAL-CHILD-EXECUTION-RESET-001` is IN_PROGRESS. Parent Eksekusi is global Child Code Full and does not run App builds; Child Build App remains local and may repair only under exact task WRITE_OBJECTIVE/WRITE_SCOPE.
 - LOGOS Child-local task slots are NONE/NONE. Completed LOGOS-APP-REGRESSION-001 Source Validation is historical evidence (run 47058826393 / job 144088908336; 15/15 tests; source SHA ab8001c671ded5eca19cdf696878d79b0cd891ca). Build App tasks 002 and 003 are SUPERSEDED; no APK, checksum or artifact is claimed.
 - Preserve the local-only simulator, existing Flutter app and product/hardware safety boundaries. No Firmware, device/serial/GPIO, BLE, flashing, signing, release or physical operation was performed.
+
+
+## LOGOS hardware wiring and dual-TFT GPIO budget — 2026-12-10
+
+- Owner discussion is IN_PROGRESS in Diskusi. Canonical provisional signal architecture and pin budget are saved in `hardware/pinout/PINOUT_REGISTER.md`, commit `cf0b2c9c752ad43501d4afbcc9769d8e00b31fe3`.
+- Shared SPI with independent CS/D-C/RESET/backlight controls per display: 13 GPIO for the two TFTs and compatible touch controller. Add 3 independent MOSFET signals, 1 conditioned ACS712 ADC signal and 2 addressable RGB data signals = 19 GPIO under current assumptions. This consumes the conservative 19-pin candidate pool with no spare.
+- Separate SPI buses are estimated at 21 GPIO. The estimate increases if MOSFET modules need separate TRIG/PWM inputs or RGB is analog rather than addressable.
+- Documentation Validation SUCCESS — run `48361244728`, job `148508066931`, exact SHA `cf0b2c9c752ad43501d4afbcc9769d8e00b31fe3`.
+- No GPIO number, electrical wiring, driver rating, physical board identity, Firmware or physical validation is approved. Await RGB topology and module/board evidence.
