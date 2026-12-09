@@ -3,6 +3,20 @@
 Shared checkpoint for three LOGOS Child work specializations: Diskusi!, Eksekusi Code Full! and Eksekusi Build App!. All roles have full-repository read access; writes remain task-scoped. Parent is the central authority for exact global work orders. Child Build App performs Flutter/Android QC and may make minimum evidence-led repairs only under exact task WRITE_OBJECTIVE/WRITE_SCOPE; WRITE_SCOPE=NONE is run-only. Parent Eksekusi is global Code Full and never runs App builds. Only the section between the active markers authorizes current work; superseded records below are historical context.
 
 <!-- ACTIVE_CHECKPOINT_START -->
+<!-- ACTIVE_CHECKPOINT_START -->
+## LOGOS hardware wiring and dual-TFT GPIO budget — 2026-12-10
+
+- Session: IN_PROGRESS in Diskusi only. This is a requirements/design discussion; no Firmware source, GPIO implementation, flashing, device connection, load energization or physical operation is authorized or claimed.
+- Repository base before this record: `main` at `6a5b3ccfb859beae54aa236e69b3435ffcc8285c`; final hardware register change commit: `cf0b2c9c752ad43501d4afbcc9769d8e00b31fe3`; recursive tree after change: 279 entries, `truncated=false`.
+- Canonical record: [hardware/pinout/PINOUT_REGISTER.md](../../hardware/pinout/PINOUT_REGISTER.md), section “Owner request — independent dual-TFT controls and peripheral GPIO budget — 2026-12-10”.
+- Proposed dual-display architecture: one shared SPI bus for 2.8-inch TFT, 1.8-inch TFT and compatible SPI touch controller; keep each TFT's CS, D/C, RESET and backlight control independent. Touch retains its own CS and optional IRQ; MISO is budgeted for touch if required. The 1.8-inch display is write-only based on its inspected main header; both SD sockets remain unused.
+- Conditional GPIO budget: 13 display/touch + 3 MOSFET control + 1 ACS712 ADC + 2 addressable RGB data = 19 GPIO, exactly the previously recorded conservative candidate pool when GPIO39–GPIO42 remain reserved for pad-JTAG; zero spare. Separate SPI buses for the TFTs raise the estimate to 21.
+- Assumptions requiring owner/module verification: one control input per MOSFET module; two RGB lines mean two addressable data inputs; 2.8-inch touch shares compatible SPI; backlights have safe external drivers. If MOSFET boards require TRIG plus PWM separately, budget 6 rather than 3. If two RGB groups are analog/common-anode/cathode, budget up to 6 PWM outputs rather than 2.
+- No physical GPIO number is assigned. Exact ESP32-S3 module marking and DevKitC-1 PCB revision, 2.8-inch TFT/touch header/IC, MOSFET input terminal topology, RGB type/voltage, ACS712 measurement branch and safe ADC conditioning remain open.
+- Documentation Validation: SUCCESS — [run 48361244728](https://github.com/TenzoNkz/Logos-S10-App/actions/runs/48361244728), job `148508066931`, exact commit `cf0b2c9c752ad43501d4afbcc9769d8e00b31fe3`; repository tests, task-slot checks, Markdown links and inventory passed.
+- Next owner input: confirm whether the two RGB outputs are addressable one-wire data channels or two analog RGB groups; then inspect exact module labels/photos before final GPIO allocation.
+- LOGOS Diskusi counter: PROMPT 3/10 — NORMAL. Code Full and Build App counters remain separate.
+
 ## Parent DEC-BRAIN-023 audit — LOGOS-APP-DEBUG-BUILD-004 preserved — 2026-12-07
 
 - Audit disposition: COMPLETED / NO REBUILD. Existing Child task `LOGOS-APP-DEBUG-BUILD-004` remains COMPLETED; tasks 001/002/003 remain SUPERSEDED. The Parent audit did not create a new task, issue, dispatch or Android build.
