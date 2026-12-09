@@ -1,3 +1,14 @@
+## Owner-confirmed D4184 MOSFET module and WS2812B data topology — 2026-12-10
+
+The owner has supplied a front-side photo of the blue D4184-style module and confirmed three modules, each independently controlled. The visible two D4184-marked devices (Q1/Q2) are interpreted against a matching XY-MOS/D4184 reference as a parallel switching stage with one TRIG/PWM input and GND reference per board. Therefore three physical modules use three independent GPIO control outputs, not six. Exact board SKU/revision, underside terminal mapping, continuous current/thermal rating and protection remain unverified.
+
+The owner also confirms two independent WS2812B data paths, one DIN output GPIO per chain/zone. The LED pixel count, strip revision and total 5 V current budget remain open. A 5 V AHCT/HCT data buffer is the conservative interface unless the exact WS2812B revision guarantees 3.3 V logic.
+
+The conditional GPIO budget is now owner-confirmed for signal counts: 13 shared-SPI TFT/touch and independent screen controls + 3 MOSFET TRIG/PWM + 1 conditioned ACS712 ADC + 2 WS2812B data = 19. This consumes the conservative candidate pool with no spare. No physical GPIO numbers are allocated.
+
+Canonical details: [PINOUT_REGISTER.md](../../hardware/pinout/PINOUT_REGISTER.md), [COMPONENT_REGISTER.md](../../hardware/components/COMPONENT_REGISTER.md). Pinout commit `e760faf57e83e45a151f2f6eb5f0a71be21c9adb`; component commit `3fa67e263a921156d88fd4290b8af62745bc864b`. Matching module reference [D4184 / XY-MOS sheet](https://make.epfl.ch/storage/media/1426/Module_D4184.pdf) is a family/layout comparison, not an exact manufacturer datasheet for the owner's board.
+
+---
 ## Dual-TFT wiring and GPIO budget — provisional owner discussion — 2026-12-10
 
 The owner requests two independently controlled TFT displays (2.8-inch with touchscreen and 1.8-inch), three MOSFET modules, one ACS712 module and two RGB data paths. The provisional design uses a shared SPI bus but keeps each TFT's CS, D/C, RESET and backlight control independent; sharing SPI does not force identical screen content or simultaneous updates.
