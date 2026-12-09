@@ -412,6 +412,12 @@ The two WS2812B chains receive independent streams; a common 5 V supply does not
 - Each TFT GND → common GND.
 - This is allowed only if the exact module documentation/inspection confirms the VCC input range includes 3.3 V and the combined panel/touch/backlight load stays within the board 3V3 regulator's available current with margin. The 3.3 V logic interface does not by itself prove the module VCC range or power consumption. Backlight current must be measured/documented and controlled using the external driver outputs above; do not route backlight current directly through a GPIO.
 
+**Screen power header connections (conditional):**
+- TFT 2.8 VCC → DevKitC-1 3V3 J1 pin 1; TFT 2.8 GND → DevKitC-1 GND J1 pin 22.
+- TFT 1.8 VCC → DevKitC-1 3V3 J1 pin 2; TFT 1.8 GND → DevKitC-1 GND J3 pin 1.
+- These GND pins are the same board ground network; the +5V_STEPDOWN negative, both TFT grounds and all peripheral signal grounds must share the planned common reference.
+- Only use the 3V3 VCC routes after verifying the two display modules explicitly accept 3.3 V and combined display/touch current is within the 3V3 regulator's available budget. Otherwise stop and redesign the display supply rail; do not substitute 5 V at TFT logic pins.
+
 **5 V step-down peripheral bus (not USB VBUS):**
 - +5V_STEPDOWN → WS2812B A/B VDD, 74AHCT125 VCC and ACS712 VCC (after verifying each module's pinout/rating).
 - +5V_STEPDOWN GND → common GND.
