@@ -4,6 +4,7 @@
 - Recorded the J1/J3 header pin numbers from Espressif's official ESP32-S3-DevKitC-1 v1.1 guide. The map avoids strap/memory/USB/UART/onboard RGB/JTAG reservations but remains provisional until the exact physical module/PCB revision and header orientation are verified.
 - Added conditional owner-preferred TFT VCC routing from the ESP32 3V3 header and GND routing to J1 pin 22 / J3 pin 1. This is not approved until exact display VCC ranges and aggregate current are verified; backlights use separate drivers.
 - Added +5V_STEPDOWN peripheral distribution for WS2812B, 74AHCT125 and ACS712. External +5V is kept separate from USB VBUS while USB powers the ESP32; standalone use may power board 5V pin as the single source. D4184 screw terminals remain separate, mapped only after underside inspection.
+- Documentation Validation PASS — run `48365346378`, job `148522756638`, exact hardware design SHA `4aed4eea1dda81cbd55bbc80c02c0142129cd7cf`; 64 repository tests, task-slot checks, Markdown links and inventory passed.
 - No physical GPIO wiring, power-on, firmware, device operation or bench validation occurred.
 
 ## 2026-12-10 — Owner-confirmed D4184 modules and WS2812B dual data paths
