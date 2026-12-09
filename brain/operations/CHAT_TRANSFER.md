@@ -3,6 +3,26 @@
 Shared checkpoint for three LOGOS Child work specializations: Diskusi!, Eksekusi Code Full! and Eksekusi Build App!. All roles have full-repository read access; writes remain task-scoped. Parent is the central authority for exact global work orders. Child Build App performs Flutter/Android QC and may make minimum evidence-led repairs only under exact task WRITE_OBJECTIVE/WRITE_SCOPE; WRITE_SCOPE=NONE is run-only. Parent Eksekusi is global Code Full and never runs App builds. Only the section between the active markers authorizes current work; superseded records below are historical context.
 
 <!-- ACTIVE_CHECKPOINT_START -->
+## LOGOS whole-bus power, ACS712 and protection review — 2026-12-10
+
+- Session: IN_PROGRESS in Diskusi. This is design/documentation only; no physical wiring, device/serial access, GPIO test, load energization or firmware operation.
+- Owner's proposed main path is 28 V / 5 A EPR decoy → CC/CV buck at 13 V → ACS712 20 A → every downstream branch. The sensor location is appropriate to measure aggregate main-bus current when all downstream positives come from the distribution bus after the sensor. It is not a fuse, current limiter or disconnect.
+- Recommended main design basis remains 12.0 V, not 13 V directly to owner-reported 12 V Peltier/fans. If 13 V remains, add individually verified 12 V conversion/control stages for nominal 12 V loads; Peltier still requires a dedicated current-controlled stage. Generic D4184 is a switch, not a TEC current regulator.
+- Proposed positive path: `main buck OUT+ → F_MAIN close to buck → ACS712 IP+ → IP− → MAIN_POSITIVE_DISTRIBUTION`. Buck negative returns to the common power return/star point. Each branch has its own DC-rated fuse at the bus take-off.
+- Branch concept:
+  - TEC: F_TEC → dedicated current-controlled TEC stage with hardware enable/interlocks → Peltier; independent hot-side over-temperature and verified coolant-flow shutdown.
+  - Fans: F_FAN → suitable nominal 12 V supply/control; D4184 only if exact fan type/topology is compatible. 4-wire fans need dedicated PWM input and constant rated supply.
+  - Pumps: F_PUMP_IN → MP2315 9 V → F_PUMP_OUT → D4184 → two pumps; verify combined startup current, converter thermal capability and measured flow.
+  - RGB: F_RGB_IN → separate 5 V LED buck → F_RGB_OUT → WS2812B A/B; buffer with 74AHCT125, one 330 Ω candidate resistor per DIN, 500–1000 µF bulk capacitor at LED supply entry.
+  - Logic: F_LOGIC_IN → separate 5 V logic buck → ESP32 (single-source 5V pin in standalone mode), ACS712 VCC, buffer supply. Keep RGB and logic 5V converter outputs separate.
+  - TFTs: continue conditional VCC from ESP32 3V3 and common GND only after exact module VCC/current verification.
+- ACS712 signal path candidate: module VCC from +5V_LOGIC; signal GND common; OUT → 10 kΩ (1%) top resistor → ADC_NODE; ADC_NODE → 9.1 kΩ (1%) to GND and 100 nF to GND; ADC_NODE → GPIO1 / ADC1_CH0. This scales typical 0.5–4.5 V output to about 0.24–2.14 V, with zero-current near 1.19 V and effective sensitivity ~47.6 mV/A. It is a candidate only until exact breakout circuit/output range is inspected and calibrated. Espressif requires ADC GPIO startup voltage ≤1.4 V or ≥2.0 V for the first 5 ms; verify actual power-up waveforms.
+- Additional protection classes: F_MAIN, F_TEC/F_FAN/F_PUMP/F_RGB/F_LOGIC and converter-output fuses as required; DC-rated master disconnect; main-bus TVS chosen against final voltage/overshoot; appropriate pump/fan transient suppression; D4184 trigger pull-down only if absent onboard and active polarity confirmed. Fuse values/wires/connectors/TVS are NOT SELECTED.
+- Exact component/source evidence and candidate resistor/cap values are in [POWER_TREE.md](../../hardware/power/POWER_TREE.md), [PINOUT_REGISTER.md](../../hardware/pinout/PINOUT_REGISTER.md), and [COMPONENT_REGISTER.md](../../hardware/components/COMPONENT_REGISTER.md).
+- Documentation Validation for the present power/protection update is pending; no electrical/physical validation is claimed.
+- Required next evidence: exact ACS712 module front/back and chip marking/OUT circuit; exact buck and main fuse/wire/connector data; Peltier/fan specifications; pump current/start/flow; WS2812B pixel counts; 2.8-inch/1.8-inch display supply current.
+- LOGOS Diskusi counter: PROMPT 6/10 — NORMAL. Code Full/Build App counters remain independent.
+
 ## LOGOS physical GPIO and low-voltage wiring map — 2026-12-10
 
 - Session: IN_PROGRESS in Diskusi, design/documentation only. No Firmware, hardware energization, physical wiring, serial/device access or GPIO test was performed.
