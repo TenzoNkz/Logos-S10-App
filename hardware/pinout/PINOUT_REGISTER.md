@@ -442,3 +442,49 @@ No physical test, firmware change, GPIO measurement, or board connection was per
 - [Espressif ESP32-S3-DevKitC-1 v1.1 User Guide — J1/J3 header tables, board power options and RGB LED pin](https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32s3/esp32-s3-devkitc-1/user_guide_v1.1.html)
 - [Espressif ESP32-S3-DevKitC-1 v1.0 User Guide — J1/J3 header tables and legacy board revision](https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32s3/esp32-s3-devkitc-1/user_guide_v1.0.html)
 - [Espressif ESP32-S3 GPIO ADC reference](https://documentation.espressif.com/projects/esp-hardware-design-guidelines/en/latest/esp32s3/schematic-checklist.html)
+
+
+## ACS712 whole-main-bus sensing and protection wiring — 2026-12-10
+
+The owner intends to place the ACS712 20 A module after the main CC/CV buck so it measures the combined current consumed by every downstream branch. This is a valid measurement location only when every branch positive is fed from the distribution bus after the sensor and the actual breakout board's continuous-current/thermal capability is verified.
+
+### Primary current path (series connection)
+
+`MAIN_BUCK_OUT+ → F_MAIN → ACS712 IP+ → ACS712 IP− → MAIN_POSITIVE_DISTRIBUTION → branch fuses → loads/converters`
+
+- The ACS712 primary current terminals (module's two power screw terminals, corresponding to IC IP+ and IP−) must carry the complete downstream positive-bus current in series.
+- The main buck negative returns to the common power-distribution return/star point. It does not pass through the ACS712 primary current path.
+- Place F_MAIN close to the buck positive output before the sensor/distribution harness. Put one appropriately rated fuse at the source of every branch after the sensor.
+- A 20 A sensor is not a 20 A fuse, current limiter or circuit breaker. The sensor only reports current; it does not disconnect power.
+- The IC variant's ±20 A range and typical 100 mV/A sensitivity do not prove the generic breakout board, screw terminals, PCB copper, solder or wire can carry 20 A continuously. Inspect the exact PCB/current path and verify temperature rise under the actual intended continuous bus current.
+
+### Signal side and GPIO1 ADC network
+
+| Module pin | Connection |
+|---|---|
+| ACS712 VCC | +5V_LOGIC, regulated 5 V (not the 13 V main bus) |
+| ACS712 GND | ESP32 common signal GND |
+| ACS712 OUT | 10 kΩ (1%) series/top resistor → ADC_NODE |
+| ADC_NODE | GPIO1 / ADC1_CH0 |
+| ADC_NODE → GND | 9.1 kΩ (1%) bottom resistor |
+| ADC_NODE → GND | 100 nF ceramic filter capacitor placed near ESP32 GPIO1 |
+
+This is a candidate divider for a plain ACS712-20A output module: scale factor ≈0.476. Nominal 0 A output at 2.5 V becomes about 1.19 V at ADC_NODE. A nominal ±20 A output span around 0.5–4.5 V becomes approximately 0.24–2.14 V. The equivalent current sensitivity at the ADC node is about 47.6 mV/A. Calibrate the zero-current offset and scale against a trusted ammeter; exact sensor-board filtering/amplification must be inspected before adopting these values.
+
+Espressif's ESP32-S3 schematic checklist lists GPIO1 as ADC1_CH0, recommends a 0.1 μF capacitor from the ADC pin to GND, recommends ADC1, and requires ADC GPIO voltage to be ≤1.4 V or ≥2.0 V for the first 5 ms of chip startup. With the loads hardware-held OFF and ACS output near VCC/2, this divider keeps the nominal zero-current ADC input below 1.4 V even at the ACS712 upper supply tolerance. Verify the real power-up waveform; add delayed analog power/connect circuitry if the actual module output enters the forbidden startup band.
+
+Do not connect raw ACS712 OUT directly to GPIO1. If the module contains a built-in divider, op-amp, output filter or other conditioning, recalculate from its exact schematic rather than stacking another divider without analysis.
+
+### Two WS2812B data-path protection parts
+
+- RGB_DATA_A and RGB_DATA_B remain on GPIO17 and GPIO18, each feeding its own input channel of a 5 V 74AHCT125/compatible buffer.
+- Fit one 300–500 Ω series resistor (330 Ω nominal candidate) in each buffered data line near the first pixel DIN.
+- Fit a 500–1000 μF bulk capacitor across +5V_LED and GND at each LED supply entry, voltage rating above the 5 V rail with margin; follow exact strip vendor guidance.
+- Buffer VCC and local 100 nF decoupling go to +5V_LED. Buffer ground and both LED grounds join the common reference.
+- Keep +5V_LED load supply separate from +5V_LOGIC. Do not parallel converter outputs. Power the LED strip from its own fused +5 V branch, never from ESP32 GPIO.
+
+### MOSFET trigger default state
+
+The three D4184 control signals remain GPIO14/GPIO15/GPIO16, one TRIG/PWM per module. Check the exact module input circuit first. If active-high and no adequate onboard pull-down exists, add a 10 kΩ pull-down from each TRIG/PWM input to signal GND so each power stage defaults OFF while the ESP32 pin is high-impedance. A small series resistor may be considered after the trigger input current/threshold has been verified. Do not duplicate onboard resistors blindly.
+
+No numerical fuse, TVS, cable gauge, MOSFET terminal connection, motor clamp or ACS712 module-current approval is created by this pinout note. See [POWER_TREE.md](../power/POWER_TREE.md) for the branch/fuse and safety architecture.
