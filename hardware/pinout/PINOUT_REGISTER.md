@@ -211,9 +211,9 @@ Separate reset and D/C controls are intentionally budgeted even though sharing e
 
 | Function | Provisional signal count | Assumption / open check |
 |---|---:|---|
-| Three MOSFET modules | 3 | One independent PWM/trigger input per module. Inspect whether the exact module requires separate TRIG and PWM signals; if both are independently driven, budget 6 instead. |
+| Three D4184-style MOSFET modules | 3 | OWNER-CONFIRMED count and control intent. The supplied front photo shows one TRIG/PWM signal input and GND reference per module; the two fitted D4184 devices form one combined switch stage, not two independently addressed channels. Exact board revision and rear terminal labels remain to be inspected. |
 | ACS712 output | 1 | One ADC input through a verified safe signal-conditioning stage. The sensor module's output must not be connected directly to ESP32-S3 ADC until its full output range is proven safe. |
-| RGB data output A and B | 2 | Assumes two addressable LED chains with one data input each. Two analog 4-pin RGB groups require up to 6 independent PWM outputs (R/G/B per group), not 2. |
+| WS2812B data output A and B | 2 | OWNER-CONFIRMED: two separate WS2812B data paths, one GPIO data output per chain/zone. LED count, strip revision, 5 V current budget and physical routing remain open. |
 | **Peripheral subtotal under baseline assumptions** | **6** | **No voltage/current/driver approval implied.** |
 
 ### Total budget and architecture trade-off
@@ -233,9 +233,9 @@ The conservative candidate pool previously recorded is approximately 19 GPIO whe
 - Keep GPIO0, GPIO3, GPIO45 and GPIO46 unallocated due to strapping constraints; keep GPIO33–GPIO37 unavailable for the selected Octal-memory configuration.
 - Preserve GPIO19/GPIO20 for native USB and GPIO43/GPIO44 for the USB-to-UART programming/diagnostic path where those interfaces are required.
 - Preserve GPIO38/GPIO48 until the onboard RGB LED pin is identified from the physical board revision; preserve GPIO39–GPIO42 while pad-JTAG is required.
-- Confirm whether MOSFET modules expose one or two independent logic inputs and verify 3.3 V trigger compatibility. Provide a hardware-defined default-OFF state during reset, boot and brownout.
+- Use one independently controlled TRIG/PWM GPIO per D4184-style module (three GPIO in total), subject to rear-side terminal/pad verification and 3.3 V trigger compatibility. Provide a hardware-defined default-OFF state during reset, boot and brownout.
 - Verify ACS712 board supply and output swing. The ACS712 IC is a 5 V device with an analog output; use a designed divider/buffer/conditioning path and calibration before connection to an ESP32-S3 ADC.
-- Verify RGB type, supply voltage and input-high threshold. For addressable LEDs, budget suitable level shifting if 3.3 V ESP32 output is not guaranteed to meet the LED input specification. Power RGB loads separately from GPIO.
+- Use two separate WS2812B DIN data outputs. Keep LED power on a separately rated 5 V branch; share signal ground with the controller. Select a 5 V AHCT/HCT-compatible level buffer for each data line unless the exact purchased WS2812B revision is verified to accept 3.3 V logic. Do not power LED pixels from GPIO.
 - Verify each TFT/touch supply range, 3.3 V logic compatibility, CS behavior and backlight current. Do not infer logic tolerance from a module's VCC label.
 - Define where the ACS712 measures current (entire input, Peltier branch, or another branch) before locating it in the power conductor path.
 - Keep high-current load power and signal routing physically separated and use an engineered common-reference/star-return strategy; do not route load current through ESP32 ground traces or breadboard signal wiring.
@@ -247,4 +247,55 @@ The conservative candidate pool previously recorded is approximately 19 GPIO whe
 - [ESP-IDF SPI Master Driver](https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-reference/peripherals/spi_master.html) — multiple devices sharing SCLK/MOSI/MISO with individual CS.
 - [Allegro ACS712 Datasheet](https://www.allegromicro.com/-/media/files/datasheets/acs712-datasheet.pdf) — 5 V supply and analog VIOUT characteristics.
 
-No physical GPIO number has been allocated by this provisional budget. Final wiring remains blocked by exact 2.8-inch TFT/touch header identification, MOSFET input-header inspection, RGB type confirmation and physical ESP32 board/module verification.
+No physical GPIO number has been allocated by this provisional budget. Final wiring remains blocked by exact 2.8-inch TFT/touch header identification, MOSFET rear-side VIN/OUT and J1 pad mapping, WS2812B strip revision/current budget and physical ESP32 board/module verification.
+
+
+## Owner confirmation — three single-channel D4184-style switches and two WS2812B data paths — 2026-12-10
+
+Evidence class:
+- MOSFET module: SOURCE-INSPECTED owner photo (front/component side) and OWNER-CONFIRMED quantity/control intent; matching-layout reference drawing is linked below. Exact seller SKU, PCB revision and rear-side markings are not verified.
+- RGB: OWNER-CONFIRMED type and two independent DATA paths; exact LED strip/pixel variant and quantities are not yet verified.
+
+### MOSFET module interpretation
+
+The supplied board photo shows two power devices marked D4184 and a J1 signal area marked GND and TRIG/PWM. A matching XY-MOS/D4184 module reference identifies the two MOSFETs as a parallel output stage and documents one trigger/PWM input plus signal ground. Therefore, count this as **one switching channel per module**, not two channels merely because two MOSFET packages are fitted.
+
+For the three modules:
+- MOSFET-1: one independent TRIG/PWM signal from one ESP32 GPIO.
+- MOSFET-2: one independent TRIG/PWM signal from one ESP32 GPIO.
+- MOSFET-3: one independent TRIG/PWM signal from one ESP32 GPIO.
+- Each control input also needs its signal GND reference. Do not count GND as an additional GPIO.
+- The two sets of duplicated/solderable J1 pads are connection options for the same signal/ground nets; they are not separate PWM and TRIG channels.
+- The two screw-terminal blocks are the power-input and switched-load connections. Their exact physical order and polarity must be read from the module underside/marking before connecting any supply or load.
+- Do not infer a continuous current rating from marketplace “15 A / 400 W” headlines. The fitted MOSFET marking alone does not establish board copper, terminal, thermal or safe continuous-load ratings.
+- The reference describes a low-side switch. Confirm the real module circuit/revision and load topology; inductive pump/fan loads require an engineered transient-suppression strategy. The module must not be presumed to provide adequate flyback protection.
+- A generic D4184 switch remains unsuitable as a Peltier current regulator. It is only a switching stage; the TEC requires a separately designed and protected current-control stage.
+
+Reference for visual/layout comparison only: [D4184 / XY-MOS module reference sheet](https://make.epfl.ch/storage/media/1426/Module_D4184.pdf), especially the module connection descriptions. This is not a manufacturer-matched datasheet for the owner's exact boards.
+
+### WS2812B dual-data interpretation
+
+The owner confirms two separate WS2812B data outputs:
+- RGB-DATA-A: one dedicated ESP32 GPIO to the DIN of LED chain/zone A.
+- RGB-DATA-B: one dedicated ESP32 GPIO to the DIN of LED chain/zone B.
+- Each chain can receive its own data stream and update independently.
+- Both chains may share a properly sized regulated 5 V supply and common ground, provided the total current, conductor, connector and injection points are designed for the actual pixel count and maximum brightness.
+- Do not connect the 5 V LED supply to an ESP32 GPIO. Route only logic DATA from the controller/buffer.
+- Because WS2812B revisions differ in specified input-high thresholds, use a 5 V 74AHCT125/74HCT-compatible buffer (two channels used) as the conservative interface unless the exact LED revision's datasheet guarantees 3.3 V input logic. Place a series data resistor near each chain's DIN and follow the exact strip's power/decoupling guidance.
+- LED pixel count, chain length, injection plan, strip revision and maximum current remain OPEN; no 5 V supply rating is allocated yet.
+
+Manufacturer datasheet examples:
+- [Worldsemi WS2812B V5 datasheet](https://datasheet.lcsc.com/lcsc/2106062036_Worldsemi-WS2812B-B_W_C2761795.pdf) — one DIN per chain and revision-specific VIH limits.
+- [74AHCT125 level-shifter connection guidance](https://make.cs.umass.edu/uc/level-shifters.html) — 3.3 V MCU to 5 V addressable-LED data interface.
+
+### Updated owner-confirmed GPIO subtotal
+
+| Function | GPIO |
+|---|---:|
+| Two TFTs + compatible 2.8-inch touch, shared SPI and independent display controls | 13 |
+| Three independent D4184-style modules (one TRIG/PWM each) | 3 |
+| ACS712 analog measurement input (conditioned) | 1 |
+| Two independent WS2812B data paths | 2 |
+| **Total** | **19** |
+
+This confirms the previous 19-GPIO planning total under the shared-SPI architecture. It does not create GPIO headroom: the conservative candidate pool is fully consumed, subject to final touch-controller and exact-board verification. No physical GPIO numbers are assigned.
