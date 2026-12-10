@@ -2,7 +2,10 @@
 
 ## Status
 
-OWNER-PROPOSED POWER PATH — NOT APPROVED. The latest owner proposal changes the main CC/CV buck setpoint from 12 V to 13 V, then uses three MP2315 modules for a 9 V pump branch and two 5 V branches. Exact charger, decoy, cable, main buck and auxiliary module identities remain unverified. The earlier 12 V setpoint is superseded as the latest proposal but remains the recommended nominal rail until datasheets justify overvolting the 12 V TEC/fans. No fuse, wiring, connector, branch distribution or protection design is selected.
+See the consolidated [WIRING_FINAL_BASELINE.md](../WIRING_FINAL_BASELINE.md) for the current selected source-to-load and signal wiring. This file retains the detailed power analysis and unresolved protection calculations.
+
+
+OWNER-SELECTED ROUTING ARCHITECTURE RECORDED — NOT APPROVED FOR ENERGIZATION. The current logical routing uses a main-bus positive path through F_MAIN and the whole-bus ACS712 before protected branch distribution; separate +5V_LED and +5V_LOGIC converters; conditional TFT supply from the ESP32 3V3 rail; and a planned common low-voltage reference with separate high-current returns. A 12.0 V nominal main bus remains the recommended design basis for the owner-reported 12 V Peltier/fans. The owner's 13 V setpoint proposal is retained as NOT APPROVED for direct connection to those loads. Exact source/converter/load identities, numeric fuse values, wires, connectors, TVS and branch ratings remain unverified/unselected.
 
 ## Owner-proposed path
 
@@ -11,8 +14,8 @@ OWNER-PROPOSED POWER PATH — NOT APPROVED. The latest owner proposal changes th
 → `USB-C PD EPR sink / decoy requesting 28 V / 5 A`
 → `28 V DC decoy output`
 → `CC/CV buck converter (photo/listing class: 300 W / 20 A)`
-→ `13 V main bus (latest owner-proposed CV setpoint; NOT APPROVED)`
-→ `future protected load branches (not yet allocated)`
+→ `12.0 V nominal main-bus design basis (recommended; final setpoint not approved)`
+→ `F_MAIN → ACS712 IP+ / IP− → MAIN_POSITIVE_DISTRIBUTION → individually fused branches`
 
 This is a proposal record, not a wiring instruction or an approval to energize. A 28 V / 5 A USB-C contract is a USB PD 3.1 Extended Power Range (EPR) operating point. The source, sink/decoy and cable must support EPR and complete the required negotiation. An ordinary USB-C cable or a generic trigger board must not be assumed compatible.
 
