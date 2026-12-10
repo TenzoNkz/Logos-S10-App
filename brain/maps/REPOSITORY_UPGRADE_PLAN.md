@@ -235,6 +235,7 @@ Apply the anti-slop quality standard in brain/policy/MASTER_POLICY.md to source,
 | [docs/requirements/REQUIREMENTS_TRACEABILITY.md](../../docs/requirements/REQUIREMENTS_TRACEABILITY.md) | Requirement-to-design-to-test traceability | TRACKED |
 | [docs/requirements/SYSTEM_REQUIREMENTS.md](../../docs/requirements/SYSTEM_REQUIREMENTS.md) | Traceable system requirements | TRACKED |
 | [docs/research/README.md](../../docs/research/README.md) | Research record policy | TRACKED |
+| [docs/research/TFT28_ST7789_XPT2046_FIRMWARE_REVIEW.md](../../docs/research/TFT28_ST7789_XPT2046_FIRMWARE_REVIEW.md) | Source-inspected TFT touch, open AP/OTA and cooperative firmware review | TRACKED |
 | [docs/safety/README.md](../../docs/safety/README.md) | Shared layout index or validation support added for the three-repository alignment; project source retained in its owner. | TRACKED |
 | [docs/safety/SAFETY_AND_RISK_REGISTER.md](../../docs/safety/SAFETY_AND_RISK_REGISTER.md) | Hazards, mitigations and safety design constraints | TRACKED |
 | [docs/templates/ADR_TEMPLATE.md](../../docs/templates/ADR_TEMPLATE.md) | Copy-ready architecture decision record | TRACKED |
