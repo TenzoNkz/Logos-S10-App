@@ -561,3 +561,16 @@ References:
 - Retired Child-local mirrors of BRAIN-GLOBAL-EXECUTION-LANES-001 and Build App task 002/003; both current task slots are NONE. Completed LOGOS-APP-REGRESSION-001 and historical failure/success evidence are preserved.
 - Standardized future Child Build App tasks on WRITE_OBJECTIVE/WRITE_SCOPE, REPAIR_BASE_SHA, task marker, retry evidence and a declared 0–3 repair-cycle cap; WRITE_SCOPE=NONE is run-only.
 - No APK/build, release/signing, Firmware, BLE/device, hardware/physical action was run. The local simulator and all electrical/thermal/hydraulic safety limits remain unchanged.
+
+
+## 2026-12-10 — Owner-selected Dual-SPI hybrid wiring and local TFT test draft
+
+- Added `hardware/pinout/DUAL_SPI_HYBRID_WIRING.md` as the current owner-selected wiring reference and superseded earlier no-SD/shared-SPI notes in the pinout register.
+- Recorded SPI2/FSPI for the 2.8-inch ST7789 + touch + built-in microSD socket, and SPI3/HSPI for the 1.8-inch ST7735.
+- Recorded four direct SD-pad wires and the complete 20-GPIO map for two TFTs, three D4184 controls, ACS712 ADC and two WS2812B data outputs.
+- Recorded hybrid storage behavior: SD when a valid card is present, internal Flash fallback when absent/unreadable. The 1.8-inch SD slot remains unused.
+- Created a discussion-phase standalone local test sketch for only the 2.8-inch ST7789 with persistent local SoftAP, browser UI controls and password-protected local OTA. The sketch is a downloadable draft, not committed under firmware/, and has not been compiled, flashed or physically tested.
+- GitHub Online OTA remains a required product path; it is not activated in this first test sketch pending a verified GitHub Release asset/manifest and router STA configuration.
+- Source-inspected the Arduino-ESP32 3.3.5 16 MB FFat partition table: app0 and app1 are each 2 MB OTA slots. Routine uploads must not erase all Flash.
+- No physical soldering, GPIO measurement, power-on, flashing, actuator operation or electrical safety approval occurred.
+
