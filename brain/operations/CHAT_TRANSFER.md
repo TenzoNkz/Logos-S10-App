@@ -142,7 +142,7 @@ Create the first canonical LOGOS S10 ESP32-S3 bench firmware as exactly one Ardu
 
 - Base SHA: `901ff72c146887a36e4ea385b1640b51720af2ea`
 - Base recursive tree SHA: `5c129ea6bab314114304f24b742c912594ff6f4d`
-- Current recursive tree: 281 entries, `truncated=false`.
+- Recursive tree at the recorded base: 281 entries, `truncated=false`. Diskusi later added the consolidated wiring baseline and related records outside the Firmware source path; Code Full must re-fetch current `main` and the complete live tree before implementation, reconcile only compatible documentation/memory drift, and stop for any material Firmware-source or task-scope conflict.
 - Current Firmware baseline: no tracked `.ino` exists under `firmware/sketches/`. The prior `LOGOS_S10_TFT28_LOCAL_WIFI_TEST.ino` is a temporary, uncommitted workspace file, not a repository source of truth. Recreate the canonical source from the requirements below; it may be inspected as a non-canonical reference only if available in the executor workspace.
 - Existing App closeout/build artifacts are unrelated and must remain untouched.
 
