@@ -14,8 +14,8 @@ Shared checkpoint for three LOGOS Child work specializations: Diskusi!, Eksekusi
 - A steady brightness pulse with stable image content points first to the LED/VCC rail, USB source/cable, regulator margin or ground path. Pixel/line/frame corruption points instead to SPI wiring/clock/mode/CS/DC/RESET and shared-MISO contention. Source inspection shows the static dashboard is not continuously repainted.
 - Canonical review: [TFT28_ST7789_XPT2046_FIRMWARE_REVIEW.md](../../docs/research/TFT28_ST7789_XPT2046_FIRMWARE_REVIEW.md).
 - Documentation Validation: SUCCESS — run `48511050157`, job `149029100623`, exact commit `e0e97552eb2d43e29d3c77cdab278c85f7090e08`; 64/64 repository tests, task slots, Markdown links and tracked-file inventory passed. The preceding run `48510802807` failed only because the pre-existing dual-SPI wiring document was missing from the inventory; the inventory row is now present and the follow-up passed.
-- CODE_WORK_PACKAGE remains NONE. A future Firmware task must be prepared as an exact READY Code Work Package in the separate Code Full lane after the physical board revision, firmware target/toolchain and touch-controller/interface assumptions are confirmed. The current owner-reported ESP32-S3 suffix and PCB revision remain unverified.
-- PROMPT 7/10 — NORMAL. No compile, target build, flash, display, touch or power validation is claimed.
+- Owner has now authorized a distinct Firmware implementation task. `LOGOS-FW-TFT28-TOUCH-001` is READY_FOR_EXECUTION_COMMAND on base `901ff72c146887a36e4ea385b1640b51720af2ea` / tree `5c129ea6bab314114304f24b742c912594ff6f4d`. It is limited to one 2.8-inch TFT/touch/open-OTA bench sketch and exact documentation paths; no power loads or physical operations. Board suffix/revision and XPT2046 identification remain unverified and are explicit stop/owner-bench gates.
+- PROMPT 8/10 — WARNING. A fresh Code Full conversation is required for implementation; Diskusi does not create Firmware source.
 
 ## LOGOS whole-bus power, ACS712 and protection review — 2026-12-10
 
@@ -120,11 +120,135 @@ Shared checkpoint for three LOGOS Child work specializations: Diskusi!, Eksekusi
 
 | Slot | Current state | Exact consumer |
 |---|---|---|
-| CODE_WORK_PACKAGE | NONE — Parent owns the current global source/code work order; no Child-local Code Full task is dispatchable. | Eksekusi Code Full! |
+| CODE_WORK_PACKAGE | READY_FOR_EXECUTION_COMMAND — LOGOS-FW-TFT28-TOUCH-001. | Eksekusi Code Full! |
 | BUILD_APP_TASK | COMPLETED — LOGOS-APP-DEBUG-BUILD-004; APK build, artifact upload/download and byte-for-byte verification passed. | Eksekusi Build App! |
 
-### CODE_WORK_PACKAGE — NONE
-- Status: `NONE`
+### CODE_WORK_PACKAGE — LOGOS-FW-TFT28-TOUCH-001 — ST7789 / XPT2046 Open AP and Local OTA Bench Firmware
+
+- Status: `READY_FOR_EXECUTION_COMMAND`
+- Owner decision reference: Owner instruction in this conversation on 2026-12-10: create the LOGOS S10 firmware with open Wi-Fi, unauthenticated local OTA, corrected TFT SPI/data handling, enabled touchscreen and a cooperative no-fixed-delay runtime.
+- Prepared date: 2026-12-10
+- Target branch: main
+
+## Objective
+
+Create the first canonical LOGOS S10 ESP32-S3 bench firmware as exactly one Arduino `.ino` sketch. It must initialize the 2.8-inch ST7789 display, implement the photographed XPT2046 SPI touchscreen path with raw diagnostics and four-corner calibration, provide an open local Wi-Fi AP and unauthenticated local OTA, correct SPI MISO/CS ownership, and use a cooperative `millis()` scheduler with no fixed `delay()` in the main loop. The scope is a low-voltage display/touch/network test only; no power loads or other peripherals may be controlled.
+
+## Base source
+
+- Base SHA: `901ff72c146887a36e4ea385b1640b51720af2ea`
+- Base recursive tree SHA: `5c129ea6bab314114304f24b742c912594ff6f4d`
+- Current recursive tree: 281 entries, `truncated=false`.
+- Current Firmware baseline: no tracked `.ino` exists under `firmware/sketches/`. The prior `LOGOS_S10_TFT28_LOCAL_WIFI_TEST.ino` is a temporary, uncommitted workspace file, not a repository source of truth. Recreate the canonical source from the requirements below; it may be inspected as a non-canonical reference only if available in the executor workspace.
+- Existing App closeout/build artifacts are unrelated and must remain untouched.
+
+## Allowed paths
+
+Implementation source:
+- ADD `firmware/sketches/LOGOS_S10_TFT28_TOUCH_TEST/LOGOS_S10_TFT28_TOUCH_TEST.ino`
+
+Required source/navigation and durable records:
+- MODIFY `firmware/README.md`
+- MODIFY `firmware/sketches/README.md`
+- MODIFY `docs/architecture/FIRMWARE_PLAN.md`
+- MODIFY `docs/architecture/FIRMWARE_TECHNICAL_REFERENCE.md`
+- MODIFY `brain/operations/CHAT_TRANSFER.md`
+- MODIFY `brain/operations/00_WORK_STATUS.md`
+- MODIFY `brain/memory/PROJECT_STATE.md`
+- MODIFY `brain/memory/HANDOVER.md`
+- MODIFY `brain/memory/CHANGELOG.md`
+- MODIFY `brain/maps/REPOSITORY_UPGRADE_PLAN.md`
+
+Only the single `.ino` is a Firmware source file. Do not add `.cpp`, `.h`, extra sketches, binary output, libraries, generated files or additional code paths.
+
+## Explicit exclusions
+
+- No changes under `app/**`, Pub files, Android/Gradle or Flutter code.
+- No edits to hardware pin assignments, power tree, component identities or safety limits.
+- No initialization or actuation of D4184 GPIO14/15/16; no Peltier, fan, pump, ACS712 or WS2812B work.
+- No 1.8-inch ST7735 initialization.
+- No microSD or FFat asset implementation in this first test; keep the 2.8-inch module's SD_CS inactive HIGH.
+- No GitHub Online OTA, router STA connection, credentials, cloud service or release manifest.
+- No new third-party library/dependency or workflow change.
+- No ArduinoDroid GUI operation, flashing/upload, serial/device access, GPIO measurement, load energization or physical test by ChatGPT.
+- No Firmware binary or Release publication.
+
+## Invariants
+
+- Preserve LOGOS S10 identity and all project-local electrical, thermal, hydraulic, condensation and physical-operation constraints.
+- Target is owner-selected ESP32-S3 DevKitC-1 N16R8; exact module shield suffix (including N16R8 vs N16R8V) and physical PCB revision remain unverified.
+- First compile target: Arduino-ESP32 core 3.3.5 / `ESP32S3 Dev Module`, 16 MB Flash, OPI PSRAM, 240 MHz, existing `fatflash` / 16 MB 2 MB APP + 12.5 MB FFat partition choice. This is OWNER-REPORTED from the owner's prior build log and temporary sketch README, not a physically verified board/toolchain record. Do not silently upgrade the core or partition.
+- Use only the current provisional upper-bus mapping: TFT SCK GPIO12, MOSI GPIO11, MISO GPIO13, TFT CS GPIO10, TFT DC GPIO7, TFT RESET GPIO5, touch CS GPIO8, touch IRQ GPIO39 and SD_CS GPIO2. This is a source-level target; physical continuity and actual header orientation remain owner verification.
+- The rear IC marking appears to read XPT2046, but controller identification is PHOTO-BASED / NOT DATASHEET-VERIFIED. Implement a clearly isolated XPT2046 path and expose raw diagnostics; do not represent touch as physically verified. If the exact controller marking/transaction behavior conflicts, stop and report rather than guessing another controller.
+- SPI transactions must be serialized. Never assert TFT_CS and TOUCH_CS together. Keep SD_CS HIGH for the entire test. The shared MISO line is GPIO13; verify deselected-device behavior before any future SD activation.
+- Display clock baseline is 4 MHz, SPI mode 0, MSB first. Include a bounded lower-clock comparison/fallback (2 MHz) for data-integrity diagnosis; do not claim that clock changes fix power/backlight sag.
+- Open AP and unauthenticated local OTA are deliberate bench-only settings. SSID `LOGOS-S10-TEST`, no passphrase, AP IP `192.168.4.1`, local update page `/update`. The page must visibly warn that any nearby connected client may replace Firmware. Never bridge this AP to a trusted LAN or describe it as deployment-safe.
+- The main `loop()` must have no fixed `delay()`; scheduled work uses wrap-safe `millis()`, bounded state steps, event/edge processing and dirty-region display updates. A display library may perform internal waits during `tft.init()`; document those rather than claiming the entire library stack is fully asynchronous.
+- Owner performs any ArduinoDroid compile/flash and all physical tests manually. A source compile does not prove wiring, voltage/current compatibility, flicker resolution or touch function.
+
+## Dependencies and preconditions
+
+- Existing Arduino-ESP32 core APIs: `WiFi`, `WebServer`, `Update`, `SPI`, `Preferences`.
+- Existing display libraries: Adafruit GFX and Adafruit ST7735/ST7789. Implement XPT2046 transactions directly with `SPI.h` unless the installed toolchain already provides a verified compatible driver; do not add a package.
+- The test needs the 2.8-inch TFT's SPI SCK/MOSI/MISO/T_CS/T_IRQ pads connected according to the provisional map. The touch path will not work if T_DO/MISO is not wired to GPIO13.
+- Confirm VCC/backlight ratings and 3V3 regulator current margin before the owner energizes the display. Those ratings remain unverified; source changes cannot correct an inadequate or fluctuating supply.
+- Exact ESP32-S3 module suffix/PCB revision and exact touchscreen IC remain owner verification gates before any flashing/physical test. Their uncertainty does not prevent source drafting or generic ESP32-S3 target compilation.
+- Use the local temporary sketch only as a non-canonical reference; it already contains open AP and local OTA but has no touch reader, MISO routing or calibration.
+
+## Implementation outline
+
+1. Create the one canonical sketch at the exact path above. Configure the board, pins and display in one small, explicit configuration section. Keep every non-test device pin untouched.
+2. Initialize SPI with SCK=12, MISO=13 and MOSI=11. Initialize the ST7789 at 240x320, rotation consistent with the existing TFT orientation, SPI mode 0 and 4 MHz. Add a visible color-bar / border / corner-pixel diagnostic page to expose image-data corruption.
+3. Implement XPT2046 acquisition on T_CS=8 and T_IRQ=39 using a separate conservative `SPISettings`, explicit begin/end transaction and CS cleanup on every path. Sample bounded X/Y values, reject invalid/outlier samples, provide raw coordinates/status and avoid simultaneous TFT/touch/SD selection.
+4. Implement a four-corner calibration flow with raw min/max or a four-point affine mapping appropriate to the selected rotation. Persist validated calibration through `Preferences`; if no calibration exists, expose raw touch diagnostics and a clear calibration path instead of inventing calibrated coordinates. Add debounce and press/release edge handling so one physical tap produces one event.
+5. Add an on-screen touch-test view showing touch-down state and coordinates. Expose the same raw/calibrated status, calibration command and display test controls from the browser dashboard.
+6. Start AP-only mode with no password. Serve the local dashboard and local OTA page at `/update` without user/password authentication. Preserve upload progress/error handling, `Update.begin/write/end` checks, abort/error handling and safe restart; show the explicit open-OTA warning. Do not start STA or GitHub Online OTA.
+7. Use a cooperative scheduler: service HTTP/OTA, touch sampling, gesture events, animation/telemetry and dirty-region drawing through independent `millis()` deadlines. Do not redraw the full display on every loop pass. Do not use fixed `delay()` in `loop()`.
+8. Update only the exact documentation/navigation/memory paths above. Keep one current Firmware sketch and leave all actuator control and full-system hardware functionality outside this test.
+
+## Acceptance criteria
+
+- The active CODE_WORK_PACKAGE is the sole authorization; the linked build task remains unchanged.
+- Exactly one canonical `.ino` exists under `firmware/sketches/LOGOS_S10_TFT28_TOUCH_TEST/`, and its basename matches the directory name. No additional Firmware source file or binary is committed.
+- Source visibly configures open AP-only Wi-Fi, no AP password, no OTA username/password, SSID `LOGOS-S10-TEST`, dashboard URL and `/update` route. UI includes the open-OTA bench-only warning.
+- SPI initialization routes MISO to GPIO13. TFT_CS, TOUCH_CS and SD_CS initialize inactive HIGH; no two chip selects are ever active together. No SD transaction or non-test peripheral initialization occurs.
+- Touch code includes XPT2046 command transactions, bounded sample/filter logic, raw X/Y diagnostics, PENIRQ/press-release handling, four-corner calibration and validated persistence. When physical hardware is available, corner taps must produce changing raw readings and correctly mapped calibrated coordinates; this is OWNER-BENCH-VERIFIED only after the owner supplies results.
+- Display color bars/border/corner markers render without software-driven periodic full-screen flashing. 4 MHz baseline and 2 MHz fallback are source-configurable and reported in diagnostics.
+- Main `loop()` contains no `delay()`; timed work uses `millis()` state machines/deadlines and dirty-region rendering. Document any initialization waits internal to the Adafruit driver.
+- No GPIO14/15/16/17/18, GPIO1, GPIO4/6/9/40/41 or other non-test output is initialized or toggled.
+- Run a compile for the stated Arduino-ESP32 3.3.5 / ESP32-S3 / OPI / 16 MB / fatflash target only if a matching compiler/toolchain is actually available. Record the exact command, board/partition settings, output binary size and whether it fits the 2 MB OTA app slot. If the environment lacks that toolchain, record COMPILE NOT RUN with the exact blocker; do not substitute a different core or claim success.
+- Run repository Documentation Validation and task-slot validation on the final commit if the workflow path filter applies. Record exact final SHA/tree, workflow run/job/step result, full diff, changed-file read-back and compile evidence.
+- Keep all unperformed touch, flicker, voltage, wiring and physical acceptance explicitly NOT RUN / WAITING_OWNER. Do not claim that software alone fixed a power/backlight fault.
+
+## Required evidence
+
+- Exact final commit SHA and recursive tree SHA (`truncated=false`).
+- Exact changed paths and complete base-to-final diff, with one `.ino` source only.
+- Exact `.ino` blob read-back and all required docs/index/memory read-backs.
+- Compiler/toolchain version, board/FQBN, PSRAM/Flash/partition settings, command, output size and 2 MB slot fit result; or COMPILE NOT RUN with blocker.
+- Static evidence for no fixed delay in `loop()`, no forbidden actuator/peripheral initialization, correct MISO/CS and no overlapping SPI selects.
+- Exact repository validation/Actions run and successful job/step IDs where applicable.
+- Known limitations: unverified board suffix/revision, visual-only XPT2046 identification, physical continuity, TFT VCC/backlight ratings, 3V3 current margin, MISO high-impedance behavior and all physical tests.
+
+## Stop conditions
+
+- Live main or relevant source/base tree differs materially from the recorded base; re-fetch and reconcile only compatible metadata drift, otherwise stop.
+- Implementation requires any path outside the exact allowlist, a new dependency, a second sketch/source file, altered pin map, new peripheral or a broader product feature.
+- Exact board/module evidence or pinout conflicts with the selected test target; do not invent a pin or voltage.
+- The touch IC marking or protocol conflicts with XPT2046; do not label another controller as XPT2046 or claim touch support.
+- The actual TFT VCC/backlight input rating or available 3V3 supply is unsafe/unknown at the point of owner physical operation; stop physical use and request verification.
+- The installed Arduino-ESP32 package/compiler does not match the owner-reported 3.3.5 target; do not silently upgrade, downgrade or change partition settings.
+- A compile failure is not repaired by weakening safety, deleting diagnostics, expanding scope or switching unapproved toolchains.
+- Any request for ChatGPT to connect a device, open serial, operate ArduinoDroid, flash/upload, toggle loads, energize the system or perform a physical test.
+- Any request to make the unauthenticated AP/OTA deployment-safe without a separate security decision.
+
+## Rollback / containment
+
+Revert only this task's exact implementation/documentation commits if a source regression is found. Preserve the previous tracked Firmware state (no sketch) and all historical review records. Do not erase Flash, NVS, FFat or OTA data. The owner must de-energize/disconnect the test hardware if physical symptoms worsen; no remote GPIO or actuator rollback is provided by this sketch.
+
+## Dispatch and dependent task
+
+This package is READY for the dedicated `Eksekusi Code Full!` conversation only. Send its complete canonical starter from `brain/operations/CHAT_TRANSFER_PROMPTS.md` as one message; that executor must re-fetch the live base and all scoped blobs before writing. No BUILD_APP_TASK follows a Firmware-only task.
 
 ### BUILD_APP_TASK — LOGOS-APP-DEBUG-BUILD-004 — Non-publishing Android Debug APK
 
