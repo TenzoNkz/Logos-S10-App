@@ -427,3 +427,21 @@ Acceptance requires complete Flutter source and tests, formatting/analyzer/test 
 ## Parent DEC-BRAIN-021 adoption — exact-SHA repair validation gate
 
 This documentation adoption preserves the current Child task state exactly: CODE_WORK_PACKAGE=NONE; BUILD_APP_TASK=COMPLETED — LOGOS-APP-DEBUG-BUILD-004; historical tasks 001/002/003 remain SUPERSEDED. Parent Eksekusi changed no Child task, issue or build authorization and did not trigger Build App. Future Build App repair continuation is limited to the same IN_PROGRESS task with retry YES, an observed failing step, a task-bound marker, exact per-commit path/operation diff and remaining 1–3 cycle budget. Before packaging, the Build App workflow must verify a terminal-success app-code-validation.yml run and successful job on the exact repair commit SHA through Actions API. Initial execution remains owner-triggered; ordinary pushes stay no-op. LOGOS has no production Release workflow; none is added. The local-only simulator and all ESP32-S3/Peltier, electrical, thermal, hydraulic, condensation, firmware and physical-operation safety requirements remain unchanged.
+
+
+## Owner-selected Dual-SPI hybrid wiring and first local TFT test — 2026-12-10
+
+- Current wiring reference: `hardware/pinout/DUAL_SPI_HYBRID_WIRING.md`; current GPIO register points to this file.
+- Owner-selected architecture: ESP32-S3 SPI2/FSPI for 2.8-inch ST7789 + touch + the built-in microSD socket on the 2.8-inch TFT PCB; SPI3/HSPI for the separate 1.8-inch ST7735.
+- The 2.8-inch TFT's four SD breakout pads are wired with separate physical wires: SD_SCK→GPIO12, SD_MOSI→GPIO11, SD_MISO→GPIO13, SD_CS→GPIO2. SCK/MOSI/MISO share GPIO nets with the upper TFT/touch bus; SD_CS is dedicated.
+- Lower ST7735: GPIO40 SCK, GPIO41 MOSI, GPIO6 A0, GPIO4 RESET, GPIO9 CS.
+- Upper ST7789: GPIO12 SCK, GPIO11 MOSI, GPIO10 CS, GPIO7 DC, GPIO5 RESET; touch T_CS GPIO8, T_IRQ GPIO39, T_DO on shared MISO GPIO13.
+- Three D4184 control GPIOs: 14/15/16; ACS712 conditioned ADC: GPIO1; two RGB data outputs: GPIO17/18 through 5 V AHCT/HCT buffer.
+- 20 unique GPIOs are allocated; GPIO21/42/47 are candidate spare pins pending exact board revision checks. No external JTAG is used.
+- Storage mode is hybrid: if a valid card is present in the built-in 2.8-inch slot, load media from SD; if absent or unreadable, continue with internal Flash fallback assets. The 1.8-inch board's SD slot remains unused.
+- Backlight decision: both TFT LED pins are intended for fixed 3.3 V, no PWM. This remains conditional on confirming the exact modules' LED input and current draw; J1-1/J1-2 are the same 3V3 rail.
+- First discussion-phase test firmware draft is a local standalone .ino file for only the 2.8-inch ST7789, with no SD, touch, lower TFT, MOSFET, ACS712 or RGB initialization. It provides a persistent local Wi-Fi SoftAP, browser UI controls and password-protected local OTA upload. GitHub Online OTA remains a required later path and is explicitly not enabled in this first test draft pending a verified Release asset/manifest and station credentials.
+- The first test draft is not committed under firmware/, has not been compiled in ArduinoDroid, and has not been flashed or hardware-tested. No GPIO, power, continuity or electrical safety verification is claimed.
+- The selected Arduino-ESP32 3.3.5 16 MB FFat partition table (fatflash) was source-inspected: app0/ota_0 and app1/ota_1 are 2 MB each, with a separate FFat partition. Keep Erase All Flash disabled for routine uploads/OTA; use it only for an intentional complete reset.
+- Remaining verification gates: exact ESP32 module suffix and board revision; TFT logic/backlight supply and current; touch-controller MISO high-impedance behavior; exact D4184 module terminal/input circuit; ACS712 breakout signal conditioning; all load ratings and power protection.
+
