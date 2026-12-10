@@ -1,9 +1,9 @@
 # ESP32-S3 Pinout and Peripheral Register
 
 ## Status
-NO PROJECT GPIO ALLOCATION APPROVED.
+PROVISIONAL OWNER-SELECTED DUAL-SPI / HYBRID-SD GPIO BASELINE — recorded 2026-12-10; physical electrical validation is still pending.
 
-The selected product is owner-reported as ESP32-S3 DevKitC-1 N16R8. The exact module suffix and PCB revision must be inspected before assigning pins.
+The selected product is owner-reported as ESP32-S3 DevKitC-1 N16R8. The exact module suffix (including N16R8 versus N16R8V), board vendor and PCB revision must be physically verified. The current owner-selected wiring is documented in [DUAL_SPI_HYBRID_WIRING.md](DUAL_SPI_HYBRID_WIRING.md). That document supersedes earlier no-SD and single/shared-SPI notes.
 
 ## Identification gate
 - Module shield marking: PENDING
@@ -13,10 +13,8 @@ The selected product is owner-reported as ESP32-S3 DevKitC-1 N16R8. The exact mo
 - Flash/PSRAM interface and GPIO restrictions: PENDING
 - Onboard LED, USB/JTAG and peripheral connections: PENDING
 
-## Allocation table
-| GPIO | Proposed function | Direction | Electrical interface | Boot/strap constraint | Owner/peripheral | Status |
-|---|---|---|---|---|---|---|
-| NONE | No allocation approved | — | — | Must be reviewed | — | NOT ALLOCATED |
+## Current owner-selected allocation
+See [DUAL_SPI_HYBRID_WIRING.md](DUAL_SPI_HYBRID_WIRING.md) for the complete 20-GPIO Dual-SPI map, J1/J3 header positions, SD-pad wiring, power junctions and validation gates. This is a provisional wiring baseline, not a physical validation or energization approval.
 
 ## Review checklist
 - Check flash/PSRAM reserved pins for the exact module.
@@ -29,7 +27,7 @@ The selected product is owner-reported as ESP32-S3 DevKitC-1 N16R8. The exact mo
 
 Do not treat generic DevKitC-1 pin diagrams as authoritative for an unverified third-party board variant.
 
-## Shared SPI architecture for the two TFT modules — reviewed 2026-11-30
+## Historical shared-SPI architecture for the two TFT modules — SUPERSEDED 2026-12-10
 
 Owner-selected displays:
 - DISP-001: 2.8-inch SPI TFT, 240 × 320; owner reports ST7789. A prior product image shows separate T_* touch signals and a microSD socket. The touch-controller IC and complete header order remain NOT VERIFIED. Owner confirms no microSD will be used.
@@ -488,3 +486,28 @@ Do not connect raw ACS712 OUT directly to GPIO1. If the module contains a built-
 The three D4184 control signals remain GPIO14/GPIO15/GPIO16, one TRIG/PWM per module. Check the exact module input circuit first. If active-high and no adequate onboard pull-down exists, add a 10 kΩ pull-down from each TRIG/PWM input to signal GND so each power stage defaults OFF while the ESP32 pin is high-impedance. A small series resistor may be considered after the trigger input current/threshold has been verified. Do not duplicate onboard resistors blindly.
 
 No numerical fuse, TVS, cable gauge, MOSFET terminal connection, motor clamp or ACS712 module-current approval is created by this pinout note. See [POWER_TREE.md](../power/POWER_TREE.md) for the branch/fuse and safety architecture.
+
+
+## Current owner decision — Dual SPI + hybrid built-in SD — 2026-12-10
+
+The owner selected two independent hardware SPI buses:
+- SPI2 / FSPI: 2.8-inch ST7789, touchscreen, and built-in microSD socket on the 2.8-inch TFT PCB.
+- SPI3 / HSPI: 1.8-inch ST7735 only.
+- The 2.8-inch board's four built-in SD breakout pads receive individual wires: SD_SCK → GPIO12, SD_MOSI → GPIO11, SD_MISO → GPIO13, SD_CS → GPIO2. The SCK/MOSI/MISO nets share GPIO with the upper TFT/touch bus; only SD_CS is dedicated.
+- Upper TFT: CS GPIO10, DC GPIO7, RESET GPIO5; touch T_CS GPIO8, T_IRQ GPIO39; upper bus SCK/MOSI/MISO GPIO12/11/13.
+- Lower TFT: CS GPIO9, A0 GPIO6, RESET GPIO4; SPI3 SCK/MOSI GPIO40/41.
+- Three D4184 controls: GPIO14/15/16 for Peltier/Fan/Pump.
+- ACS712 conditioned analog output: GPIO1 / ADC1_CH0.
+- Two RGB data outputs: GPIO17/18 through two 5 V AHCT/HCT buffer channels.
+- Total 20 unique GPIOs allocated. Candidate spare GPIOs: GPIO21, GPIO42, GPIO47, subject to exact board revision and electrical verification.
+
+The owner requests hybrid storage: when a valid card is present in the 2.8-inch TFT's built-in slot, media assets may load from SD; when absent or unreadable, firmware should continue using internal Flash fallback assets. SD card presence must not gate UI, local web control or OTA startup. The 1.8-inch board's SD slot is unused.
+
+The owner-selected TFT backlight arrangement is fixed brightness: both LED pins to the 3V3 junction, with no PWM. This is conditional on confirming each module's 3.3 V LED/backlight input and combined current draw. J1-1 and J1-2 are one shared 3V3 rail, not independent supplies.
+
+GPIO13 is shared by touch T_DO and SD_MISO. The exact touch-controller and SD module behavior must ensure the non-selected device releases MISO; firmware must exclusively select T_CS or SD_CS. If not, add bus isolation before operating both.
+
+The initial bench firmware draft for this discussion uses only the 2.8-inch ST7789, with SD, touch, lower display and all actuators intentionally uninitialized. It starts a local Wi-Fi SoftAP, web UI and local OTA upload endpoint. This draft is provided as a local .ino download, not committed as firmware source, and has not been compiled or physically tested. GitHub Online OTA remains a required product path but is not activated in the first local test sketch until the verified Release asset/manifest and station-Wi-Fi configuration are established.
+
+No physical soldering, power-on, flashing, GPIO measurement or electrical safety approval is claimed. Exact module suffix, VCC/backlight current, touch-controller behavior, D4184 variants, ACS712 breakout conditioning, fuse ratings and load supply limits remain verification gates.
+
