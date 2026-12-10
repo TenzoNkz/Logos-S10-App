@@ -9,6 +9,7 @@ This folder owns LOGOS product and engineering contracts. Current project facts 
 | [System Requirements](requirements/SYSTEM_REQUIREMENTS.md) | Traceable functional and non-functional requirements |
 | [Requirements Traceability](requirements/REQUIREMENTS_TRACEABILITY.md) | Requirement-to-design-to-test evidence map |
 | [Hardware Baseline](requirements/HARDWARE_BASELINE.md) | Controller identity and hardware evidence |
+| [Final Wiring Baseline](../hardware/WIRING_FINAL_BASELINE.md) | Consolidated owner-selected GPIO, dual-SPI, SD, actuator-control and power wiring decisions |
 | [System Architecture](architecture/SYSTEM_ARCHITECTURE.md) | System decomposition and interface ownership |
 | [Firmware Plan](architecture/FIRMWARE_PLAN.md) | Firmware platform and module architecture |
 | [Firmware Technical Reference](architecture/FIRMWARE_TECHNICAL_REFERENCE.md) | Firmware architecture and implementation contract |
