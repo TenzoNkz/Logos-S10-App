@@ -1,8 +1,17 @@
 # LOGOS S10 — Immediate Handover
 
-> Current phase: LOGOS hardware discussion — a provisional ESP32-S3 J1/J3 pin map and low-voltage power plan have been recorded; physical module verification remains open.
+> Current phase: LOGOS TFT 2.8-inch ST7789/XPT2046 firmware review — local draft audit completed; implementation and physical verification remain pending.
 > Task state: CODE_WORK_PACKAGE = NONE; BUILD_APP_TASK = COMPLETED — LOGOS-APP-DEBUG-BUILD-004. App closeout/build evidence is preserved; current work is discussion/documentation only.
 
+
+## Current firmware discussion — TFT, touch and open local OTA — 2026-12-10
+
+- Research record: [TFT28_ST7789_XPT2046_FIRMWARE_REVIEW.md](../../docs/research/TFT28_ST7789_XPT2046_FIRMWARE_REVIEW.md).
+- The temporary local test sketch already has open SoftAP and unauthenticated local OTA. It has no touch implementation: MISO is `-1`, touch CS remains inactive, IRQ is unused and there is no XPT2046 sampling/calibration.
+- Touch IC marking appears to read XPT2046 in the supplied zoom image, but remains image-based identification. Use SPI2 SCK12/MOSI11/MISO13, touch CS8, IRQ39, TFT CS10 and keep SD_CS2 inactive; serialize access and prove MISO tri-state before enabling the shared SD device.
+- Port JE X FYZ's generic cooperative `millis()` scheduler and input debounce/edge handling, not its TTP223 GPIO1 touch hardware routine. The LOGOS panel requires SPI touch transactions and coordinate calibration.
+- Open OTA is intentionally insecure; use only on a controlled isolated bench. Static-screen brightness modulation is more likely power/backlight/GND than repeated rendering; pixel corruption instead points to the SPI path.
+- CODE_WORK_PACKAGE remains NONE. Firmware source is absent from `firmware/`; implementation belongs to a separate Eksekusi Code Full! conversation after exact board revision and platform/toolchain requirements are approved. No compile, flash, touch or physical test is claimed.
 
 ## Current hardware discussion — whole-bus power and protection — 2026-12-10
 
