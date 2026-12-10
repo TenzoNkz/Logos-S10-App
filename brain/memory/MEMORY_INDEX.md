@@ -33,6 +33,7 @@ This is the ownership map for durable project information. Each fact has one can
 | [Engineering Glossary](../../docs/glossary/ENGINEERING_GLOSSARY.md) | Project-specific engineering terminology |
 | [Decision Records](../../docs/decisions/README.md) | Architecture decision record index |
 | [Research Records](../../docs/research/README.md) | Source-backed research record policy |
+| [TFT 2.8-inch / XPT2046 Firmware Review](../../docs/research/TFT28_ST7789_XPT2046_FIRMWARE_REVIEW.md) | Source-level diagnosis and implementation acceptance criteria for the 2.8-inch display, touch and open local OTA |
 | [Evidence Records](../../docs/records/README.md) | Measurement and validation evidence record policy |
 | [Templates](../../docs/templates/README.md) | Reusable copy-ready project templates |
 | [Hardware Workspace](../../hardware/README.md) | Hardware workspace and evidence policy |
