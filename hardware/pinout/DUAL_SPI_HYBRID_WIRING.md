@@ -1,12 +1,12 @@
 # LOGOS S10 — Owner-Selected Dual-SPI Hybrid Wiring
 
 **Decision recorded:** 2026-12-10  
-**Status:** OWNER-SELECTED PROVISIONAL WIRING BASELINE — physical electrical validation pending  
+**Status:** CURRENT OWNER-SELECTED LOGICAL WIRING BASELINE — physical electrical validation and power approval pending  
 **Controller:** ESP32-S3 DevKitC-1, owner-reported N16R8  
 **External JTAG:** Not used  
 **Storage mode:** Hybrid — the built-in microSD slot on the 2.8-inch TFT is used when a card is present; internal Flash assets are the fallback when no card is available.
 
-This is the current wiring reference for the two displays and the other named peripherals. It supersedes earlier register notes that said no SD card would be used or that both TFTs must share one SPI host. This design record is not proof of physical continuity, module voltage/current ratings, completed soldering or physical safety.
+This is the detailed pin-level wiring reference. The consolidated current decision record is [WIRING_FINAL_BASELINE.md](../WIRING_FINAL_BASELINE.md). It supersedes earlier register notes that said no SD card would be used or that both TFTs must share one SPI host. This design record is not proof of physical continuity, module voltage/current ratings, completed soldering or physical safety.
 
 ## 1. Architecture
 
@@ -186,14 +186,14 @@ The 2.8-inch TFT, touch and microSD share SPI2 and require exclusive CS handling
 
 ## 11. First firmware test boundary
 
-The initial bench sketch is intentionally limited to the 2.8-inch ST7789:
-- SCK GPIO12, MOSI GPIO11, CS GPIO10, DC GPIO7, RESET GPIO5.
-- VCC/GND and LED 3V3 only after electrical verification.
-- No microSD or touch initialization in the first test.
-- No 1.8-inch TFT initialization yet.
-- No MOSFET, ACS712 or RGB pins are driven.
-- Local Wi-Fi SoftAP and local web OTA are the first firmware test objectives.
-- GitHub Online OTA remains a required product path, but is not activated in the first test sketch until a verified Release asset/manifest and router STA credentials are established.
+The first canonical bench firmware task is limited to the 2.8-inch ST7789 and the likely XPT2046 SPI touch controller:
+- Upper SPI2 signals: SCK GPIO12, MOSI GPIO11, MISO GPIO13; TFT CS GPIO10, DC GPIO7, RESET GPIO5.
+- Touch: T_CS GPIO8 and T_IRQ GPIO39; the rear IC marking appears to read XPT2046 but is not yet datasheet-verified.
+- Keep the built-in SD_CS GPIO2 HIGH and do not initialize or access SD in this first touch test. Its physical breakout wiring remains in the full selected wiring baseline.
+- VCC/GND and fixed LED 3V3 are conditional on module input ratings and measured/verified current.
+- Do not initialize the 1.8-inch TFT or drive MOSFET, ACS712 or RGB pins.
+- Local open Wi-Fi SoftAP and unauthenticated local OTA are bench-only; no router STA or GitHub Online OTA is enabled.
+- The main loop is intended to use bounded `millis()` scheduling and no fixed `delay()`; driver-internal initialization waits must still be documented.
 
 ## 12. GPIO exclusions and reserve notes
 
