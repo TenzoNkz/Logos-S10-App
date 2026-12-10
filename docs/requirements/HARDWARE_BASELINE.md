@@ -1,5 +1,7 @@
 # Hardware Baseline
 
+The current logical wiring map is consolidated in [WIRING_FINAL_BASELINE.md](../../hardware/WIRING_FINAL_BASELINE.md). This document remains authoritative for controller/component identity and verification evidence.
+
 ## Evidence status
 The controller selection below is OWNER-REPORTED from the supplied product image/title and the owner's explicit confirmation. The physical board has not yet been inspected.
 
