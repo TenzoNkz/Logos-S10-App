@@ -1,3 +1,14 @@
+## TFT 2.8-inch, touch and open local OTA source review — 2026-12-10
+
+- A temporary standalone 2.8-inch ST7789 test sketch exists in the current working container only; it is not committed under `firmware/`, and no target compile/flash/physical validation is claimed.
+- Source inspection confirms the temporary sketch already opens a passwordless SoftAP and accepts local OTA uploads without username/password. This is requested for a controlled isolated bench only; any nearby AP client can upload firmware.
+- The sketch has no working touch path: SPI MISO is configured as `-1`, touch CS is never asserted, T_IRQ is unused and there is no XPT2046 reader or coordinate calibration. The supplied IC close-up appears to show XPT2046; exact module/controller documentation remains pending.
+- Proposed touch mapping follows the provisional dual-SPI wiring: SCK GPIO12, MOSI GPIO11, MISO GPIO13, touch CS GPIO8, T_IRQ GPIO39 and display CS GPIO10; SD_CS GPIO2 stays inactive. Shared-MISO tri-state behavior must be verified before SD is enabled.
+- JE X FYZ's reusable pattern is cooperative `millis()` scheduling, input edge detection and debounce. Its one-wire TTP223 GPIO driver is not compatible with this SPI XPT2046 interface.
+- The static dashboard is drawn only when dirty; a whole-panel brightness pulse should be isolated as a power/backlight/ground issue before changing rendering. Data artifacts require SPI/CS/DC/RESET and clock/mode diagnostics.
+- Canonical details and acceptance checks: [TFT28_ST7789_XPT2046_FIRMWARE_REVIEW.md](../../docs/research/TFT28_ST7789_XPT2046_FIRMWARE_REVIEW.md).
+- Firmware framework/toolchain and exact ESP32-S3 module suffix/PCB revision remain unselected/unverified in the canonical firmware records. No CODE_WORK_PACKAGE is active.
+
 ## Whole-bus current sensing and protection architecture — 2026-12-10
 
 The owner proposes a main buck output followed by one ACS712 20 A module and then a shared downstream distribution bus. This is a suitable location for aggregate current monitoring if every downstream branch positive leaves the bus after the sensor. Proposed path: `MAIN_BUCK_OUT+ → F_MAIN → ACS712 IP+ → IP− → MAIN_POSITIVE_DISTRIBUTION`. The buck negative does not pass through the sensor. The sensor only measures; fuse, branch protection and independent cutoffs remain mandatory.
