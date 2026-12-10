@@ -1,6 +1,6 @@
 # Hardware Component Register
 
-This register distinguishes owner-selected DIY build intent from verified identity and design approval. An OWNER-SELECTED item belongs in the intended bill of materials, but its exact manufacturer SKU, variant, ratings and matching datasheet must be verified before electrical/thermal sizing or implementation.
+This register distinguishes owner-selected DIY build intent from verified identity and design approval. The consolidated current wiring reference is [WIRING_FINAL_BASELINE.md](../WIRING_FINAL_BASELINE.md); this component register remains authoritative for part identity, ratings and evidence. An OWNER-SELECTED item belongs in the intended bill of materials, but its exact manufacturer SKU, variant, ratings and matching datasheet must be verified before electrical/thermal sizing or implementation.
 
 | Component ID | Function | Manufacturer | Exact part number/marking | Key ratings | Datasheet | Qty | Status |
 |---|---|---|---|---|---|---:|---|
