@@ -19,6 +19,7 @@ This folder owns LOGOS product and engineering contracts. Current project facts 
 | [Engineering Glossary](glossary/ENGINEERING_GLOSSARY.md) | Project-specific engineering terminology |
 | [Architecture Decisions](decisions/README.md) | Numbered architecture decision records |
 | [Research Records](research/README.md) | Source-backed research notes and provenance |
+| [TFT 2.8-inch / XPT2046 Firmware Review](research/TFT28_ST7789_XPT2046_FIRMWARE_REVIEW.md) | Open AP/OTA, SPI touch diagnosis and non-blocking implementation proposal |
 | [Evidence Records](records/README.md) | Inspection, measurement and completed validation records |
 | [Templates](templates/README.md) | Reusable copy-ready engineering templates |
 
