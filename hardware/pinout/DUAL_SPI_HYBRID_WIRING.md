@@ -15,7 +15,7 @@ This is the detailed pin-level wiring reference. The consolidated current decisi
 - The microSD card is inserted into the 2.8-inch TFT PCB's built-in socket. No external microSD adapter is planned.
 - Four SD breakout pads on the 2.8-inch PCB receive individual wires: SD_SCK, SD_MOSI, SD_MISO and SD_CS. SD_SCK/MOSI/MISO share the same ESP32 GPIO nets as the upper TFT/touch bus; SD_CS is dedicated.
 - The 1.8-inch board's own SD slot is unused.
-- The first test firmware initializes only the 2.8-inch ST7789, without initializing SD or touch. The remaining connections are the planned full-system baseline.
+- The first bench firmware initializes the 2.8-inch ST7789 and the likely XPT2046 touch path. SD_CS remains HIGH and SD access is disabled for that test; the remaining selected connections are the planned full-system baseline.
 
 ## 2. ESP32-S3 pin assignments
 
