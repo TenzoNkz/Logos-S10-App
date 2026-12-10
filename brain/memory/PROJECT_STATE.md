@@ -1,3 +1,13 @@
+## Owner-authorized TFT 2.8-inch touch bench firmware package — 2026-12-10
+
+- Owner explicitly requested creation of firmware with open Wi-Fi, unauthenticated local OTA, TFT signal correction, active touch and a cooperative no-fixed-delay main loop.
+- A scoped task is prepared: `LOGOS-FW-TFT28-TOUCH-001`, status READY_FOR_EXECUTION_COMMAND, base commit `901ff72c146887a36e4ea385b1640b51720af2ea`, recursive tree `5c129ea6bab314114304f24b742c912594ff6f4d` (281 entries, complete).
+- Intended source: exactly one sketch at `firmware/sketches/LOGOS_S10_TFT28_TOUCH_TEST/LOGOS_S10_TFT28_TOUCH_TEST.ino`. Scope is limited to the 2.8-inch ST7789, likely XPT2046 SPI touch, open AP and local unauthenticated OTA. No actuators, ACS712, RGB, SD, 1.8-inch TFT, STA or online OTA.
+- Task-specific platform baseline: Arduino-ESP32 3.3.5, ESP32S3 Dev Module, 16 MB Flash, OPI PSRAM, existing fatflash partition, based on owner-reported previous build logs. Exact module suffix and DevKit PCB revision remain physically unverified.
+- XPT2046 is a likely photo-based controller identification, not verified by a matching BOM/datasheet. Physical touch calibration, board pin continuity, TFT supply/backlight ratings and 3V3 regulator margin remain owner-bench gates.
+- Main loop must avoid fixed `delay()`; use `millis()` scheduling, serialized SPI chip selects, MISO GPIO13, touch CS GPIO8 / IRQ GPIO39, TFT CS GPIO10 and inactive SD_CS GPIO2. Keep all load GPIOs untouched.
+- Firmware source has not yet been written, compiled, flashed or physically tested. Implementation belongs only to the separate Eksekusi Code Full conversation and only under the exact READY packet. Owner performs ArduinoDroid flashing and all bench tests.
+
 ## TFT 2.8-inch, touch and open local OTA source review — 2026-12-10
 
 - A temporary standalone 2.8-inch ST7789 test sketch exists in the current working container only; it is not committed under `firmware/`, and no target compile/flash/physical validation is claimed.
