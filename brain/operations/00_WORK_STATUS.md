@@ -6,12 +6,12 @@ Last updated: 2026-12-10 (Asia/Jakarta)
 
 | Field | Value |
 |---|---|
-| Session status | IN_PROGRESS — TFT 2.8-inch ST7789/XPT2046 source review and open AP/OTA design recorded. No Firmware source edit, compile, flash, device or physical operation. |
-| Work status | CODE_WORK_PACKAGE = NONE; BUILD_APP_TASK = COMPLETED — LOGOS-APP-DEBUG-BUILD-004. Code Full source closeout LOGOS-APP-REGRESSION-001 remains COMPLETED; historical Build App tasks 001/002/003 remain SUPERSEDED. |
-| Workspace | LOGOS_DISKUSI_TFT28_TOUCH_OPEN_OTA_REVIEW — source inspection and firmware design documentation only; no Code Full or Build App dispatch. |
-| TFT 2.8-inch firmware review | Local draft already has open AP and unauthenticated local OTA; touch path is absent (MISO=-1, TOUCH_CS idle, no IRQ/driver/calibration). XPT2046 is a photo-based likely ID. Research note added; Firmware remains uncommitted and uncompiled. |
+| Session status | IN_PROGRESS — Owner authorized scoped TFT 2.8-inch/touch/open-local-OTA Firmware task; CODE_WORK_PACKAGE is READY for the separate Code Full conversation. No Firmware source edit, compile, flash, device or physical operation. |
+| Work status | CODE_WORK_PACKAGE = READY_FOR_EXECUTION_COMMAND — LOGOS-FW-TFT28-TOUCH-001; BUILD_APP_TASK = COMPLETED — LOGOS-APP-DEBUG-BUILD-004. Code Full source closeout LOGOS-APP-REGRESSION-001 remains COMPLETED; historical Build App tasks 001/002/003 remain SUPERSEDED. |
+| Workspace | LOGOS_DISKUSI_TFT28_TOUCH_OPEN_OTA — scoped Firmware package prepared for Eksekusi Code Full; no Build App or physical dispatch. |
+| TFT 2.8-inch firmware review | Local draft already has open AP and unauthenticated local OTA; touch path is absent (MISO=-1, TOUCH_CS idle, no IRQ/driver/calibration). XPT2046 is a photo-based likely ID. Research note and READY Code Work Package LOGOS-FW-TFT28-TOUCH-001 recorded; Firmware implementation remains uncommitted and uncompiled. |
 | TFT review documentation CI | Documentation Validation: SUCCESS — run `48511050157`, job `149029100623`, exact commit `e0e97552eb2d43e29d3c77cdab278c85f7090e08`; 64/64 repository tests, task slots, Markdown links and tracked-file inventory passed. The preceding run `48510802807` failed only because the pre-existing dual-SPI wiring document was missing from the inventory; the inventory row is now present and the follow-up passed. |
-| LOGOS Diskusi chat counter | PROMPT 7/10 — NORMAL. Other Child conversation counters remain independent and are not inferred from this chat. |
+| LOGOS Diskusi chat counter | PROMPT 8/10 — WARNING. Other Child conversation counters remain independent and are not inferred from this chat. |
 | Language contract | Owner-facing conversation: standard Bahasa Indonesia. Committed repository text: technical English. App-visible, accessibility, validation and status strings: English only. |
 | Canonical repository | TenzoNkz/Logos-S10-App, branch main |
 | Main source closeout | `ab8001c671ded5eca19cdf696878d79b0cd891ca`; root tree `9297f4b9fa82ad1d6c239c50c7a0406f791c10f3`, 279 entries, `truncated=false` |
