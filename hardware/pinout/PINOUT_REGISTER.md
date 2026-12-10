@@ -1,6 +1,8 @@
 # ESP32-S3 Pinout and Peripheral Register
 
 ## Status
+Current consolidated wiring authority: [WIRING_FINAL_BASELINE.md](../WIRING_FINAL_BASELINE.md). The detailed selected dual-SPI map remains in [DUAL_SPI_HYBRID_WIRING.md](DUAL_SPI_HYBRID_WIRING.md).
+
 PROVISIONAL OWNER-SELECTED DUAL-SPI / HYBRID-SD GPIO BASELINE — recorded 2026-12-10; physical electrical validation is still pending.
 
 The selected product is owner-reported as ESP32-S3 DevKitC-1 N16R8. The exact module suffix (including N16R8 versus N16R8V), board vendor and PCB revision must be physically verified. The current owner-selected wiring is documented in [DUAL_SPI_HYBRID_WIRING.md](DUAL_SPI_HYBRID_WIRING.md). That document supersedes earlier no-SD and single/shared-SPI notes.
