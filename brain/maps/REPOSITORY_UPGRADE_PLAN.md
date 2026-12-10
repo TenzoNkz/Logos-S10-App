@@ -266,6 +266,7 @@ Apply the anti-slop quality standard in brain/policy/MASTER_POLICY.md to source,
 | [hardware/hydraulic/README.md](../../hardware/hydraulic/README.md) | Shared layout index or validation support added for the three-repository alignment; project source retained in its owner. | TRACKED |
 | [hardware/interfaces/README.md](../../hardware/interfaces/README.md) | Shared layout index or validation support added for the three-repository alignment; project source retained in its owner. | TRACKED |
 | [hardware/pinout/PINOUT_REGISTER.md](../../hardware/pinout/PINOUT_REGISTER.md) | GPIO and peripheral allocation register | TRACKED |
+| [hardware/pinout/DUAL_SPI_HYBRID_WIRING.md](../../hardware/pinout/DUAL_SPI_HYBRID_WIRING.md) | Provisional owner-selected dual-SPI TFT, touch and built-in SD wiring design | TRACKED |
 | [hardware/pinout/README.md](../../hardware/pinout/README.md) | Shared layout index or validation support added for the three-repository alignment; project source retained in its owner. | TRACKED |
 | [hardware/power/POWER_TREE.md](../../hardware/power/POWER_TREE.md) | Source-to-load distribution design record | TRACKED |
 | [hardware/power/README.md](../../hardware/power/README.md) | Shared layout index or validation support added for the three-repository alignment; project source retained in its owner. | TRACKED |
