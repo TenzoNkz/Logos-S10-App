@@ -3,6 +3,19 @@
 Shared checkpoint for three LOGOS Child work specializations: Diskusi!, Eksekusi Code Full! and Eksekusi Build App!. All roles have full-repository read access; writes remain task-scoped. Parent is the central authority for exact global work orders. Child Build App performs Flutter/Android QC and may make minimum evidence-led repairs only under exact task WRITE_OBJECTIVE/WRITE_SCOPE; WRITE_SCOPE=NONE is run-only. Parent Eksekusi is global Code Full and never runs App builds. Only the section between the active markers authorizes current work; superseded records below are historical context.
 
 <!-- ACTIVE_CHECKPOINT_START -->
+## LOGOS TFT 2.8-inch display, touch and open local OTA review — 2026-12-10
+
+- Session: IN_PROGRESS in Diskusi. Source inspection and design documentation only; no Firmware source edits, compile, flashing, serial/device access, GPIO activity, load energization or physical test.
+- The inspected local temporary sketch `LOGOS_S10_TFT28_LOCAL_WIFI_TEST.ino` is not committed under `firmware/`. It already starts an open SoftAP with a null passphrase and exposes the local OTA POST route without authentication. These settings are preserved as an isolated-bench request; nearby clients can join and replace the firmware, so this is not a deployment-safe configuration.
+- Touch was not implemented in that sketch: `SPI.begin(TFT_SCK, -1, TFT_MOSI, TFT_CS)` leaves MISO disconnected; `TOUCH_CS` is only held HIGH; T_IRQ is unused; no touch transactions, filtering or calibration exist. The chip marking in the supplied close-up appears to read XPT2046.
+- The next Code Full implementation should route SPI2 MISO to GPIO13, use touch CS GPIO8 and IRQ GPIO39 with TFT CS GPIO10, keep SD_CS GPIO2 inactive, and serialize all chip-selects. Confirm deselected XPT2046/SD MISO high-impedance behavior before enabling SD.
+- Implement XPT2046 raw X/Y acquisition, IRQ/press detection, filtering, four-corner coordinate calibration and debounced press/release gestures. Do not copy JE X FYZ's TTP223 one-pin GPIO routine; only reuse its cooperative millis()-based scheduler and edge/debounce state-machine patterns.
+- Retain 4 MHz as the initial TFT SPI baseline; compare a lower clock if data artifacts occur. Use dirty-region updates and a cooperative `millis()` scheduler. No fixed delay in the main loop; asynchronous startup is preferred, but the chosen display driver's own initialization may still contain internal waits.
+- A steady brightness pulse with stable image content points first to the LED/VCC rail, USB source/cable, regulator margin or ground path. Pixel/line/frame corruption points instead to SPI wiring/clock/mode/CS/DC/RESET and shared-MISO contention. Source inspection shows the static dashboard is not continuously repainted.
+- Canonical review: [TFT28_ST7789_XPT2046_FIRMWARE_REVIEW.md](../../docs/research/TFT28_ST7789_XPT2046_FIRMWARE_REVIEW.md).
+- CODE_WORK_PACKAGE remains NONE. A future Firmware task must be prepared as an exact READY Code Work Package in the separate Code Full lane after the physical board revision, firmware target/toolchain and touch-controller/interface assumptions are confirmed. The current owner-reported ESP32-S3 suffix and PCB revision remain unverified.
+- PROMPT 7/10 — NORMAL. No compile, target build, flash, display, touch or power validation is claimed.
+
 ## LOGOS whole-bus power, ACS712 and protection review — 2026-12-10
 
 - Session: IN_PROGRESS in Diskusi. This is design/documentation only; no physical wiring, device/serial access, GPIO test, load energization or firmware operation.
