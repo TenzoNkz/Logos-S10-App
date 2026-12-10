@@ -260,6 +260,7 @@ Apply the anti-slop quality standard in brain/policy/MASTER_POLICY.md to source,
 | [firmware/README.md](../../firmware/README.md) | Firmware source workspace entrypoint | TRACKED |
 | [firmware/sketches/README.md](../../firmware/sketches/README.md) | Shared layout index or validation support added for the three-repository alignment; project source retained in its owner. | TRACKED |
 | [hardware/README.md](../../hardware/README.md) | Hardware evidence workspace index | TRACKED |
+| [hardware/WIRING_FINAL_BASELINE.md](../../hardware/WIRING_FINAL_BASELINE.md) | Consolidated owner-selected final logical wiring baseline and physical-verification gates | TRACKED |
 | [hardware/components/COMPONENT_REGISTER.md](../../hardware/components/COMPONENT_REGISTER.md) | Exact component, rating and datasheet register | TRACKED |
 | [hardware/components/README.md](../../hardware/components/README.md) | Shared layout index or validation support added for the three-repository alignment; project source retained in its owner. | TRACKED |
 | [hardware/datasheets/README.md](../../hardware/datasheets/README.md) | Shared layout index or validation support added for the three-repository alignment; project source retained in its owner. | TRACKED |
