@@ -5,6 +5,10 @@ Shared checkpoint for three LOGOS Child work specializations: Diskusi!, Eksekusi
 <!-- ACTIVE_CHECKPOINT_START -->
 ## LOGOS TFT 2.8-inch display, touch and open local OTA review — 2026-12-10
 
+- Owner explicitly requested that all selected wiring results be preserved. Canonical consolidated record: [WIRING_FINAL_BASELINE.md](../../hardware/WIRING_FINAL_BASELINE.md). It is the first-stop logical design baseline; detailed pin, component and power calculations remain in the linked specialist records. The selected map is Dual-SPI + hybrid SD, 20 GPIO assignments, fixed-brightness TFT backlights (conditional), three D4184 control inputs, whole-bus ACS712, two WS2812B data paths and split +5V_LED / +5V_LOGIC rails.
+- Important unresolved electrical gates are deliberately retained: exact N16R8/N16R8V module suffix and board revision; display VCC/backlight ratings and combined 3V3 current; MISO tri-state for touch/SD; D4184 underside terminal mapping/current limits; ACS712 breakout OUT circuit and main current-path thermal rating; pump/fan/TEC specs; exact fuse/wire/connector/TVS choices. The 13 V main-bus idea is not approved for nominal 12 V TEC/fans; 12.0 V remains the recommended design basis, with final source/load ratings still pending.
+
+
 - Session: IN_PROGRESS in Diskusi. Source inspection and design documentation only; no Firmware source edits, compile, flashing, serial/device access, GPIO activity, load energization or physical test.
 - The inspected local temporary sketch `LOGOS_S10_TFT28_LOCAL_WIFI_TEST.ino` is not committed under `firmware/`. It already starts an open SoftAP with a null passphrase and exposes the local OTA POST route without authentication. These settings are preserved as an isolated-bench request; nearby clients can join and replace the firmware, so this is not a deployment-safe configuration.
 - Touch was not implemented in that sketch: `SPI.begin(TFT_SCK, -1, TFT_MOSI, TFT_CS)` leaves MISO disconnected; `TOUCH_CS` is only held HIGH; T_IRQ is unused; no touch transactions, filtering or calibration exist. The chip marking in the supplied close-up appears to read XPT2046.
@@ -15,7 +19,7 @@ Shared checkpoint for three LOGOS Child work specializations: Diskusi!, Eksekusi
 - Canonical review: [TFT28_ST7789_XPT2046_FIRMWARE_REVIEW.md](../../docs/research/TFT28_ST7789_XPT2046_FIRMWARE_REVIEW.md).
 - Documentation Validation: SUCCESS — run `48511050157`, job `149029100623`, exact commit `e0e97552eb2d43e29d3c77cdab278c85f7090e08`; 64/64 repository tests, task slots, Markdown links and tracked-file inventory passed. The preceding run `48510802807` failed only because the pre-existing dual-SPI wiring document was missing from the inventory; the inventory row is now present and the follow-up passed.
 - Owner has now authorized a distinct Firmware implementation task. `LOGOS-FW-TFT28-TOUCH-001` is READY_FOR_EXECUTION_COMMAND on base `901ff72c146887a36e4ea385b1640b51720af2ea` / tree `5c129ea6bab314114304f24b742c912594ff6f4d`. It is limited to one 2.8-inch TFT/touch/open-OTA bench sketch and exact documentation paths; no power loads or physical operations. Board suffix/revision and XPT2046 identification remain unverified and are explicit stop/owner-bench gates.
-- PROMPT 8/10 — WARNING. A fresh Code Full conversation is required for implementation; Diskusi does not create Firmware source.
+- PROMPT 9/10 — TRANSFER REQUIRED. Wiring baseline saved and indexed; next chat must reload live task slots and the complete active checkpoint. Existing READY Code Full task remains LOGOS-FW-TFT28-TOUCH-001; no source implementation or physical test occurred.
 
 ## LOGOS whole-bus power, ACS712 and protection review — 2026-12-10
 
