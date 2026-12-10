@@ -23,6 +23,7 @@ This is the ownership map for durable project information. Each fact has one can
 | [System Requirements](../../docs/requirements/SYSTEM_REQUIREMENTS.md) | Traceable system requirements |
 | [Requirements Traceability](../../docs/requirements/REQUIREMENTS_TRACEABILITY.md) | Requirement-to-design-to-test evidence map |
 | [Hardware Baseline](../../docs/requirements/HARDWARE_BASELINE.md) | Controller identity and hardware evidence |
+| [Final Wiring Baseline](../../hardware/WIRING_FINAL_BASELINE.md) | First-stop consolidated source of truth for current owner-selected GPIO, dual-SPI, hybrid-SD, signal and power routing |
 | [System Architecture](../../docs/architecture/SYSTEM_ARCHITECTURE.md) | System decomposition and interface ownership |
 | [Firmware Plan](../../docs/architecture/FIRMWARE_PLAN.md) | Firmware framework and module architecture |
 | [Firmware Technical Reference](../../docs/architecture/FIRMWARE_TECHNICAL_REFERENCE.md) | Firmware architecture and implementation contract |
