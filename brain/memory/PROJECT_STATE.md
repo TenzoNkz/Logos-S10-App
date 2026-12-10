@@ -1,3 +1,12 @@
+## Consolidated owner-selected wiring baseline — 2026-12-10
+
+- All current logical wiring decisions are consolidated in [WIRING_FINAL_BASELINE.md](../../hardware/WIRING_FINAL_BASELINE.md). The detailed pin map, power tree and component evidence remain in the specialist records linked there.
+- Selected design: dual SPI (SPI2/FSPI for 2.8-inch ST7789 + likely XPT2046 touch + built-in SD; SPI3/HSPI for 1.8-inch ST7735), hybrid SD/internal-Flash fallback, 20 unique GPIO assignments, 3 D4184 control inputs, ACS712 whole-bus measurement candidate, 2 WS2812B data outputs through 74AHCT125 and separated +5V_LED / +5V_LOGIC.
+- TFT VCC and fixed-brightness backlight LED inputs are intended for the ESP32 3V3 junction only after actual module ratings and combined regulator current are verified. J1-1/J1-2 are the same 3V3 rail.
+- Main positive path records F_MAIN then ACS712 IP+/IP− then downstream distribution. A 12.0 V nominal main rail remains the recommended design basis; the owner's 13 V proposal is not approved for direct use with nominal 12 V Peltier/fans. +5V_LED and +5V_LOGIC positive outputs remain separate; common ground/return routing must keep high-current returns out of ESP32 logic traces.
+- This is a final logical design baseline, not verified physical wiring or energization approval. Exact module suffix/revision, display VCC/backlight current, MISO tri-state, D4184 terminals/ratings, ACS712 breakout/current-path rating, load datasheets, pump/fan start behavior, fuses, wires, connectors, TVS and transient protection remain open.
+- No soldering, continuity check, power-on, measurement, flashing, firmware compile or physical test is claimed by this documentation persistence.
+
 ## Owner-authorized TFT 2.8-inch touch bench firmware package — 2026-12-10
 
 - Owner explicitly requested creation of firmware with open Wi-Fi, unauthenticated local OTA, TFT signal correction, active touch and a cooperative no-fixed-delay main loop.
