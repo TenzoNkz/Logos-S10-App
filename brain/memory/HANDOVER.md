@@ -4,6 +4,16 @@
 > Task state: CODE_WORK_PACKAGE = READY_FOR_EXECUTION_COMMAND — LOGOS-FW-TFT28-TOUCH-001; BUILD_APP_TASK = COMPLETED — LOGOS-APP-DEBUG-BUILD-004. App closeout/build evidence is preserved; current work is discussion/documentation only.
 
 
+## Current wiring decision record — consolidated owner-selected baseline — 2026-12-10
+
+- Canonical first-stop record: [WIRING_FINAL_BASELINE.md](../../hardware/WIRING_FINAL_BASELINE.md).
+- Pin-level details: [DUAL_SPI_HYBRID_WIRING.md](../../hardware/pinout/DUAL_SPI_HYBRID_WIRING.md) and [PINOUT_REGISTER.md](../../hardware/pinout/PINOUT_REGISTER.md).
+- Power routing / whole-bus ACS712 / branch fuses and protection: [POWER_TREE.md](../../hardware/power/POWER_TREE.md).
+- Component identities, ratings and evidence: [COMPONENT_REGISTER.md](../../hardware/components/COMPONENT_REGISTER.md).
+- Current selected logical topology: 2.8-inch TFT/touch/built-in SD on SPI2/FSPI; 1.8-inch TFT on SPI3/HSPI; 20-GPIO map; three independent D4184 control signals; ACS712 whole-bus measurement candidate; two WS2812B data lines through 74AHCT125; separate +5V_LED and +5V_LOGIC; 3V3 TFT supply/fixed backlight conditional on verified module ratings; hybrid SD/internal-Flash fallback.
+- The baseline records the selected logical routing, not physical completion. Do not treat any pin assignment as proof of soldering/continuity or a permission to energize. Exact module suffix/PCB revision, display supply and backlight current, MISO tri-state, D4184 terminals/ratings, ACS712 breakout and current path, fuse/wire/connector/TVS values, load ratings and motor transient suppression remain open. Main 13 V proposal is not approved for nominal 12 V Peltier/fans; 12.0 V remains the recommended design basis.
+- Diskusi prompt counter is 9/10; prepare a transfer to a fresh conversation before further work. Firmware Code Work Package LOGOS-FW-TFT28-TOUCH-001 remains READY for the separate Code Full chat.
+
 ## Current firmware discussion — TFT, touch and open local OTA — 2026-12-10
 
 - Research record: [TFT28_ST7789_XPT2046_FIRMWARE_REVIEW.md](../../docs/research/TFT28_ST7789_XPT2046_FIRMWARE_REVIEW.md).
