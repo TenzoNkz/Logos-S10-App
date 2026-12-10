@@ -1,3 +1,11 @@
+## 2026-12-10 — Owner-authorized TFT 2.8-inch touch bench firmware package
+
+- Prepared READY Code Work Package `LOGOS-FW-TFT28-TOUCH-001` after the owner's explicit request to create the LOGOS firmware.
+- Exact base: `901ff72c146887a36e4ea385b1640b51720af2ea`; recursive tree `5c129ea6bab314114304f24b742c912594ff6f4d` (281 entries, complete).
+- Scope: one `LOGOS_S10_TFT28_TOUCH_TEST.ino` for the 2.8-inch ST7789, photo-identified/likely XPT2046 SPI touch, open SoftAP and unauthenticated local OTA, with a cooperative `millis()` loop and no load control. Only exact documentation/navigation/memory paths in the packet are additionally allowed.
+- Arduino-ESP32 3.3.5 / ESP32S3 Dev Module / 16 MB / OPI / fatflash is treated as the owner-reported task baseline; exact module/PCB revision and XPT2046 identity remain unverified.
+- No Firmware source has yet been created, compiled, flashed or physically tested. The package is consumed only in the separate Code Full conversation; the owner retains ArduinoDroid and all physical operations.
+
 ## 2026-12-10 — TFT 2.8-inch / XPT2046 and open local OTA source review
 
 - Added a source-inspected research note for the temporary ST7789 test sketch, likely XPT2046 touch controller, open SoftAP/OTA behavior and JE-style cooperative scheduler patterns.
