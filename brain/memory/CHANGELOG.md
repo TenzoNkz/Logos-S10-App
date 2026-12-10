@@ -1,3 +1,11 @@
+## 2026-12-10 — Consolidated owner-selected wiring baseline saved
+
+- Created `hardware/WIRING_FINAL_BASELINE.md` as the first-stop, durable consolidation of the selected dual-SPI + hybrid-SD topology, all 20 GPIO assignments, both TFT headers, touch/SD shared-bus rules, three D4184 controls, ACS712 whole-bus path and analog-divider candidate, two WS2812B data paths, split +5V_LED / +5V_LOGIC rails, common-return strategy, protection components and physical verification gates.
+- Linked the baseline from the hardware, pinout, power, component, engineering-document and memory indexes; added it to the tracked-file inventory.
+- Reconciled the current first firmware test boundary: 2.8-inch TFT plus likely XPT2046 touch; SD_CS remains inactive for this initial bench test; no 1.8-inch TFT or load/actuator initialization.
+- Clarified that 12.0 V remains the recommended main-bus design basis; the 13 V proposal is not approved for direct use with nominal 12 V Peltier/fans. Numeric fuses, wire gauges, connectors and TVS remain unselected.
+- These changes preserve logical wiring decisions only. No physical wiring, continuity, energization, flash, compile or safety approval is claimed.
+
 ## 2026-12-10 — Owner-authorized TFT 2.8-inch touch bench firmware package
 
 - Prepared READY Code Work Package `LOGOS-FW-TFT28-TOUCH-001` after the owner's explicit request to create the LOGOS firmware.
