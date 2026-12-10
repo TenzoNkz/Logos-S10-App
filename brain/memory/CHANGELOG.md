@@ -1,3 +1,11 @@
+## 2026-12-10 — TFT 2.8-inch / XPT2046 and open local OTA source review
+
+- Added a source-inspected research note for the temporary ST7789 test sketch, likely XPT2046 touch controller, open SoftAP/OTA behavior and JE-style cooperative scheduler patterns.
+- Confirmed open AP and unauthenticated local OTA are already present in the temporary uncommitted draft. Touch is absent because SPI MISO is disabled, touch CS is never selected and no IRQ/read/filter/calibration code exists.
+- Recorded a safe implementation outline: SPI2 MISO GPIO13, touch CS GPIO8, IRQ GPIO39, separate TFT CS GPIO10, serialized chip selects, calibrated XPT2046 coordinates, bounded `millis()` scheduler and dirty-region rendering.
+- Clarified that JE X FYZ's TTP223 digital touch routine cannot be copied to the SPI XPT2046 interface; only generic cooperative scheduling and debounce/edge patterns are reusable.
+- No Firmware source, compile, flashing, physical touch/display/power test or hardware operation was performed. CODE_WORK_PACKAGE remains NONE.
+
 ## 2026-12-10 — Main-bus ACS712 monitoring, branch fuses and passive protection
 
 - Recorded owner topology placing the ACS712 20 A current-sensing module after the main buck and before the full downstream positive distribution bus. Added F_MAIN ahead of the sensor and DC-rated branch fuses for TEC, fan, pump, RGB and logic branches. Clarified that the sensor is monitoring only, not overcurrent interruption.
