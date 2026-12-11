@@ -4,7 +4,7 @@ This file is the recursive loading map for live `main`. A folder's load scope is
 
 ## Mandatory load
 
-Fetch live `main` and the complete recursive Git tree; require `truncated=false`. Read `brain/policy/MASTER_POLICY.md`, `brain/policy/OPERATING_MODEL.md`, `brain/policy/CHAT_RULES.md`, status, active checkpoint, starters, memory index, project state, handover, Parent integration pointer, layout profile and this manifest.
+Fetch live `main` and the complete recursive Git tree; require `truncated=false`. Read `brain/operations/MASTER_PROMPT_STANDARD.md` (https://github.com/TenzoNkz/Brain-Memory/blob/b5aa9cf2408fe07f9c8557e818c8761a66bf2b2b/brain/operations/MASTER_PROMPT_STANDARD.md), then `brain/policy/MASTER_POLICY.md`, `brain/policy/OPERATING_MODEL.md`, `brain/policy/CHAT_RULES.md`, status, active checkpoint, starters, memory index, project state, handover, Parent integration pointer, layout profile and this manifest.
 
 ## Diskusi!
 

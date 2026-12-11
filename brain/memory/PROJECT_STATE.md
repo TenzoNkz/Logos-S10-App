@@ -475,3 +475,12 @@ This documentation adoption preserves the current Child task state exactly: CODE
 - The selected Arduino-ESP32 3.3.5 16 MB FFat partition table (fatflash) was source-inspected: app0/ota_0 and app1/ota_1 are 2 MB each, with a separate FFat partition. Keep Erase All Flash disabled for routine uploads/OTA; use it only for an intentional complete reset.
 - Remaining verification gates: exact ESP32 module suffix and board revision; TFT logic/backlight supply and current; touch-controller MISO high-impedance behavior; exact D4184 module terminal/input circuit; ACS712 breakout signal conditioning; all load ratings and power protection.
 
+
+
+## Parent Master Prompt adoption — DEC-BRAIN-026 / DEC-BRAIN-027 — 2026-12-11
+
+- Adopted Parent `brain/operations/MASTER_PROMPT_STANDARD.md` revision `b5aa9cf2408fe07f9c8557e818c8761a66bf2b2b`.
+- Ordinary owner requests are compiled internally into role-aware Master Prompts while preserving the active three-workspace topology and exact task authority.
+- The current LOGOS Flutter application remains an offline, local-only simulator. No BLE, network, USB, serial, GPIO, sensors, actuators, hardware control or telemetry uplink is enabled.
+- Existing App Build task 004 remains COMPLETED; artifact 15860161922 is preserved. Superseded 001/002/003 are not reused.
+- `LOGOS-FW-TFT28-TOUCH-001` remains READY in the separate Firmware task packet and was not altered by this adoption. Board, electrical and physical safety gaps remain unverified until their own evidence gates pass.

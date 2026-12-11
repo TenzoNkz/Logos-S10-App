@@ -1,0 +1,51 @@
+from pathlib import Path
+import unittest
+
+ROOT = Path(__file__).resolve().parents[2]
+STANDARD_URL = "https://github.com/TenzoNkz/Brain-Memory/blob/b5aa9cf2408fe07f9c8557e818c8761a66bf2b2b/brain/operations/MASTER_PROMPT_STANDARD.md"
+
+
+def read_repo_file(relative_path):
+    return (ROOT / relative_path).read_text(encoding="utf-8")
+
+
+class ParentMasterPromptAdoptionTests(unittest.TestCase):
+    def test_parent_standard_is_loaded_by_all_required_entry_points(self):
+        for path in (
+            "AGENTS.md", "README.md", "brain/policy/MASTER_POLICY.md",
+            "brain/policy/OPERATING_MODEL.md", "brain/policy/CHAT_RULES.md",
+            "brain/maps/REPOSITORY_LOAD_MANIFEST.md", "brain/operations/CHAT_TRANSFER.md",
+            "brain/operations/CHAT_TRANSFER_PROMPTS.md", "brain/integration/PARENT_BRAIN.md",
+            "brain/memory/MEMORY_INDEX.md",
+        ):
+            with self.subTest(path=path):
+                self.assertIn("MASTER_PROMPT_STANDARD.md", read_repo_file(path))
+        self.assertIn(STANDARD_URL, read_repo_file("brain/integration/PARENT_BRAIN.md"))
+
+    def test_three_separate_role_starters_compile_ordinary_requests(self):
+        content = read_repo_file("brain/operations/CHAT_TRANSFER_PROMPTS.md")
+        for role in ("Diskusi!", "Eksekusi Code Full!", "Eksekusi Build App!"):
+            with self.subTest(role=role):
+                self.assertIn(role, content)
+        self.assertEqual(content.count("~~~text"), 3)
+        self.assertEqual(content.count("internally compile"), 3)
+        self.assertIn("independent 10-owner-message counter", content)
+
+    def test_active_checkpoint_preserves_ready_firmware_task(self):
+        checkpoint = read_repo_file("brain/operations/CHAT_TRANSFER.md")
+        self.assertIn("LOGOS-FW-TFT28-TOUCH-001", checkpoint)
+        self.assertIn("READY_FOR_EXECUTION_COMMAND", checkpoint)
+        status = read_repo_file("brain/operations/00_WORK_STATUS.md")
+        self.assertRegex(status, r"\|\s*BUILD_APP_TASK\s*\|\s*COMPLETED")
+
+    def test_logos_app_remains_local_simulator_only(self):
+        agents = read_repo_file("AGENTS.md")
+        policy = read_repo_file("brain/policy/MASTER_POLICY.md")
+        status = read_repo_file("brain/operations/00_WORK_STATUS.md")
+        for content in (agents, policy, status):
+            self.assertTrue(any(term in content.lower() for term in ("sim-only", "simulator only", "local-only")))
+        self.assertTrue((ROOT / "docs/product/APP_SPECIFICATION.md").is_file())
+
+
+if __name__ == "__main__":
+    unittest.main()

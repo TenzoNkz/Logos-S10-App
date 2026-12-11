@@ -3,6 +3,16 @@
 Shared checkpoint for three LOGOS Child work specializations: Diskusi!, Eksekusi Code Full! and Eksekusi Build App!. All roles have full-repository read access; writes remain task-scoped. Parent is the central authority for exact global work orders. Child Build App performs Flutter/Android QC and may make minimum evidence-led repairs only under exact task WRITE_OBJECTIVE/WRITE_SCOPE; WRITE_SCOPE=NONE is run-only. Parent Eksekusi is global Code Full and never runs App builds. Only the section between the active markers authorizes current work; superseded records below are historical context.
 
 <!-- ACTIVE_CHECKPOINT_START -->
+
+## Parent Master Prompt adoption — DEC-BRAIN-026 / DEC-BRAIN-027 — 2026-12-11
+
+- Canonical standard: `brain/operations/MASTER_PROMPT_STANDARD.md` — https://github.com/TenzoNkz/Brain-Memory/blob/b5aa9cf2408fe07f9c8557e818c8761a66bf2b2b/brain/operations/MASTER_PROMPT_STANDARD.md.
+- Every ordinary owner message is internally compiled into a role-aware Master Prompt before substantive action. No special prefix is required. This does not create a task or expand scope.
+- Preserve three separate LOGOS Child workspaces and counters. Diskusi plans; Code Full consumes READY CODE_WORK_PACKAGE; Build App consumes READY BUILD_APP_TASK.
+- Product guard: LOGOS companion App remains local SIM-only. No hardware/network/USB/serial/GPIO/sensor/actuator integration is authorized by this adoption.
+- Active Firmware task `LOGOS-FW-TFT28-TOUCH-001` remains independently READY below; this Parent governance package does not alter, consume, execute or re-scope it.
+
+
 ## LOGOS TFT 2.8-inch display, touch and open local OTA review — 2026-12-10
 
 - Owner explicitly requested that all selected wiring results be preserved. Canonical consolidated record: [WIRING_FINAL_BASELINE.md](../../hardware/WIRING_FINAL_BASELINE.md). It is the first-stop logical design baseline; detailed pin, component and power calculations remain in the linked specialist records. The selected map is Dual-SPI + hybrid SD, 20 GPIO assignments, fixed-brightness TFT backlights (conditional), three D4184 control inputs, whole-bus ACS712, two WS2812B data paths and split +5V_LED / +5V_LOGIC rails.

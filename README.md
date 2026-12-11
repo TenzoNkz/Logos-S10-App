@@ -15,6 +15,10 @@ Canonical engineering repository for the LOGOS S10 Peltier watercooling project.
 | Superseded App tasks | LOGOS-FLUTTER-001, LOGOS-FLUTTER-CODE-002, LOGOS-FLUTTER-REBUILD-001 and standalone LOGOS-APP-DEBUG-BUILD-001; history preserved |
 | Android debug APK | NOT BUILT — Build App has not run; no APK, checksum or Actions artifact is claimed |
 
+## Parent Brain adoption — DEC-BRAIN-026 / DEC-BRAIN-027 — 2026-12-11
+
+Every ordinary owner request is compiled internally into a role-aware Master Prompt under Parent `brain/operations/MASTER_PROMPT_STANDARD.md` (https://github.com/TenzoNkz/Brain-Memory/blob/b5aa9cf2408fe07f9c8557e818c8761a66bf2b2b/brain/operations/MASTER_PROMPT_STANDARD.md). LOGOS retains three separate Child workspaces — Diskusi!, Eksekusi Code Full!, Eksekusi Build App! — with independent counters and exact task slots. The compiler does not authorize hardware integration or widen any task.
+
 ## Start here
 
 1. [Agent entry](AGENTS.md)

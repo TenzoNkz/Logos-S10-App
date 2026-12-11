@@ -1,5 +1,9 @@
 # LOGOS S10 Child Operating Model
 
+## DEC-BRAIN-027 — Parent Master Prompt standard
+
+Canonical source: `brain/operations/MASTER_PROMPT_STANDARD.md` (https://github.com/TenzoNkz/Brain-Memory/blob/b5aa9cf2408fe07f9c8557e818c8761a66bf2b2b/brain/operations/MASTER_PROMPT_STANDARD.md). Before substantive work, each of the three Child roles internally compiles the ordinary owner request plus its active task into a role-aware Master Prompt. Preserve intent and the local SIM-only/product/safety boundary; identify exact paths/operations, acceptance, recovery and evidence. This does not switch the active lane, create READY authorization, expand task slots or infer hardware permission.
+
 LOGOS uses three separate conversations with the Parent-approved role boundaries.
 
 | Role | Repository permission | Required sequence |

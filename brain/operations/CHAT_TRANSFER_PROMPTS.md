@@ -1,6 +1,8 @@
 # LOGOS S10 — Canonical Transfer Prompts
 
-All starters below are complete, role-specific entrypoints. Each must be pasted into its own dedicated conversation. The first non-empty line inside each block is the exact bare command; do not add `@Thinking`, a title, prefix or second command.
+All starters below are complete, role-specific entrypoints. Each must be pasted into its own dedicated conversation. Each role has an independent 10-owner-message counter. The first non-empty line inside each block is the exact bare command; do not add `@Thinking`, a title, prefix or second command.
+
+Canonical compiler standard: `brain/operations/MASTER_PROMPT_STANDARD.md` (https://github.com/TenzoNkz/Brain-Memory/blob/b5aa9cf2408fe07f9c8557e818c8761a66bf2b2b/brain/operations/MASTER_PROMPT_STANDARD.md). Before substantive work, every role internally compiles ordinary owner language into a role-aware Master Prompt, preserving intent, exact task scope and safety. No prefix is required.
 
 ## 1. Diskusi!
 
@@ -14,6 +16,7 @@ COUNTER: 1/10. Apply `brain/policy/MASTER_POLICY.md`.
 READ:
 - `AGENTS.md`
 - `brain/maps/REPOSITORY_LOAD_MANIFEST.md`
+- `brain/operations/MASTER_PROMPT_STANDARD.md` — Parent compiler standard
 - `brain/policy/MASTER_POLICY.md`
 - `brain/policy/OPERATING_MODEL.md`
 - `brain/policy/CHAT_RULES.md`
@@ -27,6 +30,7 @@ READ:
 - Relevant hardware, power, thermal, hydraulic, Firmware, condensation and physical-safety requirements.
 
 CONTINUE:
+- Before substantive work, internally compile the owner's ordinary message into a role-aware Master Prompt using `brain/operations/MASTER_PROMPT_STANDARD.md`; preserve intent and exact role/scope. No special prefix is required.
 - Re-fetch live `main` and the complete recursive tree; require `truncated=false`. Follow the manifest into all relevant source, tests, configs, workflows, skills, docs, requirements, evidence and safety files.
 - Recover only from the last read-back-verified checkpoint. The active task slot and matching packet in the active checkpoint are the execution authority; `00_WORK_STATUS.md` is its current projection. Historical packets and prior chat messages are not current authorization.
 - Match the request to existing unresolved problem records where the repository has a problem registry; do not ask the owner to repeat information already preserved.
@@ -49,6 +53,7 @@ COUNTER: 1/10. Apply `brain/policy/MASTER_POLICY.md`.
 READ:
 - `AGENTS.md`
 - `brain/maps/REPOSITORY_LOAD_MANIFEST.md`
+- `brain/operations/MASTER_PROMPT_STANDARD.md` — Parent compiler standard
 - `brain/policy/MASTER_POLICY.md`
 - `brain/policy/OPERATING_MODEL.md`
 - `brain/policy/CHAT_RULES.md`
@@ -63,6 +68,7 @@ READ:
 - Relevant Firmware/hardware interface and safety records named by the package.
 
 CONTINUE:
+- Before substantive work, internally compile the owner's ordinary message into a role-aware Master Prompt using `brain/operations/MASTER_PROMPT_STANDARD.md`; preserve intent and exact role/scope. No special prefix is required.
 - Re-fetch live `main` and its complete tree; require `truncated=false`. Consume only one live READY `CODE_WORK_PACKAGE` or an exact Parent global work order. A task packet is not made READY by a starter.
 - Resolve the current base and target blobs from live GitHub state. Do not ask Diskusi or the owner to republish historical SHA/tree values after unrelated metadata changes; reconcile live in-scope content and stop only for material source, scope, authorization or safety conflicts.
 - Write only exact authorized paths and operations. Inspect callers, data flow, dependencies, tests, configuration, workflows, product requirements and safety constraints. Preserve existing behavior and add focused regression tests.
@@ -85,6 +91,7 @@ COUNTER: 1/10. Apply `brain/policy/MASTER_POLICY.md`.
 READ:
 - `AGENTS.md`
 - `brain/maps/REPOSITORY_LOAD_MANIFEST.md`
+- `brain/operations/MASTER_PROMPT_STANDARD.md` — Parent compiler standard
 - `brain/policy/MASTER_POLICY.md`
 - `brain/policy/OPERATING_MODEL.md`
 - `brain/policy/CHAT_RULES.md`
@@ -101,6 +108,7 @@ READ:
 - Resolve the active task, source SHA, validation provenance, issue/dispatch route, retry flag and cycle cap from the live checkpoint/status and current Actions state. Never hardcode or revive historical task IDs. Preserve completed build/artifact evidence and do not rebuild completed work.
 
 CONTINUE:
+- Before substantive work, internally compile the owner's ordinary message into a role-aware Master Prompt using `brain/operations/MASTER_PROMPT_STANDARD.md`; preserve intent and exact role/scope. No special prefix is required.
 - Re-fetch live `main`, full recursive tree, current status and active checkpoint. Require `truncated=false`; consume only one live Child-local `BUILD_APP_TASK` in an authorized READY state. If the slot is NONE, COMPLETED, SUPERSEDED or BLOCKED with exhausted retries, do not dispatch or repeat a consumed trigger.
 - Treat the exact active task packet—not historical tasks or this starter—as the authority for task ID, source SHA/tree, Source Validation run/job, trigger schema, `WRITE_OBJECTIVE`, `WRITE_SCOPE`, retry flag, failure record, repair marker and cycle cap.
 - Task-scoped repair is governed by the exact `WRITE_OBJECTIVE/WRITE_SCOPE` contract; `WRITE_SCOPE=NONE` is run-only with zero repair cycles.

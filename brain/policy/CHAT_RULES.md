@@ -1,5 +1,9 @@
 # LOGOS S10 Chat Rules
 
+## DEC-BRAIN-027 — automatic Master Prompt
+
+Use Parent `brain/operations/MASTER_PROMPT_STANDARD.md` (https://github.com/TenzoNkz/Brain-Memory/blob/b5aa9cf2408fe07f9c8557e818c8761a66bf2b2b/brain/operations/MASTER_PROMPT_STANDARD.md). Every ordinary owner message is compiled internally into a role-aware Master Prompt before substantive work. Preserve the active one of the three Child lanes, exact task authorization, project facts, SIM-only simulator boundary and physical-safety gates. No special prefix is required; the compiler never expands permission.
+
 Canonical authority and current state:
 
 - Operating, authorization, safety and lifecycle authority: [MASTER_POLICY.md](MASTER_POLICY.md).

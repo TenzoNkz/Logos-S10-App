@@ -2,6 +2,10 @@
 
 This file is the sole operating, permission, safety and interaction-lifecycle authority for every Logos S10 project conversation. Live canonical repository evidence establishes current implementation and validation state; this policy does not replace engineering evidence.
 
+## DEC-BRAIN-027 — automatic Master Prompt compilation — 2026-12-11
+
+The canonical Parent standard is `brain/operations/MASTER_PROMPT_STANDARD.md` (https://github.com/TenzoNkz/Brain-Memory/blob/b5aa9cf2408fe07f9c8557e818c8761a66bf2b2b/brain/operations/MASTER_PROMPT_STANDARD.md). Every ordinary owner request is internally compiled into a complete role-aware Master Prompt before substantive work. Preserve intent and live context. Resolve objective, active role, exact scope, invariants, execution/recovery plan and evidence. The compiler never changes the active conversation, creates task readiness, adds permissions or bypasses product/physical-safety controls. No special prefix is required.
+
 ## 1. Project identity and authority
 
 - Project: Logos S10 — Peltier Watercooling System.

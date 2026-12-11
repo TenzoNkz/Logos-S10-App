@@ -1,3 +1,11 @@
+## 2026-12-11 — Parent Master Prompt adoption and protected task state
+
+- Adopted Parent standard `brain/operations/MASTER_PROMPT_STANDARD.md` revision `b5aa9cf2408fe07f9c8557e818c8761a66bf2b2b`.
+- Preserve three independent Child conversations: Diskusi!, Eksekusi Code Full!, Eksekusi Build App!; counters are not inferred from one another.
+- Every ordinary owner request is compiled internally into a role-aware Master Prompt. The compiler adds no permission, does not switch lanes and does not weaken the SIM-only App or physical-safety boundary.
+- Existing App Build task 004 remains COMPLETED; its artifact is preserved, and superseded tasks are not reused.
+- Firmware task `LOGOS-FW-TFT28-TOUCH-001` remains READY under its original active checkpoint packet; no Firmware source or physical operation is part of this adoption.
+
 # LOGOS S10 — Immediate Handover
 
 > Current phase: LOGOS TFT 2.8-inch ST7789 / likely XPT2046 bench firmware — scoped Code Full package is READY; source implementation and physical verification remain pending.

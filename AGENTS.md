@@ -6,6 +6,7 @@ Before every task, fetch live `main` and the complete recursive tree; require `t
 
 Read:
 - `brain/integration/PARENT_BRAIN.md`
+- `brain/operations/MASTER_PROMPT_STANDARD.md` — canonical Parent compiler standard (https://github.com/TenzoNkz/Brain-Memory/blob/b5aa9cf2408fe07f9c8557e818c8761a66bf2b2b/brain/operations/MASTER_PROMPT_STANDARD.md)
 - `brain/policy/MASTER_POLICY.md` and `brain/policy/CHAT_RULES.md`
 - `brain/operations/00_WORK_STATUS.md`, the active `brain/operations/CHAT_TRANSFER.md` section and both task slots
 - `brain/operations/CHAT_TRANSFER_PROMPTS.md`
@@ -23,6 +24,10 @@ Read:
 - Source Validation passed on exact source SHA `ab8001c671ded5eca19cdf696878d79b0cd891ca`: run `47058826393`, job `144088908336`; Flutter 3.50.1, Dart 3.14.0, locked dependencies, formatter, analyzer, 15/15 Flutter tests and inventory passed.
 - `LOGOS-APP-REGRESSION-001` is historical COMPLETED evidence at exact source SHA `ab8001c671ded5eca19cdf696878d79b0cd891ca`; its only Code Full change was `app/test/widget_test.dart`. Build App tasks `LOGOS-APP-DEBUG-BUILD-002` and `LOGOS-APP-DEBUG-BUILD-003` are SUPERSEDED by the 2026-12-04 Parent reset. No Child-local Build App task is active; no APK, checksum or Actions artifact is claimed.
 - Firmware has no active `.ino` sketch. Hardware identity, framework, GPIO allocation and physical validation remain open.
+
+## DEC-BRAIN-027 — automatic Master Prompt
+
+Before substantive work, each role internally compiles ordinary owner language into a role-aware Master Prompt using Parent standard https://github.com/TenzoNkz/Brain-Memory/blob/b5aa9cf2408fe07f9c8557e818c8761a66bf2b2b/brain/operations/MASTER_PROMPT_STANDARD.md. Preserve intent; derive scope, invariants, acceptance and recovery from live context. This does not switch roles, create task readiness, expand paths or bypass SIM-only/physical-safety boundaries. No special prefix is required.
 
 ## Three dedicated workspaces
 

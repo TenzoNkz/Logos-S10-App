@@ -1,3 +1,10 @@
+## 2026-12-11 — Parent Master Prompt adopted in LOGOS S10
+
+- Adopted Parent canonical compiler standard `brain/operations/MASTER_PROMPT_STANDARD.md`, revision `b5aa9cf2408fe07f9c8557e818c8761a66bf2b2b`.
+- Added explicit standard loading and internal role-aware prompt compilation to local authority, load manifest, active checkpoint and all three role starters.
+- Preserved three Child conversations and independent counters, local SIM-only App boundary, completed APK artifact history, superseded tasks and independent READY Firmware work packet.
+- Governance/memory/documentation paths only; no App/Firmware implementation, dependency, build, release, signing, hardware or physical operation occurred.
+
 ## 2026-12-10 — Consolidated owner-selected wiring baseline saved
 
 - Created `hardware/WIRING_FINAL_BASELINE.md` as the first-stop, durable consolidation of the selected dual-SPI + hybrid-SD topology, all 20 GPIO assignments, both TFT headers, touch/SD shared-bus rules, three D4184 controls, ACS712 whole-bus path and analog-divider candidate, two WS2812B data paths, split +5V_LED / +5V_LOGIC rails, common-return strategy, protection components and physical verification gates.
@@ -597,4 +604,3 @@ References:
 - GitHub Online OTA remains a required product path; it is not activated in this first test sketch pending a verified GitHub Release asset/manifest and router STA configuration.
 - Source-inspected the Arduino-ESP32 3.3.5 16 MB FFat partition table: app0 and app1 are each 2 MB OTA slots. Routine uploads must not erase all Flash.
 - No physical soldering, GPIO measurement, power-on, flashing, actuator operation or electrical safety approval occurred.
-
