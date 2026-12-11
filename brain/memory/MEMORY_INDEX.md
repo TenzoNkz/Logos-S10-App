@@ -4,7 +4,7 @@ This is the ownership map for durable project information. Ordinary owner reques
 
 | Canonical file | Authority / role |
 |---|---|
-| [Parent Master Prompt Standard](../operations/MASTER_PROMPT_STANDARD.md) | Canonical role-aware request compilation standard |
+| [Parent Master Prompt Standard](https://github.com/TenzoNkz/Brain-Memory/blob/b5aa9cf2408fe07f9c8557e818c8761a66bf2b2b/brain/operations/MASTER_PROMPT_STANDARD.md) | Canonical role-aware request compilation standard |
 | [Parent Brain integration](../integration/PARENT_BRAIN.md) | Pinned global Shared Brain revision, registries and cross-project rules |
 | [Master Policy](../policy/MASTER_POLICY.md) | Sole local operating, permission, safety and lifecycle authority |
 | [Chat Rules](../policy/CHAT_RULES.md) | Child compatibility pointer to Master Policy |
