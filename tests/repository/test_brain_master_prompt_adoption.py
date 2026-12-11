@@ -44,7 +44,7 @@ class ParentMasterPromptAdoptionTests(unittest.TestCase):
         self.assertIn("LOGOS-FW-TFT28-TOUCH-001", checkpoint)
         self.assertIn("READY_FOR_EXECUTION_COMMAND", checkpoint)
         status = read_repo_file("brain/operations/00_WORK_STATUS.md")
-        self.assertIn("BUILD_APP_TASK = COMPLETED — `LOGOS-APP-DEBUG-BUILD-004`", status)
+        self.assertIn("| BUILD_APP_TASK | COMPLETED — `LOGOS-APP-DEBUG-BUILD-004`", status)
         self.assertIn("Android debug APK", status)
 
     def test_logos_app_remains_local_simulator_only(self):
