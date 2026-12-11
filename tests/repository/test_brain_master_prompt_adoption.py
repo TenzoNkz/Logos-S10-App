@@ -28,7 +28,15 @@ class ParentMasterPromptAdoptionTests(unittest.TestCase):
             with self.subTest(role=role):
                 self.assertIn(role, content)
         self.assertEqual(content.count("~~~text"), 3)
-        self.assertEqual(content.count("internally compile"), 3)
+        for role_heading, next_heading in (
+            ("## 1. Diskusi!", "## 2. Eksekusi Code Full!"),
+            ("## 2. Eksekusi Code Full!", "## 3. Eksekusi Build App!"),
+            ("## 3. Eksekusi Build App!", None),
+        ):
+            start = content.index(role_heading)
+            end = content.index(next_heading, start + len(role_heading)) if next_heading else len(content)
+            with self.subTest(role=role_heading):
+                self.assertIn("internally compile", content[start:end])
         self.assertIn("independent 10-owner-message counter", content)
 
     def test_active_checkpoint_preserves_ready_firmware_task(self):
@@ -36,7 +44,8 @@ class ParentMasterPromptAdoptionTests(unittest.TestCase):
         self.assertIn("LOGOS-FW-TFT28-TOUCH-001", checkpoint)
         self.assertIn("READY_FOR_EXECUTION_COMMAND", checkpoint)
         status = read_repo_file("brain/operations/00_WORK_STATUS.md")
-        self.assertRegex(status, r"\|\s*BUILD_APP_TASK\s*\|\s*COMPLETED")
+        self.assertIn("BUILD_APP_TASK = COMPLETED — `LOGOS-APP-DEBUG-BUILD-004`", status)
+        self.assertIn("Android debug APK", status)
 
     def test_logos_app_remains_local_simulator_only(self):
         agents = read_repo_file("AGENTS.md")
