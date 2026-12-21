@@ -1,3 +1,11 @@
+## DEC-BRAIN-031 — repository-scoped LOGOS Agent projection
+
+- Local Agent prompt/state: `brain/operations/AI_AGENT_MASTER_PROMPT.md` / `AI_AGENT_SESSION_STATE.md`.
+- Initial state: CHAT_CREATED=false; SESSION_STATUS=NOT STARTED; PROMPT_COUNTER=0; ACTIVE_MODE=NONE. No Agent chat was created.
+- Firmware task `LOGOS-FW-TFT28-TOUCH-001` remains READY in its original Child Code Full lane; this adoption does not consume or alter it.
+- Build App 004 remains COMPLETED with its existing artifact; no rebuild, Firmware compile, flash, device or physical operation is authorized by this governance work.
+- The three ChatGPT Child conversations and their independent counters remain unchanged.
+
 ## DEC-BRAIN-026 / DEC-BRAIN-027 — Parent Master Prompt adopted — 2026-12-11
 
 - LOGOS adopts Parent `brain/operations/MASTER_PROMPT_STANDARD.md` revision `b5aa9cf2408fe07f9c8557e818c8761a66bf2b2b` (https://github.com/TenzoNkz/Brain-Memory/blob/b5aa9cf2408fe07f9c8557e818c8761a66bf2b2b/brain/operations/MASTER_PROMPT_STANDARD.md).
