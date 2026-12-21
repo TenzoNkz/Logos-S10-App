@@ -69,3 +69,10 @@ Parent Diskusi is global Child-Diskusi equivalent; Parent Eksekusi is global Chi
 - Preserve the local-only Flutter simulator, Android application identity, exact source ancestry/tree, owner/branch restrictions, read-only token permissions, pinned actions, dependency/secret/signing protections, APK checks and exactly-one artifact SHA/size/byte-for-byte round trip.
 - LOGOS has no approved production Release workflow. Do not invent one, add signing credentials, publish, or automatically release. Any future Release requires separate explicit owner authorization and a separately designed project-local process in the same Child Build App conversation.
 - Firmware, hardware, ESP32-S3, Peltier, power/thermal/hydraulic/condensation, GPIO, BLE/Wi-Fi/USB/serial, ArduinoDroid and all physical-safety requirements remain local and binding. No device, flashing, GPIO or physical operation is authorized by this lifecycle adoption.
+
+ 
+## DEC-BRAIN-031 — one local LOGOS Agent; ChatGPT remains three chats
+
+Use one Agent conversation bound only to Logos-S10-App. Diskusi, Code Full, Build App and local Firmware (where applicable) are internal modes, never separate Agent subchats. Load the local Agent prompt/state. Preserve independent repository task slots and in particular READY Firmware `LOGOS-FW-TFT28-TOUCH-001`, Build App 004 COMPLETED and all electrical, hardware, thermal and physical-safety gates. Parent delegation requires one exact READY Parent package.
+
+The Agent counter is repository-local, monotonic, counts each owner message once, has no fixed 10-message cap and is subject to platform limits. State starts CHAT_CREATED=false / NOT STARTED / 0 / NONE; no Agent chat is created. ChatGPT retains three separate Child conversations and maximum-10 counters.
