@@ -46,3 +46,12 @@ Code Full pushes trigger only `.github/workflows/app-code-validation.yml` for so
 - Preserve the local-only Flutter simulator, Android application identity, exact source ancestry/tree, owner/branch restrictions, read-only token permissions, pinned actions, dependency/secret/signing protections, APK checks and exactly-one artifact SHA/size/byte-for-byte round trip.
 - LOGOS has no approved production Release workflow. Do not invent one, add signing credentials, publish, or automatically release. Any future Release requires separate explicit owner authorization and a separately designed project-local process in the same Child Build App conversation.
 - Firmware, hardware, ESP32-S3, Peltier, power/thermal/hydraulic/condensation, GPIO, BLE/Wi-Fi/USB/serial, ArduinoDroid and all physical-safety requirements remain local and binding. No device, flashing, GPIO or physical operation is authorized by this lifecycle adoption.
+
+ 
+## DEC-BRAIN-031 — repository-scoped LOGOS S10 Agent
+
+This repository owns one independent Agent conversation, local prompt/state pair and monotonic counter. Diskusi, Code Full, Build App and Firmware (when applicable) are internal modes in this single Logos-S10-App chat. Do not create role-based Agent subchats, emulate FrostLink or another repository, or assume the Parent Agent identity. Parent delegation is valid only through one exact current READY Parent package naming this repository and the precise task/phase/path/operation/gates.
+
+Preserve this legacy LOGOS source and hardware authority, current task slots, product/firmware identity, GPIO/TFT/touch/power/thermal/hydraulic/condensation controls and all physical-safety gates. In particular, `LOGOS-FW-TFT28-TOUCH-001` remains READY in its original Child Code Full lane; this Agent-governance package does not consume, re-scope or execute it. Completed Build App 004 and artifact history remain terminal and unchanged.
+
+Initial Agent state: CHAT_CREATED=false; SESSION_STATUS=NOT STARTED; PROMPT_COUNTER=0; ACTIVE_MODE=NONE. No Agent chat is created by this adoption. The repository-local counter is monotonic, has no fixed 10-message cap and remains subject to platform limits. ChatGPT retains three separate Child chats/starters and their independent maximum-10 counters. DEC-BRAIN-030's global Agent topology is superseded, while its counter and cross-surface continuity semantics remain.
