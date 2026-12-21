@@ -56,3 +56,8 @@ This current Parent-approved contract supersedes older contradictory role, folde
 - Preserve the local-only Flutter simulator, Android application identity, exact source ancestry/tree, owner/branch restrictions, read-only token permissions, pinned actions, dependency/secret/signing protections, APK checks and exactly-one artifact SHA/size/byte-for-byte round trip.
 - LOGOS has no approved production Release workflow. Do not invent one, add signing credentials, publish, or automatically release. Any future Release requires separate explicit owner authorization and a separately designed project-local process in the same Child Build App conversation.
 - Firmware, hardware, ESP32-S3, Peltier, power/thermal/hydraulic/condensation, GPIO, BLE/Wi-Fi/USB/serial, ArduinoDroid and all physical-safety requirements remain local and binding. No device, flashing, GPIO or physical operation is authorized by this lifecycle adoption.
+
+ 
+## DEC-BRAIN-031 — local LOGOS S10 Agent loading
+
+Load `brain/operations/AI_AGENT_MASTER_PROMPT.md` and `AI_AGENT_SESSION_STATE.md` for the one repository-bound Agent chat. Diskusi, Code Full, Build App and local Firmware modes are internal to this repository Agent only. Before every action, read live local task slots and the exact Firmware/App packets. Preserve READY `LOGOS-FW-TFT28-TOUCH-001`, completed Build App 004 and all physical/electrical safety gates unless an explicitly authorized local task calls for work. Parent delegation is limited to exact current READY Parent package scope. ChatGPT's three independent Child conversations remain unchanged.
