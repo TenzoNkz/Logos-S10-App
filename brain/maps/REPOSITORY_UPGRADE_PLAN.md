@@ -288,6 +288,9 @@ Apply the anti-slop quality standard in brain/policy/MASTER_POLICY.md to source,
 | [tests/repository/test_check_repository_inventory.py](../../tests/repository/test_check_repository_inventory.py) | Unit tests for inventory checker | TRACKED |
 | [tests/repository/test_check_repository_layout.py](../../tests/repository/test_check_repository_layout.py) | Shared layout index or validation support added for the three-repository alignment; project source retained in its owner. | TRACKED |
 | [tests/repository/test_check_task_slots.py](../../tests/repository/test_check_task_slots.py) | Unit tests for missing/mismatched task headers, states, IDs, aliases and starter prompts | TRACKED |
+| [AI_AGENT_MASTER_PROMPT.md](../operations/AI_AGENT_MASTER_PROMPT.md) | Repository-scoped Logos S10 Agent prompt with internal local modes and protected hardware/Firmware scope. | TRACKED |
+| [AI_AGENT_SESSION_STATE.md](../operations/AI_AGENT_SESSION_STATE.md) | Independent Logos S10 Agent session state and owner-message counter. | TRACKED |
+
 ## Current maturity and upgrade roadmap
 
 | Workstream | Status | Exit condition |
