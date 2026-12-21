@@ -41,7 +41,7 @@ Every ordinary owner request is compiled internally into a role-aware Master Pro
 | Eksekusi Code Full! | CODE_WORK_PACKAGE | Approved Flutter App source/App-owned tests, ESP32-S3 Firmware .ino source and explicitly scoped repository code |
 | Eksekusi Build App! | BUILD_APP_TASK | Child-local Flutter/Android checks, Debug APK/QC and artifact verification; minimum failure-driven repairs only within exact task WRITE_OBJECTIVE/WRITE_SCOPE |
 
-Each workspace is a separate conversation with an independent 10-message counter. A command does not override its matching task slot. New App work follows Diskusi → READY CODE_WORK_PACKAGE → Code Full source closeout → READY BUILD_APP_TASK → Build App.
+Each workspace is a separate conversation with an independent role-specific counter under DEC-BRAIN-032: `Diskusi!` 10 owner messages, `Eksekusi Code Full!` and `Eksekusi Build App!` 5. A command does not override its matching task slot. New App work follows Diskusi → READY CODE_WORK_PACKAGE → Code Full source closeout → READY BUILD_APP_TASK → Build App.
 
 ## Product and hardware boundaries
 

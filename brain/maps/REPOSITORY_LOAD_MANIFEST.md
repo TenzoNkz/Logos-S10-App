@@ -48,7 +48,7 @@ This current Parent-approved contract supersedes older contradictory role, folde
 
 ## DEC-BRAIN-021 — Child App delivery lifecycle, bounded self-repair and separate Release
 
-- Preserve exactly three independent Child conversations: Diskusi!, Eksekusi Code Full! and Eksekusi Build App!, each with its own 10-owner-prompt counter. Do not create a fourth Release chat.
+- Preserve exactly three independent Child conversations: Diskusi!, Eksekusi Code Full! and Eksekusi Build App!, with the role-specific counters of DEC-BRAIN-032 — `Diskusi!` 10 owner messages, `Eksekusi Code Full!` 5 and `Eksekusi Build App!` 5. Do not create a fourth Release chat.
 - Preserve the common sequence: approved Code Full implementation → source-quality CI only → terminal exact-SHA Source Validation SUCCESS → owner-triggered Child Build App → task-scoped self-repair only when explicitly authorized → complete QC and one verified non-publishing APK artifact → a later, separately owner-authorized Release.
 - Code Full completion, Source Validation success and ordinary App pushes must never initiate Android packaging. Initial Build App entry remains the exact owner-authored issue or owner-only workflow_dispatch in the Child Build App lane. Ordinary pushes are no-op.
 - A repair continuation is accepted only for the same unique active BUILD_APP_TASK in IN_PROGRESS, REPAIR_RETRY_ENABLED=YES, a real failing run/job/step record, a task-specific commit marker, a remaining 1–3 repair-cycle budget, and a complete per-commit diff matching exact MODIFY/ADD/DELETE WRITE_SCOPE paths. No wildcards, implicit directories, unlisted metadata or workflow self-writes. WRITE_SCOPE=NONE requires WRITE_OBJECTIVE=NONE and MAX_REPAIR_CYCLES=0.
@@ -61,3 +61,7 @@ This current Parent-approved contract supersedes older contradictory role, folde
 ## DEC-BRAIN-031 — local LOGOS S10 Agent loading
 
 Load `brain/operations/AI_AGENT_MASTER_PROMPT.md` and `AI_AGENT_SESSION_STATE.md` for the one repository-bound Agent chat. Diskusi, Code Full, Build App and local Firmware modes are internal to this repository Agent only. Before every action, read live local task slots and the exact Firmware/App packets. Preserve READY `LOGOS-FW-TFT28-TOUCH-001`, completed Build App 004 and all physical/electrical safety gates unless an explicitly authorized local task calls for work. Parent delegation is limited to exact current READY Parent package scope. ChatGPT's three independent Child conversations remain unchanged.
+
+## DEC-BRAIN-032 — mandatory role-budget governance input
+
+Load DEC-BRAIN-032 with the policy set. ChatGPT owner-message budgets are role-specific: `Diskusi!` 10 with the 8/9/10 lifecycle; `Eksekusi Code Full!` and `Eksekusi Build App!` 5 with 4/5 WARNING and 5/5 LIMIT REACHED. The per-repository Agent counter stays uncapped. This load requirement does not change folder scope or task authorization.

@@ -1,6 +1,6 @@
 # LOGOS S10 — Canonical Transfer Prompts
 
-All starters below are complete, role-specific entrypoints. Each must be pasted into its own dedicated conversation. Each role has an independent 10-owner-message counter. The first non-empty line inside each block is the exact bare command; do not add `@Thinking`, a title, prefix or second command.
+All starters below are complete, role-specific entrypoints. Each must be pasted into its own dedicated conversation. Each role has an independent role-specific counter under DEC-BRAIN-032: `Diskusi!` 10 owner messages, `Eksekusi Code Full!` and `Eksekusi Build App!` 5. The first non-empty line inside each block is the exact bare command; do not add `@Thinking`, a title, prefix or second command.
 
 Canonical compiler standard: `brain/operations/MASTER_PROMPT_STANDARD.md` (https://github.com/TenzoNkz/Brain-Memory/blob/b5aa9cf2408fe07f9c8557e818c8761a66bf2b2b/brain/operations/MASTER_PROMPT_STANDARD.md). Before substantive work, every role internally compiles ordinary owner language into a role-aware Master Prompt, preserving intent, exact task scope and safety. No prefix is required.
 
@@ -53,7 +53,7 @@ Eksekusi Code Full!
 
 REPOSITORY: TenzoNkz/Logos-S10-App
 BRANCH: main
-COUNTER: 1/10. Apply `brain/policy/MASTER_POLICY.md`.
+COUNTER: 1/5. Apply `brain/policy/MASTER_POLICY.md`.
 
 READ:
 - `AGENTS.md`
@@ -79,9 +79,9 @@ CONTINUE:
 - Write only exact authorized paths and operations. Inspect callers, data flow, dependencies, tests, configuration, workflows, product requirements and safety constraints. Preserve existing behavior and add focused regression tests.
 - Run required source-level validation on the exact final SHA; report each run/job/step and skipped gate accurately. Never initiate a Build App issue/dispatch or package an APK from Code Full.
 - Re-fetch live Brain-Memory status and its active Parent package before writing. If a READY or IN_PROGRESS Parent package explicitly overlaps the same repository paths/operations, its named Parent executor is the sole writer; do not run overlapping Child work. A consumed PARTIAL/BLOCKED or historical Parent package does not authorize widening that package or create a perpetual Child write lock. Follow the current Child READY task and latest owner authorization, while preserving any live conflicting Parent scope.
-- Keep this Code Full counter independent from Diskusi, Build App and Parent counters. This starter is 1/10 only in a genuinely new conversation. Owner messages count; assistant/tool activity does not. 8/10 = WARNING, 9/10 = TRANSFER REQUIRED, 10/10 = LIMIT REACHED and close the bounded request.
+- Keep this Code Full counter independent from Diskusi, Build App and Parent counters. This starter is 1/5 only in a genuinely new conversation. Owner messages count; assistant/tool activity does not. 1–3/5 = NORMAL, 4/5 = WARNING with complete handoff preparation, 5/5 = LIMIT REACHED and close the bounded request.
 - Persist execution state to the authorized checkpoint/status/task evidence paths, commit and verify exact read-back. Never store private reasoning or verbatim transcripts.
-- End every response with `PROMPT n/10 — STATUS`.
+- End every response with `PROMPT n/5 — STATUS`.
 ~~~
 
 ## 3. Eksekusi Build App!
@@ -91,7 +91,7 @@ Eksekusi Build App!
 
 REPOSITORY: TenzoNkz/Logos-S10-App
 BRANCH: main
-COUNTER: 1/10. Apply `brain/policy/MASTER_POLICY.md`.
+COUNTER: 1/5. Apply `brain/policy/MASTER_POLICY.md`.
 
 READ:
 - `AGENTS.md`
@@ -122,7 +122,7 @@ CONTINUE:
 - Run the task's locked dependency, formatter, analyzer, test, Android Debug build, APK identity/QC, inventory and one-artifact upload/download/SHA/size/byte-for-byte round-trip gates. Keep Debug separate from Release.
 - Release is permitted only when the same conversation has separate explicit owner authorization bound to the accepted task/source/artifact and the project has an existing approved Release path. Do not create a Release workflow or signing secret. LOGOS has no approved production Release workflow. Never create or publish one; a future Release requires a separate owner decision and a separately designed process.
 - The current DEC-BRAIN-023 Parent takeover assigns its named JE/LOGOS stages to the existing Parent Eksekusi. Do not duplicate or trigger any task delegated to that Parent package from a Child Build App chat.
-- Keep this Build App counter independent from Diskusi, Code Full and Parent counters. This starter is 1/10 only in a genuinely new conversation. Owner messages count; assistant/tool activity does not. 8/10 = WARNING, 9/10 = TRANSFER REQUIRED, 10/10 = LIMIT REACHED and close the bounded request.
+- Keep this Build App counter independent from Diskusi, Code Full and Parent counters. This starter is 1/5 only in a genuinely new conversation. Owner messages count; assistant/tool activity does not. 1–3/5 = NORMAL, 4/5 = WARNING with complete handoff preparation, 5/5 = LIMIT REACHED and close the bounded request.
 - Persist task state, exact run/job/step evidence, artifacts/checksums, blocker and next action in authorized canonical records; commit and verify read-back. Never store private reasoning or verbatim transcripts.
-- End every response with `PROMPT n/10 — STATUS`.
+- End every response with `PROMPT n/5 — STATUS`.
 ~~~

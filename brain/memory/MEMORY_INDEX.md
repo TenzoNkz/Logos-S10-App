@@ -69,3 +69,7 @@ Task lifecycle: LOGOS-APP-REGRESSION-001 remains COMPLETED; LOGOS-APP-DEBUG-BUIL
 
 ## DEC-BRAIN-019 — Parent-led global reset and Child Build App task scope
 Parent Diskusi is global Child-Diskusi equivalent; Parent Eksekusi is global Child Code Full for exact Parent paths and never runs App builds. Child Build App remains Child-local and may make only minimum evidence-led repairs under exact BUILD_APP_TASK WRITE_OBJECTIVE/WRITE_SCOPE. WRITE_SCOPE=NONE is run-only with zero repair cycles. The old Child mirror package and tasks 002/003 are superseded; completed LOGOS-APP-REGRESSION-001 evidence remains historical.
+
+## Role-specific ChatGPT prompt budgets — DEC-BRAIN-032
+
+- `Diskusi!` 10 owner messages; `Eksekusi Code Full!` and `Eksekusi Build App!` 5 with 4/5 WARNING and 5/5 LIMIT REACHED. Authoritative lifecycle: [MASTER_POLICY.md](../policy/MASTER_POLICY.md), [OPERATING_MODEL.md](../policy/OPERATING_MODEL.md) and [CHAT_RULES.md](../policy/CHAT_RULES.md). The local Agent counter stays uncapped.

@@ -362,6 +362,16 @@ This package is READY for the dedicated `Eksekusi Code Full!` conversation only.
 - Final exact-HEAD Documentation Validation run `47693784010` / job `146222010181` reached terminal SUCCESS. Repository checker tests, task-slot validation, Markdown links and tracked-file inventory all passed.
 - LOGOS task state is unchanged: `CODE_WORK_PACKAGE=NONE`; `BUILD_APP_TASK=COMPLETED — LOGOS-APP-DEBUG-BUILD-004`; tasks 001/002/003 remain SUPERSEDED. No build or Release was triggered.
 
+## DEC-BRAIN-032 — role-specific ChatGPT prompt budget
+
+| ChatGPT conversation role | Maximum | Lifecycle |
+|---|---:|---|
+| `Diskusi!` | 10 | 1–7 NORMAL; 8 WARNING; 9 TRANSFER REQUIRED; 10 LIMIT REACHED / close |
+| `Eksekusi Code Full!` | 5 | 1–3 NORMAL; 4 WARNING / complete handoff; 5 LIMIT REACHED / close |
+| `Eksekusi Build App!` | 5 | 1–3 NORMAL; 4 WARNING / complete handoff; 5 LIMIT REACHED / close |
+
+`Diskusi!` starters remain `COUNTER: 1/10`; `Eksekusi Code Full!` and `Eksekusi Build App!` starters are `COUNTER: 1/5`. Counters are independent per conversation and never reset, truncated or borrowed on adoption. The local Logos-S10-App Agent counter stays monotonic and uncapped. Task slots, `LOGOS-FW-TFT28-TOUCH-001` READY packet, Build App 004 COMPLETED evidence, artifact `15860161922`, ESP32-S3 Firmware, electrical/thermal/hydraulic and physical-safety controls are unchanged.
+
 <!-- ACTIVE_CHECKPOINT_END -->
 
 ## Historical checkpoint archive — non-authorizing

@@ -31,6 +31,18 @@ Any Firmware build/compile, upload/flash, BLE/OTA, serial/GPIO, energization, ac
 
 BLOCKED, FAILED, ERROR, SKIPPED and timeout trigger evidence-led diagnosis, scoped autonomous recovery, regression coverage and exact-SHA revalidation. Repair only task/package-authorized paths. An adjacent path requires a committed exact recovery amendment and read-back before writing. Keep consumed triggers, retry caps, retry=NO and completed/failed task history immutable. Stop only for a proven external, owner, security or physical-safety dependency after safe alternatives and independent work are exhausted.
 
-This repository's Agent counter is independent, monotonic, counts each owner message once across local modes and has no fixed 10-message cap; actual platform limits remain binding. ChatGPT remains three separate Child conversations with existing starters and independent maximum-10 counters. Never merge counters across repositories/surfaces.
+This repository's Agent counter is independent, monotonic, counts each owner message once across local modes and has no fixed 10-message cap; actual platform limits remain binding. ChatGPT remains three separate Child conversations with existing starters and the role-specific maximum of DEC-BRAIN-032 (see the handoff budget below). Never merge counters across repositories/surfaces.
 
 Commit and read back exact allowed paths. Validate tests, docs, layout/inventory and exact tree before reporting. Never save private reasoning, chat transcripts, credentials or secrets.
+
+## ChatGPT handoff budget — DEC-BRAIN-032
+
+This Agent is not a ChatGPT role chat and its counter stays monotonic and uncapped. ChatGPT destinations use:
+
+| ChatGPT conversation role | Maximum | Lifecycle |
+|---|---:|---|
+| `Diskusi!` | 10 | 1–7 NORMAL; 8 WARNING; 9 TRANSFER REQUIRED; 10 LIMIT REACHED / close |
+| `Eksekusi Code Full!` | 5 | 1–3 NORMAL; 4 WARNING / complete handoff; 5 LIMIT REACHED / close |
+| `Eksekusi Build App!` | 5 | 1–3 NORMAL; 4 WARNING / complete handoff; 5 LIMIT REACHED / close |
+
+A handoff records the source count, exact SHAs, task state, evidence and one next action; the destination re-fetches live GitHub state and starts at its own prompt 1. Counters are never reset, truncated, borrowed or merged across surfaces.

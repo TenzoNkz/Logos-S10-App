@@ -166,3 +166,9 @@ Last updated: 2026-12-10 (Asia/Jakarta)
 - WS2812B protection: separate +5V_LED converter powers both strips and the 74AHCT125 data buffer, one 330 Ω candidate resistor per DATA line, and 500–1000 μF bulk capacitor at each strip supply entry. Separate +5V_LOGIC powers ESP32 and ACS712 VCC. Keep positive outputs separate; common ground only.
 - Added main disconnect, bus TVS, load transient suppression and optional D4184 default-OFF pull-down design review. No physical wiring or energization.
 - Hardware documentation validation PASS — run `48367980878` (POWER_TREE commit `7fb68a4b7e5a671c5872aa5331710606b671fde4`), run `48368065813` (PINOUT commit `aa009489b568dd8fa6f3a2fd3edec87b87d53898`), run `48368141059` (COMPONENT commit `ab40ffe7ecfc18ea3c797e91aba8e2c5dd2f0170`) and run `48368284586` (checkpoint commit `1a48192113c4d6224fc8fd0904467e21ba1d888c`). Each exact-SHA Documentation Validation passed repository tests, task slots, Markdown links and inventory.
+
+## DEC-BRAIN-032 — role-specific ChatGPT prompt budget projection — 2026-12-21
+
+- `Diskusi!` keeps 10 owner messages (1–7 NORMAL, 8 WARNING, 9 TRANSFER REQUIRED, 10 LIMIT REACHED). `Eksekusi Code Full!` and `Eksekusi Build App!` are capped at 5 (1–3 NORMAL, 4 WARNING / complete handoff, 5 LIMIT REACHED).
+- Counters are independent per conversation and never reset, truncated or borrowed on adoption. The local Agent counter stays monotonic and uncapped.
+- Unchanged: `LOGOS-FW-TFT28-TOUCH-001` READY in its original Child Code Full lane, Build App 004 COMPLETED with artifact `15860161922`, tasks 001/002/003 SUPERSEDED, ESP32-S3 Firmware, electrical/thermal/hydraulic and physical-safety gates.

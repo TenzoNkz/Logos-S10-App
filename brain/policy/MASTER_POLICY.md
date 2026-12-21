@@ -266,16 +266,16 @@ The quality target is the smallest correct, evidence-backed result—not the lar
 - **Completion quality.** A polished explanation, green documentation workflow, generated mockup, source-level assertion or successful compile proves only its own scope. Close a task only against its explicit acceptance matrix and the correct evidence class; retain residual risks and NOT RUN items.
 
 
-## Conversation prompt budget — Parent decision adopted 2026-12-01
+## Conversation prompt budget — DEC-BRAIN-032 role-specific budgets (supersedes the 2026-12-01 universal ten-message limit)
 
-This project follows Parent decision `DEC-BRAIN-012` from Brain-Memory policy commit `506b79c6103b28f1f14631dcb5d94bce321fd02d`. Every individual project conversation has a maximum operating budget of **10 owner/user messages**.
+This project follows Parent decision `DEC-BRAIN-012` from Brain-Memory policy commit `506b79c6103b28f1f14631dcb5d94bce321fd02d`. Owner-message budgets are role-specific under Parent `DEC-BRAIN-032`: **`Diskusi!` 10**, **`Eksekusi Code Full!` 5** and **`Eksekusi Build App!` 5**.
 
 - Count each separately submitted owner message once, even if it bundles multiple questions or actions. Assistant replies and tool operations do not count.
 - The counter belongs to this specific conversation. Diskusi!, Eksekusi Code Full! and Eksekusi Build App! each have independent counters. A Parent discussion about this project increments the Parent counter only.
-- The user message that pastes this conversation's complete starter is `1/10`.
-- Append `PROMPT n/10 — STATUS` at the end of every assistant response. Prompts 1–7 are NORMAL; 8 is WARNING; 9 is TRANSFER REQUIRED; 10 is LIMIT REACHED.
-- At 8/10 warn. At 9/10 prepare a complete ready-to-paste Transfer Prompt immediately, preserving task slot/state, exact repository pointers, finished work, blockers, evidence and next authorized action. At 10/10 close only the current bounded request, provide the final handoff and do not start another scope in this conversation.
-- A new conversation begins at 1/10. The transfer should record the source conversation's final count for traceability; never carry the old count into the new chat.
+- The user message that pastes a complete starter is `1/10` for `Diskusi!` and `1/5` for `Eksekusi Code Full!` or `Eksekusi Build App!`.
+- Append `PROMPT n/10 — STATUS` at the end of every `Diskusi!` response and `PROMPT n/5 — STATUS` at the end of every execution response. For `Diskusi!`, prompts 1–7 are NORMAL, 8 is WARNING, 9 is TRANSFER REQUIRED and 10 is LIMIT REACHED. For an execution role, 1–3 are NORMAL, 4 is WARNING and 5 is LIMIT REACHED.
+- Warn at the role's WARNING threshold. At TRANSFER REQUIRED, prepare a complete ready-to-paste Transfer Prompt immediately, preserving task slot/state, exact repository pointers, finished work, blockers, evidence and next authorized action. At LIMIT REACHED, close only the current bounded request, provide the final handoff and do not start another scope in this conversation.
+- A new conversation begins at 1/10 for `Diskusi!` and 1/5 for an execution role. The transfer should record the source conversation's final count for traceability; never carry the old count into the new chat.
 - If the current count cannot be verified from the visible conversation or last marker, report UNVERIFIED rather than guessing.
 - This is a workflow limit intended to control context growth, not a platform-enforced quota or a guarantee against lag, stalls or force-close.
 
@@ -317,7 +317,7 @@ Preserve LOGOS simulation-only behavior, ESP32-S3/Peltier thermal/electrical/hyd
 
 ## DEC-BRAIN-021 — Child App delivery lifecycle, bounded self-repair and separate Release
 
-- Preserve exactly three independent Child conversations: Diskusi!, Eksekusi Code Full! and Eksekusi Build App!, each with its own 10-owner-prompt counter. Do not create a fourth Release chat.
+- Preserve exactly three independent Child conversations: Diskusi!, Eksekusi Code Full! and Eksekusi Build App!, with the role-specific counters of DEC-BRAIN-032 — `Diskusi!` 10 owner messages, `Eksekusi Code Full!` 5 and `Eksekusi Build App!` 5. Do not create a fourth Release chat.
 - Preserve the common sequence: approved Code Full implementation → source-quality CI only → terminal exact-SHA Source Validation SUCCESS → owner-triggered Child Build App → task-scoped self-repair only when explicitly authorized → complete QC and one verified non-publishing APK artifact → a later, separately owner-authorized Release.
 - Code Full completion, Source Validation success and ordinary App pushes must never initiate Android packaging. Initial Build App entry remains the exact owner-authored issue or owner-only workflow_dispatch in the Child Build App lane. Ordinary pushes are no-op.
 - A repair continuation is accepted only for the same unique active BUILD_APP_TASK in IN_PROGRESS, REPAIR_RETRY_ENABLED=YES, a real failing run/job/step record, a task-specific commit marker, a remaining 1–3 repair-cycle budget, and a complete per-commit diff matching exact MODIFY/ADD/DELETE WRITE_SCOPE paths. No wildcards, implicit directories, unlisted metadata or workflow self-writes. WRITE_SCOPE=NONE requires WRITE_OBJECTIVE=NONE and MAX_REPAIR_CYCLES=0.
@@ -334,3 +334,13 @@ This repository owns one independent Agent conversation, local prompt/state pair
 Preserve this legacy LOGOS source and hardware authority, current task slots, product/firmware identity, GPIO/TFT/touch/power/thermal/hydraulic/condensation controls and all physical-safety gates. In particular, `LOGOS-FW-TFT28-TOUCH-001` remains READY in its original Child Code Full lane; this Agent-governance package does not consume, re-scope or execute it. Completed Build App 004 and artifact history remain terminal and unchanged.
 
 Initial Agent state: CHAT_CREATED=false; SESSION_STATUS=NOT STARTED; PROMPT_COUNTER=0; ACTIVE_MODE=NONE. No Agent chat is created by this adoption. The repository-local counter is monotonic, has no fixed 10-message cap and remains subject to platform limits. ChatGPT retains three separate Child chats/starters and their independent maximum-10 counters. DEC-BRAIN-030's global Agent topology is superseded, while its counter and cross-surface continuity semantics remain.
+
+## DEC-BRAIN-032 — role-specific ChatGPT prompt budgets
+
+| ChatGPT conversation role | Maximum | Lifecycle |
+|---|---:|---|
+| `Diskusi!` | 10 | 1–7 NORMAL; 8 WARNING; 9 TRANSFER REQUIRED; 10 LIMIT REACHED / close |
+| `Eksekusi Code Full!` | 5 | 1–3 NORMAL; 4 WARNING / complete handoff; 5 LIMIT REACHED / close |
+| `Eksekusi Build App!` | 5 | 1–3 NORMAL; 4 WARNING / complete handoff; 5 LIMIT REACHED / close |
+
+Adoption changes only the ChatGPT prompt budget. Preserve every LOGOS product requirement, ESP32-S3 Firmware boundary, electrical/thermal/hydraulic control and physical-safety gate, the READY Firmware task `LOGOS-FW-TFT28-TOUCH-001` in its original Child Code Full lane, and Build App 004 COMPLETED evidence with artifact `15860161922`. Counters are never reset, truncated or borrowed; the local Agent counter stays uncapped.

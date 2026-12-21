@@ -41,7 +41,7 @@ Canonical authority and current state:
 
 ## Prompt counter
 
-Each of the three Child conversations has its own maximum of 10 owner/user messages. Its complete starter is prompt 1/10; assistant replies and tool calls do not count. Append `PROMPT n/10 — STATUS` to every assistant reply. Prompt 8 warns, prompt 9 requires a complete ready-to-paste transfer prompt, and prompt 10 closes only the current bounded request and hands off. See the final section of [MASTER_POLICY.md](MASTER_POLICY.md) for the complete lifecycle.
+Each of the three Child conversations has its own role-specific maximum under DEC-BRAIN-032: `Diskusi!` 10 owner messages, `Eksekusi Code Full!` 5 and `Eksekusi Build App!` 5. A complete Diskusi starter is prompt 1/10; an execution starter is prompt 1/5. Assistant replies and tool calls do not count. Append `PROMPT n/10 — STATUS` to every Diskusi reply and `PROMPT n/5 — STATUS` to every execution reply. For `Diskusi!`, prompt 8 warns, prompt 9 requires a complete ready-to-paste transfer prompt and prompt 10 closes only the current bounded request and hands off. For an execution role, prompt 4 warns with complete handoff preparation and prompt 5 closes only the current bounded request and hands off. See the final section of [MASTER_POLICY.md](MASTER_POLICY.md) for the complete lifecycle.
 
 
 ## Historical DEC-BRAIN-017 — superseded by DEC-BRAIN-019
@@ -61,7 +61,7 @@ Parent Diskusi is global Child-Diskusi equivalent; Parent Eksekusi is global Chi
 
 ## DEC-BRAIN-021 — Child App delivery lifecycle, bounded self-repair and separate Release
 
-- Preserve exactly three independent Child conversations: Diskusi!, Eksekusi Code Full! and Eksekusi Build App!, each with its own 10-owner-prompt counter. Do not create a fourth Release chat.
+- Preserve exactly three independent Child conversations: Diskusi!, Eksekusi Code Full! and Eksekusi Build App!, with the role-specific counters of DEC-BRAIN-032 — `Diskusi!` 10 owner messages, `Eksekusi Code Full!` 5 and `Eksekusi Build App!` 5. Do not create a fourth Release chat.
 - Preserve the common sequence: approved Code Full implementation → source-quality CI only → terminal exact-SHA Source Validation SUCCESS → owner-triggered Child Build App → task-scoped self-repair only when explicitly authorized → complete QC and one verified non-publishing APK artifact → a later, separately owner-authorized Release.
 - Code Full completion, Source Validation success and ordinary App pushes must never initiate Android packaging. Initial Build App entry remains the exact owner-authored issue or owner-only workflow_dispatch in the Child Build App lane. Ordinary pushes are no-op.
 - A repair continuation is accepted only for the same unique active BUILD_APP_TASK in IN_PROGRESS, REPAIR_RETRY_ENABLED=YES, a real failing run/job/step record, a task-specific commit marker, a remaining 1–3 repair-cycle budget, and a complete per-commit diff matching exact MODIFY/ADD/DELETE WRITE_SCOPE paths. No wildcards, implicit directories, unlisted metadata or workflow self-writes. WRITE_SCOPE=NONE requires WRITE_OBJECTIVE=NONE and MAX_REPAIR_CYCLES=0.
@@ -76,3 +76,13 @@ Parent Diskusi is global Child-Diskusi equivalent; Parent Eksekusi is global Chi
 Use one Agent conversation bound only to Logos-S10-App. Diskusi, Code Full, Build App and local Firmware (where applicable) are internal modes, never separate Agent subchats. Load the local Agent prompt/state. Preserve independent repository task slots and in particular READY Firmware `LOGOS-FW-TFT28-TOUCH-001`, Build App 004 COMPLETED and all electrical, hardware, thermal and physical-safety gates. Parent delegation requires one exact READY Parent package.
 
 The Agent counter is repository-local, monotonic, counts each owner message once, has no fixed 10-message cap and is subject to platform limits. State starts CHAT_CREATED=false / NOT STARTED / 0 / NONE; no Agent chat is created. ChatGPT retains three separate Child conversations and maximum-10 counters.
+
+## DEC-BRAIN-032 — role-specific ChatGPT prompt budgets
+
+| ChatGPT conversation role | Maximum | Lifecycle |
+|---|---:|---|
+| `Diskusi!` | 10 | 1–7 NORMAL; 8 WARNING; 9 TRANSFER REQUIRED; 10 LIMIT REACHED / close |
+| `Eksekusi Code Full!` | 5 | 1–3 NORMAL; 4 WARNING / complete handoff; 5 LIMIT REACHED / close |
+| `Eksekusi Build App!` | 5 | 1–3 NORMAL; 4 WARNING / complete handoff; 5 LIMIT REACHED / close |
+
+Execution conversations use `PROMPT n/5 — STATUS`; `Diskusi!` continues `PROMPT n/10 — STATUS`. An execution conversation verified below 5 keeps that count under the `n/5` denominator; one at or above 5 closes at the next safe response with a complete handoff. The local Agent counter stays monotonic and uncapped.

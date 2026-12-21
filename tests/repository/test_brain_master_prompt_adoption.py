@@ -37,7 +37,7 @@ class ParentMasterPromptAdoptionTests(unittest.TestCase):
             end = content.index(next_heading, start + len(role_heading)) if next_heading else len(content)
             with self.subTest(role=role_heading):
                 self.assertIn("internally compile", content[start:end])
-        self.assertIn("independent 10-owner-message counter", content)
+        self.assertIn("independent role-specific counter", content)
 
     def test_active_checkpoint_preserves_ready_firmware_task(self):
         checkpoint = read_repo_file("brain/operations/CHAT_TRANSFER.md")
@@ -68,6 +68,44 @@ class ParentMasterPromptAdoptionTests(unittest.TestCase):
         self.assertIn("ACTIVE_MODE | NONE", state)
         self.assertIn("LOGOS-FW-TFT28-TOUCH-001", checkpoint)
         self.assertEqual(3, starters.count("~~~text"))
+    def test_dec_brain_032_role_specific_prompt_budgets(self):
+        agents = (ROOT / "AGENTS.md").read_text(encoding="utf-8")
+        policy = (ROOT / "brain/policy/MASTER_POLICY.md").read_text(encoding="utf-8")
+        rules = (ROOT / "brain/policy/CHAT_RULES.md").read_text(encoding="utf-8")
+        operating = (ROOT / "brain/policy/OPERATING_MODEL.md").read_text(encoding="utf-8")
+        manifest = (ROOT / "brain/maps/REPOSITORY_LOAD_MANIFEST.md").read_text(encoding="utf-8")
+        starters = (ROOT / "brain/operations/CHAT_TRANSFER_PROMPTS.md").read_text(encoding="utf-8")
+        status = (ROOT / "brain/operations/00_WORK_STATUS.md").read_text(encoding="utf-8")
+        checkpoint = (ROOT / "brain/operations/CHAT_TRANSFER.md").read_text(encoding="utf-8")
+        agent_prompt = (ROOT / "brain/operations/AI_AGENT_MASTER_PROMPT.md").read_text(encoding="utf-8")
+
+        for path, text in (
+            ("AGENTS.md", agents),
+            ("brain/policy/MASTER_POLICY.md", policy),
+            ("brain/policy/CHAT_RULES.md", rules),
+            ("brain/policy/OPERATING_MODEL.md", operating),
+            ("brain/maps/REPOSITORY_LOAD_MANIFEST.md", manifest),
+            ("brain/operations/CHAT_TRANSFER_PROMPTS.md", starters),
+            ("brain/operations/00_WORK_STATUS.md", status),
+            ("brain/operations/CHAT_TRANSFER.md", checkpoint),
+            ("brain/operations/AI_AGENT_MASTER_PROMPT.md", agent_prompt),
+        ):
+            with self.subTest(path=path):
+                self.assertIn("DEC-BRAIN-032", text)
+
+        self.assertIn("`Diskusi!` 10", policy)
+        self.assertIn("`Eksekusi Code Full!` 5", policy)
+        self.assertIn("`Eksekusi Build App!` 5", policy)
+
+        self.assertEqual(1, starters.count("COUNTER: 1/10."))
+        self.assertEqual(2, starters.count("COUNTER: 1/5."))
+        self.assertIn("PROMPT n/5", starters)
+
+        # Firmware task and completed build evidence stay intact.
+        self.assertIn("LOGOS-FW-TFT28-TOUCH-001", status)
+        self.assertIn("15860161922", status)
+        self.assertIn("no fixed 10-message cap", agent_prompt)
+
 
 if __name__ == "__main__":
     unittest.main()
