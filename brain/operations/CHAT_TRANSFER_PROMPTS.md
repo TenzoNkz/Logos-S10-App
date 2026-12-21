@@ -4,6 +4,11 @@ All starters below are complete, role-specific entrypoints. Each must be pasted 
 
 Canonical compiler standard: `brain/operations/MASTER_PROMPT_STANDARD.md` (https://github.com/TenzoNkz/Brain-Memory/blob/b5aa9cf2408fe07f9c8557e818c8761a66bf2b2b/brain/operations/MASTER_PROMPT_STANDARD.md). Before substantive work, every role internally compiles ordinary owner language into a role-aware Master Prompt, preserving intent, exact task scope and safety. No prefix is required.
 
+
+## DEC-BRAIN-031 — separate repository Agent
+
+The three role starters below remain unchanged for separate ChatGPT conversations. Logos-S10-App also has one independent local Agent conversation with internal Diskusi, Code Full, Build App and Firmware modes as applicable. Use `brain/operations/AI_AGENT_MASTER_PROMPT.md` and `AI_AGENT_SESSION_STATE.md`; do not create role-based Agent chats or treat this as a global family Agent.
+
 ## 1. Diskusi!
 
 ~~~text
