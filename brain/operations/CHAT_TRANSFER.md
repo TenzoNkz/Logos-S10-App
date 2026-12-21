@@ -4,6 +4,11 @@ Shared checkpoint for three LOGOS Child work specializations: Diskusi!, Eksekusi
 
 <!-- ACTIVE_CHECKPOINT_START -->
 
+
+## DEC-BRAIN-031 — repository-scoped Agent preface
+
+The single Logos-S10-App Agent chat uses local `brain/operations/AI_AGENT_MASTER_PROMPT.md` and `AI_AGENT_SESSION_STATE.md` and contains internal Diskusi, Code Full, Build App and local Firmware modes as applicable. State: CHAT_CREATED=false; SESSION_STATUS=NOT STARTED; PROMPT_COUNTER=0; ACTIVE_MODE=NONE. No Agent chat is created. The independent READY Firmware task `LOGOS-FW-TFT28-TOUCH-001`, completed Build App 004, three existing ChatGPT chats and all safety/physical records remain unchanged. Parent execution may act here only through exact READY Parent package scope.
+
 ## Parent Master Prompt adoption — DEC-BRAIN-026 / DEC-BRAIN-027 — 2026-12-11
 
 - Canonical standard: `brain/operations/MASTER_PROMPT_STANDARD.md` — https://github.com/TenzoNkz/Brain-Memory/blob/b5aa9cf2408fe07f9c8557e818c8761a66bf2b2b/brain/operations/MASTER_PROMPT_STANDARD.md.
