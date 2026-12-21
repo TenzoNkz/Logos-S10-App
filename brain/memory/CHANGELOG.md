@@ -1,3 +1,9 @@
+## 2026-12-21 — Repository-scoped LOGOS S10 Agent — DEC-BRAIN-031
+
+- Added one repository-bound Agent prompt and local session state with internal Diskusi, Code Full, Build App and Firmware modes as applicable.
+- Preserved the READY Firmware packet `LOGOS-FW-TFT28-TOUCH-001`, completed Build App 004/artifact history, three ChatGPT conversations and all local electrical/thermal/hardware/physical-safety rules.
+- Initial Agent state is CHAT_CREATED=false / NOT STARTED / 0 / NONE. No Agent chat, Firmware action, Build App, issue trigger or physical operation was created or performed.
+
 ## 2026-12-11 — Parent unified migration package execution evidence
 
 ## Parent package BRAIN-JE-LOGOS-UNIFIED-MIGRATION-001 — execution evidence — 2026-12-11
