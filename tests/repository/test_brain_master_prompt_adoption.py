@@ -56,5 +56,18 @@ class ParentMasterPromptAdoptionTests(unittest.TestCase):
         self.assertTrue((ROOT / "docs/product/APP_SPECIFICATION.md").is_file())
 
 
+    def test_repository_scoped_agent_preserves_local_firmware_and_chatgpt_roles(self):
+        prompt = read_repo_file("brain/operations/AI_AGENT_MASTER_PROMPT.md")
+        state = read_repo_file("brain/operations/AI_AGENT_SESSION_STATE.md")
+        starters = read_repo_file("brain/operations/CHAT_TRANSFER_PROMPTS.md")
+        checkpoint = read_repo_file("brain/operations/CHAT_TRANSFER.md")
+        self.assertIn("TenzoNkz/Logos-S10-App", prompt)
+        self.assertIn("LOGOS-FW-TFT28-TOUCH-001", prompt)
+        self.assertIn("CHAT_CREATED | false", state)
+        self.assertIn("PROMPT_COUNTER | 0", state)
+        self.assertIn("ACTIVE_MODE | NONE", state)
+        self.assertIn("LOGOS-FW-TFT28-TOUCH-001", checkpoint)
+        self.assertEqual(3, starters.count("~~~text"))
+
 if __name__ == "__main__":
     unittest.main()
