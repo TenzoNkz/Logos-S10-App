@@ -1,6 +1,6 @@
 # Logos S10 — Canonical ChatGPT Transfer Prompts
 
-This repository uses three separate ChatGPT conversations: Diskusi!, Eksekusi Code Full! and Eksekusi Build App!. Each owns an independent counter under DEC-BRAIN-032 / DEC-BRAIN-043: 10 / 5 / 5 owner messages. A starter's 1/n is valid only for a genuinely new chat; recovered chats use the count in their own checkpoint. These are ChatGPT chats, separate from the repository-local Agent.
+This repository uses three separate ChatGPT conversations: Diskusi!, Eksekusi Code Full! and Eksekusi Build App!. Each owns an independent role-specific counter under DEC-BRAIN-032 / DEC-BRAIN-043: 10 / 5 / 5 owner messages. A starter's 1/n is valid only for a genuinely new chat; recovered chats use the count in their own checkpoint. These are ChatGPT chats, separate from the repository-local Agent.
 
 ## DEC-BRAIN-031 — separate repository Agent
 
