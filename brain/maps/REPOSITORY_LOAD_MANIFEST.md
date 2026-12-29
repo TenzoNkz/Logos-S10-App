@@ -65,3 +65,8 @@ Load `brain/operations/AI_AGENT_MASTER_PROMPT.md` and `AI_AGENT_SESSION_STATE.md
 ## DEC-BRAIN-032 — mandatory role-budget governance input
 
 Load DEC-BRAIN-032 with the policy set. ChatGPT owner-message budgets are role-specific: `Diskusi!` 10 with the 8/9/10 lifecycle; `Eksekusi Code Full!` and `Eksekusi Build App!` 5 with 4/5 WARNING and 5/5 LIMIT REACHED. The per-repository Agent counter stays uncapped. This load requirement does not change folder scope or task authorization.
+
+
+## DEC-BRAIN-043 — current ChatGPT Diskusi non-App code authority
+
+Diskusi may edit non-App code such as repository tooling, scripts, validators, generic tests and non-App automation/CI when required by the owner and allowed by the local policy/task. App source, App-owned tests, App build configuration/workflows and every Build App action are excluded. The ChatGPT roles have independent counters 10/5/5. The separate repository Agent modes and counter are unchanged.
