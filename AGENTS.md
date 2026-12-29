@@ -42,10 +42,10 @@ Each workspace is a separate conversation with its own starter and 10-message co
 Preserve exact hardware-identity uncertainty, manufacturer evidence, ESP32-S3 memory/strap/USB/UART/JTAG constraints, Peltier/power/thermal/hydraulic/condensation protections and owner-operated ArduinoDroid flashing. The Flutter App is a local-only simulator. Never claim an App build, Firmware compile, flashing, device or physical validation without matching evidence.
 
 ## Current global work-order role contract
-All roles read the full repository. Child task slots remain distinct. Child Build App may modify only minimum failure-driven paths explicitly listed in WRITE_SCOPE; it has no write scope when the field is NONE. Parent Code Full consumes the exact Code Full phases of a Parent package; Parent Build App consumes the linked Build App phases in its own conversation after source closeout. The legacy Parent Eksekusi! chat may still close its already-consumed task. See DEC-BRAIN-043.
+All roles read the full repository. Child task slots remain distinct. Child Build App may modify only minimum failure-driven paths explicitly listed in WRITE_SCOPE; it has no write scope when the field is NONE. Brain-Memory Parent has exactly two chats under DEC-BRAIN-044: Parent Diskusi! owns all requested non-App files/code, and the single Parent Eksekusi! owns App implementation/source validation plus linked Build App phases in the same conversation and Parent package. This Child retains three local chats under DEC-BRAIN-043.
 
-## DEC-BRAIN-019 — Parent-led execution reset
-Parent Eksekusi Code Full and Parent Eksekusi Build App are separate chats for their exact Parent package phases. The legacy Parent Eksekusi! chat is continuity-only for an already-consumed task. Child Build App remains task-scoped through WRITE_OBJECTIVE/WRITE_SCOPE. Both active Child task slots are NONE; completed tasks remain historical. Product, firmware, thermal/electrical, security, release and physical-safety gates remain binding.
+## DEC-BRAIN-019 — Parent-led execution; historical split-chat interpretation superseded by DEC-BRAIN-044
+Parent now has exactly one Eksekusi! chat for App implementation, source validation and linked Build App phases in one Parent package. The earlier Parent Code Full / Parent Build App separate-chat interpretation is historical and not current. Child Code Full and Child Build App remain separate local chats with task-scoped WRITE_OBJECTIVE/WRITE_SCOPE. Both active Child task slots are NONE; completed tasks remain historical. Product, firmware, thermal/electrical, security, release and physical-safety gates remain binding.
 
 ## DEC-BRAIN-021 — Child App delivery lifecycle
 
@@ -68,7 +68,7 @@ This repository owns one independent Agent conversation, local prompt/state pair
 
 Preserve this legacy LOGOS source and hardware authority, current task slots, product/firmware identity, GPIO/TFT/touch/power/thermal/hydraulic/condensation controls and all physical-safety gates. In particular, `LOGOS-FW-TFT28-TOUCH-001` remains READY in its original Child Code Full lane; this Agent-governance package does not consume, re-scope or execute it. Completed Build App 004 and artifact history remain terminal and unchanged.
 
-Initial Agent state: CHAT_CREATED=false; SESSION_STATUS=NOT STARTED; PROMPT_COUNTER=0; ACTIVE_MODE=NONE. No Agent chat is created by this adoption. The repository-local counter is monotonic, has no fixed 10-message cap and remains subject to platform limits. ChatGPT uses three Parent and three Child chats, each with role budgets Diskusi 10 / Code Full 5 / Build App 5 under DEC-BRAIN-043. DEC-BRAIN-030's global Agent topology is superseded, while its counter and cross-surface continuity semantics remain.
+Initial Agent state: CHAT_CREATED=false; SESSION_STATUS=NOT STARTED; PROMPT_COUNTER=0; ACTIVE_MODE=NONE. No Agent chat is created by this adoption. The repository-local counter is monotonic, has no fixed 10-message cap and remains subject to platform limits. ChatGPT uses two Parent chats under DEC-BRAIN-044 (`Diskusi!` 10 / `Eksekusi!` 5) and three Child chats under DEC-BRAIN-043 (`Diskusi!` 10 / `Eksekusi Code Full!` 5 / `Eksekusi Build App!` 5). DEC-BRAIN-030's global Agent topology is superseded, while its counter and cross-surface continuity semantics remain.
 
 ## DEC-BRAIN-032 — role-specific ChatGPT prompt budgets
 
