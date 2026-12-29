@@ -8,7 +8,7 @@ LOGOS uses three separate conversations with the Parent-approved role boundaries
 
 | Role | Repository permission | Required sequence |
 |---|---|---|
-| Diskusi! | Read/write all paths except `app/**` and `firmware/**` | Research, decide and prepare CODE_WORK_PACKAGE |
+| Diskusi! | Non-App repository code only; exact paths not owned by active Code Full/Build App; Firmware source only when local task/safety rules permit | Research, decide, maintain non-App tooling/docs and prepare CODE_WORK_PACKAGE |
 | Eksekusi Code Full! | Full repository read/write for the approved task | Implement, test and close at exact SHA; then issue BUILD_APP_TASK |
 | Eksekusi Build App! | Task-scoped App/build writes | Execute formatter/checks/tests/build/QC/artifact verification; minimum failure-led repairs only within exact task WRITE_OBJECTIVE/WRITE_SCOPE |
 
@@ -65,3 +65,8 @@ Initial Agent state: CHAT_CREATED=false; SESSION_STATUS=NOT STARTED; PROMPT_COUN
 | `Eksekusi Build App!` | 5 | 1–3 NORMAL; 4 WARNING / complete handoff; 5 LIMIT REACHED / close |
 
 Each conversation keeps its own counter; adoption never resets, truncates or borrows one. Execution starters are 1/5 with 4/5 WARNING and 5/5 LIMIT REACHED. The local Agent counter remains monotonic and uncapped.
+
+
+## DEC-BRAIN-043 — current ChatGPT role routing
+
+LOGOS uses three independent ChatGPT chats with 10/5/5 budgets: Diskusi, Code Full and Build App. Diskusi may directly edit non-App code (scripts, tooling, validators, generic tests, non-App automation/CI and locally permitted Firmware source), but never `app/**`, App-owned tests, App build workflows or Build App actions. It cannot overlap a live Code Full task; in particular `LOGOS-FW-TFT28-TOUCH-001` remains owned by the original Code Full lane. Code Full consumes READY CODE_WORK_PACKAGE and builds/validates exact code scope. Build App consumes linked READY_BUILD_APP_TASK; completed Build App 004 is immutable and no rebuild is implied. The local Agent remains separate and unchanged.
