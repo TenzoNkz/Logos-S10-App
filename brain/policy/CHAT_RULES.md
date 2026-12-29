@@ -29,7 +29,7 @@ Canonical authority and current state:
 - New App/Firmware implementation follows the local Child sequence `Diskusi → CODE_WORK_PACKAGE → Child Code Full exact-SHA source closeout → dependent BUILD_APP_TASK → Child Build App QC/artifact verification`. Parent packages use a separate coordinated lane: one Parent Eksekusi! conversation performs App implementation/source validation and linked Build App phases in sequence under the exact package.
 - Diskusi prepares the complete Code Work Package but does not start an executor. Code Full issues the linked Build App task only after source acceptance and exact-SHA closeout.
 - A standalone Parent-authorized Build App rerun is a narrow separate mode and requires distinct owner authorization for the exact task/SHA, a completed Parent package that was READY before closeout, explicit App path/operation allowlist and successful exact-SHA Source Validation. It is not a general shortcut and does not claim Code Full implementation provenance.
-- Each task slot is independent and may contain at most one READY task. A READY slot does not authorize another lane. IN_PROGRESS work remains in its original conversation. Historical or superseded task IDs and prompts are not authorization.
+- Each task slot is independent and may contain at most one READY task. A READY slot does not authorize another lane. IN_PROGRESS work remains the same task, but its writer is the current ACTIVE lease generation, not the original conversation. Transfer Chat! can release/revoke the old generation and let a new same-role chat claim the same task at its own 1/5. Historical or superseded task IDs and prompts are not authorization.
 - `LOGOS-FLUTTER-001`, `LOGOS-FLUTTER-CODE-002` and `LOGOS-FLUTTER-REBUILD-001` are superseded. The former standalone `LOGOS-APP-DEBUG-BUILD-001` was also superseded on 2026-12-03 by the owner's Code Full-first sequence. Do not revive any of them.
 - The retired `CODE_EXECUTION_TASK` and `APP_EXECUTION_TASK` aliases are never active authorization slots.
 
@@ -96,7 +96,7 @@ Code Full consumes the exact READY `CODE_WORK_PACKAGE`, implements its authorize
 
 ## DEC-BRAIN-045 — Transfer Chat! (normal handoff and deleted-chat recovery)
 
-Canonical Parent protocol: https://github.com/TenzoNkz/Brain-Memory/blob/624fbf35c06376156414737551c78d6473577a4d/brain/operations/EXECUTION_TRANSFER_PROTOCOL.md
+Canonical Parent protocol: https://github.com/TenzoNkz/Brain-Memory/blob/c6103ef88656b7cfc2bae4b11c4384dbb4d0e8d9/brain/operations/EXECUTION_TRANSFER_PROTOCOL.md
 
 - Durable work belongs to task/checkpoint state, not to the old ChatGPT conversation. The same Child task ID, progress, WIP, validation results, retry limits and consumed triggers continue.
 - When the source exists, owner sends `Transfer Chat!`; source checkpoints and releases its lease generation, then a new same-role chat claims the next generation.

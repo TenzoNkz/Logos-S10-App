@@ -8,7 +8,7 @@ The canonical Parent standard is `brain/operations/MASTER_PROMPT_STANDARD.md` (h
 
 ## DEC-BRAIN-045 — Transfer Chat! (normal handoff and deleted-chat recovery)
 
-Canonical Parent protocol: https://github.com/TenzoNkz/Brain-Memory/blob/624fbf35c06376156414737551c78d6473577a4d/brain/operations/EXECUTION_TRANSFER_PROTOCOL.md
+Canonical Parent protocol: https://github.com/TenzoNkz/Brain-Memory/blob/c6103ef88656b7cfc2bae4b11c4384dbb4d0e8d9/brain/operations/EXECUTION_TRANSFER_PROTOCOL.md
 
 - Durable work belongs to task/checkpoint state, not to the old ChatGPT conversation. The same Child task ID, progress, WIP, validation results, retry limits and consumed triggers continue.
 - When the source exists, owner sends `Transfer Chat!`; source checkpoints and releases its lease generation, then a new same-role chat claims the next generation.
@@ -69,7 +69,7 @@ LOGOS has exactly three distinct conversations. Each starter is a complete singl
 - Diagnose and repair every fixable in-scope failure. Rerun affected checks and regressions until acceptance or a genuine blocker; do not weaken tests or electrical/thermal safety rules.
 - Firmware compilation/static verification runs only when explicitly listed and supported by the available toolchain.
 - No ArduinoDroid, flashing/upload, serial/device access, GPIO actuation, load energization or physical work is implied. Those remain owner-operated unless separately authorized with a safety procedure.
-- A new Code Full chat may consume only a READY package. A continuation in the original chat may resume its exact IN_PROGRESS package. A different/new chat must not take over an IN_PROGRESS task.
+- A new Code Full chat consumes a READY package only for first task consumption. A new same-role chat may continue an existing IN_PROGRESS package after an owner Transfer Chat! command and read-back-verified ACTIVE lease claim. The original conversation is not a permanent lock; old/revoked generations cannot write. The same task ID, progress, WIP, validation evidence and retry budget continue.
 
 ### Eksekusi Build App! — single-message task-scoped Flutter build/QC executor
 
@@ -81,13 +81,13 @@ LOGOS has exactly three distinct conversations. Each starter is a complete singl
 - Required source/build evidence includes exact source SHA and recursive tree, Flutter/Dart versions, committed dependency lock, formatting, flutter analyze, flutter test, Android debug APK build, APK SHA-256, exact-SHA GitHub Actions run/job/step/log review, full diff/read-back and repository inventory.
 - The debug APK is a test/install artifact, not a production-signed release. Production signing, Play publication, secrets, physical-device operation and hardware integration require separate explicit owner authorization.
 - The App is local-only unless a later owner-approved architecture decision changes the contract. No BLE, Wi-Fi, USB, serial, network, GPIO, sensor or actuator interface is authorized.
-- A new Build App chat may consume only a complete READY task whose packet records an acceptable source closeout type and exact source SHA. New implementation requires Code Full COMPLETED; standalone Parent reruns require exact owner authorization, completed Parent package/allowlist and exact-SHA Source Validation provenance, with all Code Full provenance fields explicitly NOT APPLICABLE. A continuation in the original chat may resume its exact IN_PROGRESS task. A different/new chat must not take over an IN_PROGRESS task.
+- A new Build App chat consumes a complete READY task for first task consumption, with acceptable source closeout and exact source SHA. New implementation requires Code Full COMPLETED; standalone Parent reruns require exact owner authorization, completed Parent package/allowlist and exact-SHA Source Validation provenance, with all Code Full provenance fields explicitly NOT APPLICABLE. A same-role replacement chat may resume the same IN_PROGRESS Build App task only after Transfer Chat! and an ACTIVE lease claim; it does not create a second task or replay consumed triggers.
 
 ### Shared lane and authorization rules
 
 - CODE_WORK_PACKAGE and BUILD_APP_TASK are independent. A READY task in one slot never authorizes the other.
 - One selected executor consumes only its matching READY slot and leaves the other untouched.
-- Each slot may contain no more than one task in a READY state. IN_PROGRESS belongs to the original executor chat. Completed, superseded or stale tasks cannot be revived by command.
+- Each slot may contain no more than one task in a READY state. IN_PROGRESS belongs to its current ACTIVE lease generation, not to a permanent chat. Transfer Chat! transfers the same task through a new generation; COMPLETED, FAILED, SUPERSEDED or exhausted tasks cannot be revived.
 - The legacy APP_EXECUTION_TASK and CODE_EXECUTION_TASK slots are retired. Do not create, read as current authorization, or dispatch from those aliases.
 - A Parent Brain package may include exact LOGOS paths only when those paths/operations are explicitly listed in its READY checkpoint. It does not silently authorize unlisted paths or override local product/safety requirements.
 - Read live source and connected callers/tests/configuration before editing; fetch current main and target blob SHAs before every write; inspect the full diff and read back every changed path.
@@ -126,7 +126,7 @@ LOGOS has exactly three distinct conversations. Each starter is a complete singl
 - CODE_WORK_PACKAGE may contain at most one task marked READY_FOR_EXECUTION_COMMAND. The Eksekusi Code Full! subchat consumes only CODE_WORK_PACKAGE.
 - BUILD_APP_TASK may contain at most one task marked READY_FOR_BUILD_COMMAND. The Eksekusi Build App! subchat consumes only BUILD_APP_TASK.
 - The task packet heading, slot table row, status marker, command token, and executor prompt must use the exact same slot spelling and READY status. Do not create aliases.
-- Initial dispatch is allowed only when the matching slot is present, complete and READY. A continuation is allowed only in the original dedicated conversation when that exact task is IN_PROGRESS. Never open a parallel executor for an IN_PROGRESS task.
+- Initial dispatch is allowed only when the matching slot is present, complete and READY. A continuation is allowed in a new same-role conversation only after the current lease is TRANSFER_READY and that chat claims/read-backs the next generation as ACTIVE. A stale ACTIVE generation cannot be bypassed, and no parallel ACTIVE lease is permitted.
 - APP_EXECUTION_TASK and CODE_EXECUTION_TASK are historical/superseded aliases and are never active authorization sources.
 - New App/Firmware implementation uses a sequential dependency: CODE_WORK_PACKAGE first, followed by BUILD_APP_TASK only after successful Code Full closeout. The two task slots are never simultaneously used to authorize the same implementation scope, and no subchat may consume both slots. A separate standalone Parent-authorized rerun is not new implementation and must meet the narrow exact-task/exact-SHA contract; it is not a general dependency bypass.
 - Flutter App implementation source and App-owned tests belong to CODE_WORK_PACKAGE / Eksekusi Code Full!. Formatter/analyzer/test execution, Android debug build/QC and artifact verification belong to BUILD_APP_TASK / Eksekusi Build App!. Build App may make only minimum evidence-led repairs under the active task's exact WRITE_OBJECTIVE/WRITE_SCOPE, retry marker and cycle cap. WRITE_SCOPE=NONE remains run-only with zero repair cycles. LOGOS-FLUTTER-001 was superseded as an active dispatch on 2026-12-01; it is historical evidence only and has no grandfathered executor exception. A future Parent-authorized standalone rerun must use a new task ID, new READY packet and explicit owner authorization; it cannot revive that task.

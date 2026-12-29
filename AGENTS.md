@@ -35,7 +35,7 @@ Before substantive work, each role internally compiles ordinary owner language i
 - **Eksekusi Code Full!** — consumes only a READY `CODE_WORK_PACKAGE`; owns approved Flutter App implementation/App-owned tests, ESP32-S3 Firmware as one `.ino` sketch, and explicitly scoped repository implementation/tooling.
 - **Eksekusi Build App!** — Child-local Flutter/Android build, QC and artifact executor. It consumes only one READY `BUILD_APP_TASK` and may make minimum evidence-led repairs only under exact task `WRITE_OBJECTIVE`/`WRITE_SCOPE`. `WRITE_SCOPE=NONE` is run-only. A non-empty scope requires exact path/operation entries, a task-specific commit marker, retry evidence and a declared 1–3 repair-cycle cap (default 3). Initial App build is initiated only by this Build App lane through the exact owner-authored issue payload or owner-only workflow_dispatch declared in its READY task; Code Full completion and ordinary Code Full pushes trigger source-quality CI only and never start APK creation. A follow-up push may run Build App only for explicitly authorized task-marked repair commits when all IN_PROGRESS/retry/failure/scope/cycle gates pass.
 
-Each workspace is a separate conversation with its own starter and 10-message counter. A task already IN_PROGRESS belongs only to its original executor conversation. Never infer authorization from history or an old prompt.
+Each workspace is a separate conversation with its own starter and role-specific counter. A task already IN_PROGRESS belongs to its current ACTIVE lease generation, not its original chat. The owner may transfer it with Transfer Chat!; a new same-role chat claims the next generation via compare-and-swap and exact read-back. A released/revoked chat is fenced out; never infer authorization from history or an old prompt.
 
 ## Safety and product invariants
 
@@ -61,7 +61,7 @@ Parent now has exactly one Eksekusi! chat for App implementation, source validat
 - LOGOS has no approved production Release workflow. Do not invent one, add signing credentials, publish, or automatically release. Any future Release requires separate explicit owner authorization and a separately designed project-local process in the same Child Build App conversation.
 - Firmware, hardware, ESP32-S3, Peltier, power/thermal/hydraulic/condensation, GPIO, BLE/Wi-Fi/USB/serial, ArduinoDroid and all physical-safety requirements remain local and binding. No device, flashing, GPIO or physical operation is authorized by this lifecycle adoption.
 
- 
+
 ## DEC-BRAIN-031 — repository-scoped LOGOS S10 Agent
 
 This repository owns one independent Agent conversation, local prompt/state pair and monotonic counter. Diskusi, Code Full, Build App and Firmware (when applicable) are internal modes in this single Logos-S10-App chat. Do not create role-based Agent subchats, emulate FrostLink or another repository, or assume the Parent Agent identity. Parent delegation is valid only through one exact current READY Parent package naming this repository and the precise task/phase/path/operation/gates.

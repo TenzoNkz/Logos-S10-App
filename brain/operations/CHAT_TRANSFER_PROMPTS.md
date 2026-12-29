@@ -4,13 +4,13 @@ This repository uses three separate ChatGPT conversations: Diskusi!, Eksekusi Co
 
 ## DEC-BRAIN-045 — Transfer Chat! (normal handoff and deleted-chat recovery)
 
-Canonical Parent protocol: https://github.com/TenzoNkz/Brain-Memory/blob/624fbf35c06376156414737551c78d6473577a4d/brain/operations/EXECUTION_TRANSFER_PROTOCOL.md
+Canonical Parent protocol: https://github.com/TenzoNkz/Brain-Memory/blob/c6103ef88656b7cfc2bae4b11c4384dbb4d0e8d9/brain/operations/EXECUTION_TRANSFER_PROTOCOL.md
 
 - Durable work belongs to task/checkpoint state, not to the old ChatGPT conversation. The same Child task ID, progress, WIP, validation results, retry limits and consumed triggers continue.
 - When the source exists, owner sends `Transfer Chat!`; source checkpoints and releases its lease generation, then a new same-role chat claims the next generation.
 - When source was deleted/unavailable, owner sends the normal same-role starter plus `Transfer Chat!` in the new chat. Destination re-fetches live GitHub/task/CI/side-effect state, revokes unavailable old generation, increments and claims the same task.
 - Do not require old source 5/5 closeout. A genuinely new chat starts its own 1/n counter; old counter is audit history only.
-- New chat must read back its lease as ACTIVE before writing. Old/revoked generations cannot write. Never duplicate tasks, reset IN_PROGRESS or replay consumed triggers.
+- New chat must read back its lease as ACTIVE before writing. If the lease is already TRANSFER_READY, claim the same generation idempotently; never increment twice. A compare-and-swap race loser re-fetches and stops if another chat is ACTIVE. Old/revoked generations cannot write. Never duplicate tasks, reset IN_PROGRESS or replay consumed triggers.
 - This transfer rule does not alter LOGOS Firmware READY task `LOGOS-FW-TFT28-TOUCH-001`, Build App 004 completion/artifact, or owner-only compile/flash/physical gates.
 
 ## DEC-BRAIN-031 — separate repository Agent
