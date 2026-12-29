@@ -86,3 +86,10 @@ The Agent counter is repository-local, monotonic, counts each owner message once
 | `Eksekusi Build App!` | 5 | 1–3 NORMAL; 4 WARNING / complete handoff; 5 LIMIT REACHED / close |
 
 Execution conversations use `PROMPT n/5 — STATUS`; `Diskusi!` continues `PROMPT n/10 — STATUS`. An execution conversation verified below 5 keeps that count under the `n/5` denominator; one at or above 5 closes at the next safe response with a complete handoff. The local Agent counter stays monotonic and uncapped.
+
+
+## DEC-BRAIN-043 — current Diskusi/code/build boundaries
+
+Diskusi may modify non-App code when the owner requests it: repository tooling, scripts, validators, generic tests, non-App workflows/automation and Firmware source only when the exact paths are not owned by a live Code Full task and the local safety rules permit. It must not modify `app/**`, App-owned tests, App build/packaging/release configuration or App validation/build workflows, and never runs Build App. The READY Firmware task `LOGOS-FW-TFT28-TOUCH-001` remains in its original Code Full lane and must not be taken by Diskusi.
+
+Code Full consumes the exact READY `CODE_WORK_PACKAGE`, implements its authorized App/Firmware/non-App source and test paths, and runs source validation. Build App consumes only a linked READY `BUILD_APP_TASK`; `LOGOS-APP-DEBUG-BUILD-004` is COMPLETED and must not be repeated. No LOGOS production Release workflow or authority exists. Preserve the local SIM-only App, all electrical/thermal/hydraulic/condensation controls, owner-operated flashing and physical safety. The three ChatGPT counters are independent (10/5/5); Agent topology remains unchanged.
