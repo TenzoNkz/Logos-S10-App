@@ -4,11 +4,11 @@ This repository uses three separate ChatGPT conversations: Diskusi!, Eksekusi Co
 
 ## DEC-BRAIN-045 — Transfer Chat! (normal handoff and deleted-chat recovery)
 
-Canonical Parent protocol: https://github.com/TenzoNkz/Brain-Memory/blob/90e201eafa4bfc6691a33539cf87e1b081d88e7f/brain/operations/EXECUTION_TRANSFER_PROTOCOL.md
+Canonical Parent protocol: https://github.com/TenzoNkz/Brain-Memory/blob/main/brain/operations/EXECUTION_TRANSFER_PROTOCOL.md
 
 - Durable work belongs to task/checkpoint state, not to the old ChatGPT conversation. The same Child task ID, progress, WIP, validation results, retry limits and consumed triggers continue.
-- When the source exists, owner sends `Transfer Chat!`; source checkpoints and releases its lease generation, then a new same-role chat claims the next generation.
-- When source was deleted/unavailable, owner sends the normal same-role starter plus `Transfer Chat!` in the new chat. Destination re-fetches live GitHub/task/CI/side-effect state, revokes unavailable old generation, increments and claims the same task.
+- Normal handoff: source sends `Transfer Chat!` once, checkpoints/releases its generation and stops. The new same-role starter automatically claims the pending `TRANSFER_READY` generation; no second command is required.
+- Deleted/unavailable source: owner opens the new same-role chat and sends its starter plus one `Transfer Chat!` command. Destination re-fetches live task/CI/side-effect state, revokes the old ACTIVE generation if present, then claims the same task. If already `TRANSFER_READY`, it claims that generation unchanged; never increment twice.
 - Do not require old source 5/5 closeout. A genuinely new chat starts its own 1/n counter; old counter is audit history only.
 - New chat must read back its lease as ACTIVE before writing. If the lease is already TRANSFER_READY, claim the same generation idempotently; never increment twice. A compare-and-swap race loser re-fetches and stops if another chat is ACTIVE. Old/revoked generations cannot write. Never duplicate tasks, reset IN_PROGRESS or replay consumed triggers.
 - This transfer rule does not alter LOGOS Firmware READY task `LOGOS-FW-TFT28-TOUCH-001`, Build App 004 completion/artifact, or owner-only compile/flash/physical gates.
