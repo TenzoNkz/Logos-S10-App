@@ -2,16 +2,20 @@
 
 This repository uses three separate ChatGPT conversations: Diskusi!, Eksekusi Code Full! and Eksekusi Build App!. Each owns an independent role-specific counter under DEC-BRAIN-032 / DEC-BRAIN-043: 10 / 5 / 5 owner messages. A starter's 1/n is valid only for a genuinely new chat; recovered chats use the count in their own checkpoint. These are ChatGPT chats, separate from the repository-local Agent. The canonical automatic-compilation source is brain/operations/MASTER_PROMPT_STANDARD.md.
 
-## DEC-BRAIN-045 — Transfer Chat! (normal handoff and deleted-chat recovery)
+## DEC-BRAIN-045 — single-command task lease handoff
 
-Canonical Parent protocol: https://github.com/TenzoNkz/Brain-Memory/blob/main/brain/operations/EXECUTION_TRANSFER_PROTOCOL.md
+Canonical Parent transfer protocol (live main): https://github.com/TenzoNkz/Brain-Memory/blob/main/brain/operations/EXECUTION_TRANSFER_PROTOCOL.md
 
-- Durable work belongs to task/checkpoint state, not to the old ChatGPT conversation. The same Child task ID, progress, WIP, validation results, retry limits and consumed triggers continue.
-- Normal handoff: source sends `Transfer Chat!` once, checkpoints/releases its generation and stops. The new same-role starter automatically claims the pending `TRANSFER_READY` generation; no second command is required.
-- Deleted/unavailable source: owner opens the new same-role chat and sends its starter plus one `Transfer Chat!` command. Destination re-fetches live task/CI/side-effect state, revokes the old ACTIVE generation if present, then claims the same task. If already `TRANSFER_READY`, it claims that generation unchanged; never increment twice.
-- Do not require old source 5/5 closeout. A genuinely new chat starts its own 1/n counter; old counter is audit history only.
-- New chat must read back its lease as ACTIVE before writing. If the lease is already TRANSFER_READY, claim the same generation idempotently; never increment twice. A compare-and-swap race loser re-fetches and stops if another chat is ACTIVE. Old/revoked generations cannot write. Never duplicate tasks, reset IN_PROGRESS or replay consumed triggers.
-- This transfer rule does not alter LOGOS Firmware READY task `LOGOS-FW-TFT28-TOUCH-001`, Build App 004 completion/artifact, or owner-only compile/flash/physical gates.
+- Durable task/package identity and progress belong to the bounded GitHub checkpoint, not to a ChatGPT chat. Each active execution task has exactly one current machine-readable lease. The lease is the only write lock; historical chat names, counters and old "sole writer" notes are not.
+- The lease must appear first inside the active bounded `CHAT_TRANSFER.md` execution region. `ACTIVE` for the exact generation/role/repository is the only write authority. `TRANSFER_READY` means no writer and permits the destination to claim. `RELEASED` and `REVOKED` generations are permanently fenced.
+- Normal handoff: source chat receives `Transfer Chat!` once, checkpoints progress/WIP/tests/validations/retries and all side effects, commits its generation as RELEASED plus the next generation as TRANSFER_READY, then stops. The new same-role starter automatically claims that pending generation; do not ask the owner for a second command.
+- Deleted/unavailable source: owner opens the new same-role chat and pastes its starter plus exactly one `Transfer Chat!` command. Destination re-fetches live main, lease, task, CI, triggers and artifacts; if the old lease is ACTIVE it commits REVOKED + one next TRANSFER_READY generation, and if already TRANSFER_READY it reuses that exact generation. Never increment twice.
+- Every transition and claim uses latest-main compare-and-swap (`expected_sha`, `force=false`) and exact read-back. Competing claimants: only one wins; losers re-fetch and stop. Do not write task paths or perform side effects until the destination lease is verified ACTIVE.
+- Do not require the old source's final 5/5 message. A genuinely new destination starts its own role counter at 1/5 (or 1/10 for Diskusi); the source counter is historical only. No counter transfer, task reset, replacement ID, duplicate task or replayed one-shot trigger.
+- Preserve the same task IDs/status/progress, exact allowlist, WIP blobs, validation evidence, retry/cycle limits, issue/trigger/workflow state and artifact/release history. Transfer changes the session only. A terminal COMPLETED, FAILED, SUPERSEDED or exhausted task is never reopened by transfer.
+- Parent-owned tasks remain governed by the Parent lease. Do not create a second Child lease for a Parent-owned task or paths. Transfers are same-role only; Code Full → Build App remains a task-phase transition.
+- GitHub cannot detect that a ChatGPT chat was deleted or create the new chat. The owner opens the same-role destination and supplies the command/starter described above.
+- This does not alter Firmware task `LOGOS-FW-TFT28-TOUCH-001` (READY in its original Child Code Full lane), completed Build App task `LOGOS-APP-DEBUG-BUILD-004`, artifact `15860161922`, or any compile/flash/hardware/physical authorization.
 
 ## DEC-BRAIN-031 — separate repository Agent
 
