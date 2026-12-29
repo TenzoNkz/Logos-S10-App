@@ -68,6 +68,30 @@ class ParentMasterPromptAdoptionTests(unittest.TestCase):
         self.assertIn("ACTIVE_MODE | NONE", state)
         self.assertIn("LOGOS-FW-TFT28-TOUCH-001", checkpoint)
         self.assertEqual(3, starters.count("~~~text"))
+    def test_dec_brain_043_diskusi_can_change_non_app_code_but_not_active_app_or_firmware_tasks(self):
+        agents = read_repo_file("AGENTS.md")
+        manifest = read_repo_file("brain/maps/REPOSITORY_LOAD_MANIFEST.md")
+        policy = read_repo_file("brain/policy/MASTER_POLICY.md")
+        starters = read_repo_file("brain/operations/CHAT_TRANSFER_PROMPTS.md")
+        checkpoint = read_repo_file("brain/operations/CHAT_TRANSFER.md")
+        for content in (agents, manifest, policy):
+            self.assertIn("DEC-BRAIN-043", content)
+            self.assertIn("non-App code", content)
+        diskusi = starters.split("~~~text\\nDiskusi!\\n", 1)[1].split("~~~", 1)[0]
+        code_full = starters.split("~~~text\\nEksekusi Code Full!\\n", 1)[1].split("~~~", 1)[0]
+        build_app = starters.split("~~~text\\nEksekusi Build App!\\n", 1)[1].split("~~~", 1)[0]
+        self.assertIn("validators", diskusi)
+        self.assertIn("generic/repository tests", diskusi)
+        self.assertIn("LOGOS-FW-TFT28-TOUCH-001", diskusi)
+        self.assertIn("must not edit any path", diskusi)
+        self.assertIn("CODE_WORK_PACKAGE", code_full)
+        self.assertIn("Firmware", code_full)
+        self.assertIn("BUILD_APP_TASK", build_app)
+        self.assertIn("Do not rebuild", build_app)
+        self.assertIn("LOGOS-FW-TFT28-TOUCH-001", checkpoint)
+        self.assertIn("READY_FOR_EXECUTION_COMMAND", checkpoint)
+        self.assertEqual(3, starters.count("~~~text"))
+
     def test_dec_brain_032_role_specific_prompt_budgets(self):
         agents = (ROOT / "AGENTS.md").read_text(encoding="utf-8")
         policy = (ROOT / "brain/policy/MASTER_POLICY.md").read_text(encoding="utf-8")
