@@ -326,7 +326,7 @@ Preserve LOGOS simulation-only behavior, ESP32-S3/Peltier thermal/electrical/hyd
 - LOGOS has no approved production Release workflow. Do not invent one, add signing credentials, publish, or automatically release. Any future Release requires separate explicit owner authorization and a separately designed project-local process in the same Child Build App conversation.
 - Firmware, hardware, ESP32-S3, Peltier, power/thermal/hydraulic/condensation, GPIO, BLE/Wi-Fi/USB/serial, ArduinoDroid and all physical-safety requirements remain local and binding. No device, flashing, GPIO or physical operation is authorized by this lifecycle adoption.
 
- 
+
 ## DEC-BRAIN-031 — repository-scoped LOGOS S10 Agent
 
 This repository owns one independent Agent conversation, local prompt/state pair and monotonic counter. Diskusi, Code Full, Build App and Firmware (when applicable) are internal modes in this single Logos-S10-App chat. Do not create role-based Agent subchats, emulate FrostLink or another repository, or assume the Parent Agent identity. Parent delegation is valid only through one exact current READY Parent package naming this repository and the precise task/phase/path/operation/gates.

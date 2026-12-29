@@ -70,7 +70,7 @@ Parent Diskusi is the global coordination and non-App code lane across Parent an
 - LOGOS has no approved production Release workflow. Do not invent one, add signing credentials, publish, or automatically release. Any future Release requires separate explicit owner authorization and a separately designed project-local process in the same Child Build App conversation.
 - Firmware, hardware, ESP32-S3, Peltier, power/thermal/hydraulic/condensation, GPIO, BLE/Wi-Fi/USB/serial, ArduinoDroid and all physical-safety requirements remain local and binding. No device, flashing, GPIO or physical operation is authorized by this lifecycle adoption.
 
- 
+
 ## DEC-BRAIN-031 — one local LOGOS Agent; ChatGPT remains three chats
 
 Use one Agent conversation bound only to Logos-S10-App. Diskusi, Code Full, Build App and local Firmware (where applicable) are internal modes, never separate Agent subchats. Load the local Agent prompt/state. Preserve independent repository task slots and in particular READY Firmware `LOGOS-FW-TFT28-TOUCH-001`, Build App 004 COMPLETED and all electrical, hardware, thermal and physical-safety gates. Parent delegation requires one exact READY Parent package.
