@@ -20,7 +20,7 @@ Canonical authority and current state:
 
 ## Three independent Child workspaces
 
-- **Diskusi!** may read/write all repository paths except `app/**` and `firmware/**`. It owns requirements, research, design, safety records, ordinary repository maintenance and preparation of complete implementation packages. It never modifies App/Firmware implementation source or App-owned tests.
+- **Diskusi!** may read/write non-App repository code: tooling, scripts, validators, generic tests, non-App automation/CI and Firmware source only where local safety/task rules permit and no active Code Full task owns the exact path. It must not modify `app/**`, App-owned tests, App build/packaging/release configuration or App validation/build workflows; it never executes Build App.
 - **Eksekusi Code Full!** consumes only one READY `CODE_WORK_PACKAGE`. It owns the approved Flutter App source and App-owned tests, ESP32-S3 Firmware as one `.ino` sketch, and explicitly scoped repository implementation/tooling.
 - **Eksekusi Build App!** consumes only one READY Child-local `BUILD_APP_TASK`. It performs Flutter/Android checks, Debug APK/QC and artifact verification. Minimum evidence-led repairs are permitted only under exact task WRITE_OBJECTIVE/WRITE_SCOPE; WRITE_SCOPE=NONE is run-only. A non-empty scope requires a task marker, retry evidence and a 1–3 cycle cap (default 3).
 
