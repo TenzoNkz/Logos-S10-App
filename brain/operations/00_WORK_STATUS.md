@@ -1,3 +1,11 @@
+## DEC-BRAIN-043 — ChatGPT three-lane adoption — 2026-12-29
+
+- ChatGPT roles: Diskusi! 10, Eksekusi Code Full! 5, Eksekusi Build App! 5. Counters are independent per actual conversation; a 1/n starter is for a genuinely new chat only.
+- Diskusi can modify non-App code (scripts/tooling/validators/generic tests/non-App automation and Firmware source only when no active Code Full task owns those paths and local safety permits). App source, App-owned tests, App build configuration/workflows and all Build App operations remain excluded.
+- Firmware task LOGOS-FW-TFT28-TOUCH-001 remains READY in its original Child Code Full lane and its task packet/allowlist is unchanged. Diskusi must not overlap its active writer.
+- BUILD_APP_TASK LOGOS-APP-DEBUG-BUILD-004 remains COMPLETED; artifact 15860161922 is preserved. No rebuild or Release is started or implied.
+- This was a governance/starter/test update only. No App/Firmware source, build workflow dispatch, APK/AAB, signing/Release, Firmware compile/flash, OTA, device, hardware or physical action occurred.
+
 ## DEC-BRAIN-031 — repository-scoped LOGOS Agent projection
 
 - Local Agent prompt/state: `brain/operations/AI_AGENT_MASTER_PROMPT.md` / `AI_AGENT_SESSION_STATE.md`.
