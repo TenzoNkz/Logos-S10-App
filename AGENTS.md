@@ -79,3 +79,8 @@ Initial Agent state: CHAT_CREATED=false; SESSION_STATUS=NOT STARTED; PROMPT_COUN
 | `Eksekusi Build App!` | 5 | 1–3 NORMAL; 4 WARNING / complete handoff; 5 LIMIT REACHED / close |
 
 Counters are independent per conversation and never reset, truncated or borrowed on adoption. The local Agent counter stays monotonic and uncapped. Only the ChatGPT prompt budget changes; ESP32-S3 Firmware, electrical/thermal/hydraulic and physical-safety controls are unchanged.
+
+
+## DEC-BRAIN-043 — current ChatGPT three-lane roles
+
+Use three separate chats with canonical starters: `Diskusi!` (10), `Eksekusi Code Full!` (5), `Eksekusi Build App!` (5). Diskusi may modify non-App code only; it cannot overlap the active Firmware Code Full task `LOGOS-FW-TFT28-TOUCH-001`, and it cannot edit App source/tests/build workflows or perform Build App. Code Full consumes the exact READY CODE_WORK_PACKAGE; Build App consumes linked READY_BUILD_APP_TASK and does not rebuild completed task 004 without a new owner-authorized task. Preserve local SIM-only App boundary, Firmware safety and owner-operated flashing.
