@@ -8,6 +8,8 @@ Logos S10 has one repository-bound Agent with internal modes and an uncapped mon
 
 ## 1. Diskusi!
 
+Before acting, internally compile every ordinary owner request and the current live task into a role-aware Master Prompt using the Parent standard. Preserve owner intent and current task ownership.
+
 ~~~text
 Diskusi!
 
@@ -39,6 +41,8 @@ CONTINUE:
 
 ## 2. Eksekusi Code Full!
 
+Before acting, internally compile every ordinary owner request and the current live task into a role-aware Master Prompt using the Parent standard. Preserve owner intent and current task ownership.
+
 ~~~text
 Eksekusi Code Full!
 
@@ -63,6 +67,8 @@ CONTINUE:
 ~~~
 
 ## 3. Eksekusi Build App!
+
+Before acting, internally compile every ordinary owner request and the current live task into a role-aware Master Prompt using the Parent standard. Preserve owner intent and current task ownership.
 
 ~~~text
 Eksekusi Build App!
