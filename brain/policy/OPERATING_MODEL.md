@@ -14,7 +14,7 @@ LOGOS uses three separate conversations with the Parent-approved role boundaries
 
 Build App may commit only minimum evidence-led repairs required by an observed failing step and the active task's exact WRITE_OBJECTIVE/WRITE_SCOPE. The workflow verifies every changed path and operation, the task-specific commit marker, retry evidence and declared cycle cap. WRITE_SCOPE=NONE is run-only with zero repair cycles; no static folder-level repair allowlist applies.
 
-Task sequence: Diskusi → CODE_WORK_PACKAGE → Code Full exact-SHA closeout → Child-local BUILD_APP_TASK → Build App QC/artifact verification. Build App may make only task-scoped minimum repairs under exact WRITE_OBJECTIVE/WRITE_SCOPE. Parent Eksekusi is global Code Full and never runs App builds.
+Task sequence: Diskusi → CODE_WORK_PACKAGE → Code Full exact-SHA closeout → Child-local BUILD_APP_TASK → Build App QC/artifact verification. Build App may make only task-scoped minimum repairs under exact WRITE_OBJECTIVE/WRITE_SCOPE. Parent Code Full and Parent Build App are separate chats for the exact corresponding phases of one Parent package; the active legacy Parent Eksekusi! session retains only its already-consumed task.
 
 
 ## DEC-BRAIN-017 — current global execution-lane contract — 2026-12-03
@@ -29,7 +29,7 @@ This current Parent-approved contract supersedes older contradictory role, folde
 - Shared findings must be reported to Parent with source provenance and assessed for every registered Child; each Child records FIXED, NOT_APPLICABLE with evidence, or UNVERIFIED/blocker.
 
 ## DEC-BRAIN-019 role clarification
-Parent Diskusi is global Child-Diskusi equivalent; Parent Eksekusi is global Child Code Full and never runs App builds. Child Build App is Child-local and task-scoped, not universally read-only. Preserve LOGOS local-only simulator and electrical/thermal/hydraulic/firmware safety boundaries.
+Parent Diskusi is the global coordination/non-App code lane; Parent Code Full and Parent Build App consume their own named phases from one family-wide Parent package. Child Build App is Child-local and task-scoped, not universally read-only. Preserve LOGOS local-only simulator and electrical/thermal/hydraulic/firmware safety boundaries.
 
 ## DEC-BRAIN-020 — source CI and Build App trigger separation
 
@@ -54,7 +54,7 @@ This repository owns one independent Agent conversation, local prompt/state pair
 
 Preserve this legacy LOGOS source and hardware authority, current task slots, product/firmware identity, GPIO/TFT/touch/power/thermal/hydraulic/condensation controls and all physical-safety gates. In particular, `LOGOS-FW-TFT28-TOUCH-001` remains READY in its original Child Code Full lane; this Agent-governance package does not consume, re-scope or execute it. Completed Build App 004 and artifact history remain terminal and unchanged.
 
-Initial Agent state: CHAT_CREATED=false; SESSION_STATUS=NOT STARTED; PROMPT_COUNTER=0; ACTIVE_MODE=NONE. No Agent chat is created by this adoption. The repository-local counter is monotonic, has no fixed 10-message cap and remains subject to platform limits. ChatGPT retains three separate Child chats/starters and their independent maximum-10 counters. DEC-BRAIN-030's global Agent topology is superseded, while its counter and cross-surface continuity semantics remain.
+Initial Agent state: CHAT_CREATED=false; SESSION_STATUS=NOT STARTED; PROMPT_COUNTER=0; ACTIVE_MODE=NONE. No Agent chat is created by this adoption. The repository-local counter is monotonic, has no fixed 10-message cap and remains subject to platform limits. ChatGPT retains three separate Parent and three separate Child chats/starters with independent role counters 10/5/5 under DEC-BRAIN-043. DEC-BRAIN-030's global Agent topology is superseded, while its counter and cross-surface continuity semantics remain.
 
 ## DEC-BRAIN-032 — role-specific ChatGPT prompt budgets
 
