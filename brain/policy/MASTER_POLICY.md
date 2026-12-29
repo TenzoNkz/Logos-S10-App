@@ -6,6 +6,18 @@ This file is the sole operating, permission, safety and interaction-lifecycle au
 
 The canonical Parent standard is `brain/operations/MASTER_PROMPT_STANDARD.md` (https://github.com/TenzoNkz/Brain-Memory/blob/b5aa9cf2408fe07f9c8557e818c8761a66bf2b2b/brain/operations/MASTER_PROMPT_STANDARD.md). Every ordinary owner request is internally compiled into a complete role-aware Master Prompt before substantive work. Preserve intent and live context. Resolve objective, active role, exact scope, invariants, execution/recovery plan and evidence. The compiler never changes the active conversation, creates task readiness, adds permissions or bypasses product/physical-safety controls. No special prefix is required.
 
+## DEC-BRAIN-045 — Transfer Chat! (normal handoff and deleted-chat recovery)
+
+Canonical Parent protocol: https://github.com/TenzoNkz/Brain-Memory/blob/624fbf35c06376156414737551c78d6473577a4d/brain/operations/EXECUTION_TRANSFER_PROTOCOL.md
+
+- Durable work belongs to task/checkpoint state, not to the old ChatGPT conversation. The same Child task ID, progress, WIP, validation results, retry limits and consumed triggers continue.
+- When the source exists, owner sends `Transfer Chat!`; source checkpoints and releases its lease generation, then a new same-role chat claims the next generation.
+- When source was deleted/unavailable, owner sends the normal same-role starter plus `Transfer Chat!` in the new chat. Destination re-fetches live GitHub/task/CI/side-effect state, revokes unavailable old generation, increments and claims the same task.
+- Do not require old source 5/5 closeout. A genuinely new chat starts its own 1/n counter; old counter is audit history only.
+- New chat must read back its lease as ACTIVE before writing. Old/revoked generations cannot write. Never duplicate tasks, reset IN_PROGRESS or replay consumed triggers.
+- This transfer rule does not alter LOGOS Firmware READY task `LOGOS-FW-TFT28-TOUCH-001`, Build App 004 completion/artifact, or owner-only compile/flash/physical gates.
+
+
 ## 1. Project identity and authority
 
 - Project: Logos S10 — Peltier Watercooling System.

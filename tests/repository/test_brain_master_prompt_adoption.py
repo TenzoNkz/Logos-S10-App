@@ -136,5 +136,21 @@ class ParentMasterPromptAdoptionTests(unittest.TestCase):
         self.assertIn("no fixed 10-message cap", agent_prompt)
 
 
+
+
+class TransferChatAdoptionTests(unittest.TestCase):
+    def test_parent_execution_transfer_protocol_is_loaded_by_all_child_roles(self):
+        starter = read_repo_file("brain/operations/CHAT_TRANSFER_PROMPTS.md")
+        rules = read_repo_file("brain/policy/CHAT_RULES.md")
+        policy = read_repo_file("brain/policy/MASTER_POLICY.md")
+        expected = "624fbf35c06376156414737551c78d6473577a4d"
+        for content in (starter, rules, policy):
+            self.assertIn("Transfer Chat!", content)
+            self.assertIn("DEC-BRAIN-045", content)
+            self.assertIn(expected, content)
+            self.assertIn("recovery", content.lower())
+        self.assertIn("LOGOS-FW-TFT28-TOUCH-001", starter)
+        self.assertIn("15860161922", starter)
+
 if __name__ == "__main__":
     unittest.main()

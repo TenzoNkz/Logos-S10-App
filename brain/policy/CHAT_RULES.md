@@ -94,6 +94,18 @@ Diskusi may modify non-App code when the owner requests it: repository tooling, 
 
 Code Full consumes the exact READY `CODE_WORK_PACKAGE`, implements its authorized App/Firmware/non-App source and test paths, and runs source validation. Build App consumes only a linked READY `BUILD_APP_TASK`; `LOGOS-APP-DEBUG-BUILD-004` is COMPLETED and must not be repeated. No LOGOS production Release workflow or authority exists. Preserve the local SIM-only App, all electrical/thermal/hydraulic/condensation controls, owner-operated flashing and physical safety. The three ChatGPT counters are independent (10/5/5); Agent topology remains unchanged.
 
+## DEC-BRAIN-045 — Transfer Chat! (normal handoff and deleted-chat recovery)
+
+Canonical Parent protocol: https://github.com/TenzoNkz/Brain-Memory/blob/624fbf35c06376156414737551c78d6473577a4d/brain/operations/EXECUTION_TRANSFER_PROTOCOL.md
+
+- Durable work belongs to task/checkpoint state, not to the old ChatGPT conversation. The same Child task ID, progress, WIP, validation results, retry limits and consumed triggers continue.
+- When the source exists, owner sends `Transfer Chat!`; source checkpoints and releases its lease generation, then a new same-role chat claims the next generation.
+- When source was deleted/unavailable, owner sends the normal same-role starter plus `Transfer Chat!` in the new chat. Destination re-fetches live GitHub/task/CI/side-effect state, revokes unavailable old generation, increments and claims the same task.
+- Do not require old source 5/5 closeout. A genuinely new chat starts its own 1/n counter; old counter is audit history only.
+- New chat must read back its lease as ACTIVE before writing. Old/revoked generations cannot write. Never duplicate tasks, reset IN_PROGRESS or replay consumed triggers.
+- This transfer rule does not alter LOGOS Firmware READY task `LOGOS-FW-TFT28-TOUCH-001`, Build App 004 completion/artifact, or owner-only compile/flash/physical gates.
+
+
 ## Mandatory response footer — all Child ChatGPT conversations
 
 Every assistant response in this Child repository's `Diskusi!`, `Eksekusi Code Full!` and `Eksekusi Build App!` conversations must end with two routing lines:

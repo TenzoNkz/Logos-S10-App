@@ -2,6 +2,17 @@
 
 This repository uses three separate ChatGPT conversations: Diskusi!, Eksekusi Code Full! and Eksekusi Build App!. Each owns an independent role-specific counter under DEC-BRAIN-032 / DEC-BRAIN-043: 10 / 5 / 5 owner messages. A starter's 1/n is valid only for a genuinely new chat; recovered chats use the count in their own checkpoint. These are ChatGPT chats, separate from the repository-local Agent. The canonical automatic-compilation source is brain/operations/MASTER_PROMPT_STANDARD.md.
 
+## DEC-BRAIN-045 — Transfer Chat! (normal handoff and deleted-chat recovery)
+
+Canonical Parent protocol: https://github.com/TenzoNkz/Brain-Memory/blob/624fbf35c06376156414737551c78d6473577a4d/brain/operations/EXECUTION_TRANSFER_PROTOCOL.md
+
+- Durable work belongs to task/checkpoint state, not to the old ChatGPT conversation. The same Child task ID, progress, WIP, validation results, retry limits and consumed triggers continue.
+- When the source exists, owner sends `Transfer Chat!`; source checkpoints and releases its lease generation, then a new same-role chat claims the next generation.
+- When source was deleted/unavailable, owner sends the normal same-role starter plus `Transfer Chat!` in the new chat. Destination re-fetches live GitHub/task/CI/side-effect state, revokes unavailable old generation, increments and claims the same task.
+- Do not require old source 5/5 closeout. A genuinely new chat starts its own 1/n counter; old counter is audit history only.
+- New chat must read back its lease as ACTIVE before writing. Old/revoked generations cannot write. Never duplicate tasks, reset IN_PROGRESS or replay consumed triggers.
+- This transfer rule does not alter LOGOS Firmware READY task `LOGOS-FW-TFT28-TOUCH-001`, Build App 004 completion/artifact, or owner-only compile/flash/physical gates.
+
 ## DEC-BRAIN-031 — separate repository Agent
 
 Logos S10 has one repository-bound Agent with internal modes and an uncapped monotonic Agent counter. Use brain/operations/AI_AGENT_MASTER_PROMPT.md and AI_AGENT_SESSION_STATE.md. Do not create role-based Agent subchats or borrow ChatGPT counters.
