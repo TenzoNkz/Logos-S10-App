@@ -1,6 +1,6 @@
 # Logos S10 — Canonical ChatGPT Transfer Prompts
 
-This repository uses three separate ChatGPT conversations: Diskusi!, Eksekusi Code Full! and Eksekusi Build App!. Each owns an independent role-specific counter under DEC-BRAIN-032 / DEC-BRAIN-043: 10 / 5 / 5 owner messages. A starter's 1/n is valid only for a genuinely new chat; recovered chats use the count in their own checkpoint. These are ChatGPT chats, separate from the repository-local Agent.
+This repository uses three separate ChatGPT conversations: Diskusi!, Eksekusi Code Full! and Eksekusi Build App!. Each owns an independent role-specific counter under DEC-BRAIN-032 / DEC-BRAIN-043: 10 / 5 / 5 owner messages. A starter's 1/n is valid only for a genuinely new chat; recovered chats use the count in their own checkpoint. These are ChatGPT chats, separate from the repository-local Agent. The canonical automatic-compilation source is brain/operations/MASTER_PROMPT_STANDARD.md.
 
 ## DEC-BRAIN-031 — separate repository Agent
 
@@ -36,7 +36,7 @@ CONTINUE:
 - Preserve LOGOS as a local-only SIM App with exactly its two primary destinations; demo data must remain labelled SIM and must not imply physical telemetry or safe cooling. Preserve all electrical, power, thermal, hydraulic, condensation and interlock controls.
 - Firmware source edits do not authorize ArduinoDroid compile, BIN generation, flashing/upload, OTA, BLE/device, USB/serial/GPIO, actuator/load energization or physical testing.
 - Preserve Build App task 004 as COMPLETED with artifact 15860161922. Do not rebuild or publish any Release; LOGOS has no approved production Release workflow.
-- Persist discussion-owned decisions/docs/state only. Preserve existing task IDs, active writer, counters and consumed triggers; read back every change. No secrets, credentials, private reasoning or transcripts.
+- Persist discussion-owned decisions/docs/state only. Preserve existing task IDs, active writer, counters and consumed triggers; read back every change. No secrets, credentials, private reasoning or transcripts. End each Diskusi response with PROMPT n/10 — STATUS.
 ~~~
 
 ## 2. Eksekusi Code Full!
@@ -63,7 +63,7 @@ CONTINUE:
 - App source and App-owned tests may be implemented only when a separate exact App CODE_WORK_PACKAGE authorizes them. Preserve local-only SIM-only behavior, exactly Control and Lighting destinations, no network/BLE/device interfaces and no false telemetry/safety claims.
 - Add regression coverage. Run appropriate repository/host tests and exact-SHA Validation/Documentation workflows. Repair observed in-scope failures autonomously; amend exact adjacent paths before writing when DEC-BRAIN-028 requires.
 - Do not run Build App, make APK/AAB artifacts, sign/publish, invoke ArduinoDroid, compile/flash Firmware, OTA, serial/device/GPIO, load energization or physical validation.
-- Persist exact commits, changed paths, tests, run/job/step outcomes, blocker and next action, then read back each file.
+- Persist exact commits, changed paths, tests, run/job/step outcomes, blocker and next action, then read back each file. End each Code Full response with PROMPT n/5 — STATUS.
 ~~~
 
 ## 3. Eksekusi Build App!
@@ -91,5 +91,5 @@ CONTINUE:
 - Verify APK identity, exactly-one file, size, SHA-256, artifact visibility, independent download and byte-for-byte equality when required.
 - LOGOS has no approved production Release workflow. Do not create/sign/publish a Release or AAB. No Play/Firebase publication.
 - No Firmware compile/flash, ArduinoDroid, OTA, BLE/network/device, USB/serial/GPIO, energized load, hardware or physical testing.
-- Persist exact evidence and terminal task state; do not reuse consumed tasks/triggers or modify completed history.
+- Persist exact evidence and terminal task state; do not reuse consumed tasks/triggers or modify completed history. End each Build App response with PROMPT n/5 — STATUS.
 ~~~
