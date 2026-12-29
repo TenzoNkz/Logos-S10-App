@@ -75,7 +75,7 @@ Parent Diskusi is the global coordination/non-App code lane; Parent Code Full an
 
 Use one Agent conversation bound only to Logos-S10-App. Diskusi, Code Full, Build App and local Firmware (where applicable) are internal modes, never separate Agent subchats. Load the local Agent prompt/state. Preserve independent repository task slots and in particular READY Firmware `LOGOS-FW-TFT28-TOUCH-001`, Build App 004 COMPLETED and all electrical, hardware, thermal and physical-safety gates. Parent delegation requires one exact READY Parent package.
 
-The Agent counter is repository-local, monotonic, counts each owner message once, has no fixed 10-message cap and is subject to platform limits. State starts CHAT_CREATED=false / NOT STARTED / 0 / NONE; no Agent chat is created. ChatGPT has three Parent and three Child conversations with role-specific counters Diskusi 10 / Code Full 5 / Build App 5 under DEC-BRAIN-043.
+The Agent counter is repository-local, monotonic, counts each owner message once, has no fixed 10-message cap and is subject to platform limits. State starts CHAT_CREATED=false / NOT STARTED / 0 / NONE; no Agent chat is created. Brain-Memory Parent has exactly two ChatGPT conversations under DEC-BRAIN-044 (`Diskusi!` 10 / `Eksekusi!` 5). Each registered Child repository, including this repo, retains three separate local conversations under DEC-BRAIN-043 (`Diskusi!` 10 / `Eksekusi Code Full!` 5 / `Eksekusi Build App!` 5).
 
 ## DEC-BRAIN-032 — role-specific ChatGPT prompt budgets
 
@@ -93,3 +93,15 @@ Execution conversations use `PROMPT n/5 — STATUS`; `Diskusi!` continues `PROMP
 Diskusi may modify non-App code when the owner requests it: repository tooling, scripts, validators, generic tests, non-App workflows/automation and Firmware source only when the exact paths are not owned by a live Code Full task and the local safety rules permit. It must not modify `app/**`, App-owned tests, App build/packaging/release configuration or App validation/build workflows, and never runs Build App. The READY Firmware task `LOGOS-FW-TFT28-TOUCH-001` remains in its original Code Full lane and must not be taken by Diskusi.
 
 Code Full consumes the exact READY `CODE_WORK_PACKAGE`, implements its authorized App/Firmware/non-App source and test paths, and runs source validation. Build App consumes only a linked READY `BUILD_APP_TASK`; `LOGOS-APP-DEBUG-BUILD-004` is COMPLETED and must not be repeated. No LOGOS production Release workflow or authority exists. Preserve the local SIM-only App, all electrical/thermal/hydraulic/condensation controls, owner-operated flashing and physical safety. The three ChatGPT counters are independent (10/5/5); Agent topology remains unchanged.
+
+## Mandatory response footer — all Child ChatGPT conversations
+
+Every assistant response in this Child repository's `Diskusi!`, `Eksekusi Code Full!` and `Eksekusi Build App!` conversations must end with two routing lines:
+
+```text
+Next: <the correct next chat/action, naming this Child repository and role>
+Prompt: n/10 — <STATUS>   # Diskusi!
+Prompt: n/5 — <STATUS>    # Code Full! or Build App!
+```
+
+Use the actual owner-message count for that one local Child conversation only. Assistant replies/tool calls do not increment it. Diskusi: 1–7 NORMAL, 8 WARNING, 9 TRANSFER REQUIRED, 10 LIMIT REACHED/close. Execution: 1–3 NORMAL, 4 WARNING/complete handoff, 5 LIMIT REACHED/close. Do not reset, borrow or infer counters; use UNVERIFIED when the live count is not proven. Name the Parent role when the next action returns to Brain-Memory, and include the Child repository/role when the next action remains local. Parent topology is separate: Parent has only Diskusi! and Eksekusi!; Child retains these three local chats.

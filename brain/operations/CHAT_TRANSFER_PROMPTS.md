@@ -93,3 +93,15 @@ CONTINUE:
 - No Firmware compile/flash, ArduinoDroid, OTA, BLE/network/device, USB/serial/GPIO, energized load, hardware or physical testing.
 - Persist exact evidence and terminal task state; do not reuse consumed tasks/triggers or modify completed history. End each Build App response with PROMPT n/5 — STATUS.
 ~~~
+
+## Mandatory response footer — all Child ChatGPT conversations
+
+Every assistant response in this Child repository's `Diskusi!`, `Eksekusi Code Full!` and `Eksekusi Build App!` conversations must end with two routing lines:
+
+```text
+Next: <the correct next chat/action, naming this Child repository and role>
+Prompt: n/10 — <STATUS>   # Diskusi!
+Prompt: n/5 — <STATUS>    # Code Full! or Build App!
+```
+
+Use the actual owner-message count for that one local Child conversation only. Assistant replies/tool calls do not increment it. Diskusi: 1–7 NORMAL, 8 WARNING, 9 TRANSFER REQUIRED, 10 LIMIT REACHED/close. Execution: 1–3 NORMAL, 4 WARNING/complete handoff, 5 LIMIT REACHED/close. Do not reset, borrow or infer counters; use UNVERIFIED when the live count is not proven. Name the Parent role when the next action returns to Brain-Memory, and include the Child repository/role when the next action remains local. Parent topology is separate: Parent has only Diskusi! and Eksekusi!; Child retains these three local chats.
