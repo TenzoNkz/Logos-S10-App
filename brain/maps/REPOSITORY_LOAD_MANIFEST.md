@@ -6,9 +6,9 @@ This file is the recursive loading map for live `main`. A folder's load scope is
 
 Fetch live `main` and the complete recursive Git tree; require `truncated=false`. Read `brain/operations/MASTER_PROMPT_STANDARD.md` (https://github.com/TenzoNkz/Brain-Memory/blob/b5aa9cf2408fe07f9c8557e818c8761a66bf2b2b/brain/operations/MASTER_PROMPT_STANDARD.md), then `brain/policy/MASTER_POLICY.md`, `brain/policy/OPERATING_MODEL.md`, `brain/policy/CHAT_RULES.md`, status, active checkpoint, starters, memory index, project state, handover, Parent integration pointer, layout profile and this manifest.
 
-## Diskusi!
+## Diskusi! — non-App code
 
-Load all repository areas recursively, including `brain/**`, `docs/**`, `evidence/**`, `hardware/**`, `.agents/**`, `.github/**`, `scripts/**` and `tests/**`. Diskusi may edit all paths EXCEPT `app/**` and `firmware/**`.
+Load all repository areas recursively, including `brain/**`, `docs/**`, `evidence/**`, `hardware/**`, `.agents/**`, `.github/**`, `scripts/**`, `tests/**`, `app/**` and `firmware/**` for read context. Diskusi may edit non-App code: tooling, scripts, validators, generic/repository tests, non-App automation/CI and Firmware source only when no active Code Full task owns those exact paths and local safety/task rules permit. It must not modify `app/**`, App-owned tests, App build/packaging/release configuration or App validation/build workflows; it never executes Build App. The current READY Firmware task `LOGOS-FW-TFT28-TOUCH-001` remains with its original Code Full owner, so Diskusi must not touch its allowlist.
 
 ## Eksekusi Code Full!
 
