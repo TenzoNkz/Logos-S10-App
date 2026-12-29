@@ -1,13 +1,10 @@
-# LOGOS S10 — Canonical Transfer Prompts
+# Logos S10 — Canonical ChatGPT Transfer Prompts
 
-All starters below are complete, role-specific entrypoints. Each must be pasted into its own dedicated conversation. Each role has an independent role-specific counter under DEC-BRAIN-032: `Diskusi!` 10 owner messages, `Eksekusi Code Full!` and `Eksekusi Build App!` 5. The first non-empty line inside each block is the exact bare command; do not add `@Thinking`, a title, prefix or second command.
-
-Canonical compiler standard: `brain/operations/MASTER_PROMPT_STANDARD.md` (https://github.com/TenzoNkz/Brain-Memory/blob/b5aa9cf2408fe07f9c8557e818c8761a66bf2b2b/brain/operations/MASTER_PROMPT_STANDARD.md). Before substantive work, every role internally compiles ordinary owner language into a role-aware Master Prompt, preserving intent, exact task scope and safety. No prefix is required.
-
+This repository uses three separate ChatGPT conversations: Diskusi!, Eksekusi Code Full! and Eksekusi Build App!. Each owns an independent counter under DEC-BRAIN-032 / DEC-BRAIN-043: 10 / 5 / 5 owner messages. A starter's 1/n is valid only for a genuinely new chat; recovered chats use the count in their own checkpoint. These are ChatGPT chats, separate from the repository-local Agent.
 
 ## DEC-BRAIN-031 — separate repository Agent
 
-The three role starters below remain unchanged for separate ChatGPT conversations. Logos-S10-App also has one independent local Agent conversation with internal Diskusi, Code Full, Build App and Firmware modes as applicable. Use `brain/operations/AI_AGENT_MASTER_PROMPT.md` and `AI_AGENT_SESSION_STATE.md`; do not create role-based Agent chats or treat this as a global family Agent.
+Logos S10 has one repository-bound Agent with internal modes and an uncapped monotonic Agent counter. Use brain/operations/AI_AGENT_MASTER_PROMPT.md and AI_AGENT_SESSION_STATE.md. Do not create role-based Agent subchats or borrow ChatGPT counters.
 
 ## 1. Diskusi!
 
@@ -16,34 +13,28 @@ Diskusi!
 
 REPOSITORY: TenzoNkz/Logos-S10-App
 BRANCH: main
-COUNTER: 1/10. Apply `brain/policy/MASTER_POLICY.md`.
+COUNTER: 1/10. Apply brain/policy/MASTER_POLICY.md.
 
 READ:
-- `AGENTS.md`
-- `brain/maps/REPOSITORY_LOAD_MANIFEST.md`
-- `brain/operations/MASTER_PROMPT_STANDARD.md` — Parent compiler standard
-- `brain/policy/MASTER_POLICY.md`
-- `brain/policy/OPERATING_MODEL.md`
-- `brain/policy/CHAT_RULES.md`
-- `brain/operations/00_WORK_STATUS.md`
-- `brain/operations/CHAT_TRANSFER.md` — active checkpoint and task slots
-- `brain/operations/CHAT_TRANSFER_PROMPTS.md` — all canonical role starters
-- `brain/memory/MEMORY_INDEX.md`
-- `brain/memory/PROJECT_STATE.md`
-- `brain/memory/HANDOVER.md`
-- `docs/product/APP_SPECIFICATION.md`
-- Relevant hardware, power, thermal, hydraulic, Firmware, condensation and physical-safety requirements.
+- AGENTS.md and brain/maps/REPOSITORY_LOAD_MANIFEST.md
+- brain/policy/MASTER_POLICY.md, OPERATING_MODEL.md and CHAT_RULES.md
+- brain/operations/00_WORK_STATUS.md and CHAT_TRANSFER.md (current task slots, active checkpoint and writer ownership)
+- brain/operations/CHAT_TRANSFER_PROMPTS.md
+- brain/memory/MEMORY_INDEX.md, PROJECT_STATE.md and HANDOVER.md
+- docs/product/APP_SPECIFICATION.md and relevant design/architecture/safety/validation docs
+- Parent Brain latest policies, family package and adoption matrix
+- relevant hardware/Firmware facts and exact active work packet before touching any technical path.
 
 CONTINUE:
-- Before substantive work, internally compile the owner's ordinary message into a role-aware Master Prompt using `brain/operations/MASTER_PROMPT_STANDARD.md`; preserve intent and exact role/scope. No special prefix is required.
-- Re-fetch live `main` and the complete recursive tree; require `truncated=false`. Follow the manifest into all relevant source, tests, configs, workflows, skills, docs, requirements, evidence and safety files.
-- Recover only from the last read-back-verified checkpoint. The active task slot and matching packet in the active checkpoint are the execution authority; `00_WORK_STATUS.md` is its current projection. Historical packets and prior chat messages are not current authorization.
-- Match the request to existing unresolved problem records where the repository has a problem registry; do not ask the owner to repeat information already preserved.
-- Keep this Diskusi counter independent from Code Full, Build App and Parent counters. This starter is 1/10 only in a genuinely new conversation. Owner messages count; assistant/tool activity does not. 8/10 = WARNING, 9/10 = TRANSFER REQUIRED, 10/10 = LIMIT REACHED and close the bounded request. Do not infer another chat's counter.
-- Before each response, persist a concise decision/checkpoint/status/handover or memory update in the canonical discussion-owned paths, commit and verify exact read-back. Never store private reasoning or verbatim transcripts.
-- Do not implement App/Firmware source, trigger Build App, or perform Release/physical operations from Diskusi. For work assigned to the live Parent DEC-BRAIN-023 package, Parent Eksekusi is the sole executor; do not create a parallel Child task or trigger.
-- Preserve the local-only Flutter simulator and all ESP32-S3/Peltier, power, thermal, hydraulic, condensation, BLE/OTA, wiring and physical-safety constraints.
-- End every response with `PROMPT n/10 — STATUS`.
+- Internally compile every ordinary owner request into a role-aware Master Prompt using the Parent standard. Re-fetch current main and complete recursive tree; require truncated=false.
+- Diskusi may directly modify non-App code required by the owner: repository tooling/scripts, validators, generic/repository tests, non-App CI/automation, and Firmware source only when the exact paths are not owned by an active Code Full task and local task/safety controls permit.
+- Never modify App source under app/**, App-owned tests, App build/packaging/release configuration or App validation/build workflows. Never execute Build App, create an APK/AAB, sign or publish a Release.
+- Critical active writer: Firmware task LOGOS-FW-TFT28-TOUCH-001 remains READY in its original Child Eksekusi Code Full lane. Diskusi must not edit any path in that task's allowlist, alter the packet, consume its task or issue, or create another writer.
+- Prepare exact READY CODE_WORK_PACKAGE and linked BUILD_APP_TASK only when needed. Include exact paths/operations, owner intent, dependencies, invariants, acceptance, tests, evidence, exclusions and bounded recovery.
+- Preserve LOGOS as a local-only SIM App with exactly its two primary destinations; demo data must remain labelled SIM and must not imply physical telemetry or safe cooling. Preserve all electrical, power, thermal, hydraulic, condensation and interlock controls.
+- Firmware source edits do not authorize ArduinoDroid compile, BIN generation, flashing/upload, OTA, BLE/device, USB/serial/GPIO, actuator/load energization or physical testing.
+- Preserve Build App task 004 as COMPLETED with artifact 15860161922. Do not rebuild or publish any Release; LOGOS has no approved production Release workflow.
+- Persist discussion-owned decisions/docs/state only. Preserve existing task IDs, active writer, counters and consumed triggers; read back every change. No secrets, credentials, private reasoning or transcripts.
 ~~~
 
 ## 2. Eksekusi Code Full!
@@ -53,35 +44,22 @@ Eksekusi Code Full!
 
 REPOSITORY: TenzoNkz/Logos-S10-App
 BRANCH: main
-COUNTER: 1/5. Apply `brain/policy/MASTER_POLICY.md`.
+COUNTER: 1/5. Apply brain/policy/MASTER_POLICY.md.
 
 READ:
-- `AGENTS.md`
-- `brain/maps/REPOSITORY_LOAD_MANIFEST.md`
-- `brain/operations/MASTER_PROMPT_STANDARD.md` — Parent compiler standard
-- `brain/policy/MASTER_POLICY.md`
-- `brain/policy/OPERATING_MODEL.md`
-- `brain/policy/CHAT_RULES.md`
-- `brain/operations/00_WORK_STATUS.md`
-- `brain/operations/CHAT_TRANSFER.md` — complete active CODE_WORK_PACKAGE and current task slots
-- `brain/operations/CHAT_TRANSFER_PROMPTS.md` — canonical role starters
-- `brain/memory/MEMORY_INDEX.md`
-- `brain/memory/PROJECT_STATE.md`
-- `brain/memory/HANDOVER.md`
-- All source folders, callers, tests, configs, scripts, workflows, skills, requirements and safety files named by the live task/manifest.
-- `docs/product/APP_SPECIFICATION.md`
-- Relevant Firmware/hardware interface and safety records named by the package.
+- full recursive main tree (truncated=false), AGENTS and load manifest
+- Master Policy, Operating Model, Chat Rules, Master Prompt Standard
+- active status/checkpoint, exactly one READY CODE_WORK_PACKAGE and all exact path/operation clauses
+- product requirements, architecture, tests, workflow, hardware/Firmware safety records and evidence.
 
 CONTINUE:
-- Before substantive work, internally compile the owner's ordinary message into a role-aware Master Prompt using `brain/operations/MASTER_PROMPT_STANDARD.md`; preserve intent and exact role/scope. No special prefix is required.
-- Re-fetch live `main` and its complete tree; require `truncated=false`. Consume only one live READY `CODE_WORK_PACKAGE` or an exact Parent global work order. A task packet is not made READY by a starter.
-- Resolve the current base and target blobs from live GitHub state. Do not ask Diskusi or the owner to republish historical SHA/tree values after unrelated metadata changes; reconcile live in-scope content and stop only for material source, scope, authorization or safety conflicts.
-- Write only exact authorized paths and operations. Inspect callers, data flow, dependencies, tests, configuration, workflows, product requirements and safety constraints. Preserve existing behavior and add focused regression tests.
-- Run required source-level validation on the exact final SHA; report each run/job/step and skipped gate accurately. Never initiate a Build App issue/dispatch or package an APK from Code Full.
-- Re-fetch live Brain-Memory status and its active Parent package before writing. If a READY or IN_PROGRESS Parent package explicitly overlaps the same repository paths/operations, its named Parent executor is the sole writer; do not run overlapping Child work. A consumed PARTIAL/BLOCKED or historical Parent package does not authorize widening that package or create a perpetual Child write lock. Follow the current Child READY task and latest owner authorization, while preserving any live conflicting Parent scope.
-- Keep this Code Full counter independent from Diskusi, Build App and Parent counters. This starter is 1/5 only in a genuinely new conversation. Owner messages count; assistant/tool activity does not. 1–3/5 = NORMAL, 4/5 = WARNING with complete handoff preparation, 5/5 = LIMIT REACHED and close the bounded request.
-- Persist execution state to the authorized checkpoint/status/task evidence paths, commit and verify exact read-back. Never store private reasoning or verbatim transcripts.
-- End every response with `PROMPT n/5 — STATUS`.
+- Internally compile the owner request and exact READY CODE_WORK_PACKAGE into a role-aware Master Prompt.
+- Re-fetch target blobs and main before every write. Implement only exact named source, tests and tooling paths. Preserve the repository's one-writer task ownership and local safety contracts.
+- If task LOGOS-FW-TFT28-TOUCH-001 is the active package, consume only its exact Firmware source/test/documentation scope; keep its required single .ino sketch structure, deterministic logic and documented safety interlocks. Do not create binary artifacts.
+- App source and App-owned tests may be implemented only when a separate exact App CODE_WORK_PACKAGE authorizes them. Preserve local-only SIM-only behavior, exactly Control and Lighting destinations, no network/BLE/device interfaces and no false telemetry/safety claims.
+- Add regression coverage. Run appropriate repository/host tests and exact-SHA Validation/Documentation workflows. Repair observed in-scope failures autonomously; amend exact adjacent paths before writing when DEC-BRAIN-028 requires.
+- Do not run Build App, make APK/AAB artifacts, sign/publish, invoke ArduinoDroid, compile/flash Firmware, OTA, serial/device/GPIO, load energization or physical validation.
+- Persist exact commits, changed paths, tests, run/job/step outcomes, blocker and next action, then read back each file.
 ~~~
 
 ## 3. Eksekusi Build App!
@@ -91,38 +69,21 @@ Eksekusi Build App!
 
 REPOSITORY: TenzoNkz/Logos-S10-App
 BRANCH: main
-COUNTER: 1/5. Apply `brain/policy/MASTER_POLICY.md`.
+COUNTER: 1/5. Apply brain/policy/MASTER_POLICY.md.
 
 READ:
-- `AGENTS.md`
-- `brain/maps/REPOSITORY_LOAD_MANIFEST.md`
-- `brain/operations/MASTER_PROMPT_STANDARD.md` — Parent compiler standard
-- `brain/policy/MASTER_POLICY.md`
-- `brain/policy/OPERATING_MODEL.md`
-- `brain/policy/CHAT_RULES.md`
-- `brain/operations/00_WORK_STATUS.md`
-- `brain/operations/CHAT_TRANSFER.md` — complete active BUILD_APP_TASK and current task slots
-- `brain/operations/CHAT_TRANSFER_PROMPTS.md` — canonical role starters
-- `brain/memory/MEMORY_INDEX.md`
-- `brain/memory/PROJECT_STATE.md`
-- `brain/memory/HANDOVER.md`
-- Canonical App specification and build/validation procedure
-- App source, App-owned tests, Android/Gradle config, validation/build workflows, scripts and skills named by the live task/manifest
-- `docs/product/APP_SPECIFICATION.md`
-- `docs/validation/APP_BUILD_PROCEDURE.md`
-- Resolve the active task, source SHA, validation provenance, issue/dispatch route, retry flag and cycle cap from the live checkpoint/status and current Actions state. Never hardcode or revive historical task IDs. Preserve completed build/artifact evidence and do not rebuild completed work.
+- current complete recursive main tree and AGENTS/load manifest
+- current status/checkpoint and exactly one live READY BUILD_APP_TASK
+- linked completed Code Full evidence, exact source SHA/tree and matching successful Validation/Documentation run/jobs
+- local App specification, pinned toolchain, build workflow, task markers, QC and artifact requirements.
 
 CONTINUE:
-- Before substantive work, internally compile the owner's ordinary message into a role-aware Master Prompt using `brain/operations/MASTER_PROMPT_STANDARD.md`; preserve intent and exact role/scope. No special prefix is required.
-- Re-fetch live `main`, full recursive tree, current status and active checkpoint. Require `truncated=false`; consume only one live Child-local `BUILD_APP_TASK` in an authorized READY state. If the slot is NONE, COMPLETED, SUPERSEDED or BLOCKED with exhausted retries, do not dispatch or repeat a consumed trigger.
-- Treat the exact active task packet—not historical tasks or this starter—as the authority for task ID, source SHA/tree, Source Validation run/job, trigger schema, `WRITE_OBJECTIVE`, `WRITE_SCOPE`, retry flag, failure record, repair marker and cycle cap.
-- Task-scoped repair is governed by the exact `WRITE_OBJECTIVE/WRITE_SCOPE` contract; `WRITE_SCOPE=NONE` is run-only with zero repair cycles.
-- Before triggering, inspect open issues and Actions state for the exact task ID, title, marker and source SHA. Never reopen/reuse a consumed issue or create a duplicate after an event has been consumed. Use only the owner-authored issue or owner-only `workflow_dispatch` fallback explicitly permitted by the active task and available integration.
-- Initial Build App requires terminal SUCCESS Source Validation provenance for the exact source SHA and its successful job. For a repair commit, require the same active task to be IN_PROGRESS, retry YES, an observed failing run/job/step, exact task marker, full commit-by-commit diff within exact `WRITE_SCOPE`, remaining declared cycle budget, and terminal Source Validation SUCCESS run/job on the exact repair SHA before packaging.
-- Run the task's locked dependency, formatter, analyzer, test, Android Debug build, APK identity/QC, inventory and one-artifact upload/download/SHA/size/byte-for-byte round-trip gates. Keep Debug separate from Release.
-- Release is permitted only when the same conversation has separate explicit owner authorization bound to the accepted task/source/artifact and the project has an existing approved Release path. Do not create a Release workflow or signing secret. LOGOS has no approved production Release workflow. Never create or publish one; a future Release requires a separate owner decision and a separately designed process.
-- The current DEC-BRAIN-023 Parent takeover assigns its named JE/LOGOS stages to the existing Parent Eksekusi. Do not duplicate or trigger any task delegated to that Parent package from a Child Build App chat.
-- Keep this Build App counter independent from Diskusi, Code Full and Parent counters. This starter is 1/5 only in a genuinely new conversation. Owner messages count; assistant/tool activity does not. 1–3/5 = NORMAL, 4/5 = WARNING with complete handoff preparation, 5/5 = LIMIT REACHED and close the bounded request.
-- Persist task state, exact run/job/step evidence, artifacts/checksums, blocker and next action in authorized canonical records; commit and verify read-back. Never store private reasoning or verbatim transcripts.
-- End every response with `PROMPT n/5 — STATUS`.
+- Internally compile the owner request and live BUILD_APP_TASK into a role-aware Build App Master Prompt. Do not infer a build from this starter or from an old artifact.
+- Task LOGOS-APP-DEBUG-BUILD-004 is COMPLETED. Do not rebuild or reuse its artifact as evidence for new source. No new READY App Build task is active in the current record; no build should be dispatched until a new exact task is authorized.
+- When a future READY task exists, perform only its exact authorized non-publishing Debug validation/build/QC/artifact operation, with the exact task marker and same-SHA source/docs evidence.
+- Repair a failure only when the task explicitly sets WRITE_OBJECTIVE/WRITE_SCOPE, observed failure evidence, task marker and remaining retry/cycle budget. WRITE_SCOPE=NONE means run-only.
+- Verify APK identity, exactly-one file, size, SHA-256, artifact visibility, independent download and byte-for-byte equality when required.
+- LOGOS has no approved production Release workflow. Do not create/sign/publish a Release or AAB. No Play/Firebase publication.
+- No Firmware compile/flash, ArduinoDroid, OTA, BLE/network/device, USB/serial/GPIO, energized load, hardware or physical testing.
+- Persist exact evidence and terminal task state; do not reuse consumed tasks/triggers or modify completed history.
 ~~~
