@@ -8,7 +8,7 @@ The canonical Parent standard is `brain/operations/MASTER_PROMPT_STANDARD.md` (h
 
 ## DEC-BRAIN-045 — Transfer Chat! (normal handoff and deleted-chat recovery)
 
-Canonical Parent protocol: https://github.com/TenzoNkz/Brain-Memory/blob/c6103ef88656b7cfc2bae4b11c4384dbb4d0e8d9/brain/operations/EXECUTION_TRANSFER_PROTOCOL.md
+Canonical Parent protocol: https://github.com/TenzoNkz/Brain-Memory/blob/90e201eafa4bfc6691a33539cf87e1b081d88e7f/brain/operations/EXECUTION_TRANSFER_PROTOCOL.md
 
 - Durable work belongs to task/checkpoint state, not to the old ChatGPT conversation. The same Child task ID, progress, WIP, validation results, retry limits and consumed triggers continue.
 - When the source exists, owner sends `Transfer Chat!`; source checkpoints and releases its lease generation, then a new same-role chat claims the next generation.

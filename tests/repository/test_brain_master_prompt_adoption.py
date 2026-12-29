@@ -143,7 +143,7 @@ class TransferChatAdoptionTests(unittest.TestCase):
         starter = read_repo_file("brain/operations/CHAT_TRANSFER_PROMPTS.md")
         rules = read_repo_file("brain/policy/CHAT_RULES.md")
         policy = read_repo_file("brain/policy/MASTER_POLICY.md")
-        expected = "624fbf35c06376156414737551c78d6473577a4d"
+        expected = "brain/operations/EXECUTION_TRANSFER_PROTOCOL.md"
         for content in (starter, rules, policy):
             self.assertIn("Transfer Chat!", content)
             self.assertIn("DEC-BRAIN-045", content)
