@@ -26,7 +26,7 @@ Canonical authority and current state:
 
 ## Task sequence and authorization
 
-- New App/Firmware implementation follows `Diskusi → CODE_WORK_PACKAGE → Code Full exact-SHA source closeout → dependent BUILD_APP_TASK → Child Build App QC/artifact verification`. Parent Code Full and Parent Build App are separate chats for matching phases in one Parent package; the existing legacy Parent Eksekusi! remains only for its already-consumed task.
+- New App/Firmware implementation follows the local Child sequence `Diskusi → CODE_WORK_PACKAGE → Child Code Full exact-SHA source closeout → dependent BUILD_APP_TASK → Child Build App QC/artifact verification`. Parent packages use a separate coordinated lane: one Parent Eksekusi! conversation performs App implementation/source validation and linked Build App phases in sequence under the exact package.
 - Diskusi prepares the complete Code Work Package but does not start an executor. Code Full issues the linked Build App task only after source acceptance and exact-SHA closeout.
 - A standalone Parent-authorized Build App rerun is a narrow separate mode and requires distinct owner authorization for the exact task/SHA, a completed Parent package that was READY before closeout, explicit App path/operation allowlist and successful exact-SHA Source Validation. It is not a general shortcut and does not claim Code Full implementation provenance.
 - Each task slot is independent and may contain at most one READY task. A READY slot does not authorize another lane. IN_PROGRESS work remains in its original conversation. Historical or superseded task IDs and prompts are not authorization.
@@ -56,7 +56,7 @@ Historical record: DEC-BRAIN-017 established the first Parent-led execution lane
 - Shared findings must be reported to Parent with source provenance and assessed for every registered Child; each Child records FIXED, NOT_APPLICABLE with evidence, or UNVERIFIED/blocker.
 
 ## DEC-BRAIN-019 — Parent roles and Child Build App scope
-Parent Diskusi is the global coordination/non-App code lane; Parent Code Full and Parent Build App are separate chats for their respective phases from one Parent package. Child Build App is Child-local and may write only minimum evidence-led repairs under exact task WRITE_OBJECTIVE/WRITE_SCOPE. WRITE_SCOPE=NONE means run-only with zero repair cycles. Preserve all LOGOS product and physical-safety controls.
+Parent Diskusi is the global coordination and non-App code lane across Parent and assigned Child repositories. Parent Eksekusi! is the single Parent App implementation/source-validation plus linked Build App executor within one exact Parent package. Child Code Full and Child Build App remain local separate chats. Child Build App may write only minimum evidence-led repairs under exact task WRITE_OBJECTIVE/WRITE_SCOPE; WRITE_SCOPE=NONE means run-only with zero repair cycles. Preserve all LOGOS product and physical-safety controls.
 
 
 ## DEC-BRAIN-021 — Child App delivery lifecycle, bounded self-repair and separate Release

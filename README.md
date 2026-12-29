@@ -74,10 +74,10 @@ Each workspace is a separate conversation with an independent role-specific coun
 
 Canonical shared layout: `docs/architecture/REPOSITORY_ARCHITECTURE_STANDARD.md`. Recursive load map: `brain/maps/REPOSITORY_LOAD_MANIFEST.md`. Status and task slots: `brain/operations/00_WORK_STATUS.md` and `brain/operations/CHAT_TRANSFER.md`.
 
-- Diskusi! may edit all repository paths except `app/**` and `firmware/**`.
+- Diskusi! may modify requested non-App code, including repository tooling, scripts, validators, generic tests, non-App CI/automation and Firmware source only where no active Code Full task owns those paths and local safety rules permit. It excludes App source, App-owned tests, App build/packaging configuration and App validation/build workflows.
 - Eksekusi Code Full! has full repository read/write for its approved task.
-- Eksekusi Build App! is strictly repository read-only for commands/build/QC; all file repairs return to Code Full.
+- Eksekusi Build App! may run only a READY task's authorized build/QC/artifact path; evidence-led repairs are permitted only within that task's exact WRITE_OBJECTIVE/WRITE_SCOPE, marker and retry/cycle budget. WRITE_SCOPE=NONE is run-only.
 - LOGOS Flutter source already lives under `app/`. The older app-absent bootstrap packet is superseded and must not be run.
 
 ## Shared execution lanes
-All Child roles have full-repository read access. Diskusi owns discussion, decisions, approved task packets and durable memory; Code Full performs exact task-scoped implementation; Child Build App performs Flutter/Android QC and minimum evidence-led repairs only within task WRITE_OBJECTIVE/WRITE_SCOPE. A Parent package is the single authorization for exact cross-repository paths. Parent Eksekusi never runs App builds. Production release, signing, secrets, Firmware and physical operations remain protected boundaries.
+All Child roles have full-repository read access. Diskusi owns discussion, decisions, approved task packets and durable memory; Code Full performs exact task-scoped implementation; Child Build App performs Flutter/Android QC and minimum evidence-led repairs only within task WRITE_OBJECTIVE/WRITE_SCOPE. A Parent package is the single authorization for exact cross-repository paths. Parent Eksekusi! handles App implementation/source validation and linked Build App/QC/artifact phases in the same conversation after source gates pass. Production Release, signing, secrets, Firmware and physical operations remain protected boundaries.
