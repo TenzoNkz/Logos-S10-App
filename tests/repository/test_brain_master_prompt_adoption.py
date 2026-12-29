@@ -77,9 +77,14 @@ class ParentMasterPromptAdoptionTests(unittest.TestCase):
         for content in (agents, manifest, policy):
             self.assertIn("DEC-BRAIN-043", content)
             self.assertIn("non-App code", content)
-        diskusi = starters.split("~~~text\nDiskusi!\n", 1)[1].split("~~~", 1)[0]
-        code_full = starters.split("~~~text\nEksekusi Code Full!\n", 1)[1].split("~~~", 1)[0]
-        build_app = starters.split("~~~text\nEksekusi Build App!\n", 1)[1].split("~~~", 1)[0]
+        diskusi_start = starters.index("## 1. Diskusi!")
+        diskusi_end = starters.index("## 2. Eksekusi Code Full!", diskusi_start)
+        code_start = diskusi_end
+        code_end = starters.index("## 3. Eksekusi Build App!", code_start)
+        build_end = len(starters)
+        diskusi = starters[diskusi_start:diskusi_end]
+        code_full = starters[code_start:code_end]
+        build_app = starters[code_end:build_end]
         self.assertIn("validators", diskusi)
         self.assertIn("generic/repository tests", diskusi)
         self.assertIn("LOGOS-FW-TFT28-TOUCH-001", diskusi)
