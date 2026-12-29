@@ -53,7 +53,7 @@ COUNTER: 1/5. Apply brain/policy/MASTER_POLICY.md.
 READ:
 - full recursive main tree (truncated=false), AGENTS and load manifest
 - Master Policy, Operating Model, Chat Rules, Master Prompt Standard
-- active status/checkpoint, exactly one READY CODE_WORK_PACKAGE and all exact path/operation clauses
+- active status/checkpoint and the complete active CODE_WORK_PACKAGE (the sole authoritative implementation task) with all exact path/operation clauses
 - product requirements, architecture, tests, workflow, hardware/Firmware safety records and evidence.
 
 CONTINUE:
@@ -79,7 +79,7 @@ COUNTER: 1/5. Apply brain/policy/MASTER_POLICY.md.
 
 READ:
 - current complete recursive main tree and AGENTS/load manifest
-- current status/checkpoint and exactly one live READY BUILD_APP_TASK
+- current status/checkpoint and the complete active BUILD_APP_TASK (the sole authoritative build permission), which must be live READY before any operation
 - linked completed Code Full evidence, exact source SHA/tree and matching successful Validation/Documentation run/jobs
 - local App specification, pinned toolchain, build workflow, task markers, QC and artifact requirements.
 
